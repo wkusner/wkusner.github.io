@@ -21,6 +21,6 @@ for line in pathlib.Path(a.ledger).read_text().splitlines():
         rows.append({"id": sid, "anchor": sid.lower(), "sealed": date, "sha256": h,
                      "ots": "pending" if "pending" in ots.lower() else f"{sid}.sha256.ots"})
 with open(a.out, "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["id", "anchor", "sealed", "sha256", "ots"])
+    w = csv.DictWriter(f, fieldnames=["id", "anchor", "sealed", "sha256", "ots"], lineterminator="\n")
     w.writeheader(); w.writerows(rows)
 print(f"wrote {len(rows)} seals to {a.out}")
