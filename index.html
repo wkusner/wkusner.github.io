@@ -25,6 +25,19 @@ Nothing here except a safety pig
     
     {% include aboutme.html %}
 
+    <div class="home-research home-atlas">
+	<h2 class="page-heading">Atlas</h2>
+	<p>Examples, data and claimed results in three areas of my research, with technical reports in <a href="/communications/"><em>Personal communication</em></a>. <a href="/atlas/">Open the atlas</a>.</p>
+	<div class="atlas-cards">
+	{% for c in site.data.atlas.categories %}
+	  <a class="atlas-card" href="{{ c.url }}">
+	    <img src="{{ c.image }}" alt="{{ c.alt }}">
+	    <span class="atlas-card-title">{{ c.title }}</span>
+	  </a>
+	{% endfor %}
+	</div>
+    </div>
+
     <div class="home-research"><!-- ugly hack -->
 
 	<h2 class="page-heading">Teaching</h2>
