@@ -2,10 +2,11 @@
 # in the Personal communication journal: statement and sketch public, full argument sealed.
 #
 # status: one of
+#   cited      a known result by others
 #   proved     published and refereed
 #   report     stated with a sketch in a technical report
 #   sealed     hash only; statement withheld (title may be generic)
-#   numerical  computational evidence, no proof claimed
+#   computed   computational evidence (name the run), no proof claimed
 #   conjecture stated, no proof claimed
 #
 # placeholder: true entries are scaffolding. Delete them before pushing.
