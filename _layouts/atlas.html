@@ -30,10 +30,10 @@ layout: default
       <li class="atlas-claim{% if c.placeholder %} atlas-placeholder{% endif %}">
         <span class="atlas-status atlas-status-{{ c.status }}">{{ c.status }}</span>
         <a href="{{ c.report_url }}">{{ c.id }}</a> · {{ c.title }}
-        {% if c.statement and c.status != "sealed" %}<div class="atlas-statement">{{ c.statement }}</div>{% endif %}
+        {% if c.statement %}<div class="atlas-statement">{{ c.statement }}</div>{% endif %}
         <div class="atlas-ids">
-          {% if c.doi %}<a href="https://doi.org/{{ c.doi }}">doi:{{ c.doi }}</a>{% else %}DOI pending{% endif %}
-          {% if c.seal %} · sealed full version <a href="/communications/#{{ c.seal | downcase }}">{{ c.seal }}</a>{% endif %}
+          {% if c.seal %}{% assign s = site.data.ledger | where: "id", c.seal | first %}{% if s %}Sealed {{ s.sealed }}, SHA-256 <a href="/communications/#{{ s.anchor }}"><code class="pc-hash">{{ s.sha256 }}</code></a>{% else %}{{ c.seal }}: to be sealed{% endif %}
+          {% else %}In <em>Personal communication</em>, <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a>{% endif %}
         </div>
       </li>
       {% endfor %}
@@ -50,7 +50,7 @@ layout: default
       <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
       <tbody>
       {% for r in rows %}
-        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}*</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{{ p.proof }}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}*</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
       {% endfor %}
       </tbody>
     </table>
@@ -73,8 +73,8 @@ layout: default
     <p class="atlas-legend"><strong>Status</strong> of a claim.
       <span class="atlas-status atlas-status-cited">cited</span> a known result by others, for orientation;
       <span class="atlas-status atlas-status-proved">proved</span> published and refereed;
-      <span class="atlas-status atlas-status-report">report</span> stated with a sketch in a technical report;
-      <span class="atlas-status atlas-status-sealed">sealed</span> dated by hash, statement withheld;
+      <span class="atlas-status atlas-status-report">report</span> stated and argued in a note or report, unrefereed;
+      <span class="atlas-status atlas-status-sealed">sealed</span> proof dated by a hash, not yet public;
       <span class="atlas-status atlas-status-computed">computed</span> computational evidence, with the run;
       <span class="atlas-status atlas-status-conjecture">conjecture</span>.
       Reports and seals are published in <a href="/communications/"><em>Personal communication</em></a>.

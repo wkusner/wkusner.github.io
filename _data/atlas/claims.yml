@@ -1,39 +1,29 @@
-# One entry per claimed result. Each claim lives in a technical report (TR-YYYY-N)
-# in the Personal communication journal: statement and sketch public, full argument sealed.
+# One entry per result, linking its write-up in Personal communication.
 #
 # status: one of
 #   cited      a known result by others
 #   proved     published and refereed
-#   report     stated with a sketch in a technical report
-#   sealed     hash only; statement withheld (title may be generic)
+#   report     stated and argued in a note or technical report (unrefereed)
+#   sealed     the proof is dated by a hash in the ledger and not yet public; the statement may be
 #   computed   computational evidence (name the run), no proof claimed
 #   conjecture stated, no proof claimed
-#
-# placeholder: true entries are scaffolding. Delete them before pushing.
+# seal: an S-id from the ledger; the page shows its full SHA-256 (_data/ledger.csv).
+- id: N-2026-1
+  category: annuli
+  title: "The critical catenoid and its torque body: classically to Fraser–Schoen"
+  statement: "A classical, convex-geometric proof that an immersed free boundary minimal annulus in the unit ball with simple edges is the critical catenoid, through the torque body and Minkowski's quadratic inequality."
+  status: report
+  report_url: /communications/#n-2026-1
 - id: TR-2026-1
   category: annuli
-  title: "[placeholder] Claim title"
-  statement: "[placeholder] One-sentence statement, or leave blank if sealed."
+  title: "Explicit free boundary minimal strips and annuli in the unit ball: a catalogue"
+  statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, and the status of each statement."
   status: report
-  doi:
-  seal:
   report_url: /communications/#tr-2026-1
-  placeholder: true
-- id: TR-2026-2
-  category: tammes
-  title: "[placeholder] Claim title"
-  statement: "[placeholder]"
-  status: report
-  doi:
-  seal:
-  report_url: /communications/#tr-2026-2
-  placeholder: true
-- id: TR-2026-3
+- id: S-2026-8
   category: discrepancy
-  title: "[placeholder] Claim title"
-  statement: "[placeholder]"
-  status: report
-  doi:
-  seal:
-  report_url: /communications/#tr-2026-3
-  placeholder: true
+  title: "Minimal spherical cap discrepancy for N ≤ 6"
+  statement: "D₁ = 1, D₂ = D₃ = 1/2 and D₄ = 3/8, proved by hand; for N = 5 and 6 the values in the table are optimal, by a computer-assisted proof in interval arithmetic. The manuscript is sealed."
+  status: sealed
+  seal: S-2026-8
+  report_url: /communications/#s-2026-8
