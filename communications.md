@@ -4,16 +4,23 @@ title: Personal communication
 permalink: /communications/
 ---
 
+<div class="pc-masthead">
+<p>Mathematical communications of Wöden Kusner, recorded so they can be cited: credits in others' work, notes and technical reports, and sealed notes.</p>
+<p>Volume 1 (2026) · Lawrence University · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
+</div>
 
-Mathematical contributions credited to me in other authors' work as personal communications or acknowledgments. Each entry gives the source and the statement or credit line as published.
+**Contents.** [I. Credits](#credits) · [II. Notes and reports](#notes) · [III. Sealed](#sealed) · [Editorial note](#editorial)
 
-Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups deposited here so that they can be cited; each comes with its TeX source.
-
-**Cite as:** W. Kusner, *Personal communication*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
-
-**Notes and reports:** W. Kusner, *Title*, note N-YYYY-N (or technical report TR-YYYY-N) in *Personal communication*, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+**Cite as.**
+- A credit: W. Kusner, *Personal communication*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+- A note or report: W. Kusner, *Title*, note N-YYYY-N (or technical report TR-YYYY-N) in *Personal communication*, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+- A sealed note, by its hash: W. Kusner, *Personal communication*, S-YYYY-N, sealed YYYY-MM-DD, SHA-256 `<the 64 hex digits below>`
 
 ---
+
+## I. Credits {#credits}
+
+Mathematical contributions credited to me in other authors' work as personal communications or acknowledgments. Each entry gives the source and the statement or credit line as published.
 
 ### PC-2015-1 {#pc-2015-1}
 
@@ -35,7 +42,9 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 ---
 
-## Notes and reports
+## II. Notes and reports {#notes}
+
+Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups deposited here so that they can be cited; each comes with its TeX source.
 
 ### N-2026-1 {#n-2026-1}
 
@@ -61,8 +70,23 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 ---
 
+## III. Sealed {#sealed}
+
+SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sealed note is cited by its hash. It is revealed unchanged if and when its idea appears in print, and anyone can then check it: `shasum -a 256 S-YYYY-N.md` must match the hash below, and `ots verify S-YYYY-N.sha256.ots` confirms the date. Source: [sealed/LEDGER.md](https://github.com/wkusner/personal-communication/blob/main/sealed/LEDGER.md).
+
+<div class="pc-sealed-wrap">
+<table class="atlas-table pc-sealed">
+<thead><tr><th>ID</th><th>Sealed</th><th>SHA-256</th><th>OpenTimestamps</th></tr></thead>
+<tbody>
+{% for s in site.data.ledger %}<tr id="{{ s.anchor }}"><td>{{ s.id }}</td><td>{{ s.sealed }}</td><td><code class="pc-hash">{{ s.sha256 }}</code></td><td>{% if s.ots == "pending" %}pending{% else %}<a href="https://github.com/wkusner/personal-communication/blob/main/sealed/{{ s.ots }}">proof</a>{% endif %}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+
 ---
 
-*CC BY 4.0*
+## Editorial note {#editorial}
 
-Source and archive: <https://github.com/wkusner/personal-communication>
+A self-published record, not a refereed journal. Each release of the [source repository](https://github.com/wkusner/personal-communication) is an issue with its own version DOI under the concept DOI above. Notes and reports say how AI was used and whether anything was refereed. Corrections are issued as new entries, never by editing an old one.
+
+*CC BY 4.0*

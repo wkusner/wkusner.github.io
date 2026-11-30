@@ -1,0 +1,11 @@
+// Personal communication (/communications/), dressed as a journal
+.pc-masthead {
+  border-top: 3px double $grey-color-dark;
+  border-bottom: 1px solid $grey-color-dark;
+  padding: $spacing-unit / 2 0;
+  margin-bottom: $spacing-unit;
+  text-align: center;
+  p { margin: 0.2em 0; font-size: $small-font-size; }
+}
+.pc-sealed-wrap { overflow-x: auto; }
+.pc-hash { font-size: 0.8em; word-break: break-all; }
