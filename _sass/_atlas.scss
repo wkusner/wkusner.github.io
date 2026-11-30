@@ -1,0 +1,67 @@
+// Atlas (/atlas/) and the Atlas block on the homepage.
+
+.atlas-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: $spacing-unit;
+  margin: $spacing-unit 0;
+}
+.atlas-card {
+  display: flex;
+  flex-direction: column;
+  color: $text-color;
+  border: 1px solid $grey-color-light;
+  padding: $spacing-unit / 2;
+  &:hover { border-color: $grey-color; text-decoration: none; }
+  img { width: 100%; height: auto; margin-bottom: $spacing-unit / 3; }
+}
+.atlas-card-title { font-weight: bold; }
+.atlas-card-blurb { font-size: $small-font-size; color: $grey-color-dark; }
+
+.atlas-crumb { font-size: $small-font-size; color: $grey-color; margin-bottom: 0; }
+.atlas-hero {
+  margin: 0 0 $spacing-unit 0;
+  img { display: block; max-width: 320px; width: 100%; margin: 0 auto; }
+  figcaption { font-size: $small-font-size; color: $grey-color-dark; text-align: center; }
+}
+
+.atlas-table-wrap { overflow-x: auto; }
+.atlas-table {
+  border-collapse: collapse;
+  font-size: $small-font-size;
+  th, td { border-bottom: 1px solid $grey-color-light; padding: 4px 10px 4px 0; text-align: left; vertical-align: top; }
+  th { font-weight: bold; }
+}
+
+.atlas-claims { list-style: none; margin-left: 0; }
+.atlas-claim { margin-bottom: $spacing-unit / 2; }
+.atlas-statement { margin-left: 1em; }
+.atlas-ids { margin-left: 1em; font-size: $small-font-size; color: $grey-color; }
+
+.atlas-status {
+  display: inline-block;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.4em;
+  border: 1px solid $grey-color;
+  border-radius: 3px;
+  color: $grey-color-dark;
+}
+.atlas-status-proved     { border-color: #2e6b3a; color: #2e6b3a; }
+.atlas-status-report     { border-color: #8c2d19; color: #8c2d19; }
+.atlas-status-sealed     { border-color: #555; color: #fff; background: #555; }
+.atlas-status-numerical  { border-color: #2a5d8c; color: #2a5d8c; }
+.atlas-status-conjecture { border-style: dashed; }
+
+.atlas-legend { font-size: $small-font-size; color: $grey-color-dark; margin-top: $spacing-unit; }
+.atlas-empty { color: $grey-color; font-style: italic; }
+
+// Draft scaffolding. Remove the marked text before publishing.
+.atlas-placeholder { color: #b0611d; font-style: italic; }
+
+// Homepage block
+.home-atlas {
+  .atlas-cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: $spacing-unit / 2; margin: $spacing-unit / 2 0; }
+}
+

@@ -1,0 +1,26 @@
+# Atlas categories. Order here is the order on /atlas/ and on the homepage.
+# key: matches the data file name (_data/atlas/<key>.csv) and claims' category.
+- key: tammes
+  title: Tammes and the twelve spheres
+  url: /atlas/tammes/
+  image: /assets/atlas/tammes-12-icosahedron.png
+  alt: Twelve equal spherical caps centred at the vertices of an icosahedron
+  blurb: >-
+    Spreading N points on the sphere to maximise the least distance, and the
+    configuration spaces of N equal spheres touching a central one.
+- key: discrepancy
+  title: Discrepancy
+  url: /atlas/discrepancy/
+  image: /assets/atlas/spherical-fibonacci-400.png
+  alt: Four hundred points of a spherical Fibonacci lattice
+  blurb: >-
+    How evenly a finite point set fills a space, measured against caps,
+    slabs and other test sets.
+- key: annuli
+  title: Minimal annuli
+  url: /atlas/minimal-annuli/
+  image: /assets/atlas/critical-catenoid.png
+  alt: The critical catenoid inside the unit ball
+  blurb: >-
+    Free boundary minimal annuli in the ball, the critical catenoid
+    conjecture, and the convexity of their boundary curves.

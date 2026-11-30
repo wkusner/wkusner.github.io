@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{% assign key = page.atlas_key %}
+{% assign cat = site.data.atlas.categories | where: "key", key | first %}
+{% assign rows = site.data.atlas[key] %}
+{% assign claims = site.data.atlas.claims | where: "category", key %}
+<div class="post atlas">
+  <p class="atlas-crumb"><a href="/atlas/">Atlas</a> · {{ cat.title }}</p>
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  <article class="post-content">
+    {% if cat.image %}
+    <figure class="atlas-hero">
+      <img src="{{ cat.image }}" alt="{{ cat.alt }}">
+      {% if page.hero_caption %}<figcaption>{{ page.hero_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    {{ content }}
+
+    <h2 id="claims">Results and claims</h2>
+    {% if claims.size > 0 %}
+    <ul class="atlas-claims">
+      {% for c in claims %}
+      <li class="atlas-claim{% if c.placeholder %} atlas-placeholder{% endif %}">
+        <span class="atlas-status atlas-status-{{ c.status }}">{{ c.status }}</span>
+        <a href="{{ c.report_url }}">{{ c.id }}</a> · {{ c.title }}
+        {% if c.statement and c.status != "sealed" %}<div class="atlas-statement">{{ c.statement }}</div>{% endif %}
+        <div class="atlas-ids">
+          {% if c.doi %}<a href="https://doi.org/{{ c.doi }}">doi:{{ c.doi }}</a>{% else %}DOI pending{% endif %}
+          {% if c.seal %} · sealed full version <a href="/communications/#{{ c.seal | downcase }}">{{ c.seal }}</a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="atlas-empty">No claims posted yet.</p>
+    {% endif %}
+
+    <h2 id="data">Data</h2>
+    {% if rows and rows.size > 0 %}
+    {% assign cols = page.atlas_columns %}
+    <div class="atlas-table-wrap">
+    <table class="atlas-table">
+      <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="atlas-empty">Data tables in preparation.</p>
+    {% endif %}
+
+    <p class="atlas-legend"><strong>Status.</strong>
+      <span class="atlas-status atlas-status-classical">classical</span> known result by others, for orientation;
+      <span class="atlas-status atlas-status-proved">proved</span> published and refereed;
+      <span class="atlas-status atlas-status-report">report</span> stated with a sketch in a technical report;
+      <span class="atlas-status atlas-status-sealed">sealed</span> dated by hash, statement withheld;
+      <span class="atlas-status atlas-status-numerical">numerical</span> computational evidence;
+      <span class="atlas-status atlas-status-conjecture">conjecture</span>.
+      Reports and seals are published in <a href="/communications/"><em>Personal communication</em></a>.
+    </p>
+  </article>
+</div>

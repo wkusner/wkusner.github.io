@@ -1,0 +1,38 @@
+# One entry per claimed result. Each claim lives in a technical report (TR-YYYY-N)
+# in the Personal communication journal: statement and sketch public, full argument sealed.
+#
+# status: one of
+#   proved     published and refereed
+#   report     stated with a sketch in a technical report
+#   sealed     hash only; statement withheld (title may be generic)
+#   numerical  computational evidence, no proof claimed
+#   conjecture stated, no proof claimed
+#
+# placeholder: true entries are scaffolding. Delete them before pushing.
+- id: TR-2026-1
+  category: annuli
+  title: "[placeholder] Claim title"
+  statement: "[placeholder] One-sentence statement, or leave blank if sealed."
+  status: report
+  doi:
+  seal:
+  report_url: /communications/#tr-2026-1
+  placeholder: true
+- id: TR-2026-2
+  category: tammes
+  title: "[placeholder] Claim title"
+  statement: "[placeholder]"
+  status: report
+  doi:
+  seal:
+  report_url: /communications/#tr-2026-2
+  placeholder: true
+- id: TR-2026-3
+  category: discrepancy
+  title: "[placeholder] Claim title"
+  statement: "[placeholder]"
+  status: report
+  doi:
+  seal:
+  report_url: /communications/#tr-2026-3
+  placeholder: true
