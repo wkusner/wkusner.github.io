@@ -65,3 +65,16 @@
   .atlas-cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: $spacing-unit / 2; margin: $spacing-unit / 2 0; }
 }
 
+
+// Level of a value (critconfig-atlas levels 0-4): the digit is always written, never colour alone.
+.atlas-level {
+  display: inline-block;
+  min-width: 1.3em;
+  text-align: center;
+  font-size: 0.8em;
+  font-weight: bold;
+  border: 1px solid $grey-color-dark;
+  border-radius: 50%;
+  color: $grey-color-dark;
+}
+.atlas-source { font-size: $small-font-size; color: $grey-color; }

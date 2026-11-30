@@ -4,6 +4,8 @@ layout: default
 {% assign key = page.atlas_key %}
 {% assign cat = site.data.atlas.categories | where: "key", key | first %}
 {% assign rows = site.data.atlas[key] %}
+{% assign snapshot = nil %}
+{% if rows.rows %}{% assign snapshot = rows %}{% assign rows = rows.rows %}{% endif %}
 {% assign claims = site.data.atlas.claims | where: "category", key %}
 <div class="post atlas">
   <p class="atlas-crumb"><a href="/atlas/">Atlas</a> · {{ cat.title }}</p>
@@ -48,16 +50,27 @@ layout: default
       <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
       <tbody>
       {% for r in rows %}
-        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}*</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
       {% endfor %}
       </tbody>
     </table>
     </div>
+    {% if snapshot %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ snapshot.commit }}, version {{ snapshot.atlas_version }}). {{ snapshot.value_name }}: {{ snapshot.definition }}.{% if page.atlas_note %} {{ page.atlas_note }}{% endif %}</p>{% endif %}
     {% else %}
     <p class="atlas-empty">Data tables in preparation.</p>
     {% endif %}
 
-    <p class="atlas-legend"><strong>Status.</strong>
+    {% if page.atlas_levels %}
+    <p class="atlas-legend"><strong>Levels</strong> say how a value is known:
+      <span class="atlas-level">0</span> double precision;
+      <span class="atlas-level">1</span> high precision;
+      <span class="atlas-level">2</span> interval enclosure;
+      <span class="atlas-level">3</span> exact (an algebraic number), or proved;
+      <span class="atlas-level">4</span> a certificate accepted by a named checker.
+      Floating-point output is never treated as proof.
+    </p>
+    {% endif %}
+    <p class="atlas-legend"><strong>Status</strong> of a claim.
       <span class="atlas-status atlas-status-classical">classical</span> known result by others, for orientation;
       <span class="atlas-status atlas-status-proved">proved</span> published and refereed;
       <span class="atlas-status atlas-status-report">report</span> stated with a sketch in a technical report;
