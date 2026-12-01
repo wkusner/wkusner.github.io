@@ -54,6 +54,8 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 **Use of AI.** Text drafted with the AI system Claude (Anthropic) from the author's notes, at the author's direction. Unrefereed.
 
+{% include report-hash.html id="N-2026-1" %}
+
 **Cite as.** W. Kusner, *The critical catenoid and its torque body: classically to Fraser–Schoen*, note N-2026-1 in *Personal Communications*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 
 ---
@@ -67,6 +69,8 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 **Cite as.** W. Kusner, *Explicit free boundary minimal strips and annuli in the unit ball: a catalogue*, technical report TR-2026-1 in *Personal Communications*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 
 **Use of AI.** Derivations, computations and text drafted by the AI system Claude (Anthropic) at the author's direction. Unrefereed; the proofs were checked by separate AI instances acting as referees.
+
+{% include report-hash.html id="TR-2026-1" %}
 
 ---
 

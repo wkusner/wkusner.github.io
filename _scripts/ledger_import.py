@@ -5,6 +5,9 @@ The ledger's home is personal-communication/sealed/LEDGER.md; the website shows 
 /communications/ and cites seals from the Atlas. Run after every seal:
 
   python3 _scripts/ledger_import.py --ledger ../personal-communication/sealed/LEDGER.md
+
+It also copies the hashes of the notes and reports (personal-communication/HASHES.json, written by
+tools/stamp_reports.py there) into _data/report_hashes.json, which /communications/ shows under each entry.
 """
 import argparse, csv, pathlib, re
 
@@ -24,3 +27,7 @@ with open(a.out, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["id", "anchor", "sealed", "sha256", "ots"], lineterminator="\n")
     w.writeheader(); w.writerows(rows)
 print(f"wrote {len(rows)} seals to {a.out}")
+hashes = pathlib.Path(a.ledger).resolve().parent.parent / "HASHES.json"
+if hashes.exists():
+    pathlib.Path("_data/report_hashes.json").write_text(hashes.read_text())
+    print(f"copied {hashes} to _data/report_hashes.json")
