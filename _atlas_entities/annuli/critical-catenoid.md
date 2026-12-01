@@ -30,4 +30,5 @@ scene:
   alt: "the critical catenoid inside the unit sphere; drag to rotate"
 scene_note: "the two edges are drawn in red"
 provenance: {source: "closed form", text: "Closed form; constants computed in double precision."}
+next: "/atlas/minimal-annuli/cover2/"
 ---

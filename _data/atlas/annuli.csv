@@ -1,2 +1,32 @@
-id,surface,ambient,boundary_components,genus,embedded,status,source,url
-CC,critical catenoid,B³,2,0,yes,cited,"FS11, FS16; unique: CG26, PZ26, Sou26",/atlas/minimal-annuli/critical-catenoid/
+id,family,rot,rot_dec,periods,area,steklov_index,symmetry,self_crossings,embedded,status,source,url
+CC,critical catenoid (cover),1,1.000000,1,5.23739,1,O(2)×Z₂,0,yes,cited,"FS11, FS16",/atlas/minimal-annuli/critical-catenoid/
+CC×2,critical catenoid (cover),1,1.000000,2,10.47478,3,O(2)×Z₂,—,no,cited,"FS11, FS16",/atlas/minimal-annuli/cover2/
+CC×3,critical catenoid (cover),1,1.000000,3,15.71217,5,O(2)×Z₂,—,no,cited,"FS11, FS16",/atlas/minimal-annuli/cover3/
+CC×4,critical catenoid (cover),1,1.000000,4,20.94956,7,O(2)×Z₂,—,no,cited,"FS11, FS16",/atlas/minimal-annuli/cover4/
+FHM 5/8,inner band (FHM),5/8,0.625000,8,26.49863,9,32,32,no,cited,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-5-8/
+FHM 3/5,inner band (FHM),3/5,0.600000,5,16.20124,5,20,10,no,cited,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-3-5/
+FHM 7/12,inner band (FHM),7/12,0.583333,12,38.46052,13,48,72,no,computed,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-7-12/
+FHM 4/7,inner band (FHM),4/7,0.571429,7,22.29839,7,28,21,no,cited,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-4-7/
+FHM 5/9,inner band (FHM),5/9,0.555556,9,28.49273,9,36,36,no,cited,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-5-9/
+FHM 6/11,inner band (FHM),6/11,0.545455,11,34.72489,11,44,55,no,computed,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-6-11/
+FHM 7/13,inner band (FHM),7/13,0.538462,13,40.97532,13,52,78,no,computed,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-7-13/
+FHM 8/15,inner band (FHM),8/15,0.533333,15,47.23587,15,60,105,no,computed,FHM23; TR-2026-1,/atlas/minimal-annuli/fhm-8-15/
+O 3,outer band,3,3.000000,1,16.81279,7,4,2,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-3-1/
+O 8/3,outer band,8/3,2.666667,3,45.2010,,12,,no,computed,computed (unpublished),/atlas/minimal-annuli/outer-8-3/
+O 5/2,outer band,5/2,2.500000,2,28.38820,13,8,8,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-5-2/
+O 7/3,outer band,7/3,2.333333,3,39.9636,,12,,no,computed,computed (unpublished),/atlas/minimal-annuli/outer-7-3/
+O 2,outer band,2,2.000000,1,11.57540,5,4,1,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-2-1/
+O 7/4,outer band,7/4,1.750000,4,41.06421,21,16,24,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-7-4/
+O 5/3,outer band,5/3,1.666667,3,29.48879,15,12,12,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-5-3/
+O 3/2,outer band,3/2,1.500000,2,17.91327,9,8,4,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-3-2/
+O 7/5,outer band,7/5,1.400000,5,42.16357,23,20,30,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-7-5/
+O 4/3,outer band,4/3,1.333333,3,24.24966,13,12,9,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-4-3/
+O 5/4,outer band,5/4,1.250000,4,30.58265,17,16,16,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-5-4/
+O 6/5,outer band,6/5,1.200000,5,36.91132,21,20,25,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-6-5/
+O 7/6,outer band,7/6,1.166667,6,43.2356,,24,,no,computed,computed (unpublished),/atlas/minimal-annuli/outer-7-6/
+O 8/7,outer band,8/7,1.142857,7,49.5558,,28,,no,computed,computed (unpublished),/atlas/minimal-annuli/outer-8-7/
+O 9/8,outer band,9/8,1.125000,8,55.87243,33,32,64,no,computed,TR-2026-1,/atlas/minimal-annuli/outer-9-8/
+O 11/10,outer band,11/10,1.100000,10,68.4964,,40,,no,computed,computed (unpublished),/atlas/minimal-annuli/outer-11-10/
+G2 23/14,genus two,23/14,1.642857,14,135.8691122118,73,56,,no,report,TR-2026-1,/atlas/minimal-annuli/g2-23-14/
+G2 41/25,genus two,41/25,1.640000,25,242.2608697006,131,100,,no,report,TR-2026-1,/atlas/minimal-annuli/g2-41-25/
+G2 18/11,genus two,18/11,1.636364,11,106.3997652442,57,44,,no,report,TR-2026-1,/atlas/minimal-annuli/g2-18-11/
