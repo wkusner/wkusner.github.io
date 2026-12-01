@@ -30,4 +30,19 @@ atlas_columns:
   - [embedded, "embedded"]
   - [status, "status"]
   - [source, "source"]
+atlas_tables: [main, strips]
+strips:
+  caption: "Strips and exterior surfaces of TR-2026-1 that are not annuli in the ball (Table 1, rows 2, 9, 10 and 11)"
+  note: "Each has its free boundary on one unit sphere, and none is an annulus in the ball: the strips do not close up, or leave the ball near their poles, and the exterior duals are closed but lie outside the closed ball, with planar ends. The soliton strip is the limit of the outer band as rot → ∞ [TR-2026-1, Theorem 17]. Every member of the multi-soliton family is covered by Theorem 25. The exterior duals have the parameters of the inner-band annuli with the same rot, from the (N6) table. All values are from TR-2026-1; no 3D views yet."
+  columns:
+    - [id, "id"]
+    - [kind, "what it is"]
+    - [closed, "closed"]
+    - [ends, "ends"]
+    - [poles, "poles"]
+    - [in_ball, "in the ball"]
+    - [status, "status"]
+    - [level, "level"]
+    - [how, "how known"]
+    - [source, "source"]
 ---
