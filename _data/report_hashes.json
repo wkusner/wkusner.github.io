@@ -1,0 +1,30 @@
+{
+ "N-2026-1": {
+  "hashed": "2026-11-30",
+  "pdf": "N-2026-1-critical-catenoid.pdf",
+  "pdf_sha256": "2d88dee8c3f0b6c6167ecaf17179657fb87501e2741522d543e7a4e3a712c48c",
+  "proof": "stamped; calendar promise, awaiting upgrade",
+  "sha256sums": "f65bb6cbdfd0d775d845c1115f9696e74efcdac6136d433fb111fabc4230e3c1"
+ },
+ "TR-2026-1": {
+  "hashed": "2026-11-30",
+  "pdf": "TR-2026-1-fb-catalogue.pdf",
+  "pdf_sha256": "372115e7abd9294c75585493719b76692adda6115848b48669a3a1d5936e1e9a",
+  "proof": "stamped; calendar promise, awaiting upgrade",
+  "sha256sums": "5cb8514a99ae8e7a346c2e0da1b9a10dc088b4b77f8cd4a0fff1aaa51a106133"
+ },
+ "TR-2026-2": {
+  "hashed": "2026-11-30",
+  "pdf": "TR-2026-2.pdf",
+  "pdf_sha256": "89dd072df322fd5e069fa0374ffdf6b99852f3489a411b730ffdc4a1130bde47",
+  "proof": "stamped; calendar promise, awaiting upgrade",
+  "sha256sums": "8276fae583b013bb728881f5a8cb349bf229626a5557b1d7453fba0fffc8c6bf"
+ },
+ "TR-2026-3": {
+  "hashed": "2026-11-30",
+  "pdf": "TR-2026-3.pdf",
+  "pdf_sha256": "a0e93c2f58903738830cbd5944293aef41e9cd8e14c96f7cde2c6b169ceb0836",
+  "proof": "stamped; calendar promise, awaiting upgrade",
+  "sha256sums": "1c402af6b59265f9f33670ad18e8ccb7b36ae225a945e96ba8122eb6923c0d49"
+ }
+}
