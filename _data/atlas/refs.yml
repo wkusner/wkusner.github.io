@@ -1,0 +1,172 @@
+# One bibliography for the Atlas. Cards cite by key; each page lists only the keys its cards use.
+# Sources: the bibliography of the capdisc manuscript (audited 2026-10-28), the references of
+# N-2026-1 and TR-2026-1 in Personal communication, and kisscrit's README.
+
+# --- Discrepancy
+- key: Wey16
+  text: "H. Weyl, Über die Gleichverteilung von Zahlen mod. Eins, *Math. Ann.* 77 (1916), 313–352."
+  doi: 10.1007/BF01475864
+- key: Sch69
+  text: "W. M. Schmidt, Irregularities of distribution. III, *Pacific J. Math.* 29 (1969), 225–234."
+  doi: 10.2140/pjm.1969.29.225
+- key: Sto73
+  text: "K. B. Stolarsky, Sums of distances between points on a sphere. II, *Proc. Amer. Math. Soc.* 41 (1973), 575–582."
+- key: Bec84
+  text: "J. Beck, Sums of distances between points on a sphere: an application of the theory of irregularities of distribution to discrete geometry, *Mathematika* 31 (1984), 33–41."
+  doi: 10.1112/S0025579300010639
+- key: BG15
+  text: "J. S. Brauchart, P. J. Grabner, Distributing many points on spheres: minimal energy and designs, *J. Complexity* 31 (2015), 293–326."
+- key: BGK19
+  text: "J. S. Brauchart, P. J. Grabner, W. Kusner, Hyperuniform point sets on the sphere: deterministic aspects, *Constr. Approx.* 50 (2019), 45–61."
+- key: Nie72
+  text: "H. Niederreiter, Discrepancy and convex programming, *Ann. Mat. Pura Appl. (4)* 93 (1972), 89–97."
+- key: DE93
+  text: "D. P. Dobkin, D. Eppstein, Computing the discrepancy, *Proc. Ninth Annual Symposium on Computational Geometry* (1993), 47–52."
+  doi: 10.1145/160985.160997
+- key: HH21
+  text: "H. Heitsch, R. Henrion, An enumerative formula for the spherical cap discrepancy, *J. Comput. Appl. Math.* 390 (2021), 113409."
+  doi: 10.1016/j.cam.2021.113409
+- key: HH25
+  text: "H. Heitsch, R. Henrion, On the Lipschitz continuity of the spherical cap discrepancy around generic point sets, *Unif. Distrib. Theory* 20 (2025), 224–254."
+  doi: 10.2478/udt-2025-0011
+- key: EHM05
+  text: "A. L. Edmonds, M. Hajja, H. Martini, Coincidences of simplex centers and related facial structures, *Beitr. Algebra Geom.* 46 (2005), 491–512."
+- key: Kus26
+  text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026), sealed as S-2026-8 in *Personal communication*."
+  url: https://wkusner.github.io/communications/#s-2026-8
+- key: Disc
+  text: "W. Kusner, *Discrepancy*: code and data for the spherical cap discrepancy, branch `capdisc`."
+  url: https://github.com/wkusner/Discrepancy/tree/capdisc
+
+# --- Semialgebraic geometry, nonsmooth optimization, verified computation
+- key: Tar51
+  text: "A. Tarski, *A Decision Method for Elementary Algebra and Geometry*, 2nd ed., Univ. of California Press, 1951."
+- key: Sei54
+  text: "A. Seidenberg, A new decision method for elementary algebra, *Ann. of Math. (2)* 60 (1954), 365–374."
+- key: BCR98
+  text: "J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergeb. Math. Grenzgeb. (3) 36, Springer, 1998."
+  doi: 10.1007/978-3-662-03718-8
+- key: BDLS07
+  text: "J. Bolte, A. Daniilidis, A. S. Lewis, M. Shiota, Clarke subgradients of stratifiable functions, *SIAM J. Optim.* 18 (2007), 556–572."
+  doi: 10.1137/060670080
+- key: Dan67
+  text: "J. M. Danskin, *The Theory of Max-Min and its Application to Weapons Allocation Problems*, Springer, 1967."
+  doi: 10.1007/978-3-642-46092-0
+- key: Cla83
+  text: "F. H. Clarke, *Optimization and Nonsmooth Analysis*, Wiley, 1983."
+- key: Pol87
+  text: "B. T. Polyak, *Introduction to Optimization*, Optimization Software, 1987."
+- key: Moo66
+  text: "R. E. Moore, *Interval Analysis*, Prentice-Hall, 1966."
+- key: Kra69
+  text: "R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken, *Computing* 4 (1969), 187–201."
+  doi: 10.1007/BF02234767
+- key: Rum10
+  text: "S. M. Rump, Verification methods: rigorous results using floating-point arithmetic, *Acta Numer.* 19 (2010), 287–449."
+  doi: 10.1017/S096249291000005X
+- key: Joh17
+  text: "F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, *IEEE Trans. Comput.* 66 (2017), 1281–1292."
+  doi: 10.1109/TC.2017.2690633
+
+# --- Tammes, kissing configurations, rigidity
+- key: Tam30
+  text: "P. M. L. Tammes, On the origin of number and arrangement of the places of exit on the surface of pollen-grains, *Recueil Trav. Bot. Néerl.* 27 (1930), 1–84."
+- key: FT43
+  text: "L. Fejes Tóth, Über die Abschätzung des kürzesten Abstandes zweier Punkte eines auf einer Kugelfläche liegenden Punktsystems, *Jber. Deutsch. Math.-Verein.* 53 (1943), 66–68."
+- key: SvdW51
+  text: "K. Schütte, B. L. van der Waerden, Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand Eins Platz?, *Math. Ann.* 123 (1951), 96–124."
+- key: Rob61
+  text: "R. M. Robinson, Arrangements of 24 points on a sphere, *Math. Ann.* 144 (1961), 17–48."
+  doi: 10.1007/BF01396539
+- key: Dan86
+  text: "L. Danzer, Finite point-sets on S² with minimum distance as large as possible, *Discrete Math.* 60 (1986), 3–66."
+- key: MT15
+  text: "O. R. Musin, A. S. Tarasov, The Tammes problem for N = 14, *Exp. Math.* 24 (2015), 460–468."
+  doi: 10.1080/10586458.2015.1022842
+- key: KKLS18
+  text: "R. Kusner, W. Kusner, J. C. Lagarias, S. Shlosman, Configuration spaces of equal spheres touching a given sphere: the twelve spheres problem, in *New Trends in Intuitive Geometry*, Bolyai Soc. Math. Stud. 27, Springer, 2018, 219–277."
+  doi: 10.1007/978-3-662-57413-3_10
+  arxiv: "1611.10297"
+- key: BBK14
+  text: "Y. Baryshnikov, P. Bubenik, M. Kahle, Min-type Morse theory for configuration spaces of hard spheres, *Int. Math. Res. Not. IMRN* (2014), 2577–2592."
+  doi: 10.1093/imrn/rnt012
+- key: OS19
+  text: "O. Ogievetsky, S. Shlosman, Critical configurations of solid bodies and the Morse theory of MIN functions, *Russian Math. Surveys* 74 (2019), 631–657."
+  doi: 10.1070/RM9899
+- key: Con82
+  text: "R. Connelly, Rigidity and energy, *Invent. Math.* 66 (1982), 11–33."
+  doi: 10.1007/BF01404753
+- key: CG22
+  text: "R. Connelly, S. D. Guest, *Frameworks, Tensegrities, and Symmetry*, Cambridge Univ. Press, 2022."
+  doi: 10.1017/9780511843297
+- key: kisscrit
+  text: "W. Kusner, *kisscrit*: critical configurations of the min-distance function, research snapshot v0.1.0, Zenodo, 2026."
+  doi: 10.5281/zenodo.23603269
+
+# --- Free boundary minimal surfaces
+- key: FS11
+  text: "A. Fraser, R. Schoen, The first Steklov eigenvalue, conformal geometry, and minimal surfaces, *Adv. Math.* 226 (2011), 4011–4030."
+- key: FL14
+  text: "A. Fraser, M. M.-C. Li, Compactness of the space of embedded minimal surfaces with free boundary in three-manifolds with nonnegative Ricci curvature and convex boundary, *J. Differential Geom.* 96 (2014), 183–200."
+- key: FS16
+  text: "A. Fraser, R. Schoen, Sharp eigenvalue bounds and minimal surfaces in the ball, *Invent. Math.* 203 (2016), 823–890."
+- key: McG18
+  text: "P. McGrath, A characterization of the critical catenoid, *Indiana Univ. Math. J.* 67 (2018)."
+  arxiv: "1603.04114"
+- key: LM21
+  text: "V. Lima, A. Menezes, A two-piece property for free boundary minimal surfaces in the ball, *Trans. Amer. Math. Soc.* 374 (2021)."
+  arxiv: "1907.04425"
+- key: KM24
+  text: "R. Kusner, P. McGrath, On Steklov eigenspaces for free boundary minimal surfaces in the unit ball, *Amer. J. Math.* 146 (2024), 1275–1293."
+- key: PC-2020-1
+  text: "W. Kusner, personal communication to R. Kusner and P. McGrath, 2020; credited in [KM24, Cor. 4.2]; entry PC-2020-1 of *Personal communication*."
+  url: https://wkusner.github.io/communications/#pc-2020-1
+- key: LY21
+  text: "J. Lee, E. Yeon, A new approach to the Fraser–Li conjecture with the Weierstrass representation formula (2020; revised 2021)."
+  arxiv: "2009.09625"
+- key: FHM23
+  text: "I. Fernández, L. Hauswirth, P. Mira, Free boundary minimal annuli immersed in the unit ball, *Arch. Ration. Mech. Anal.* 247 (2023), Paper No. 108."
+  arxiv: "2208.14998"
+- key: KMc22
+  text: "N. Kapouleas, P. McGrath, Free boundary minimal annuli immersed in the unit 3-ball."
+  arxiv: "2212.09680"
+- key: Li20
+  text: "M. M.-C. Li, Free boundary minimal surfaces in the unit ball: recent advances and open questions, in *Proceedings of the International Consortium of Chinese Mathematicians 2017*, International Press, 2020, 401–436."
+  arxiv: "1907.05053"
+- key: CG26
+  text: "O. Chodosh, M. Gianocca, Free boundary minimal surfaces of genus zero (2026)."
+  arxiv: "2609.13054"
+- key: PZ26
+  text: "D. Parise, J. J. Zhu, Uniqueness of free boundary minimal annuli (2026)."
+  arxiv: "2609.17512"
+- key: Sou26
+  text: "R. Souam, Remarks on the critical catenoid and an overdetermined eigenvalue problem in S² (2026)."
+  arxiv: "2610.06386"
+- key: Joa46
+  text: "F. Joachimsthal, Demonstrationes theorematum ad superficies curvas spectantium, *J. Reine Angew. Math.* 30 (1846), 347–350."
+- key: Hop51
+  text: "H. Hopf, Über Flächen mit einer Relation zwischen den Hauptkrümmungen, *Math. Nachr.* 4 (1951), 232–249."
+- key: Hop83
+  text: "H. Hopf, *Differential Geometry in the Large*, Lecture Notes in Math. 1000, Springer, 1983."
+- key: Fab23
+  text: "G. Faber, Beweis, dass unter allen homogenen Membranen von gleicher Fläche und gleicher Spannung die kreisförmige den tiefsten Grundton gibt, *Sitzungsber. Bayer. Akad. Wiss. München, Math.-Phys. Kl.* (1923), 169–172."
+- key: Kra25
+  text: "E. Krahn, Über eine von Rayleigh formulierte Minimaleigenschaft des Kreises, *Math. Ann.* 94 (1925), 97–100."
+- key: Spe73
+  text: "E. Sperner Jr., Zur Symmetrisierung von Funktionen auf Sphären, *Math. Z.* 134 (1973), 317–328."
+- key: Chr65
+  text: "E. B. Christoffel, Über die Bestimmung der Gestalt einer krummen Oberfläche durch lokale Messungen auf derselben, *J. Reine Angew. Math.* 64 (1865), 193–209."
+- key: Min03
+  text: "H. Minkowski, Volumen und Oberfläche, *Math. Ann.* 57 (1903), 447–495."
+- key: Sch14
+  text: "R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Encyclopedia Math. Appl. 151, Cambridge Univ. Press, 2014."
+- key: SH19
+  text: "Y. Shenfeld, R. van Handel, Mixed volumes and the Bochner method, *Proc. Amer. Math. Soc.* 147 (2019), 5385–5402."
+- key: N-2026-1
+  text: "W. Kusner, The critical catenoid and its torque body: classically to Fraser–Schoen, note N-2026-1 in *Personal communication*, 2026."
+  url: https://wkusner.github.io/communications/#n-2026-1
+- key: TR-2026-1
+  text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, technical report TR-2026-1 in *Personal communication*, 2026."
+  url: https://wkusner.github.io/communications/#tr-2026-1
+- key: Lov01
+  text: "L. Lovász, Steinitz representations of polyhedra and the Colin de Verdière number, *J. Combin. Theory Ser. B* 82 (2001), 223–236."

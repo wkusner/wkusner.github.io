@@ -78,3 +78,25 @@
   color: $grey-color-dark;
 }
 .atlas-source { font-size: $small-font-size; color: $grey-color; }
+
+// Cards
+.atlas-scope { font-style: italic; color: $grey-color-dark; }
+.atlas-toc { font-size: $small-font-size; margin-bottom: $spacing-unit; }
+.atlas-card-list { display: flex; flex-direction: column; gap: $spacing-unit / 2; margin-bottom: $spacing-unit; }
+.atlas-box {
+  border: 1px solid $grey-color-light;
+  border-left: 3px solid $grey-color;
+  padding: $spacing-unit / 2 $spacing-unit / 2 $spacing-unit / 4;
+  h3 { margin-top: 0; font-size: 1.05em; }
+  p, ul, ol { margin-bottom: $spacing-unit / 3; }
+  details { margin: $spacing-unit / 3 0; }
+  summary { cursor: pointer; color: $grey-color-dark; font-size: $small-font-size; }
+  details[open] { border-top: 1px dotted $grey-color-light; padding-top: $spacing-unit / 4; }
+  mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+}
+.atlas-callout { border-left-color: #8c2d19; background: #fbf7f0; }
+.atlas-box-refs { font-size: $small-font-size; color: $grey-color; }
+.atlas-status-planned { border-style: dotted; }
+.atlas-table-caption { font-size: 1em; margin-top: $spacing-unit; }
+.atlas-refs { font-size: $small-font-size; li { margin-bottom: 0.3em; } }
+.atlas-ref-key { color: $grey-color-dark; }

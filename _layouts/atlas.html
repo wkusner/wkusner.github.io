@@ -1,12 +1,15 @@
 ---
 layout: default
 ---
+{% include mathjax3.html %}
 {% assign key = page.atlas_key %}
 {% assign cat = site.data.atlas.categories | where: "key", key | first %}
 {% assign rows = site.data.atlas[key] %}
 {% assign snapshot = nil %}
 {% if rows.rows %}{% assign snapshot = rows %}{% assign rows = rows.rows %}{% endif %}
 {% assign claims = site.data.atlas.claims | where: "category", key %}
+{% assign cards = site.atlas_cards | where: "atlas", key | sort: "order" %}
+{% assign sections = "definitions|Definitions,results|Results,techniques|Tools and techniques" | split: "," %}
 <div class="post atlas">
   <p class="atlas-crumb"><a href="/atlas/">Atlas</a> · {{ cat.title }}</p>
   <header class="post-header">
@@ -21,9 +24,32 @@ layout: default
     </figure>
     {% endif %}
 
+    {% if page.scope %}<p class="atlas-scope">{{ page.scope }}</p>{% endif %}
+
+    <nav class="atlas-toc">
+      {% for s in sections %}{% assign sp = s | split: "|" %}{% assign n = cards | where: "section", sp[0] | size %}{% if n > 0 %}<a href="#{{ sp[0] }}">{{ sp[1] }}</a> · {% endif %}{% endfor %}<a href="#claims">Write-ups</a> · <a href="#data">Data</a> · <a href="#references">References</a>
+    </nav>
+
     {{ content }}
 
-    <h2 id="claims">Results and claims</h2>
+    {% for s in sections %}
+    {% assign sp = s | split: "|" %}
+    {% assign group = cards | where: "section", sp[0] %}
+    {% if group.size > 0 %}
+    <h2 id="{{ sp[0] }}">{{ sp[1] }}</h2>
+    <div class="atlas-card-list">
+    {% for c in group %}
+      <section class="atlas-box{% if c.callout %} atlas-callout{% endif %}" id="{{ c.slug }}">
+        <h3>{{ c.title }}{% if c.status %} <span class="atlas-status atlas-status-{{ c.status }}">{{ c.status }}</span>{% endif %}</h3>
+        {{ c.content }}
+        {% if c.refs %}<p class="atlas-box-refs">{% for r in c.refs %}<a href="#ref-{{ r }}">[{{ r }}]</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+      </section>
+    {% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <h2 id="claims">Write-ups</h2>
     {% if claims.size > 0 %}
     <ul class="atlas-claims">
       {% for c in claims %}
@@ -39,26 +65,32 @@ layout: default
       {% endfor %}
     </ul>
     {% else %}
-    <p class="atlas-empty">No claims posted yet.</p>
+    <p class="atlas-empty">No write-ups posted yet.</p>
     {% endif %}
 
     <h2 id="data">Data</h2>
-    {% if rows and rows.size > 0 %}
-    {% assign cols = page.atlas_columns %}
-    <div class="atlas-table-wrap">
-    <table class="atlas-table">
-      <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
-      <tbody>
-      {% for r in rows %}
-        <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{{ p.proof }}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}*</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    </div>
-    {% if snapshot %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ snapshot.commit }}, version {{ snapshot.atlas_version }}). {{ snapshot.value_name }}: {{ snapshot.definition }}.{% if page.atlas_note %} {{ page.atlas_note }}{% endif %}</p>{% endif %}
-    {% else %}
-    <p class="atlas-empty">Data tables in preparation.</p>
-    {% endif %}
+    {% assign tables = page.atlas_tables %}
+    {% if tables == nil %}{% assign tables = "" | split: "" %}{% assign tables = tables | push: "main" %}{% endif %}
+    {% for t in tables %}
+      {% if t == "main" %}{% assign trows = rows %}{% assign cols = page.atlas_columns %}{% assign tcap = page.atlas_caption %}{% assign tsnap = snapshot %}{% assign tnote = page.atlas_note %}
+      {% else %}{% assign tdata = site.data.atlas[t] %}{% assign trows = tdata.rows | default: tdata %}{% assign cols = page[t].columns %}{% assign tcap = page[t].caption %}{% assign tsnap = nil %}{% assign tnote = page[t].note %}{% endif %}
+      {% if tcap %}<h3 class="atlas-table-caption">{{ tcap }}</h3>{% endif %}
+      {% if trows and trows.size > 0 %}
+      <div class="atlas-table-wrap">
+      <table class="atlas-table">
+        <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in trows %}
+          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% if tsnap %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ tsnap.commit }}, version {{ tsnap.atlas_version }}).{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
+      {% else %}
+      <p class="atlas-empty">Data tables in preparation.</p>
+      {% endif %}
+    {% endfor %}
 
     {% if page.atlas_levels %}
     <p class="atlas-legend"><strong>Levels</strong> say how a value is known:
@@ -70,14 +102,26 @@ layout: default
       Floating-point output is never treated as proof.
     </p>
     {% endif %}
-    <p class="atlas-legend"><strong>Status</strong> of a claim.
-      <span class="atlas-status atlas-status-cited">cited</span> a known result by others, for orientation;
-      <span class="atlas-status atlas-status-proved">proved</span> published and refereed;
+    <p class="atlas-legend"><strong>Status.</strong>
+      <span class="atlas-status atlas-status-cited">cited</span> a known result, with its source;
+      <span class="atlas-status atlas-status-proved">proved</span> proved here or in a published paper;
       <span class="atlas-status atlas-status-report">report</span> stated and argued in a note or report, unrefereed;
       <span class="atlas-status atlas-status-sealed">sealed</span> proof dated by a hash, not yet public;
-      <span class="atlas-status atlas-status-computed">computed</span> computational evidence, with the run;
+      <span class="atlas-status atlas-status-computed">computed</span> computational evidence, no proof claimed;
+      <span class="atlas-status atlas-status-planned">planned</span> not yet built;
       <span class="atlas-status atlas-status-conjecture">conjecture</span>.
-      Reports and seals are published in <a href="/communications/"><em>Personal communication</em></a>.
+      Write-ups and seals are in <a href="/communications/"><em>Personal communication</em></a>.
     </p>
+
+    <h2 id="references">References</h2>
+    {% assign keys = "" | split: "" %}
+    {% for c in cards %}{% if c.refs %}{% assign keys = keys | concat: c.refs %}{% endif %}{% endfor %}
+    {% if page.refs %}{% assign keys = keys | concat: page.refs %}{% endif %}
+    {% assign keys = keys | uniq %}
+    <ol class="atlas-refs">
+    {% for r in site.data.atlas.refs %}{% if keys contains r.key %}
+      <li id="ref-{{ r.key }}"><span class="atlas-ref-key">[{{ r.key }}]</span> {{ r.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if r.doi %} <a href="https://doi.org/{{ r.doi }}">doi:{{ r.doi }}</a>{% endif %}{% if r.arxiv %} <a href="https://arxiv.org/abs/{{ r.arxiv }}">arXiv:{{ r.arxiv }}</a>{% endif %}{% if r.url %} <a href="{{ r.url }}">{{ r.url | remove: "https://" }}</a>{% endif %}</li>
+    {% endif %}{% endfor %}
+    </ol>
   </article>
 </div>
