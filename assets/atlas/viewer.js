@@ -7,7 +7,9 @@
  *     "pointCaps": 0.55,                 a cap of this angular radius (radians) about every point
  *     "arcs": [[i,j],...],               great-circle arcs between points
  *     "surface": {"type":"catenoid", "h":1.19967864, "lambda":0.46048508},
- *     "sphere": true }
+ *     "sphere": true,
+ *     "extent": 1.5 }                   radius of the region shown (default 1, the unit ball); grid points may be null (cut away),
+ *                                        and surface.maxEdge drops grid quads with a longer side
  * Stereo: off, parallel (left eye left) or cross-eyed (left eye right). #stereo=parallel|cross selects it.
  * Charts: data-atlas-chart with JSON {points:[{x,y,label,level,href}], xlabel, ylabel, logy, xint}.
  */
@@ -117,11 +119,26 @@
     if (scene.surface && scene.surface.type === 'grid') {
       // rows (theta) x columns (t) of points; the first and last columns are the free boundary curves
       var Gd = scene.surface.X, nr = Gd.length, nc = Gd[0].length;
-      for (i = 0; i < nr - 1; i++) for (j = 0; j < nc - 1; j++)
-        quads.push([Gd[i][j], Gd[i + 1][j], Gd[i + 1][j + 1], Gd[i][j + 1]]);
+      // a null point is cut away (a surface that runs off to infinity is shown inside a ball of radius scene.extent):
+      // its quads are dropped and an edge through it is split
+      for (i = 0; i < nr - 1; i++) for (j = 0; j < nc - 1; j++) {
+        var qd = [Gd[i][j], Gd[i + 1][j], Gd[i + 1][j + 1], Gd[i][j + 1]];
+        if (!qd.every(function (v) { return v; })) continue;
+        // near a planar end, neighbouring grid points can lie far apart on the two sides of the cut: drop such quads
+        if (scene.surface.maxEdge && qd.some(function (v, k) { var w = qd[(k + 1) % 4];
+              return Math.hypot(v[0] - w[0], v[1] - w[1], v[2] - w[2]) > scene.surface.maxEdge; })) continue;
+        quads.push(qd);
+      }
       var eds = scene.surface.edges ? scene.surface.edges.map(function (ed) { return ed.map(function (r) { return r[0]; }); })
                                     : [0, nc - 1].map(function (c) { return Gd.map(function (row) { return row[c]; }); });
-      eds.forEach(function (pts) { lines.push({ pts: pts, color: UP, width: 2, cap: true, edge: true }); });
+      eds.forEach(function (pts) {
+        var run = [];
+        pts.concat([null]).forEach(function (v) {
+          if (v) { run.push(v); return; }
+          if (run.length > 1) lines.push({ pts: run, color: UP, width: 2, cap: true, edge: true });
+          run = [];
+        });
+      });
     }
     return { lines: lines, quads: quads, points: (scene.points || []).map(norm),
              rattlers: (scene.rattlers || []).reduce(function (o, i) { o[i] = true; return o; }, {}) };
@@ -229,7 +246,7 @@
   };
 
   View.prototype.drawView = function (x0, y0, size, yaw) {
-    var ctx = this.ctx, R = mul(rotY(yaw), this.R), s = size * 0.42, cx = x0 + size / 2, cy = y0 + size / 2;
+    var ctx = this.ctx, R = mul(rotY(yaw), this.R), s = size * 0.42 / (this.scene.extent || 1), cx = x0 + size / 2, cy = y0 + size / 2;
     var self = this;
     function P(p) { var q = apply(R, p); return [cx + s * q[0], cy - s * q[1], q[2]]; }
     // sphere disk
