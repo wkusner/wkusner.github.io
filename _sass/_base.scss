@@ -216,7 +216,7 @@ dt {
     clear: left;
     text-align: left;
     width: 150px;
-    color: $grey-color;
+    color: $grey-color-dark; // 9.9:1; $grey-color was 3.8:1
 }
 
 dd {
