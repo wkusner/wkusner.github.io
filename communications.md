@@ -2,11 +2,13 @@
 layout: page
 title: personal communication
 permalink: /communications/
+description: "A citable record of contributions to the generation and dissemination of mathematical knowledge outside the usual papers: ideas and results credited in other authors' work as personal communications or acknowledgments, notes and technical reports, the data behind them, and sealed notes dated by their hash."
 ---
 
 <div class="pc-masthead">
-<p>Mathematical communications of Wöden Kusner, recorded so they can be cited: credits in others' work, notes and technical reports, and sealed notes.</p>
-<p>Volume 1 (2026) · Lawrence University · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
+<p>A citable record of contributions to the generation and dissemination of mathematical knowledge outside the usual papers: ideas and results credited in other authors' work as personal communications or acknowledgments, notes and technical reports, the data behind them, and sealed notes dated by their hash.</p>
+<p>Wöden Kusner · Lawrence University</p>
+<p>Volume 1 (2026) · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
 </div>
 
 **Contents.** [I. Credits](#credits) · [II. Notes and reports](#notes) · [III. Sealed](#sealed) · [Editorial note](#editorial)
@@ -20,7 +22,7 @@ permalink: /communications/
 
 ## I. Credits {#credits}
 
-Mathematical contributions credited to me in other authors' work as personal communications or acknowledgments. Each entry gives the source and the statement or credit line as published.
+Contributions credited in other authors' work, as personal communications or acknowledgments. Each entry gives the source and the statement or credit line as published.
 
 ### PC-2015-1 {#pc-2015-1}
 
