@@ -270,6 +270,26 @@ tammes/solved-n24:
     - {step: "Solved for N = 24.", refs: [Rob61]}
     - {step: "r_max(24) and its minimal polynomial.", refs: [KKLS18]}
 
+tammes/best-default:
+  summary: "The best configuration known for this N; conjectured optimal, not proved."
+  status: conjecture
+  tags: [{text: best known}, {text: conjecture}, {text: "agrees with the published table"}]
+  ideas: ["tammes:min-distance", "tammes:critical", "tammes:sticky-exploration"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved only for N ≤ 14 and N = 24.", refs: [KKLS18]}
+    - {step: "Putatively optimal packings, tabulated.", refs: [HSS]}
+
+tammes/crit-default:
+  summary: "A critical configuration of the least distance: a local maximum or a saddle, found by the sticky flow."
+  status: computed
+  tags: [{text: "min-type Morse theory"}, {text: "level 0"}]
+  ideas: ["tammes:critical", "tammes:sticky-exploration", "tammes:square-system", "tammes:certification"]
+  chain:
+    - {step: "Critical points of the least distance are the balanced configurations.", refs: [BBK14]}
+    - {step: "Critical configurations and Morse theory of MIN functions.", refs: [OS19]}
+    - {step: "The configuration spaces of equal spheres touching a sphere.", refs: [KKLS18]}
+
 annuli/critical-catenoid:
   summary: "The piece of a catenoid that meets the unit sphere orthogonally; the only embedded free boundary minimal annulus in the ball."
   status: cited

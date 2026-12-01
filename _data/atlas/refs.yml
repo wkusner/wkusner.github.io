@@ -80,6 +80,11 @@
   doi: 10.1007/BF01396539
 - key: Dan86
   text: "L. Danzer, Finite point-sets on S² with minimum distance as large as possible, *Discrete Math.* 60 (1986), 3–66."
+- key: HSS
+  text: "N. J. A. Sloane, with R. H. Hardin, W. D. Smith and others, Spherical codes: putatively optimal packings in dimension 3 (table of minimal separations), accessed 30 November 2026."
+  url: "http://neilsloane.com/packings/"
+- key: Kot91
+  text: "D. A. Kottwitz, The densest packing of equal circles on a sphere, *Acta Cryst.* A47 (1991), 158–165."
 - key: Bor83
   text: "K. Böröczky, The problem of Tammes for n = 11, *Studia Sci. Math. Hungar.* 18 (1983), 165–171."
 - key: Har86

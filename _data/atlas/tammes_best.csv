@@ -1,0 +1,18 @@
+N,min_angle_deg,table_deg,kissing_radius,contacts,rattlers,symmetry,status,source,url
+15,53.6578501,53.6578501,0.8225828392,30,0,1,conjecture,HSS,/atlas/tammes/best-n15/
+16,52.2443958,52.2443957,0.7866301126,32,0,16,conjecture,HSS,/atlas/tammes/best-n16/
+17,51.0903286,51.0903285,0.7581565619,34,0,4,conjecture,HSS,/atlas/tammes/best-n17/
+18,49.5566548,49.5566548,0.7214924065,34,0,2,conjecture,HSS,/atlas/tammes/best-n18/
+19,47.6919141,47.6919141,0.6786383161,34,1,1,conjecture,HSS,/atlas/tammes/best-n19/
+20,47.4310362,47.4310362,0.6727884086,39,2,2,conjecture,HSS,/atlas/tammes/best-n20/
+21,45.6132231,45.6132231,0.6329782192,40,0,1,conjecture,"HSS, Kot91",/atlas/tammes/best-n21/
+22,44.7401612,44.7401612,0.6144331188,42,0,1,conjecture,HSS,/atlas/tammes/best-n22/
+23,43.7099642,43.7099642,0.5930128083,44,1,1,conjecture,HSS,/atlas/tammes/best-n23/
+25,41.6344613,41.6344612,0.5513209813,48,0,3,conjecture,HSS,/atlas/tammes/best-n25/
+26,41.0376616,41.0376616,0.5396819344,47,2,2,conjecture,HSS,/atlas/tammes/best-n26/
+27,40.6776007,40.6776007,0.5327331358,52,0,4,conjecture,"HSS, Kot91",/atlas/tammes/best-n27/
+28,39.3551436,39.3551436,0.5076741311,54,1,1,conjecture,HSS,/atlas/tammes/best-n28/
+29,38.7136512,38.7136512,0.4957750769,56,1,1,conjecture,HSS,/atlas/tammes/best-n29/
+30,38.5971160,38.5971159,0.4936310950,63,0,6,conjecture,HSS,/atlas/tammes/best-n30/
+31,37.7098291,37.7098291,0.4774821096,60,0,5,conjecture,HSS,/atlas/tammes/best-n31/
+32,37.4752140,37.475214,0.4732631566,66,0,6,conjecture,HSS,/atlas/tammes/best-n32/
