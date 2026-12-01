@@ -1,2 +1,2 @@
 id,surface,ambient,boundary_components,genus,embedded,status,source,report,image
-CC,critical catenoid,B³,2,0,yes,cited,"Fraser–Schoen; uniqueness among embedded annuli: Parise–Zhu, arXiv:2609.17512 (2026)",,/assets/atlas/critical-catenoid.png
+CC,critical catenoid,B³,2,0,yes,cited,"FS11, FS16; unique: CG26, PZ26, Sou26",,/assets/atlas/critical-catenoid.png
