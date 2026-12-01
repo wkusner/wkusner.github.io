@@ -100,3 +100,40 @@
 .atlas-table-caption { font-size: 1em; margin-top: $spacing-unit; }
 .atlas-refs { font-size: $small-font-size; li { margin-bottom: 0.3em; } }
 .atlas-ref-key { color: $grey-color-dark; }
+
+// Entry pages and the viewer
+.atlas-subtitle { font-size: 0.55em; color: $grey-color-dark; font-weight: normal; }
+.atlas-entity-status { margin: 0; }
+.atlas-entity-value { font-family: Georgia, "Times New Roman", serif; margin-left: 0.5em; }
+.atlas-viewer { margin: $spacing-unit / 2 0; }
+.atlas-viewer-canvas { display: block; touch-action: none; cursor: grab; border: 1px solid $grey-color-light; background: #fdfbf7; }
+.atlas-viewer-bar {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 6px;
+  button { font-size: $small-font-size; padding: 2px 8px; border: 1px solid $grey-color; background: #fff; border-radius: 3px; cursor: pointer; }
+  button.on { background: $grey-color-dark; color: #fff; border-color: $grey-color-dark; }
+}
+.atlas-viewer-sep { font-size: $small-font-size; color: $grey-color-dark; margin-left: 8px; }
+.atlas-viewer-hint, .atlas-stereo-links { font-size: $small-font-size; color: $grey-color; margin: 4px 0; }
+.atlas-kv th { font-weight: normal; color: $grey-color-dark; }
+.atlas-matrix td { font-family: Menlo, Consolas, monospace; font-size: 0.8em; white-space: nowrap; }
+.atlas-muted { color: $grey-color; font-size: $small-font-size; }
+.atlas-side { font-size: 0.75em; padding: 0 0.4em; border-radius: 3px; color: #fff; }
+.atlas-side-up { background: #8c2d19; }
+.atlas-side-low { background: #2a5d8c; }
+.atlas-tags { margin-top: $spacing-unit / 2; }
+.atlas-tag { display: inline-block; font-size: $small-font-size; border: 1px solid $grey-color-light; border-radius: 10px; padding: 0 0.6em; margin: 0 4px 4px 0; color: $grey-color-dark; background: #faf7f1; }
+a.atlas-tag:hover { border-color: $grey-color; text-decoration: none; }
+.atlas-chain li { margin-bottom: 0.3em; }
+.atlas-idea-list { columns: 2; @media (max-width: 600px) { columns: 1; } }
+.atlas-poly { font-size: $small-font-size; code { word-break: break-all; } }
+.atlas-section-head { margin-top: $spacing-unit; }
+
+// Charts
+.atlas-chart { margin: $spacing-unit / 2 0; overflow-x: auto; }
+.atlas-chart-svg {
+  .ax { stroke: #555; } .grid { stroke: #e6e1d6; } .tk, .lb { font-size: 11px; fill: #555; } .axl { font-size: 12px; fill: #333; }
+  .ref { fill: none; stroke: #999; stroke-dasharray: 4 3; }
+  .pt { stroke: #fff; stroke-width: 1; }
+  .lv0 { fill: #9a9a9a; } .lv1 { fill: #2a5d8c; } .lv2 { fill: #b0611d; } .lv3 { fill: #2e6b3a; } .lv4 { fill: #000; } .lvx { fill: #666; }
+  a:hover .pt { stroke: #000; }
+}
