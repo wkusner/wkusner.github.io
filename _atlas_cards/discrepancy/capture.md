@@ -16,7 +16,7 @@ A cap with $$f_C>0$$ can be shrunk, without losing points and without increasing
 
 **Algorithm.** Evaluate $$f_C$$ on every cap of $$\mathcal C(X)$$: $$O(N^4)$$ operations on $$\mathbb S^2$$, $$O(N^{d+2})$$ on $$\mathbb S^d$$ (caps through $$d+1$$ points). All caps and counts are entries of matrix products (Gram coordinates), so the computation is embarrassingly parallel.
 
-**History.** Capture for the star and isotropic discrepancy: Niederreiter [Nie72]. For halfspaces, with exact algorithms: Dobkin and Eppstein [DE93]; a cap is a halfspace intersected with the sphere. The author applied it to spherical caps in September 2014, in a Mathematica implementation whose notes state the algorithm on $$\mathbb S^d$$, then in a matrix-based prototype written with L. Theran, and a C implementation by A. Walker followed in 2015; the algorithm (at most $$d+1$$ points capture a cap on $$\mathbb S^d$$) was presented in talks in 2015 and 2016 [TR-2026-2]. An enumerative formula with a complete proof was published later by Heitsch and Henrion [HH21].
+**History.** Capture for the star and isotropic discrepancy: Niederreiter [Nie72]. For halfspaces, with exact algorithms: Dobkin and Eppstein [DE93]; a cap is a halfspace intersected with the sphere. The author applied it to spherical caps in September 2014, in a Mathematica implementation whose notes state the algorithm on $$\mathbb S^d$$, then in a matrix-based prototype written with L. Theran, and a C implementation by A. Walker followed in 2015; the algorithm (at most $$d+1$$ points capture a cap on $$\mathbb S^d$$) was presented in talks in 2015 and 2016 [TR-2026-2]. Heitsch and Henrion later published an enumerative formula [HH21].
 
 <details markdown="1"><summary>Proof of the lemma</summary>
 
