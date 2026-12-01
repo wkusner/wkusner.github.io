@@ -4,7 +4,9 @@ title: Atlas
 permalink: /atlas/
 ---
 
-Charts of three problems I work on: examples, data tables, and the results I claim, each claim with a technical report in [*personal communication*](/communications/). Reports give statements, proofs or sketches, and data; where a statement is marked <span class="sealed">[sealed]</span>, its full argument is sealed by hash until it appears in print. Cite as: W. Kusner, *Atlas* (Tammes, Discrepancy, Minimal annuli), wkusner.github.io/atlas/, 2026; DOI to be assigned.
+A database of critical configurations on the sphere and in the ball, with data, verification levels, and a report in [*personal communication*](/communications/) for each claim.
+
+Cite as: W. Kusner, *Atlas* (Tammes, Discrepancy, Minimal annuli), wkusner.github.io/atlas/, 2026; DOI to be assigned.
 
 <div class="atlas-cards">
 {% for c in site.data.atlas.categories %}
