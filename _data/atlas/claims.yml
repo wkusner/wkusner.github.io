@@ -17,7 +17,7 @@
 - id: TR-2026-1
   category: annuli
   title: "Explicit free boundary minimal strips and annuli in the unit ball: a catalogue"
-  statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, and the status of each statement."
+  statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, the families (critical catenoid and covers, inner band, outer band, genus two) and the status and verification level of each statement; and a proof by hand, unrefereed, that every immersed free boundary minimal annulus in the unit ball is of finite type. Supporting closures and tests sealed as S-2026-10 to S-2026-14."
   status: report
   report_url: /communications/#tr-2026-1
 - id: TR-2026-2
@@ -35,7 +35,7 @@
 - id: S-2026-8
   category: discrepancy
   title: "Minimal spherical cap discrepancy for N = 5 and 6"
-  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof in interval arithmetic. The manuscripts are to be sealed (hash pending); the proofs for N ≤ 4 are on this page."
+  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof with proved error bounds (level 2), repeated by a second, separately written implementation; for N = 6 the re-run of the first after the code audit is pending. The manuscripts are to be sealed (hash pending); the proofs for N ≤ 4 are on this page."
   status: sealed
   seal: S-2026-8
   report_url: /communications/#sealed

@@ -8,7 +8,8 @@ title: "Outer band, rot = 3"
 permalink: "/atlas/minimal-annuli/outer-3-1/"
 level: 0
 status_override: "computed"
-status_text: "Closure computed in TR-2026-1 (Table 3). TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."
+status_text: "Closure computed in TR-2026-1 (Table 3; level 0). A Krawczyk test in ball arithmetic for a Galerkin truncation, at two truncation orders, passes (level 2, truncated; not a proof); its data are sealed as S-2026-14. TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."
+seal: "S-2026-14"
 value_name: "rot"
 value: "3"
 values: [{"level": 3, "label": "exact", "text": "rot = 3: the strip closes after n = 1 period"}, {"level": 0, "label": "computed (TR-2026-1)", "text": "area = 16.81279 (= half the edge length)"}]

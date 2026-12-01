@@ -348,7 +348,8 @@
     "cr": "2",
     "TxB": "2",
     "axis": "0 (2)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-5-2",
@@ -376,7 +377,8 @@
     "cr": "8",
     "TxB": "4",
     "axis": "0 (4)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-2-1",
@@ -404,7 +406,8 @@
     "cr": "1",
     "TxB": "2",
     "axis": "0 (2)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-7-4",
@@ -432,7 +435,8 @@
     "cr": "24",
     "TxB": "24",
     "axis": "0 (8)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-5-3",
@@ -460,7 +464,8 @@
     "cr": "12",
     "TxB": "18",
     "axis": "0 (6)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-3-2",
@@ -488,7 +493,8 @@
     "cr": "4",
     "TxB": "4",
     "axis": "0 (4)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-7-5",
@@ -516,7 +522,8 @@
     "cr": "30",
     "TxB": "50",
     "axis": "0 (10)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-4-3",
@@ -544,7 +551,8 @@
     "cr": "9",
     "TxB": "18",
     "axis": "0 (6)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-5-4",
@@ -572,7 +580,8 @@
     "cr": "16",
     "TxB": "24",
     "axis": "0 (8)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-6-5",
@@ -600,7 +609,8 @@
     "cr": "25",
     "TxB": "50",
     "axis": "0 (10)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-9-8",
@@ -628,7 +638,8 @@
     "cr": "64",
     "TxB": "112",
     "axis": "0 (16)"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "g2-18-11",
@@ -709,7 +720,8 @@
     "S": "0.814091",
     "P": "6.945529",
     "sym": "12"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-8-3",
@@ -733,7 +745,8 @@
     "S": "0.814091",
     "P": "8.366766",
     "sym": "12"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-7-6",
@@ -757,7 +770,8 @@
     "S": "0.793027",
     "P": "1.881363",
     "sym": "24"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-8-7",
@@ -781,7 +795,8 @@
     "S": "0.784694",
     "P": "1.751451",
     "sym": "28"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "outer-11-10",
@@ -805,7 +820,8 @@
     "S": "0.758690",
     "P": "1.489602",
     "sym": "40"
-   }
+   },
+   "seal": "S-2026-14"
   },
   {
    "id": "g2-49-30",
@@ -828,7 +844,8 @@
     "TxB": "3420",
     "sigma1": "0.00089206",
     "maxX": "0.9986"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-31-19",
@@ -851,7 +868,8 @@
     "TxB": "1482",
     "sigma1": "0.00220911",
     "maxX": "0.9987"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-57-35",
@@ -874,7 +892,8 @@
     "TxB": "4970",
     "sigma1": "0.00064731",
     "maxX": "0.9988"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-44-27",
@@ -897,7 +916,8 @@
     "TxB": "2862",
     "sigma1": "0.00109011",
     "maxX": "0.9988"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-13-8",
@@ -920,7 +940,8 @@
     "TxB": "240",
     "sigma1": "0.01203834",
     "maxX": "0.9989"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-60-37",
@@ -943,7 +964,8 @@
     "TxB": "5550",
     "sigma1": "0.00056820",
     "maxX": "0.9990"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-34-21",
@@ -966,7 +988,8 @@
     "TxB": "1806",
     "sigma1": "0.00174743",
     "maxX": "0.9990"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-47-29",
@@ -989,7 +1012,8 @@
     "TxB": "3538",
     "sigma1": "0.00092193",
     "maxX": "0.9990"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-21-13",
@@ -1012,7 +1036,8 @@
     "TxB": "754",
     "sigma1": "0.00448968",
     "maxX": "0.9991"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-55-34",
@@ -1035,7 +1060,8 @@
     "TxB": "4692",
     "sigma1": "0.00066512",
     "maxX": "0.9991"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-50-31",
@@ -1058,7 +1084,8 @@
     "TxB": "4030",
     "sigma1": "0.00078874",
     "maxX": "0.9992"
-   }
+   },
+   "seal": "S-2026-13"
   },
   {
    "id": "g2-37-23",
@@ -1081,10 +1108,11 @@
     "TxB": "2162",
     "sigma1": "0.00141300",
     "maxX": "0.9992"
-   }
+   },
+   "seal": "S-2026-13"
   }
  ],
- "extra_source": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in TR-2026-1: data not published [sealed].",
- "g2_extra_source": "Twelve closures on the genus-two branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) not in TR-2026-1: data, the truncated ball-arithmetic test and the invariants not published [sealed].",
- "source_g2": "TR-2026-1, Theorem 3, Table 2 and the invariants of the genus-two annuli (§4); the surface computed here with the code of TR-2026-1"
+ "extra_source": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in Table 3 of TR-2026-1: data and truncated tests not published [sealed S-2026-14].",
+ "g2_extra_source": "Twelve closures on the genus-two branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) not in Table 2 of TR-2026-1: data, the truncated ball-arithmetic test and the invariants not published [sealed S-2026-13].",
+ "source_g2": "TR-2026-1, Theorem 7, Table 2 and the invariants of the genus-two annuli (§6); the surface computed here with the code of TR-2026-1"
 }

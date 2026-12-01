@@ -171,11 +171,10 @@ STATUS = {
     "inner-proved": ("cited", "Proved by Fernández–Hauswirth–Mira [FHM23]; closure and invariants computed in TR-2026-1."),
     "inner-similar": ("cited", "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23]; closure and invariants computed in TR-2026-1."),
     "inner": ("computed", "Closure computed in TR-2026-1 (Table 3) on the traced inner-band branch; that this branch is the curve of Fernández–Hauswirth–Mira is proved near the catenoid, given the dictionary of TR-2026-1, and computed along the rest. They conjecture an annulus at every rational period in (1/2, 0.6662)."),
-    "outer": ("computed", "Closure computed in TR-2026-1 (Table 3). TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."),
-    "outer-cert": ("computed", "Closure computed in TR-2026-1 and verified in ball arithmetic after Galerkin truncation (N_G = 64, 80, 128; level 2, truncated); not a proof. Not known to be covered by the existence theorem (rot > R₀, R₀ not explicit)."),
-    "outer-extra": ("sealed", "Closure computed on the outer band of TR-2026-1; not in TR-2026-1. Data not published; sealed by hash in the ledger of personal communication."),
-    "genus2-extra": ("sealed", "Closure computed on the genus-two branch x₃ = 2 of TR-2026-1, which reports closures at 59 fractions on this branch and publishes 18/11, 23/14, 41/25. This closure and its invariants are not published; sealed by hash in the ledger of personal communication."),
-    "genus2": ("report", "Proved (computer-assisted: Krawczyk test in ball arithmetic, level 2) in TR-2026-1, Theorem 3, relative to standard finite-gap theory (Propositions A–C); unrefereed."),
+    "outer": ("computed", "Closure computed in TR-2026-1 (Table 3; level 0). A Krawczyk test in ball arithmetic for a Galerkin truncation, at two truncation orders, passes (level 2, truncated; not a proof); its data are sealed as S-2026-14. TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."),
+    "outer-extra": ("sealed", "Closure computed on the outer band of TR-2026-1 (level 0), with a Krawczyk test in ball arithmetic for a Galerkin truncation at two orders (level 2, truncated; not a proof). Not in Table 3 of TR-2026-1; data and tests sealed as S-2026-14 in the ledger of personal communication."),
+    "genus2-extra": ("sealed", "Closure on the genus-two branch x₃ = 2 of TR-2026-1, which reports closures at 59 fractions on this branch and publishes 18/11, 23/14, 41/25. This closure passes a Krawczyk test in ball arithmetic for the Fourier truncation N_G = 110 (level 2, truncated; not a proof); its data, the test and the invariants are sealed as S-2026-13 in the ledger of personal communication."),
+    "genus2": ("report", "Proved (computer-assisted: Krawczyk test in ball arithmetic, level 2) in TR-2026-1, Theorem 7, relative to standard finite-gap theory; unrefereed."),
 }
 
 
@@ -183,7 +182,7 @@ def status_of(e):
     f, r = e["family"], e["rot"]
     if f == "cover": return "cover"
     if f == "inner": return "inner-proved" if r == "3/5" else "inner-similar" if r in ("4/7", "5/8", "5/9") else "inner"
-    if f == "outer": return "outer-extra" if e.get("extra") else "outer-cert" if r in ("5/4", "3/2", "2") else "outer"
+    if f == "outer": return "outer-extra" if e.get("extra") else "outer"
     return "genus2-extra" if e.get("extra") else "genus2"
 
 
@@ -216,7 +215,7 @@ for pos, e in enumerate(entries):
                      "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                      "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                      "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                     "source": "not in TR-2026-1" if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                     "source": ("not in TR-2026-1 (Table 3)" if f == "outer" else "not in TR-2026-1 (Table 2)") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
                      "seal": e.get("seal", ""),
                      "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
         continue                                     # cover1: the hand-written critical catenoid page
@@ -340,7 +339,7 @@ for pos, e in enumerate(entries):
                  "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                  "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                  "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                 "source": "not in TR-2026-1" if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                 "source": ("not in TR-2026-1 (Table 3)" if f == "outer" else "not in TR-2026-1 (Table 2)") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
                  "seal": e.get("seal", ""),
                  "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
     print(f"{slug:14s} {time.time() - t0:6.1f}s {checks}", flush=True)

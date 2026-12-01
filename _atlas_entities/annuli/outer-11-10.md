@@ -8,7 +8,8 @@ title: "Outer band, rot = 11/10"
 permalink: "/atlas/minimal-annuli/outer-11-10/"
 level: 0
 status_override: "sealed"
-status_text: "Closure computed on the outer band of TR-2026-1; not in TR-2026-1. Data not published; sealed by hash in the ledger of personal communication."
+status_text: "Closure computed on the outer band of TR-2026-1 (level 0), with a Krawczyk test in ball arithmetic for a Galerkin truncation at two orders (level 2, truncated; not a proof). Not in Table 3 of TR-2026-1; data and tests sealed as S-2026-14 in the ledger of personal communication."
+seal: "S-2026-14"
 value_name: "rot"
 value: "11/10"
 values: [{"level": 3, "label": "exact", "text": "rot = 11/10: the strip closes after n = 10 periods"}, {"level": 0, "label": "computed here", "text": "area ≈ 68.4964 (= half the edge length; trapezoid rule on the mesh)"}]
@@ -18,7 +19,7 @@ scene: {"surface": {"type": "grid", "X": [[[0.934, 0.0, 0.359], [0.363, 0.0, 0.1
 area_computed: 68.49643786657929
 tags_extra: [{"text": "not in TR-2026-1"}]
 scene_note: "the free boundary curves in red; the inside of the surface is shaded blue-grey"
-provenance: {"source": "sealed", "text": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in TR-2026-1: data not published [sealed]."}
+provenance: {"source": "sealed", "text": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in Table 3 of TR-2026-1: data and truncated tests not published [sealed S-2026-14]."}
 prev: "/atlas/minimal-annuli/outer-9-8/"
 next: "/atlas/minimal-annuli/g2-23-14/"
 ---

@@ -322,7 +322,7 @@ annuli/inner:
   chain:
     - {step: "Immersed free boundary minimal annuli from a curve γ* of elliptic data: an annulus for each rational period on γ*; rot = 3/5 proved, 4/7, 5/8, 5/9 'similarly'; conjecture: all periods in (1/2, 0.6662).", refs: [FHM23]}
     - {step: "Near the catenoid the branch of TR-2026-1 is the curve of Fernández–Hauswirth–Mira (proved, given the dictionary of TR-2026-1); along the rest of the branch, computed.", refs: [TR-2026-1]}
-    - {step: "Far end (Theorem A): for some η₀ > 0, not explicit, every m/n in (1/2, 1/2 + η₀) is the rotation number of an annulus of this branch (proved). Kapouleas–McGrath's surfaces are fundamental pieces of these members: proved relative to results of [KMc22] whose proofs are deferred to later work; that Theorem A's branch is the traced branch is computed (11 digits).", refs: [KMc22, TR-2026-1]}
+    - {step: "Far end (Theorem 19): for some η₀ > 0, not explicit, every m/n in (1/2, 1/2 + η₀) is the rotation number of an annulus of this branch (proved). Kapouleas–McGrath's surfaces are fundamental pieces of these members: proved relative to results of [KMc22] whose proofs are deferred to later work; that the branch of Theorem 19 is the traced branch is computed (11 digits).", refs: [KMc22, TR-2026-1]}
     - {step: "The branch traced (r₁ from 0.593 to 3072.66); eight closures and their invariants, computed.", refs: [TR-2026-1]}
 
 annuli/outer:
@@ -330,15 +330,15 @@ annuli/outer:
   tags: [{text: "outer band (case II)"}, {text: "limit rot → ∞: the soliton strip"}, {text: "symmetry contains the prismatic group of order 4n"}, {text: "meets the axis in 2n points (computed for the listed annuli)"}]
   ideas: ["annuli:fbms", "annuli:immersed", "annuli:steklov"]
   chain:
-    - {step: "Near the soliton point the solutions form a real-analytic curve; for some R₀, not explicit, every rational m/n > R₀ is the rotation number of an annulus of this band (Theorem 13). None of the listed closures is known to have rot > R₀.", refs: [TR-2026-1]}
-    - {step: "The branch continued numerically to rot ↓ 1; eleven closures with 9/8 ≤ rot ≤ 3, computed; 5/4, 3/2 and 2 also verified in ball arithmetic after Galerkin truncation (level 2, truncated).", refs: [TR-2026-1]}
+    - {step: "Near the soliton point the solutions form a real-analytic curve; for some R₀, not explicit, every rational m/n > R₀ is the rotation number of an annulus of this band (Theorem 17). None of the listed closures is known to have rot > R₀.", refs: [TR-2026-1]}
+    - {step: "The branch continued numerically to rot ↓ 1; eleven closures with 9/8 ≤ rot ≤ 3, computed (level 0); these and five more pass a Krawczyk test in ball arithmetic for a Galerkin truncation at two orders (level 2, truncated; data sealed as S-2026-14).", refs: [TR-2026-1]}
 
 annuli/genus2:
   summary: "An immersed annulus on the genus-two branch x₃ = 2 of TR-2026-1, which bifurcates from the outer band at rot* ≈ 1.6440138 (computed); its potential is a genus-two finite-gap potential in theta-function form."
   tags: [{text: "genus-two potential"}, {text: "symmetry order 4n (tested)"}]
   ideas: ["annuli:fbms", "annuli:immersed"]
   chain:
-    - {step: "Its–Matveev theta-function form; the free boundary equations on the curve (Propositions A–C), relative to standard finite-gap theory.", refs: [TR-2026-1]}
+    - {step: "Its–Matveev theta-function form; the free boundary equations on the curve (Propositions 41–43), relative to standard finite-gap theory.", refs: [TR-2026-1]}
     - {step: "The annuli 18/11, 23/14, 41/25: proved (computer-assisted: Krawczyk test in ball arithmetic, level 2), relative to standard finite-gap theory; their potentials are not elliptic.", refs: [TR-2026-1]}
 
 

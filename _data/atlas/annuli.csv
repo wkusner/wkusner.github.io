@@ -11,34 +11,34 @@ FHM 5/9,inner band (FHM),5/9,0.555556,9,28.49273,9,36,36,no,cited,FHM23; TR-2026
 FHM 6/11,inner band (FHM),6/11,0.545455,11,34.72489,11,44,55,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-6-11/
 FHM 7/13,inner band (FHM),7/13,0.538462,13,40.97532,13,52,78,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-7-13/
 FHM 8/15,inner band (FHM),8/15,0.533333,15,47.23587,15,60,105,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-8-15/
-O 3,outer band,3,3.000000,1,16.81279,7,4,2,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-3-1/
-O 8/3,outer band,8/3,2.666667,3,45.2010,,12,,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/outer-8-3/
-O 5/2,outer band,5/2,2.500000,2,28.38820,13,8,8,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-5-2/
-O 7/3,outer band,7/3,2.333333,3,39.9636,,12,,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/outer-7-3/
-O 2,outer band,2,2.000000,1,11.57540,5,4,1,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-2-1/
-O 7/4,outer band,7/4,1.750000,4,41.06421,21,16,24,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-7-4/
-O 5/3,outer band,5/3,1.666667,3,29.48879,15,12,12,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-5-3/
-O 3/2,outer band,3/2,1.500000,2,17.91327,9,8,4,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-3-2/
-O 7/5,outer band,7/5,1.400000,5,42.16357,23,20,30,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-7-5/
-O 4/3,outer band,4/3,1.333333,3,24.24966,13,12,9,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-4-3/
-O 5/4,outer band,5/4,1.250000,4,30.58265,17,16,16,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-5-4/
-O 6/5,outer band,6/5,1.200000,5,36.91132,21,20,25,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-6-5/
-O 7/6,outer band,7/6,1.166667,6,43.2356,,24,,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/outer-7-6/
-O 8/7,outer band,8/7,1.142857,7,49.5558,,28,,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/outer-8-7/
-O 9/8,outer band,9/8,1.125000,8,55.87243,33,32,64,no,computed,TR-2026-1,,/atlas/minimal-annuli/outer-9-8/
-O 11/10,outer band,11/10,1.100000,10,68.4964,,40,,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/outer-11-10/
+O 3,outer band,3,3.000000,1,16.81279,7,4,2,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-3-1/
+O 8/3,outer band,8/3,2.666667,3,45.2010,,12,,no,sealed,not in TR-2026-1 (Table 3),S-2026-14,/atlas/minimal-annuli/outer-8-3/
+O 5/2,outer band,5/2,2.500000,2,28.38820,13,8,8,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-5-2/
+O 7/3,outer band,7/3,2.333333,3,39.9636,,12,,no,sealed,not in TR-2026-1 (Table 3),S-2026-14,/atlas/minimal-annuli/outer-7-3/
+O 2,outer band,2,2.000000,1,11.57540,5,4,1,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-2-1/
+O 7/4,outer band,7/4,1.750000,4,41.06421,21,16,24,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-7-4/
+O 5/3,outer band,5/3,1.666667,3,29.48879,15,12,12,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-5-3/
+O 3/2,outer band,3/2,1.500000,2,17.91327,9,8,4,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-3-2/
+O 7/5,outer band,7/5,1.400000,5,42.16357,23,20,30,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-7-5/
+O 4/3,outer band,4/3,1.333333,3,24.24966,13,12,9,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-4-3/
+O 5/4,outer band,5/4,1.250000,4,30.58265,17,16,16,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-5-4/
+O 6/5,outer band,6/5,1.200000,5,36.91132,21,20,25,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-6-5/
+O 7/6,outer band,7/6,1.166667,6,43.2356,,24,,no,sealed,not in TR-2026-1 (Table 3),S-2026-14,/atlas/minimal-annuli/outer-7-6/
+O 8/7,outer band,8/7,1.142857,7,49.5558,,28,,no,sealed,not in TR-2026-1 (Table 3),S-2026-14,/atlas/minimal-annuli/outer-8-7/
+O 9/8,outer band,9/8,1.125000,8,55.87243,33,32,64,no,computed,TR-2026-1,S-2026-14,/atlas/minimal-annuli/outer-9-8/
+O 11/10,outer band,11/10,1.100000,10,68.4964,,40,,no,sealed,not in TR-2026-1 (Table 3),S-2026-14,/atlas/minimal-annuli/outer-11-10/
 G2 23/14,genus two,23/14,1.642857,14,135.8691122118,73,56,,no,report,TR-2026-1,,/atlas/minimal-annuli/g2-23-14/
 G2 41/25,genus two,41/25,1.640000,25,242.2608697006,131,100,,no,report,TR-2026-1,,/atlas/minimal-annuli/g2-41-25/
 G2 18/11,genus two,18/11,1.636364,11,106.3997652442,57,44,,no,report,TR-2026-1,,/atlas/minimal-annuli/g2-18-11/
-G2 49/30,genus two,49/30,1.633333,30,289.7563036268,157,120,2460,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-49-30/
-G2 31/19,genus two,31/19,1.631579,19,183.3612858140,99,76,988,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-31-19/
-G2 44/27,genus two,44/27,1.629630,27,260.3332755812,141,108,2025,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-44-27/
-G2 57/35,genus two,57/35,1.628571,35,337.3085018772,183,140,3360,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-57-35/
-G2 13/8,genus two,13/8,1.625000,8,76.9790147374,41,32,160,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-13-8/
-G2 60/37,genus two,60/37,1.621622,37,355.5270665802,193,148,3811,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-60-37/
-G2 47/29,genus two,47/29,1.620690,29,278.5512693460,151,116,2320,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-47-29/
-G2 34/21,genus two,34/21,1.619048,21,201.5778890954,109,84,1197,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-34-21/
-G2 55/34,genus two,55/34,1.617647,34,326.1863055514,177,136,3196,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-55-34/
-G2 21/13,genus two,21/13,1.615385,13,124.6112844927,67,52,442,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-21-13/
-G2 50/31,genus two,50/31,1.612903,31,296.8796830542,161,124,2635,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-50-31/
-G2 37/23,genus two,37/23,1.608696,23,219.9420978169,119,92,1426,no,sealed,not in TR-2026-1,,/atlas/minimal-annuli/g2-37-23/
+G2 49/30,genus two,49/30,1.633333,30,289.7563036268,157,120,2460,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-49-30/
+G2 31/19,genus two,31/19,1.631579,19,183.3612858140,99,76,988,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-31-19/
+G2 44/27,genus two,44/27,1.629630,27,260.3332755812,141,108,2025,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-44-27/
+G2 57/35,genus two,57/35,1.628571,35,337.3085018772,183,140,3360,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-57-35/
+G2 13/8,genus two,13/8,1.625000,8,76.9790147374,41,32,160,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-13-8/
+G2 60/37,genus two,60/37,1.621622,37,355.5270665802,193,148,3811,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-60-37/
+G2 47/29,genus two,47/29,1.620690,29,278.5512693460,151,116,2320,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-47-29/
+G2 34/21,genus two,34/21,1.619048,21,201.5778890954,109,84,1197,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-34-21/
+G2 55/34,genus two,55/34,1.617647,34,326.1863055514,177,136,3196,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-55-34/
+G2 21/13,genus two,21/13,1.615385,13,124.6112844927,67,52,442,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-21-13/
+G2 50/31,genus two,50/31,1.612903,31,296.8796830542,161,124,2635,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-50-31/
+G2 37/23,genus two,37/23,1.608696,23,219.9420978169,119,92,1426,no,sealed,not in TR-2026-1 (Table 2),S-2026-13,/atlas/minimal-annuli/g2-37-23/
