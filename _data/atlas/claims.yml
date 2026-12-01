@@ -22,8 +22,8 @@
   report_url: /communications/#tr-2026-1
 - id: S-2026-8
   category: discrepancy
-  title: "Minimal spherical cap discrepancy for N ≤ 6"
-  statement: "D₁ = 1, D₂ = D₃ = 1/2 and D₄ = 3/8, proved by hand; for N = 5 and 6 the values in the table are optimal, by a computer-assisted proof in interval arithmetic. The manuscript is sealed."
+  title: "Minimal spherical cap discrepancy for N = 5 and 6"
+  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof in interval arithmetic. The manuscript is sealed; the proofs for N ≤ 4 are on this page."
   status: sealed
   seal: S-2026-8
   report_url: /communications/#s-2026-8
