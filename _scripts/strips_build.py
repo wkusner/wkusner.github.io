@@ -14,7 +14,7 @@ ARCH = ap.parse_args().archive
 sys.path.insert(0, ARCH + '/E')
 
 
-def finish(rec, Y, R):
+def finish(rec, Y, R, invert=False):
     """Y: (rows, cols, 3) relative to the centre. Points farther than R from the centre are cut away (None)."""
     rho = np.linalg.norm(Y, axis=-1)
     if R <= 1: R = 1 + 1e-6                                   # a surface in the ball: keep its edges
@@ -25,6 +25,12 @@ def finish(rec, Y, R):
     rec['extent'] = R if R > 1.001 else 1.0
     G = [[(None if not (rho[i, j] <= R) else [round(float(v), 3) for v in Y[i, j]]) for j in range(Y.shape[1])] for i in range(Y.shape[0])]
     rec['grid'] = G
+    if invert:                                                # inversion in the unit sphere about the centre: the planar ends go to 0
+        with np.errstate(divide='ignore', invalid='ignore'):
+            W = Y/(rho**2)[..., None]
+        W[np.isinf(rho)] = 0.0
+        rec['inverted_max'] = float(np.nanmax(np.linalg.norm(W[:, 1:-1], axis=-1)))
+        rec['grid_inv'] = [[(None if not np.all(np.isfinite(W[i, j])) else [round(float(v), 3) for v in W[i, j]]) for j in range(W.shape[1])] for i in range(W.shape[0])]
     return rec
 
 
@@ -52,7 +58,7 @@ Y0 = m.X(t + 0.3j) - cu; Y1 = m.X(t + 1j*(0.3 + P)) - cu                  # the 
 phi = np.angle(np.mean(np.exp(1j*(np.arctan2(Y1[:, 1], Y1[:, 0]) - np.arctan2(Y0[:, 1], Y0[:, 0])))))
 out['csch-end'] = finish(dict(id='csch-end', nu=float(nu), period=float(P), theta=[-0.5*P, 1.5*P], centre=cu.tolist(),
                               period_rotation=float((phi/(2*np.pi)) % 1), period_z_err=float(np.abs(Y0[:, 2] - Y1[:, 2]).max()),
-                              centre_spread=float(max(su, sl, np.abs(cu - cl).max())), poles=[[0.0, 0.0], [0.0, float(P)]]), X - cu, 1.6)
+                              centre_spread=float(max(su, sl, np.abs(cu - cl).max())), poles=[[0.0, 0.0], [0.0, float(P)]]), X - cu, 1.6, invert=True)
 
 # ---- row 11: Crum strips (integrated)
 for sid, seeds, sgn, th_win, R in [('nu-train', [(ks*MU, 0, 0), (1j*nu*MU, 0j, 0)], -1, (-6.4, 6.4), 1.6),
@@ -79,7 +85,7 @@ for sid, seeds, sgn, th_win, R in [('nu-train', [(ks*MU, 0, 0), (1j*nu*MU, 0j, 0
     Z = t[None, :] + 1j*th[:, None]
     cu, su = centre_from_edge(st, X[:, -1], Z[:, -1], sgn); cl, sl = centre_from_edge(st, X[:, 0], Z[:, 0], -sgn)
     out[sid] = finish(dict(id=sid, seeds=[[str(c), str(a), p] for c, a, p in seeds], edge_type_upper='upper' if sgn > 0 else 'lower (reversed)', poles=poles,
-                           theta=list(map(float, th_win)), centre=cu.tolist(), centre_spread=float(max(su, sl, np.abs(cu - cl).max()))), X - cu, R)
+                           theta=list(map(float, th_win)), centre=cu.tolist(), centre_spread=float(max(su, sl, np.abs(cu - cl).max()))), X - cu, R, invert=(sid == 'nu-train'))
 
 # ---- row 10: exterior duals (genus one, families/E/ext_geom.grid), n periods
 from ext_g1 import floquet
@@ -102,7 +108,7 @@ for rid, (mm, n) in [('fhm-3-5', (3, 5)), ('fhm-4-7', (4, 7)), ('fhm-5-8', (5, 8
     Y = np.concatenate(parts, axis=0)
     sid = 'dual-' + rid[4:]
     out[sid] = finish(dict(id=sid, of=rid, rot=f'{mm}/{n}', r1=r1, omega=float(w), S=float(S), logp=float(lp),
-                           period_rotation=float((phi/(2*np.pi)) % 1), centre=c.tolist()), Y, 1.45)
+                           period_rotation=float((phi/(2*np.pi)) % 1), centre=c.tolist()), Y, 1.45, invert=True)
 
 for k_, v in out.items():
     print(k_, {x: v[x] for x in v if x not in ('grid',)}, 'rows', len(v['grid']), 'cols', len(v['grid'][0]))
@@ -210,13 +216,16 @@ for k, sid in enumerate(shown):
         el = np.r_[np.linalg.norm(np.diff(Gn, axis=0), axis=-1).ravel(), np.linalg.norm(np.diff(Gn, axis=1), axis=-1).ravel()]
         surf['maxEdge'] = round(float(min(0.35, 8*np.nanmedian(el))), 3)
     scene = dict(surface=surf, extent=d['extent'],
+                 **({'inverted': dict(type='grid', X=d['grid_inv'])} if 'grid_inv' in d else {}),
                  alt=f"{p['title']}: drag or use the arrow keys to rotate; the free boundary in red")
     fm = {
         'layout': 'atlas-entity', 'atlas': 'annuli', 'eid': f"annuli/{p['slug']}", 'meta_default': p['meta'], 'title': p['title'],
         'subtitle': 'not an annulus in the ball', 'permalink': url, 'level': p['level'], 'status_override': 'proved',
         'status_text': p['status'] + COMMON_STATUS, 'value_name': p['value_name'], 'value': p['value'], 'values': vals,
         'properties': props, 'parametrization': param, 'scene': scene,
-        'scene_note': f"the free boundary curves in red; shown: {window}{cut}",
+        'scene_note': f"the free boundary curves in red; shown: {window}{cut}" + (
+            ". Inverted: the image under inversion in the unit sphere about its centre, x ↦ x/|x|². The inversion fixes the sphere, so the free boundary curves "
+            "and the right angle there are kept; it sends every planar end to the centre, so nothing is cut away. The image is not a minimal surface." if 'grid_inv' in d else ""),
         'provenance': {'source': 'TR-2026-1', 'text': f"{p['src']}. Mesh computed for this page by _scripts/strips_build.py in double precision (level 0) from the report's formulas, as implemented in its computations.zip; the checks below are of this mesh."},
         'prev': f"/atlas/minimal-annuli/{P[shown[k - 1]]['slug']}/" if k > 0 else None,
         'next': f"/atlas/minimal-annuli/{P[shown[k + 1]]['slug']}/" if k + 1 < len(shown) else None,
