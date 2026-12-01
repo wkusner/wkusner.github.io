@@ -86,7 +86,7 @@ layout: default
         {% if c.statement %}<div class="atlas-statement">{{ c.statement }}</div>{% endif %}
         <div class="atlas-ids">
           {% if c.seal %}{% assign s = site.data.ledger | where: "id", c.seal | first %}{% if s %}Sealed {{ s.sealed }}, SHA-256 <a href="/communications/#{{ s.anchor }}"><code class="pc-hash">{{ s.sha256 }}</code></a>{% else %}{{ c.seal }}: to be sealed{% endif %}
-          {% else %}In <em>Personal communication</em>, <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a>{% endif %}
+          {% else %}In <em>Personal Communications</em>, <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a>{% endif %}
         </div>
       </li>
       {% endfor %}
@@ -113,7 +113,7 @@ layout: default
       <span class="atlas-status atlas-status-computed">computed</span> computational evidence, no proof claimed;
       <span class="atlas-status atlas-status-planned">planned</span> not yet built;
       <span class="atlas-status atlas-status-conjecture">conjecture</span>.
-      Write-ups and seals are in <a href="/communications/"><em>Personal communication</em></a>.
+      Write-ups and seals are in <a href="/communications/"><em>Personal Communications</em></a>.
     </p>
 
     <h2 id="references">References</h2>
