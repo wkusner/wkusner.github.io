@@ -1,6 +1,15 @@
-N,min_angle_deg,kissing_radius,configuration,status,source,url
-3,120.0000,6.4641016151,equilateral triangle on a great circle,cited,FT43,/atlas/tammes/solved-n03/
-4,109.4712,4.4494897428,regular tetrahedron,cited,FT43,/atlas/tammes/solved-n04/
-5,90.0000,2.4142135624,not unique; this representative is the octahedron minus one point,cited,SvdW51,/atlas/tammes/solved-n05/
-6,90.0000,2.4142135624,regular octahedron,cited,FT43,/atlas/tammes/solved-n06/
-12,63.4349,1.1085085393,regular icosahedron,cited,FT43,/atlas/tammes/solved-n12/
+N,min_angle_deg,kissing_radius,contacts,configuration,status,source,url
+2,180.0000000,∞,1,antipodal pair,cited,trivial,/atlas/tammes/solved-n02/
+3,120.0000000,6.4641016151,3,equilateral triangle,cited,FT43,/atlas/tammes/solved-n03/
+4,109.4712206,4.4494897428,6,regular tetrahedron,cited,FT43,/atlas/tammes/solved-n04/
+5,90.0000000,2.4142135624,6,triangular bipyramid (not unique),cited,SvdW51,/atlas/tammes/solved-n05/
+6,90.0000000,2.4142135624,12,regular octahedron,cited,FT43,/atlas/tammes/solved-n06/
+7,77.8695422,1.6913208467,12,—,cited,"SvdW51, Dan86",/atlas/tammes/solved-n07/
+8,74.8584922,1.5495977201,16,square antiprism,cited,SvdW51,/atlas/tammes/solved-n08/
+9,70.5287794,1.3660254038,18,—,cited,"SvdW51, Dan86",/atlas/tammes/solved-n09/
+10,66.1468220,1.2012523377,19,—,cited,"Dan86, Har86",/atlas/tammes/solved-n10/
+11,63.4349488,1.1085085393,25,regular icosahedron minus one vertex,cited,"Dan86, Bor83",/atlas/tammes/solved-n11/
+12,63.4349488,1.1085085393,30,regular icosahedron,cited,FT43,/atlas/tammes/solved-n12/
+13,57.1367031,0.9164681067,24,—,cited,MT12,/atlas/tammes/solved-n13/
+14,55.6705700,0.8759308545,28,—,cited,MT15,/atlas/tammes/solved-n14/
+24,43.6907671,0.5926183175,60,snub cube,cited,Rob61,/atlas/tammes/solved-n24/

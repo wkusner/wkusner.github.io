@@ -4,19 +4,22 @@ layout: "atlas-entity"
 atlas: "tammes"
 eid: "tammes/solved-n05"
 title: "Tammes, N = 5"
-subtitle: "not unique"
+subtitle: "triangular bipyramid"
 permalink: "/atlas/tammes/solved-n05/"
 level: 3
 value_name: "θ"
 value: "90.0000°"
-values: [{"level": 3, "label": "exact", "text": "c = cos θ = 0;  r_max = 1 + √2"}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°, r_max = 2.4142135624"}]
-properties: [{"name": "contacts", "value": 8, "level": 3, "label": "exact"}, {"name": "optimal configurations", "value": "not unique; this representative is the octahedron minus one point", "level": null, "label": ""}]
-coordinates: [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0]]
-gram: [[1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, -1.0, 0.0], [0.0, 0.0, 1.0, 0.0, -1.0], [0.0, -1.0, 0.0, 1.0, 0.0], [0.0, 0.0, -1.0, 0.0, 1.0]]
-contacts: [{"pair": [0, 1], "sigma": ""}, {"pair": [0, 2], "sigma": ""}, {"pair": [0, 3], "sigma": ""}, {"pair": [0, 4], "sigma": ""}, {"pair": [1, 2], "sigma": ""}, {"pair": [1, 4], "sigma": ""}, {"pair": [2, 3], "sigma": ""}, {"pair": [3, 4], "sigma": ""}]
-scene: {"points": [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0]], "labels": true, "pointCaps": 0.7853981633974483, "arcs": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 4], [2, 3], [3, 4]], "alt": "5 points with caps of radius θ/2 and their contact graph"}
-scene_note: "caps of angular radius θ/2 about each point; touching caps are contacts"
-refs: ["SvdW51"]
+values: [{"level": 3, "label": "exact", "text": "c = cos θ = 0;  r = r_max: r² − 2r − 1 = 0"}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°,  c = 0.000000000000,  r_max = 2.4142135624"}]
+gram_exact_note: "minimal polynomial of r_max from [KKLS18, Table 2], checked against this configuration to 10⁻⁹"
+properties: [{"name": "contacts", "value": 6, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "3×2, 2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 12, "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "not unique: any two antipodal points with three points on their equator, no two closer than 90°", "level": 3, "label": "cited"}]
+coordinates: [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [-0.8660254038, -0.5, 0.0], [0.8660254038, -0.5, 0.0]]
+gram: [[1.0, -1.0, 0.0, 0.0, 0.0], [-1.0, 1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, -0.5, -0.5], [0.0, 0.0, -0.5, 1.0, -0.5], [0.0, 0.0, -0.5, -0.5, 1.0]]
+contacts: [{"pair": [0, 2], "sigma": 0.166667}, {"pair": [0, 3], "sigma": 0.166667}, {"pair": [0, 4], "sigma": 0.166667}, {"pair": [1, 2], "sigma": 0.166667}, {"pair": [1, 3], "sigma": 0.166667}, {"pair": [1, 4], "sigma": 0.166667}]
+stress_note: "stress unique up to scale"
+scene: {"points": [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [-0.8660254037844387, -0.5000000000000001, 0.0], [0.8660254037844387, -0.5000000000000001, 0.0]], "labels": true, "pointCaps": 0.7853981633974483, "arcs": [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4]], "arcWeights": [0.16666666666666669, 0.16666666666666666, 0.16666666666666666, 0.16666666666666669, 0.16666666666666666, 0.16666666666666666], "rattlers": [], "alt": "5 points with caps of radius θ/2 and their contact graph"}
+scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress"
+graph: {"nodes": [[0.2316, 0.0], [-0.9487, 0.0], [0.0325, 0.0], [0.3423, 1.0], [0.3423, -1.0]], "edges": [[0, 2, 0.166667], [0, 3, 0.166667], [0, 4, 0.166667], [1, 2, 0.166667], [1, 3, 0.166667], [1, 4, 0.166667]], "rattlers": [], "outer": [1, 3, 4], "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
+provenance: {"source": "_scripts/tammes_solved.py", "configs": "closed form"}
 prev: "/atlas/tammes/solved-n04/"
 next: "/atlas/tammes/solved-n06/"
 ---

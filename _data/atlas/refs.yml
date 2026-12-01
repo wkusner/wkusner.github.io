@@ -80,6 +80,14 @@
   doi: 10.1007/BF01396539
 - key: Dan86
   text: "L. Danzer, Finite point-sets on S² with minimum distance as large as possible, *Discrete Math.* 60 (1986), 3–66."
+- key: Bor83
+  text: "K. Böröczky, The problem of Tammes for n = 11, *Studia Sci. Math. Hungar.* 18 (1983), 165–171."
+- key: Har86
+  text: "L. Hárs, The Tammes problem for n = 10, *Studia Sci. Math. Hungar.* 21 (1986), 439–451."
+- key: MT12
+  text: "O. R. Musin, A. S. Tarasov, The strong thirteen spheres problem, *Discrete Comput. Geom.* 48 (2012), 128–141."
+  doi: 10.1007/s00454-011-9392-2
+  arxiv: "1002.1439"
 - key: MT15
   text: "O. R. Musin, A. S. Tarasov, The Tammes problem for N = 14, *Exp. Math.* 24 (2015), 460–468."
   doi: 10.1080/10586458.2015.1022842

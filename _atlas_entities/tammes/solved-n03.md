@@ -4,19 +4,22 @@ layout: "atlas-entity"
 atlas: "tammes"
 eid: "tammes/solved-n03"
 title: "Tammes, N = 3"
-subtitle: "equilateral triangle on a great circle"
+subtitle: "equilateral triangle"
 permalink: "/atlas/tammes/solved-n03/"
 level: 3
 value_name: "θ"
 value: "120.0000°"
-values: [{"level": 3, "label": "exact", "text": "c = cos θ = −1/2;  r_max = 3 + 2√3"}, {"level": 0, "label": "double precision", "text": "θ = 120.0000000000°, r_max = 6.4641016151"}]
-properties: [{"name": "contacts", "value": 3, "level": 3, "label": "exact"}, {"name": "optimal configurations", "value": "equilateral triangle on a great circle", "level": null, "label": ""}]
-coordinates: [[1.0, 0.0, 0.0], [-0.5, 0.866025, 0.0], [-0.5, -0.866025, 0.0]]
+values: [{"level": 3, "label": "exact", "text": "c = cos θ = −1/2;  r = r_max: r² − 6r − 3 = 0"}, {"level": 0, "label": "double precision", "text": "θ = 120.0000000000°,  c = -0.500000000000,  r_max = 6.4641016151"}]
+gram_exact_note: "minimal polynomial of r_max from [KKLS18, Table 2], checked against this configuration to 10⁻⁹"
+properties: [{"name": "contacts", "value": 3, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 12, "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "on a great circle", "level": 3, "label": "cited"}]
+coordinates: [[0.0, 1.0, 0.0], [-0.8660254038, -0.5, 0.0], [0.8660254038, -0.5, 0.0]]
 gram: [[1.0, -0.5, -0.5], [-0.5, 1.0, -0.5], [-0.5, -0.5, 1.0]]
-contacts: [{"pair": [0, 1], "sigma": ""}, {"pair": [0, 2], "sigma": ""}, {"pair": [1, 2], "sigma": ""}]
-scene: {"points": [[1.0, 0.0, 0.0], [-0.4999999999999998, 0.8660254037844387, 0.0], [-0.5000000000000004, -0.8660254037844384, 0.0]], "labels": true, "pointCaps": 1.0471975511965976, "arcs": [[0, 1], [0, 2], [1, 2]], "alt": "3 points with caps of radius θ/2 and their contact graph"}
-scene_note: "caps of angular radius θ/2 about each point; touching caps are contacts"
-refs: ["FT43"]
-prev: null
+contacts: [{"pair": [0, 1], "sigma": 0.333333}, {"pair": [0, 2], "sigma": 0.333333}, {"pair": [1, 2], "sigma": 0.333333}]
+stress_note: "stress unique up to scale"
+scene: {"points": [[0.0, 1.0, 0.0], [-0.8660254037844387, -0.5000000000000001, 0.0], [0.8660254037844387, -0.5000000000000001, 0.0]], "labels": true, "pointCaps": 1.0471975511965979, "arcs": [[0, 1], [0, 2], [1, 2]], "arcWeights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333334], "rattlers": [], "alt": "3 points with caps of radius θ/2 and their contact graph"}
+scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress"
+graph: {"nodes": [[0.0, 1.0], [-0.866, -0.5], [0.866, -0.5]], "edges": [[0, 1, 0.333333], [0, 2, 0.333333], [1, 2, 0.333333]], "rattlers": [], "outer": null, "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
+provenance: {"source": "_scripts/tammes_solved.py", "configs": "closed form"}
+prev: "/atlas/tammes/solved-n02/"
 next: "/atlas/tammes/solved-n04/"
 ---

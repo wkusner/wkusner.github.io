@@ -9,14 +9,17 @@ permalink: "/atlas/tammes/solved-n04/"
 level: 3
 value_name: "θ"
 value: "109.4712°"
-values: [{"level": 3, "label": "exact", "text": "c = cos θ = −1/3;  r_max = 2 + √6"}, {"level": 0, "label": "double precision", "text": "θ = 109.4712206345°, r_max = 4.4494897428"}]
-properties: [{"name": "contacts", "value": 6, "level": 3, "label": "exact"}, {"name": "optimal configurations", "value": "regular tetrahedron", "level": null, "label": ""}]
-coordinates: [[0.57735, 0.57735, 0.57735], [0.57735, -0.57735, -0.57735], [-0.57735, 0.57735, -0.57735], [-0.57735, -0.57735, 0.57735]]
+values: [{"level": 3, "label": "exact", "text": "c = cos θ = −1/3;  r = r_max: r² − 4r − 2 = 0"}, {"level": 0, "label": "double precision", "text": "θ = 109.4712206345°,  c = -0.333333333333,  r_max = 4.4494897428"}]
+gram_exact_note: "minimal polynomial of r_max from [KKLS18, Table 2], checked against this configuration to 10⁻⁹"
+properties: [{"name": "contacts", "value": 6, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "3×4", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 24, "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "—", "level": 3, "label": "cited"}]
+coordinates: [[0.7907624408, 0.5773502692, 0.203375094], [-0.7907624408, 0.5773502692, -0.203375094], [-0.203375094, -0.5773502692, 0.7907624408], [0.203375094, -0.5773502692, -0.7907624408]]
 gram: [[1.0, -0.3333, -0.3333, -0.3333], [-0.3333, 1.0, -0.3333, -0.3333], [-0.3333, -0.3333, 1.0, -0.3333], [-0.3333, -0.3333, -0.3333, 1.0]]
-contacts: [{"pair": [0, 1], "sigma": ""}, {"pair": [0, 2], "sigma": ""}, {"pair": [0, 3], "sigma": ""}, {"pair": [1, 2], "sigma": ""}, {"pair": [1, 3], "sigma": ""}, {"pair": [2, 3], "sigma": ""}]
-scene: {"points": [[0.5773502691896258, 0.5773502691896258, 0.5773502691896258], [0.5773502691896258, -0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, 0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, -0.5773502691896258, 0.5773502691896258]], "labels": true, "pointCaps": 0.9553166181245093, "arcs": [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], "alt": "4 points with caps of radius θ/2 and their contact graph"}
-scene_note: "caps of angular radius θ/2 about each point; touching caps are contacts"
-refs: ["FT43"]
+contacts: [{"pair": [0, 1], "sigma": 0.166667}, {"pair": [0, 2], "sigma": 0.166667}, {"pair": [0, 3], "sigma": 0.166667}, {"pair": [1, 2], "sigma": 0.166667}, {"pair": [1, 3], "sigma": 0.166667}, {"pair": [2, 3], "sigma": 0.166667}]
+stress_note: "stress unique up to scale"
+scene: {"points": [[0.7907624408284536, 0.5773502691896258, 0.20337509395620013], [-0.7907624408284536, 0.5773502691896258, -0.20337509395620013], [-0.20337509395620026, -0.5773502691896258, 0.7907624408284533], [0.20337509395620026, -0.5773502691896258, -0.7907624408284533]], "labels": true, "pointCaps": 0.9553166181245092, "arcs": [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], "arcWeights": [0.16666666666666655, 0.1666666666666669, 0.16666666666666644, 0.1666666666666665, 0.16666666666666644, 0.1666666666666664], "rattlers": [], "alt": "4 points with caps of radius θ/2 and their contact graph"}
+scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress"
+graph: {"nodes": [[0.3714, -0.9403], [0.6286, 0.7918], [-1.0, 0.1485], [0.0, 0.0]], "edges": [[0, 1, 0.166667], [0, 2, 0.166667], [0, 3, 0.166667], [1, 2, 0.166667], [1, 3, 0.166667], [2, 3, 0.166667]], "rattlers": [], "outer": [0, 1, 2], "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
+provenance: {"source": "_scripts/tammes_solved.py", "configs": "closed form"}
 prev: "/atlas/tammes/solved-n03/"
 next: "/atlas/tammes/solved-n05/"
 ---

@@ -9,14 +9,17 @@ permalink: "/atlas/tammes/solved-n06/"
 level: 3
 value_name: "θ"
 value: "90.0000°"
-values: [{"level": 3, "label": "exact", "text": "c = cos θ = 0;  r_max = 1 + √2"}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°, r_max = 2.4142135624"}]
-properties: [{"name": "contacts", "value": 12, "level": 3, "label": "exact"}, {"name": "optimal configurations", "value": "regular octahedron", "level": null, "label": ""}]
-coordinates: [[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]
+values: [{"level": 3, "label": "exact", "text": "c = cos θ = 0;  r = r_max: r² − 2r − 1 = 0"}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°,  c = 0.000000000000,  r_max = 2.4142135624"}]
+gram_exact_note: "minimal polynomial of r_max from [KKLS18, Table 2], checked against this configuration to 10⁻⁹"
+properties: [{"name": "contacts", "value": 12, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "4×6", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 3, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 48, "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "—", "level": 3, "label": "cited"}]
+coordinates: [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, -1.0, 0.0]]
 gram: [[1.0, -1.0, 0.0, 0.0, 0.0, 0.0], [-1.0, 1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, -1.0, 0.0, 0.0], [0.0, 0.0, -1.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 1.0, -1.0], [0.0, 0.0, 0.0, 0.0, -1.0, 1.0]]
-contacts: [{"pair": [0, 2], "sigma": ""}, {"pair": [0, 3], "sigma": ""}, {"pair": [0, 4], "sigma": ""}, {"pair": [0, 5], "sigma": ""}, {"pair": [1, 2], "sigma": ""}, {"pair": [1, 3], "sigma": ""}, {"pair": [1, 4], "sigma": ""}, {"pair": [1, 5], "sigma": ""}, {"pair": [2, 4], "sigma": ""}, {"pair": [2, 5], "sigma": ""}, {"pair": [3, 4], "sigma": ""}, {"pair": [3, 5], "sigma": ""}]
-scene: {"points": [[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0]], "labels": true, "pointCaps": 0.7853981633974483, "arcs": [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]], "alt": "6 points with caps of radius θ/2 and their contact graph"}
-scene_note: "caps of angular radius θ/2 about each point; touching caps are contacts"
-refs: ["FT43"]
+contacts: [{"pair": [0, 2], "sigma": 0.083333}, {"pair": [0, 3], "sigma": 0.083333}, {"pair": [0, 4], "sigma": 0.083333}, {"pair": [0, 5], "sigma": 0.083333}, {"pair": [1, 2], "sigma": 0.083333}, {"pair": [1, 3], "sigma": 0.083333}, {"pair": [1, 4], "sigma": 0.083333}, {"pair": [1, 5], "sigma": 0.083333}, {"pair": [2, 4], "sigma": 0.083333}, {"pair": [2, 5], "sigma": 0.083333}, {"pair": [3, 4], "sigma": 0.083333}, {"pair": [3, 5], "sigma": 0.083333}]
+stress_note: "self-stresses form a 3-dimensional space; shown: the one with the largest least weight"
+scene: {"points": [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], "labels": true, "pointCaps": 0.7853981633974483, "arcs": [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]], "arcWeights": [0.08333333333333333, 0.08333333333333334, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333], "rattlers": [], "alt": "6 points with caps of radius θ/2 and their contact graph"}
+scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress"
+graph: {"nodes": [[0.2887, 0.1667], [-0.866, -0.5], [-0.0, -0.3333], [-0.0, 1.0], [-0.2887, 0.1667], [0.866, -0.5]], "edges": [[0, 2, 0.083333], [0, 3, 0.083333], [0, 4, 0.083333], [0, 5, 0.083333], [1, 2, 0.083333], [1, 3, 0.083333], [1, 4, 0.083333], [1, 5, 0.083333], [2, 4, 0.083333], [2, 5, 0.083333], [3, 4, 0.083333], [3, 5, 0.083333]], "rattlers": [], "outer": [1, 3, 5], "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
+provenance: {"source": "_scripts/tammes_solved.py", "configs": "closed form"}
 prev: "/atlas/tammes/solved-n05/"
-next: "/atlas/tammes/solved-n12/"
+next: "/atlas/tammes/solved-n07/"
 ---

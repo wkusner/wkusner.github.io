@@ -9,7 +9,10 @@ Editorial content lives in _data/atlas/entity_meta.yml (default: tammes/n12-defa
 
   python3 _scripts/kisscrit_import.py --kisscrit ../kisscrit
 """
-import argparse, csv, json, math, pathlib, subprocess
+import argparse, csv, json, math, pathlib, subprocess, sys
+import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from atlas_geom import schlegel
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--kisscrit", required=True)
@@ -86,6 +89,9 @@ for pos, i in enumerate(order):
     X = t["X"]
     G = [[round(sum(X[p][k] * X[q][k] for k in range(3)), 4) for q in range(12)] for p in range(12)]
     contacts = [{"pair": list(pq), "sigma": round(s, 6)} for pq, s in zip(t["pairs"], t["sigma"])]
+    stressed = {i for pq, s in zip(t["pairs"], t["sigma"]) if s > 1e-9 for i in pq}
+    rattlers = [i for i in range(12) if i not in stressed]
+    nodes, face = schlegel(np.array(X, float), [tuple(pq) for pq in t["pairs"]])
     fm = {
         "layout": "atlas-entity", "atlas": "tammes", "eid": f"tammes/{slug}", "meta_default": "tammes/n12-default",
         "title": f"N = 12, r = {t['r']:.10f}" + (f" ({name})" if name else ""),
@@ -93,8 +99,14 @@ for pos, i in enumerate(order):
         "values": values, "properties": props,
         "coordinates": [[round(c, 6) for c in p] for p in X], "gram": G, "contacts": contacts,
         "scene": {"points": X, "labels": True, "pointCaps": theta / 2, "arcs": t["pairs"],
+                  "arcWeights": [float(s) for s in t["sigma"]], "rattlers": rattlers,
                   "alt": "12 points on the sphere with caps of radius θ/2 and the contact graph; drag to rotate"},
-        "scene_note": "caps of angular radius θ/2 about each point; touching caps are contacts",
+        "scene_note": "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress",
+        "graph": {"nodes": nodes, "edges": [[p, q, round(float(s), 6)] for (p, q), s in zip(t["pairs"], t["sigma"])],
+                  "rattlers": rattlers, "outer": face,
+                  "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs "
+                          "become straight segments; width proportional to stress (the kisscrit stresses, summing to 1)"},
+        "stress_note": "stresses from kisscrit (data/n12_above1.json), normalized to sum 1",
         "provenance": {"source": "kisscrit", "text": f"From kisscrit v0.1.0 (doi:10.5281/zenodo.23603269): data/n12_above1.json"
                        + (", data/exact/critical-configs-n12.json (entry " + lab + ")" if e else "") + "."},
         "prev": f"/atlas/tammes/{slugs[pos - 1]}/" if pos > 0 else None,
