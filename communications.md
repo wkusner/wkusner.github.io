@@ -74,6 +74,20 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 ---
 
+### TR-2026-2 {#tr-2026-2}
+
+**Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data.** 30 November 2026, 6 pp. [PDF](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-2/TR-2026-2.pdf) · [TeX](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-2/TR-2026-2.tex) · [BibTeX](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-2/TR-2026-2.bib)
+
+**Abstract.** For N points on the unit sphere, the spherical cap discrepancy D is the largest deviation, over all closed caps, of the fraction of the points in a cap from its normalized area. This report states what is known about the minimum D_N for N ≤ 12: the exact values and all optimal configurations for N ≤ 4 (proved by hand), the exact values for N = 5, 6 as roots of explicit irreducible polynomials of degree 12, with uniqueness of the optimal configurations (a computer-assisted proof in interval arithmetic, cross-verified by two independent implementations), and the best configurations found for 7 ≤ N ≤ 12. It also states the principles behind these results, capture and balance, with the Lipschitz bound, a sharpness criterion and the algebraicity of D_N, and gives the data. Proofs are sketched; the full arguments are in two manuscripts in preparation, whose texts are sealed.
+
+**Cite as.** W. Kusner, *Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data*, technical report TR-2026-2 in *personal communication*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+
+**Use of AI.** Search and verification code, computations, literature search and the text of this report drafted with the AI system Claude (Anthropic) at the author's direction. The computer-assisted results rest on public interval-arithmetic certificates. Unrefereed.
+
+{% include report-hash.html id="TR-2026-2" %}
+
+---
+
 ## III. Sealed {#sealed}
 
 SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sealed note is cited by its hash. It is revealed unchanged if and when its idea appears in print, and anyone can then check it: `shasum -a 256 S-YYYY-N.md` must match the hash below, and `ots verify S-YYYY-N.sha256.ots` confirms the date. Source: [sealed/LEDGER.md](https://github.com/wkusner/personal-communication/blob/main/sealed/LEDGER.md).
