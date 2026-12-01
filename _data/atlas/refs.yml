@@ -181,5 +181,11 @@
 - key: TR-2026-1
   text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, technical report TR-2026-1 in *personal communication*, 2026."
   url: https://wkusner.github.io/communications/#tr-2026-1
+- key: TR-2026-2
+  text: "W. Kusner, Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data, technical report TR-2026-2 in *personal communication*, 2026."
+  url: https://wkusner.github.io/communications/#tr-2026-2
+- key: TR-2026-3
+  text: "W. Kusner, Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data, technical report TR-2026-3 in *personal communication*, 2026."
+  url: https://wkusner.github.io/communications/#tr-2026-3
 - key: Lov01
   text: "L. Lovász, Steinitz representations of polyhedra and the Colin de Verdière number, *J. Combin. Theory Ser. B* 82 (2001), 223–236."

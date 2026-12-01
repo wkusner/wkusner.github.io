@@ -113,6 +113,7 @@ tammes/n12-default:
     - {step: "For a fixed contact graph the critical configurations solve a square KKT system.", refs: [kisscrit]}
     - {step: "Found by sticky exploration and graph solves; not a complete list.", refs: [kisscrit]}
     - {step: "Krawczyk boxes for the saddles; exact data in Q(c) where available.", refs: [Kra69, Rum10, kisscrit]}
+    - {step: "Statements, sketches and the census table, with the state of the completeness computation.", refs: [TR-2026-3]}
 
 tammes/n12-dod:
   summary: "The regular icosahedron: the global maximum of r for 12 points, 30 contacts."
@@ -133,6 +134,7 @@ tammes/n12-m:
     - {step: "The configuration space of twelve spheres near r = 1.", refs: [KKLS18]}
     - {step: "Min-type Morse theory: a local maximum of r.", refs: [BBK14, OS19]}
     - {step: "Exact: c is a root of 29c⁶ − 32c⁵ + 45c⁴ + 40c³ − 9c² − 8c − 1; verified in Q(c).", refs: [kisscrit]}
+    - {step: "A strict local maximum that is not icosahedral: components without the icosahedron for r just below r_M (KKLS Conjecture 6.8).", refs: [TR-2026-3]}
 
 tammes/solved-n03:
   summary: "Three points on a great circle at 120°."

@@ -90,6 +90,20 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 ---
 
+### TR-2026-3 {#tr-2026-3}
+
+**Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data.** 30 November 2026, 10 pp. [PDF](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-3/TR-2026-3.pdf) · [TeX](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-3/TR-2026-3.tex) · [BibTeX](https://github.com/wkusner/personal-communication/blob/main/reports/TR-2026-3/TR-2026-3.bib)
+
+**Abstract.** For N spheres of radius r touching a unit sphere, the configuration space changes topology only at critical radii, the radii of balanced configurations in the sense of Kusner, Kusner, Lagarias and Shlosman. This report states that for every N there are finitely many critical radii and that each is algebraic, with the polynomial systems that make this effective, and then reports on twelve spheres with r > 1: a census of twelve types of critical configurations, each certified with its contact graph, positive stress and co-index (in interval arithmetic for the ten saddles, and exactly, in the number field of the contact cosine, for both maxima and six of the saddles); a strict local maximum M at r ≈ 1.0010121 that is not icosahedral, which proves a conjecture of KKLS; the structure of the stressed contact graphs; isolation at the two kissing configurations of r = 1; and what these say about the components of the configuration space. Completeness of the census is not claimed; the report says how far the computation meant to prove it has come. Proofs are sketched; the full arguments are in a manuscript in preparation, whose text is to be sealed.
+
+**Cite as.** W. Kusner, *Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data*, technical report TR-2026-3 in *personal communication*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+
+**Use of AI.** Search, refinement and certification code, computations, literature search and the text of this report drafted with the AI system Claude (Anthropic) at the author's direction. The computer-assisted results rest on public exact and interval-arithmetic certificates. Unrefereed.
+
+{% include report-hash.html id="TR-2026-3" %}
+
+---
+
 ## III. Sealed {#sealed}
 
 SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sealed note is cited by its hash. It is revealed unchanged if and when its idea appears in print, and anyone can then check it: `shasum -a 256 S-YYYY-N.md` must match the hash below, and `ots verify S-YYYY-N.sha256.ots` confirms the date. Source: [sealed/LEDGER.md](https://github.com/wkusner/personal-communication/blob/main/sealed/LEDGER.md).

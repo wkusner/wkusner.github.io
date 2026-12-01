@@ -20,6 +20,18 @@
   statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, and the status of each statement."
   status: report
   report_url: /communications/#tr-2026-1
+- id: TR-2026-2
+  category: discrepancy
+  title: "Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data"
+  statement: "D_N exactly for N ≤ 6 (by hand for N ≤ 4; computer-assisted and cross-verified for N = 5, 6, with unique optimal configurations), the principles of capture and balance, and the best configurations found for 7 ≤ N ≤ 12."
+  status: report
+  report_url: /communications/#tr-2026-2
+- id: TR-2026-3
+  category: tammes
+  title: "Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data"
+  statement: "Finitely many critical radii, each algebraic, for every N; for twelve spheres with r > 1, twelve certified critical configurations, among them a non-icosahedral strict local maximum M at r ≈ 1.0010121 (a conjecture of KKLS); completeness of the census not claimed."
+  status: report
+  report_url: /communications/#tr-2026-3
 - id: S-2026-8
   category: discrepancy
   title: "Minimal spherical cap discrepancy for N = 5 and 6"
