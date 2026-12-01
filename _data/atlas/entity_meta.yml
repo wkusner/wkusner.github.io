@@ -325,7 +325,8 @@ annuli/inner:
   tags: [{text: "inner band (case I)"}, {text: "Fernández–Hauswirth–Mira"}, {text: "edges self-cross n(m − 1) times (computed for the eight listed annuli)"}, {text: "off the axis (computed)"}, {text: "far end: Kapouleas–McGrath (relative; see the chain)"}]
   ideas: ["annuli:fbms", "annuli:immersed", "annuli:steklov", "annuli:uniqueness"]
   chain:
-    - {step: "Immersed free boundary minimal annuli from a curve γ* of elliptic data: an annulus for each rational period on γ*; rot = 3/5 proved, 4/7, 5/8, 5/9 'similarly'; conjecture: all periods in (1/2, 0.6662).", refs: [FHM23]}
+    - {step: "Immersed free boundary minimal annuli from a curve γ* of elliptic data: an annulus for each rational period on γ* (proof of Thm 1.1); rot = 3/5 proved with one numerically evaluated sign condition, 4/7, 5/8, 5/9 'similarly'; conjecture: all periods in (1/2, 0.6662).", refs: [FHM23]}
+    - {step: "rot = 3/5, 4/7, 5/8 and 7/12: existence proved (computer-assisted, level 2) by a parametric Krawczyk test and the intermediate value theorem, (N6).", refs: [TR-2026-1]}
     - {step: "Near the catenoid the branch of TR-2026-1 is the curve of Fernández–Hauswirth–Mira (proved, given the dictionary of TR-2026-1); along the rest of the branch, computed.", refs: [TR-2026-1]}
     - {step: "Far end (Theorem 19): for some η₀ > 0, not explicit, every m/n in (1/2, 1/2 + η₀) is the rotation number of an annulus of this branch (proved). Kapouleas–McGrath's surfaces are fundamental pieces of these members: proved relative to results of [KMc22] whose proofs are deferred to later work; that the branch of Theorem 19 is the traced branch is computed (11 digits).", refs: [KMc22, TR-2026-1]}
     - {step: "The branch traced (r₁ from 0.593 to 3072.66); eight closures and their invariants, computed.", refs: [TR-2026-1]}

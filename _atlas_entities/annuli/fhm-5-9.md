@@ -8,7 +8,7 @@ title: "Inner band (FHM), rot = 5/9"
 permalink: "/atlas/minimal-annuli/fhm-5-9/"
 level: null
 status_override: "cited"
-status_text: "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23]; closure and invariants computed in TR-2026-1."
+status_text: "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23, proof of Thm 1.1]; for 5/9 no proof is given here; closure and invariants computed in TR-2026-1 (level 0)."
 seal: null
 value_name: "rot"
 value: "5/9"

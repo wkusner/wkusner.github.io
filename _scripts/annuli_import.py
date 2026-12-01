@@ -168,8 +168,9 @@ FAMILY = {
 }
 STATUS = {
     "cover": ("cited", "Classical; the k-fold cover has 2k − 1 Steklov eigenvalues below 1, proved in TR-2026-1 (N1)."),
-    "inner-proved": ("cited", "Proved by Fernández–Hauswirth–Mira [FHM23]; closure and invariants computed in TR-2026-1."),
-    "inner-similar": ("cited", "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23]; closure and invariants computed in TR-2026-1."),
+    "inner-proved": ("proved", "Proved (computer-assisted, level 2) in TR-2026-1, (N6): a parametric Krawczyk test on the edge equations and the intermediate value theorem; unrefereed. Also [FHM23, proof of Thm 1.1], where rot = 3/5 is proved with one numerically evaluated sign condition and 4/7, 5/8 \"similarly\"."),
+    "inner-proved-tr": ("proved", "Proved (computer-assisted, level 2) in TR-2026-1, (N6): a parametric Krawczyk test on the edge equations and the intermediate value theorem; unrefereed. Not treated in [FHM23]."),
+    "inner-similar": ("cited", "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23, proof of Thm 1.1]; for 5/9 no proof is given here; closure and invariants computed in TR-2026-1 (level 0)."),
     "inner": ("computed", "Closure computed in TR-2026-1 (Table 3) on the traced inner-band branch; that this branch is the curve of Fernández–Hauswirth–Mira is proved near the catenoid, given the dictionary of TR-2026-1, and computed along the rest. They conjecture an annulus at every rational period in (1/2, 0.6662)."),
     "outer": ("computed", "Closure computed in TR-2026-1 (Table 3; level 0). A Krawczyk test in ball arithmetic for a Galerkin truncation, at two truncation orders, passes (level 2, truncated; not a proof); the test is sealed as S-2026-14. TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; whether R₀ lies below this closure is not known."),
     "outer-extra": ("computed", "Closure computed with the code of TR-2026-1 and published here (level 0). TR-2026-1 names it (row 3 and §1) but does not tabulate it. Its Krawczyk test for a Galerkin truncation at two orders (level 2, truncated; not a proof) is sealed as S-2026-14."),
@@ -181,7 +182,7 @@ STATUS = {
 def status_of(e):
     f, r = e["family"], e["rot"]
     if f == "cover": return "cover"
-    if f == "inner": return "inner-proved" if r == "3/5" else "inner-similar" if r in ("4/7", "5/8", "5/9") else "inner"
+    if f == "inner": return "inner-proved" if r in ("3/5", "4/7", "5/8") else "inner-proved-tr" if r == "7/12" else "inner-similar" if r == "5/9" else "inner"
     if f == "outer": return "outer-extra" if e.get("extra") else "outer"
     return "genus2-extra" if e.get("extra") else "genus2"
 
@@ -268,6 +269,7 @@ for pos, e in enumerate(entries):
     else:
         if status == "cited": rl, rlab = None, "cited [FHM23]"
         elif f == "genus2" and not extra: rl, rlab = 2, "proved (computer-assisted; TR-2026-1, Theorem 7)"
+        elif f == "inner" and status == "proved": rl, rlab = 2, "proved (computer-assisted; TR-2026-1, (N6))"
         else: rl, rlab = 0, lab
         values = [{"level": rl, "label": rlab, "text": f"rot = {e['rot']}, so the strip closes after n = {n} period{'s' if n > 1 else ''} (TR-2026-1, Lemma 13)"}]
     if f != "cover" and tr.get("area"):
@@ -320,12 +322,13 @@ for pos, e in enumerate(entries):
                f"$$P={tr['P']}$$.")
     fm = {
         "layout": "atlas-entity", "atlas": "annuli", "eid": f"annuli/{slug}", "meta_default": f"annuli/{f}",
-        "title": title, "permalink": url, "level": 2 if f == "genus2" and not extra else None if status in ("cited",) or f == "cover" else 0,
+        "title": title, "permalink": url, "level": 2 if (f == "genus2" and not extra) or (f == "inner" and status == "proved") else None if status in ("cited",) or f == "cover" else 0,
         "status_override": status, "status_text": status_text, "seal": e.get("seal") or None,
         "value_name": "rot", "value": e["rot"], "values": values, "properties": props,
         "parametrization": par, "scene": scene, "area_computed": checks.get("area"),
         "tags_extra": ([{"text": "proved (computer-assisted)"}, {"text": "Krawczyk test in ball arithmetic"}, {"text": "not elliptic (proved)"}]
-                       if f == "genus2" and not extra else [{"text": "not tabulated in TR-2026-1"}, {"text": "computed here"}] if extra else []),
+                       if f == "genus2" and not extra else [{"text": "not tabulated in TR-2026-1"}, {"text": "computed here"}] if extra
+                       else [{"text": "proved (computer-assisted)"}, {"text": "parametric Krawczyk test"}] if f == "inner" and status == "proved" else []),
         "scene_note": ("the free boundary curves in red; the inside of the surface is shaded blue-grey"
                        if f != "cover" else f"the critical catenoid; the {e['k']}-fold cover runs around it {e['k']} times"),
         "provenance": {"source": "computed here" if extra else "TR-2026-1",

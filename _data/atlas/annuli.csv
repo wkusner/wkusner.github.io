@@ -3,10 +3,10 @@ CC,critical catenoid (cover),1,1.000000,1,5.23739,1,O(2)×Z₂,0,yes,cited,"FS11
 CC×2,critical catenoid (cover),1,1.000000,2,10.47478,3,O(2)×Z₂,—,no,cited,"FS11, FS16",,/atlas/minimal-annuli/cover2/
 CC×3,critical catenoid (cover),1,1.000000,3,15.71217,5,O(2)×Z₂,—,no,cited,"FS11, FS16",,/atlas/minimal-annuli/cover3/
 CC×4,critical catenoid (cover),1,1.000000,4,20.94956,7,O(2)×Z₂,—,no,cited,"FS11, FS16",,/atlas/minimal-annuli/cover4/
-FHM 5/8,inner band (FHM),5/8,0.625000,8,26.49863,9,32,32,no,cited,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-5-8/
-FHM 3/5,inner band (FHM),3/5,0.600000,5,16.20124,5,20,10,no,cited,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-3-5/
-FHM 7/12,inner band (FHM),7/12,0.583333,12,38.46052,13,48,72,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-7-12/
-FHM 4/7,inner band (FHM),4/7,0.571429,7,22.29839,7,28,21,no,cited,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-4-7/
+FHM 5/8,inner band (FHM),5/8,0.625000,8,26.49863,9,32,32,no,proved,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-5-8/
+FHM 3/5,inner band (FHM),3/5,0.600000,5,16.20124,5,20,10,no,proved,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-3-5/
+FHM 7/12,inner band (FHM),7/12,0.583333,12,38.46052,13,48,72,no,proved,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-7-12/
+FHM 4/7,inner band (FHM),4/7,0.571429,7,22.29839,7,28,21,no,proved,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-4-7/
 FHM 5/9,inner band (FHM),5/9,0.555556,9,28.49273,9,36,36,no,cited,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-5-9/
 FHM 6/11,inner band (FHM),6/11,0.545455,11,34.72489,11,44,55,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-6-11/
 FHM 7/13,inner band (FHM),7/13,0.538462,13,40.97532,13,52,78,no,computed,FHM23; TR-2026-1,,/atlas/minimal-annuli/fhm-7-13/
