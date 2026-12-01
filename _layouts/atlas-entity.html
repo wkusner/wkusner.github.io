@@ -12,20 +12,26 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}{% if page.subtitle %} <span class="atlas-subtitle">{{ page.subtitle }}</span>{% endif %}</h1>
     <p class="atlas-entity-status">
-      {% if meta.status %}<span class="atlas-status atlas-status-{{ meta.status }}">{{ meta.status }}</span>{% endif %}
+      {% assign st = page.status_override | default: meta.status %}{% if st %}<span class="atlas-status atlas-status-{{ st }}"{% if page.status_text %} title="{{ page.status_text }}"{% endif %}>{{ st }}</span>{% endif %}
       {% if page.level != nil %}<span class="atlas-level" title="level of the best value">{{ page.level }}</span>{% endif %}
       {% if page.value %}<span class="atlas-entity-value">{{ page.value_name | default: "value" }} = {{ page.value }}</span>{% endif %}
     </p>
     {% if meta.summary %}<p class="atlas-scope">{{ meta.summary }}</p>{% endif %}
+    {% if page.status_text %}<p class="atlas-muted">Status: {{ page.status_text }}</p>{% endif %}
   </header>
 
   <article class="post-content">
-    <nav class="atlas-toc"><a href="#view">View</a> · <a href="#values">Values</a> · <a href="#properties">Properties</a> · <a href="#configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</a> · <a href="#ideas">Techniques and ideas</a> · <a href="#chain">References</a> · <a href="#notes">Notes</a></nav>
+    <nav class="atlas-toc"><a href="#view">View</a> · {% if page.graph %}<a href="#graph">Contact graph</a> · {% endif %}<a href="#values">Values</a> · <a href="#properties">Properties</a> · <a href="#configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</a> · <a href="#ideas">Techniques and ideas</a> · <a href="#chain">References</a> · <a href="#notes">Notes</a></nav>
 
     {% if page.scene %}
     <h2 id="view">View</h2>
     <div class="atlas-viewer" data-atlas-scene><script type="application/json">{{ page.scene | jsonify }}</script></div>
     <p class="atlas-stereo-links">Stereo view: <a href="#stereo=parallel">parallel</a> · <a href="#stereo=cross">cross-eyed</a> · <a href="#stereo=off">off</a>{% if page.scene_note %} · {{ page.scene_note }}{% endif %}</p>
+    {% if page.graph %}
+    <h2 id="graph">Contact graph</h2>
+    <div class="atlas-graph" data-atlas-graph><script type="application/json">{{ page.graph | jsonify }}</script></div>
+    <p class="atlas-viewer-hint">{{ page.graph.note }}.{% if page.stress_note %} {{ page.stress_note | capitalize }}.{% endif %}{% if page.graph.rattlers.size > 0 %} Hollow: rattlers ({{ page.graph.rattlers | join: ", " }}).{% endif %} Drag a vertex to move it; hover an edge for its stress.</p>
+    {% endif %}
     {% endif %}
 
     {% if page.values %}
@@ -80,7 +86,7 @@ layout: default
     </details>
     {% endif %}
     {% if page.contacts %}
-    <details open><summary>Contacts ({{ page.contacts | size }}) with a balanced stress</summary>
+    <details open><summary>Contacts ({{ page.contacts | size }}) with a balanced stress{% if page.stress_note %} ({{ page.stress_note }}){% endif %}</summary>
     <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>pair</th><th>stress σ</th></tr></thead><tbody>
     {% for c in page.contacts %}<tr><td>{{ c.pair | join: "–" }}</td><td>{{ c.sigma }}</td></tr>{% endfor %}
     </tbody></table></div></details>

@@ -128,6 +128,21 @@ a.atlas-tag:hover { border-color: $grey-color; text-decoration: none; }
 .atlas-poly { font-size: $small-font-size; code { word-break: break-all; } }
 .atlas-section-head { margin-top: $spacing-unit; }
 
+// Contact graphs
+.atlas-graph { margin: $spacing-unit / 2 0; max-width: 560px; }
+.atlas-graph-svg {
+  display: block; width: 100%; height: auto; border: 1px solid $grey-color-light; background: #fdfbf7; touch-action: none;
+  .face { fill: #f3ede1; stroke: none; }
+  .edge { stroke: #2b2b2b; stroke-linecap: round; }
+  .edge.zero { stroke: #b9b2a5; stroke-dasharray: 3 3; }
+  .node { cursor: grab; }
+  .node circle { fill: #8c2d19; stroke: #fff; stroke-width: 1.2; }
+  .node.rattler circle { fill: #fdfbf7; stroke: #2b2b2b; stroke-width: 1.4; }
+  .node text { font-size: 9px; fill: #fff; pointer-events: none; }
+  .node.rattler text { fill: #2b2b2b; }
+  .wts text { font-size: 9px; fill: #2a5d8c; }
+}
+
 // Charts
 .atlas-chart { margin: $spacing-unit / 2 0; overflow-x: auto; }
 .atlas-chart-svg {

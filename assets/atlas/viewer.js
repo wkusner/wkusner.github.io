@@ -91,8 +91,11 @@
                      color: UP, width: 1.3, cap: true });
       });
     }
-    (scene.arcs || []).forEach(function (e) {
-      lines.push({ pts: slerp(norm(scene.points[e[0]]), norm(scene.points[e[1]]), 24), color: INK, width: 1.1 });
+    var wts = scene.arcWeights || [], wmax = Math.max.apply(null, wts.concat([1e-12]));
+    (scene.arcs || []).forEach(function (e, k) {
+      var w = wts.length ? wts[k] / wmax : null;
+      lines.push({ pts: slerp(norm(scene.points[e[0]]), norm(scene.points[e[1]]), 24),
+                   color: w === null || w > 1e-6 ? INK : FAINT, width: w === null ? 1.1 : 0.7 + 3.3 * w });
     });
     var quads = [];
     if (scene.surface && scene.surface.type === 'catenoid') {
@@ -111,7 +114,17 @@
         lines.push({ pts: circle([0, 0, L * t], [0, 0, 1], L * Math.cosh(t), 96), color: UP, width: 2, cap: true });
       });
     }
-    return { lines: lines, quads: quads, points: (scene.points || []).map(norm) };
+    if (scene.surface && scene.surface.type === 'grid') {
+      // rows (theta) x columns (t) of points; the first and last columns are the free boundary curves
+      var Gd = scene.surface.X, nr = Gd.length, nc = Gd[0].length;
+      for (i = 0; i < nr - 1; i++) for (j = 0; j < nc - 1; j++)
+        quads.push([Gd[i][j], Gd[i + 1][j], Gd[i + 1][j + 1], Gd[i][j + 1]]);
+      var eds = scene.surface.edges ? scene.surface.edges.map(function (ed) { return ed.map(function (r) { return r[0]; }); })
+                                    : [0, nc - 1].map(function (c) { return Gd.map(function (row) { return row[c]; }); });
+      eds.forEach(function (pts) { lines.push({ pts: pts, color: UP, width: 2, cap: true, edge: true }); });
+    }
+    return { lines: lines, quads: quads, points: (scene.points || []).map(norm),
+             rattlers: (scene.rattlers || []).reduce(function (o, i) { o[i] = true; return o; }, {}) };
   }
 
   function View(el, scene) {
@@ -231,7 +244,10 @@
       self.geo.points.forEach(function (p, i) {
         var q = P(p); if ((q[2] >= 0) !== front) return;
         ctx.beginPath(); ctx.arc(q[0], q[1], front ? 4.2 : 3, 0, 2 * Math.PI);
-        ctx.fillStyle = front ? INK : 'rgba(43,43,43,0.3)'; ctx.fill();
+        if (self.geo.rattlers[i]) {
+          ctx.fillStyle = '#fbfaf7'; ctx.fill(); ctx.lineWidth = 1.4;
+          ctx.strokeStyle = front ? INK : 'rgba(43,43,43,0.3)'; ctx.stroke();
+        } else { ctx.fillStyle = front ? INK : 'rgba(43,43,43,0.3)'; ctx.fill(); }
         if (self.showLabels && front) {
           ctx.font = '11px sans-serif'; ctx.fillStyle = INK; ctx.fillText(String(i), q[0] + 6, q[1] - 6);
         }
@@ -244,15 +260,19 @@
         var r = q.map(function (p) { return apply(R, p); });
         var n = norm(cross([r[1][0] - r[0][0], r[1][1] - r[0][1], r[1][2] - r[0][2]],
                            [r[3][0] - r[0][0], r[3][1] - r[0][1], r[3][2] - r[0][2]]));
-        return { r: r, z: (r[0][2] + r[1][2] + r[2][2] + r[3][2]) / 4, sh: 0.45 + 0.55 * Math.abs(dot(n, light)) };
+        return { r: r, z: (r[0][2] + r[1][2] + r[2][2] + r[3][2]) / 4, sh: 0.45 + 0.55 * Math.abs(dot(n, light)), back: n[2] < 0 };
       }).sort(function (a, b) { return a.z - b.z; });
       qs.forEach(function (q) {
         ctx.beginPath();
         q.r.forEach(function (p, i) { var X = cx + s * p[0], Y = cy - s * p[1]; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
         ctx.closePath();
         var g = Math.round(150 + 90 * q.sh);
-        ctx.fillStyle = 'rgb(' + g + ',' + Math.round(g * 0.95) + ',' + Math.round(g * 0.86) + ')';
-        ctx.fill(); ctx.strokeStyle = 'rgba(110,100,80,0.35)'; ctx.lineWidth = 0.5; ctx.stroke();
+        ctx.fillStyle = q.back && self.scene.surface.type === 'grid'
+          ? 'rgb(' + Math.round(g * 0.80) + ',' + Math.round(g * 0.88) + ',' + Math.round(g * 0.97) + ')'
+          : 'rgb(' + g + ',' + Math.round(g * 0.95) + ',' + Math.round(g * 0.86) + ')';
+        ctx.globalAlpha = self.scene.surface.alpha || 1;
+        ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = 'rgba(110,100,80,0.35)'; ctx.lineWidth = 0.5; ctx.stroke();
       });
     }
     lines(true); points(true);
@@ -305,11 +325,78 @@
     el.innerHTML = svg.join('');
   }
 
+  /* ---------- contact graphs (planar drawings; nodes can be dragged) ---------- */
+  function Graph(el, spec) {
+    var W = 520, H = 440, pad = 34, nodes = spec.nodes.map(function (p) { return [p[0], p[1]]; });
+    var orig = nodes.map(function (p) { return [p[0], p[1]]; }), showW = false, showL = true;
+    var ws = spec.edges.map(function (e) { return e[2] == null ? 1 : e[2]; }), wmax = Math.max.apply(null, ws.concat([1e-12]));
+    var rat = (spec.rattlers || []).reduce(function (o, i) { o[i] = true; return o; }, {});
+    function X(v) { return W / 2 + v * (W / 2 - pad); }
+    function Y(v) { return H / 2 - v * (H / 2 - pad); }
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'atlas-graph-svg');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', spec.alt || 'contact graph with stresses');
+    function mk(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    var gFace = mk('g', {}), gE = mk('g', {}), gW = mk('g', { 'class': 'wts' }), gN = mk('g', {});
+    svg.appendChild(gFace); svg.appendChild(gE); svg.appendChild(gW); svg.appendChild(gN);
+    function render() {
+      [gFace, gE, gW, gN].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
+      if (spec.outer && spec.outer.length > 2) {
+        var cxo = 0, cyo = 0; spec.outer.forEach(function (i) { cxo += nodes[i][0]; cyo += nodes[i][1]; });
+        cxo /= spec.outer.length; cyo /= spec.outer.length;
+        var ord = spec.outer.slice().sort(function (a, b) {
+          return Math.atan2(nodes[a][1] - cyo, nodes[a][0] - cxo) - Math.atan2(nodes[b][1] - cyo, nodes[b][0] - cxo); });
+        gFace.appendChild(mk('polygon', { points: ord.map(function (i) { return X(nodes[i][0]) + ',' + Y(nodes[i][1]); }).join(' '), 'class': 'face' }));
+      }
+      spec.edges.forEach(function (e, k) {
+        var a = nodes[e[0]], b = nodes[e[1]], w = ws[k] / wmax;
+        var ln = mk('line', { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), 'stroke-width': (0.8 + 4.2 * w).toFixed(2),
+                               'class': w > 1e-6 ? 'edge' : 'edge zero' });
+        var t = mk('title', {}); t.textContent = e[0] + '–' + e[1] + ': stress ' + (e[2] == null ? '' : (+e[2]).toFixed(4)); ln.appendChild(t);
+        gE.appendChild(ln);
+        if (showW && e[2] != null) {
+          var tx = mk('text', { x: (X(a[0]) + X(b[0])) / 2, y: (Y(a[1]) + Y(b[1])) / 2 - 3, 'text-anchor': 'middle' });
+          tx.textContent = (+e[2]).toFixed(3); gW.appendChild(tx);
+        }
+      });
+      nodes.forEach(function (p, i) {
+        var g = mk('g', { 'class': 'node' + (rat[i] ? ' rattler' : ''), 'data-i': i, transform: 'translate(' + X(p[0]) + ',' + Y(p[1]) + ')' });
+        g.appendChild(mk('circle', { r: 7 }));
+        if (showL) { var tx = mk('text', { y: 3.5, 'text-anchor': 'middle' }); tx.textContent = i; g.appendChild(tx); }
+        gN.appendChild(g);
+      });
+    }
+    var drag = null;
+    function toLocal(ev) { var r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H]; }
+    svg.addEventListener('pointerdown', function (ev) {
+      var n = ev.target.closest && ev.target.closest('.node'); if (!n) return;
+      drag = +n.getAttribute('data-i'); svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    svg.addEventListener('pointermove', function (ev) {
+      if (drag === null) return; var q = toLocal(ev);
+      nodes[drag] = [(q[0] - W / 2) / (W / 2 - pad), -(q[1] - H / 2) / (H / 2 - pad)]; render();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (e) { svg.addEventListener(e, function () { drag = null; }); });
+    var bar = document.createElement('div'); bar.className = 'atlas-viewer-bar';
+    function btn(label, fn, on) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      if (on !== undefined) b.classList.toggle('on', on);
+      b.addEventListener('click', function () { var st = fn(); if (st !== undefined) b.classList.toggle('on', st); render(); });
+      bar.appendChild(b); return b;
+    }
+    btn('Reset', function () { nodes = orig.map(function (p) { return [p[0], p[1]]; }); });
+    btn('Labels', function () { showL = !showL; return showL; }, true);
+    btn('Stress values', function () { showW = !showW; return showW; }, false);
+    el.appendChild(svg); el.appendChild(bar); render();
+  }
+
   function json(el) { var s = el.querySelector('script[type="application/json"]'); return s ? JSON.parse(s.textContent) : null; }
   function boot() {
     document.querySelectorAll('[data-atlas-scene]').forEach(function (el) { var sc = json(el); if (sc) new View(el, sc); });
     document.querySelectorAll('[data-atlas-chart]').forEach(function (el) { var sp = json(el); if (sp) Chart(el, sp); });
+    document.querySelectorAll('[data-atlas-graph]').forEach(function (el) { var sp = json(el); if (sp) Graph(el, sp); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.AtlasViewer = { View: View, Chart: Chart };
+  window.AtlasViewer = { View: View, Chart: Chart, Graph: Graph };
 })();
