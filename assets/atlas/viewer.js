@@ -9,7 +9,8 @@
  *     "surface": {"type":"catenoid", "h":1.19967864, "lambda":0.46048508},
  *     "sphere": true,
  *     "extent": 1.5 }                   radius of the region shown (default 1, the unit ball); grid points may be null (cut away),
- *                                        and surface.maxEdge drops grid quads with a longer side
+ *                                        and surface.maxEdge drops grid quads with a longer side;
+ *     "inverted": { "type": "grid", ... }  the surface after inversion in the unit sphere, behind an "Inverted" button
  * Stereo: off, parallel (left eye left) or cross-eyed (left eye right). #stereo=parallel|cross selects it.
  * Charts: data-atlas-chart with JSON {points:[{x,y,label,level,href}], xlabel, ylabel, logy, xint}.
  */
@@ -148,6 +149,7 @@
     this.el = el; this.scene = scene; this.geo = buildGeometry(scene);
     this.R = mul(rotX(-0.35), rotY(0.5));
     this.spin = false; this.showCaps = true; this.showLabels = !!scene.labels;
+    this.inverted = false; this.extent = scene.extent || 1;
     var m = /stereo=(parallel|cross)/.exec(location.hash);
     this.stereo = m ? m[1] : 'off';
     this.canvas = document.createElement('canvas');
@@ -181,6 +183,13 @@
     this.bSpin = btn('Spin', function () { self.spin = !self.spin; });
     if (this.geo.lines.some(function (l) { return l.cap; })) this.bCaps = btn('Caps', function () { self.showCaps = !self.showCaps; });
     if (this.geo.points.length) this.bLab = btn('Labels', function () { self.showLabels = !self.showLabels; });
+    // scene.inverted: the same surface after inversion in the unit sphere (x -> x/|x|^2), drawn in the unit ball
+    if (this.scene.inverted) this.bInv = btn('Inverted', function () {
+      self.inverted = !self.inverted;
+      var sc = {}; for (var k in self.scene) sc[k] = self.scene[k];
+      if (self.inverted) { sc.surface = self.scene.inverted; sc.extent = 1; }
+      self.geo = buildGeometry(sc); self.extent = sc.extent || 1;
+    });
     var s = document.createElement('span'); s.className = 'atlas-viewer-sep'; s.textContent = 'Stereo:'; bar.appendChild(s);
     this.bStereo = {};
     [['off', 'off'], ['parallel', 'parallel'], ['cross', 'cross-eyed']].forEach(function (m) {
@@ -202,6 +211,7 @@
     set(this.bSpin, this.spin);
     set(this.bCaps, this.showCaps);
     set(this.bLab, this.showLabels);
+    set(this.bInv, this.inverted);
     for (var k in this.bStereo) set(this.bStereo[k], this.stereo === k);
   };
 
@@ -246,7 +256,7 @@
   };
 
   View.prototype.drawView = function (x0, y0, size, yaw) {
-    var ctx = this.ctx, R = mul(rotY(yaw), this.R), s = size * 0.42 / (this.scene.extent || 1), cx = x0 + size / 2, cy = y0 + size / 2;
+    var ctx = this.ctx, R = mul(rotY(yaw), this.R), s = size * 0.42 / this.extent, cx = x0 + size / 2, cy = y0 + size / 2;
     var self = this;
     function P(p) { var q = apply(R, p); return [cx + s * q[0], cy - s * q[1], q[2]]; }
     // sphere disk
