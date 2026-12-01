@@ -8,10 +8,10 @@ description: "A citable record of contributions to the generation and disseminat
 <div class="pc-masthead">
 <p>A citable record of contributions to the generation and dissemination of mathematical knowledge outside the usual papers: ideas and results credited in other authors' work as personal communications or acknowledgments, notes and technical reports, the data behind them, and sealed notes dated by their hash.</p>
 <p>Wöden Kusner · Lawrence University</p>
-<p>Volume 1 (2026) · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
+<p>2026 · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
 </div>
 
-**Contents.** [I. Credits](#credits) · [II. Notes and reports](#notes) · [III. Sealed](#sealed) · [Editorial note](#editorial)
+**Contents.** [I. Credits](#credits) · [II. Notes and reports](#notes) · [III. Sealed](#sealed) · [About this record](#editorial)
 
 **Cite as.**
 - A credit: W. Kusner, *personal communication*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
@@ -119,8 +119,8 @@ SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sea
 
 ---
 
-## Editorial note {#editorial}
+## About this record {#editorial}
 
-A self-published record, not a refereed journal. Each release of the [source repository](https://github.com/wkusner/personal-communication) is an issue with its own version DOI under the concept DOI above. Notes and reports say how AI was used and whether anything was refereed. Corrections are issued as new entries, never by editing an old one.
+A self-published record; nothing in it is refereed unless an entry says so. Each release of the [source repository](https://github.com/wkusner/personal-communication) has its own version DOI under the concept DOI above. Notes and reports say how AI was used and whether anything was refereed. Corrections are issued as new entries, never by editing an old one.
 
 *CC BY 4.0*
