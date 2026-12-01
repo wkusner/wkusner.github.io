@@ -14,6 +14,9 @@ gram_exact_note: "minimal polynomial of r_max from [KKLS18, Table 2], checked ag
 properties: [{"name": "contacts", "value": 3, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 12, "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "on a great circle", "level": 3, "label": "cited"}]
 coordinates: [[0.0, 1.0, 0.0], [-0.8660254038, -0.5, 0.0], [0.8660254038, -0.5, 0.0]]
 gram: [[1.0, -0.5, -0.5], [-0.5, 1.0, -0.5], [-0.5, -0.5, 1.0]]
+gram_exact: [["1", "c", "c"], ["c", "1", "c"], ["c", "c", "1"]]
+gram_values: [{"label": "1", "expr": "1", "value": 1.0}, {"label": "c", "expr": "−1/2", "value": -0.5}]
+gram_values_note: "Gram matrix with rational entries, read off the closed form."
 contacts: [{"pair": [0, 1], "sigma": 0.333333}, {"pair": [0, 2], "sigma": 0.333333}, {"pair": [1, 2], "sigma": 0.333333}]
 stress_note: "stress unique up to scale"
 scene: {"points": [[0.0, 1.0, 0.0], [-0.8660254037844387, -0.5000000000000001, 0.0], [0.8660254037844387, -0.5000000000000001, 0.0]], "labels": true, "pointCaps": 1.0471975511965979, "arcs": [[0, 1], [0, 2], [1, 2]], "arcWeights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333334], "rattlers": [], "alt": "3 points with caps of radius θ/2 and their contact graph"}

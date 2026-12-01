@@ -15,7 +15,7 @@ import numpy as np
 import sys
 import sympy as sp
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from atlas_geom import stress, schlegel, sym_order
+from atlas_geom import stress, schlegel, sym_order, exact_gram, polish_mp, fmt_in_c, label_values
 
 phi = (1 + 5 ** 0.5) / 2
 ROOT = pathlib.Path(".")
@@ -95,6 +95,7 @@ CASES = {
     24: ("snub cube", "", ["Rob61"], 43.6907671, None, X**6 - 10*X**5 + 23*X**4 + 20*X**3 - 5*X**2 - 6*X - 1),
 }
 SLUG = {N: f"solved-n{N:02d}" for N in CASES}
+C_IDENTIFIED = {14: [4, -2, 3, 0, -1]}     # 4c⁴ − 2c³ + 3c² − 1 = 0: PSLQ (mpmath.findpoly) at 80 digits on the polished configuration
 
 
 def config(N):
@@ -187,6 +188,29 @@ def main():
             values.append({"level": 3, "label": "exact", "text": f"c = cos θ = {c_exact}"})
         rtxt = f"{r:.10f}" if math.isfinite(r) else "∞ (no bound)"
         values.append({"level": 0, "label": "double precision", "text": f"θ = {theta:.10f}°,  c = {c:.12f},  r_max = {rtxt}"})
+        # exact (or identified) Gram matrix
+        cco = None
+        if rpoly is not None:
+            cco = [int(v) for v in sp.Poly(sp.expand(cpoly), cpoly.free_symbols.pop()).primitive()[1].all_coeffs()]
+        elif N in C_IDENTIFIED:
+            cco = C_IDENTIFIED[N]
+        gx = None
+        if N <= 6 or N == 9:
+            G0 = Xm @ Xm.T; vals = sorted({round(float(v), 9) for v in G0.ravel()}, reverse=True)
+            leg = [dict(expr=str(sp.nsimplify(v, tolerance=1e-9, rational=True)).replace("-", "−"), value=v) for v in vals]
+            lab = [[min(range(len(vals)), key=lambda k: abs(vals[k] - G0[i, j])) for j in range(N)] for i in range(N)]
+            gx = label_values(leg, lab, c)
+            gnote = "Gram matrix with rational entries, read off the closed form."
+        elif cco is not None:
+            gx = exact_gram(Xm, E, cco[::-1] if False else cco, nicer=fmt_in_c)
+            gnote = ("Entries in Q(c), found by PSLQ at 60 digits after Newton refinement of the contact equations; "
+                     "identified, not verified exactly." + (" The polynomial of c is itself identified (PSLQ at 80 digits)." if N in C_IDENTIFIED else ""))
+        if N in C_IDENTIFIED:
+            values.insert(-1, {"level": 1, "label": "identified (80 digits)", "text": "c = cos θ: " + fmt_poly(sum(int(a) * sp.Symbol('c') ** k for k, a in enumerate(reversed(C_IDENTIFIED[N]))), "c")})
+        pol = polish_mp(Xm, E, dps=50) if N >= 7 else None
+        if pol is not None:
+            import mpmath as mp
+            values.insert(-1, {"level": 1, "label": "high precision", "text": f"c = cos θ = {mp.nstr(pol[1], 40)} (Newton on the contact equations, 50 digits)"})
         slug = SLUG[N]; url = f"/atlas/tammes/{slug}/"
         nodes, face = schlegel(Xm, E)
         props = [
@@ -209,6 +233,8 @@ def main():
             "properties": props,
             "coordinates": [[round(float(x), 10) for x in p] for p in Xm],
             "gram": [[round(float(x), 4) for x in row] for row in (Xm @ Xm.T)],
+            "gram_exact": gx[0] if gx else None, "gram_values": gx[1] if gx else None,
+            "gram_values_note": gnote if gx else "",
             "contacts": [{"pair": [i, j], "sigma": round(float(we), 6)} for (i, j), we in zip(E, w)],
             "stress_note": ("stress unique up to scale" if sdim == 1 else
                             f"self-stresses form a {sdim}-dimensional space; shown: the one with the largest least weight") if N > 2 else "",

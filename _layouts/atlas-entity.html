@@ -64,8 +64,16 @@ layout: default
     {% for p in page.coordinates %}<tr><td>{{ forloop.index0 }}</td><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td></tr>{% endfor %}
     </tbody></table></details>
     {% endif %}
+    {% if page.gram_values %}
+    <details open><summary>Gram matrix, exact: its {{ page.gram_values | size }} distinct entries</summary>
+    <table class="atlas-table"><thead><tr><th>name</th><th>value</th><th>decimal</th></tr></thead><tbody>
+    {% for g in page.gram_values %}<tr><td>{{ g.label }}</td><td>{{ g.expr }}</td><td>{{ g.value | round: 10 }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% if page.gram_values_note %}<p class="atlas-source">{{ page.gram_values_note }}</p>{% endif %}
+    </details>
+    {% endif %}
     {% if page.gram_exact %}
-    <details open><summary>Gram matrix, exact</summary>
+    <details open><summary>Gram matrix, exact{% if page.gram_values %} (entries named as above){% endif %}</summary>
     <div class="atlas-table-wrap"><table class="atlas-table atlas-matrix"><tbody>
     {% for row in page.gram_exact %}<tr>{% for x in row %}<td>{{ x }}</td>{% endfor %}</tr>{% endfor %}
     </tbody></table></div></details>
@@ -100,8 +108,9 @@ layout: default
     {% endfor %}
     </ul>
     {% else %}<p class="atlas-empty">None linked yet.</p>{% endif %}
-    {% if meta.tags %}
-    <p class="atlas-tags">{% for t in meta.tags %}{% if t.href %}<a class="atlas-tag" href="{{ t.href }}">{{ t.text }}</a>{% else %}<span class="atlas-tag">{{ t.text }}</span>{% endif %} {% endfor %}</p>
+    {% assign alltags = meta.tags %}{% if alltags == nil %}{% assign alltags = "" | split: "" %}{% endif %}{% if page.tags_extra %}{% assign alltags = alltags | concat: page.tags_extra %}{% endif %}
+    {% if alltags.size > 0 %}
+    <p class="atlas-tags">{% for t in alltags %}{% if t.href %}<a class="atlas-tag" href="{{ t.href }}">{{ t.text }}</a>{% else %}<span class="atlas-tag">{{ t.text }}</span>{% endif %} {% endfor %}</p>
     {% endif %}
 
     <h2 id="chain">Reference chain</h2>

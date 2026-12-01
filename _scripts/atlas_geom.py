@@ -32,6 +32,9 @@ def schlegel(Xm, E):
     if N <= 3:
         ang = np.linspace(0, 2 * np.pi, N, endpoint=False) + np.pi / 2
         return [[round(float(np.cos(a)), 4), round(float(np.sin(a)), 4)] for a in ang] if N == 3 else [[0, 0.8], [0, -0.8]], None
+    if np.linalg.svd(Xm, compute_uv=False)[2] < 1e-9:      # all points on one great circle: draw them in its plane
+        _, _, Vt = np.linalg.svd(Xm); P = Xm @ Vt[:2].T; P /= np.abs(P).max()
+        return [[round(float(x), 4), round(float(y), 4)] for x, y in P], None
     hull = ConvexHull(Xm)
     faces = {}
     for simplex, eq in zip(hull.simplices, hull.equations):
@@ -85,3 +88,144 @@ def sym_order(Xm, tol=1e-6):
                 if np.abs(Y @ Xm.T - 1).min(axis=1).max() < 1e-6 and all(np.abs(Y @ Xm.T - 1).min(axis=0) < 1e-6):
                     count += 1
     return count
+
+
+# ---------------------------------------------------------------- exact Gram matrices
+def polish_mp(Xm, E, dps=60, iters=40):
+    """Gauss-Newton at dps digits on |x_i|^2 = 1 and <x_i, x_j> = c for the contacts E (c free).
+    Gauge: rotate so x_0 is the north pole and x_1 lies in the xz-plane, then hold x_0 fixed and x_1's y = 0.
+    Returns (X, c) as mpmath matrices/numbers, or None if the contact system is not locally rigid or does not converge."""
+    import mpmath as mp
+    mp.mp.dps = dps
+    X = np.asarray(Xm, float)
+    a = X[0]; b = X[1] - (X[1] @ a) * a; b /= np.linalg.norm(b); R = np.array([b, np.cross(a, b), a])
+    X = X @ R.T
+    N = len(X)
+    P = [[mp.mpf(float(v)) for v in p] for p in X]
+    P[0] = [mp.mpf(0), mp.mpf(0), mp.mpf(1)]; P[1][1] = mp.mpf(0)
+    c = mp.mpf(float(np.mean([X[i] @ X[j] for i, j in E])))
+    idx = [(1, 0), (1, 2)] + [(i, k) for i in range(2, N) for k in range(3)]
+    def F():
+        out = [sum(P[i][k] ** 2 for k in range(3)) - 1 for i in range(1, N)]
+        out += [sum(P[i][k] * P[j][k] for k in range(3)) - c for i, j in E]
+        return out
+    for _ in range(iters):
+        f = F(); m = len(f); n = len(idx) + 1
+        J = mp.zeros(m, n)
+        for r, i in enumerate(range(1, N)):
+            for col, (pi, k) in enumerate(idx):
+                if pi == i: J[r, col] = 2 * P[i][k]
+        for r0, (i, j) in enumerate(E):
+            r = N - 1 + r0
+            for col, (pi, k) in enumerate(idx):
+                if pi == i: J[r, col] += P[j][k]
+                if pi == j: J[r, col] += P[i][k]
+            J[r, n - 1] = -1
+        JT = J.T; A = JT * J; g = JT * mp.matrix(f)
+        try:
+            d = mp.lu_solve(A, -g)
+        except ZeroDivisionError:
+            return None
+        for col, (pi, k) in enumerate(idx):
+            P[pi][k] += d[col]
+        c += d[n - 1]
+        if mp.norm(d) < mp.mpf(10) ** (-dps + 8):
+            break
+    res = max(abs(v) for v in F())
+    if res > mp.mpf(10) ** (-dps + 10):
+        return None
+    # rigidity check: the Jacobian must have full column rank (smallest singular value not tiny)
+    sv = mp.svd_r(J, compute_uv=False)
+    if min(sv) < mp.mpf(10) ** (-dps // 3):
+        return None
+    return P, c
+
+
+def identify(g, c, cpoly_coeffs, dps=60):
+    """g as a rational polynomial in c of degree < deg(cpoly), or a rational number; returns sympy expression or None"""
+    import mpmath as mp, sympy as sp
+    mp.mp.dps = dps
+    C = sp.symbols("c")
+    q = sp.nsimplify(sp.Float(mp.nstr(g, dps - 5), dps - 5), rational=True, tolerance=mp.mpf(10) ** (-dps + 15))
+    if abs(sp.N(q, dps) - sp.Float(mp.nstr(g, dps - 5), dps - 5)) < 10 ** (-(dps - 15)) and sp.denom(q) < 10 ** 6:
+        return sp.Rational(q)
+    d = len(cpoly_coeffs) - 1
+    if d < 2:
+        return None
+    rel = mp.pslq([g] + [c ** k for k in range(d)], maxcoeff=10 ** 8, maxsteps=10 ** 5)
+    if not rel or rel[0] == 0:
+        return None
+    expr = -sum(sp.Rational(rel[k + 1], rel[0]) * C ** k for k in range(d))
+    val = sum(mp.mpf(rel[k + 1]) * c ** k for k in range(d)) / (-rel[0])
+    return expr if abs(val - g) < mp.mpf(10) ** (-dps + 15) else None
+
+
+def exact_gram(Xm, E, cpoly_coeffs, nicer=None, dps=60):
+    """Exact Gram matrix in Q(c): (labels matrix, legend [{label, expr, value}]) or None.
+    nicer: optional function mapping a sympy expression in c to a nicer string (e.g. with surds)."""
+    import mpmath as mp, sympy as sp
+    pol = polish_mp(Xm, E, dps)
+    if pol is None:
+        return None
+    P, c = pol
+    N = len(P)
+    G = [[sum(P[i][k] * P[j][k] for k in range(3)) for j in range(N)] for i in range(N)]
+    vals = []
+    lab = [[None] * N for _ in range(N)]
+    for i in range(N):
+        for j in range(N):
+            for v_idx, (v, _) in enumerate(vals):
+                if abs(G[i][j] - v) < mp.mpf(10) ** (-dps + 15):
+                    lab[i][j] = v_idx; break
+            else:
+                vals.append((G[i][j], None)); lab[i][j] = len(vals) - 1
+    legend = []
+    for v, _ in vals:
+        e = identify(v, c, cpoly_coeffs, dps)
+        if e is None:
+            return None
+        s = nicer(e) if nicer else str(e)
+        legend.append(dict(expr=s, value=float(v)))
+    return label_values(legend, lab, float(c))
+
+
+def label_values(legend, lab, c):
+    """name the distinct Gram values: 1, c (the contact value), then g1, g2, ... in decreasing order"""
+    order = sorted(range(len(legend)), key=lambda k: -legend[k]["value"])
+    names, n = {}, 0
+    for k in order:
+        v = legend[k]["value"]
+        if abs(v - 1) < 1e-12: names[k] = "1"
+        elif abs(v - c) < 1e-12: names[k] = "c"
+        else:
+            n += 1; names[k] = f"g{n}"
+    N = len(lab)
+    labels = [[names[lab[i][j]] for j in range(N)] for i in range(N)]
+    return labels, [dict(label=names[k], **legend[k]) for k in order]
+
+
+SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def fmt_in_c(e):
+    """a rational polynomial in c as '(a c² + b c + d)/q' with unicode minus and superscripts"""
+    import sympy as sp
+    C = sp.symbols("c")
+    e = sp.nsimplify(e)
+    if e.is_Rational:
+        return str(e).replace("-", "−")
+    num, den = sp.fraction(sp.together(e))
+    P = sp.Poly(sp.expand(num), C)
+    terms = []
+    for (k,), a in sorted(P.terms(), key=lambda t: -t[0][0]):
+        a = int(a); mag = abs(a)
+        mon = "" if k == 0 else "c" + (str(k).translate(SUP) if k > 1 else "")
+        body = str(mag) if k == 0 else (("" if mag == 1 else str(mag)) + mon)
+        terms.append(("−" if a < 0 else "+", body))
+    out = ("−" if terms[0][0] == "−" else "") + terms[0][1]
+    for sg, body in terms[1:]:
+        out += f" {sg} {body}"
+    den = int(den)
+    if den != 1:
+        out = f"({out})/{den}" if len(terms) > 1 else f"{out}/{den}"
+    return out
