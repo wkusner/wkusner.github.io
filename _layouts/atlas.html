@@ -46,7 +46,7 @@ layout: default
         </tbody>
       </table>
       </div>
-      {% if tsnap %}<p class="atlas-source">Data snapshot of the Discrepancy repository (branch capdisc, commit dd96b5d); level 0 unless stated.{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
+      {% if tsnap %}<p class="atlas-source">Data snapshot of the Discrepancy repository (branch capdisc, commit 0b85c3f); level 0 unless stated.{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
       {% if chart and trows.size > 0 %}
       <div class="atlas-chart" data-atlas-chart><script type="application/json">{"xlabel": {{ chart.xlabel | jsonify }}, "ylabel": {{ chart.ylabel | jsonify }}, "logy": {{ chart.logy | default: false }}, "xint": {{ chart.xint | default: false }}, "curveName": {{ chart.curve | jsonify }}, "alt": {{ chart.alt | jsonify }}, "points": [{% for r in trows %}{"x": {{ r[chart.x] }}, "y": {% if chart.yminus %}{{ r[chart.y] | minus: chart.yminus }}{% else %}{{ r[chart.y] }}{% endif %}, "level": {{ r.level | default: "null" }}, "href": {{ r.url | jsonify }}, "label": {{ r[chart.label] | jsonify }}, "title": {{ r[chart.title] | prepend: chart.title_prefix | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script></div>
       {% if chart.caption %}<p class="atlas-source">{{ chart.caption }}</p>{% endif %}
