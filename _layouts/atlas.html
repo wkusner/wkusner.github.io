@@ -17,26 +17,53 @@ layout: default
   </header>
 
   <article class="post-content">
-    {% if cat.image %}
-    <figure class="atlas-hero">
-      <img src="{{ cat.image }}" alt="{{ cat.alt }}">
-      {% if page.hero_caption %}<figcaption>{{ page.hero_caption }}</figcaption>{% endif %}
-    </figure>
-    {% endif %}
 
     {% if page.scope %}<p class="atlas-scope">{{ page.scope }}</p>{% endif %}
 
     <nav class="atlas-toc">
-      {% for s in sections %}{% assign sp = s | split: "|" %}{% assign n = cards | where: "section", sp[0] | size %}{% if n > 0 %}<a href="#{{ sp[0] }}">{{ sp[1] }}</a> · {% endif %}{% endfor %}<a href="#claims">Write-ups</a> · <a href="#data">Data</a> · <a href="#references">References</a>
+      <a href="#data">Data</a> · {% for s in sections %}{% assign sp = s | split: "|" %}{% assign n = cards | where: "section", sp[0] | size %}{% if n > 0 %}<a href="#{{ sp[0] }}">{{ sp[1] }}</a> · {% endif %}{% endfor %}<a href="#claims">Write-ups</a> · <a href="#references">References</a>
     </nav>
 
     {{ content }}
 
+    <h2 id="data">Data</h2>
+    <p class="atlas-source">Each row opens its entry: an interactive view (with a stereo mode), values, properties, coordinates, techniques, references and notes.</p>
+    {% assign tables = page.atlas_tables %}
+    {% if tables == nil %}{% assign tables = "" | split: "" %}{% assign tables = tables | push: "main" %}{% endif %}
+    {% for t in tables %}
+      {% if t == "main" %}{% assign trows = rows %}{% assign cols = page.atlas_columns %}{% assign tcap = page.atlas_caption %}{% assign tsnap = snapshot %}{% assign tnote = page.atlas_note %}
+      {% assign chart = page.atlas_chart %}
+      {% else %}{% assign tdata = site.data.atlas[t] %}{% assign trows = tdata.rows | default: tdata %}{% assign cols = page[t].columns %}{% assign tcap = page[t].caption %}{% assign tsnap = nil %}{% assign tnote = page[t].note %}{% assign chart = page[t].chart %}{% endif %}
+      {% if tcap %}<h3 class="atlas-table-caption">{{ tcap }}</h3>{% endif %}
+      {% if trows and trows.size > 0 %}
+      <div class="atlas-table-wrap">
+      <table class="atlas-table">
+        <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in trows %}
+          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% if tsnap %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ tsnap.commit }}, version {{ tsnap.atlas_version }}).{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
+      {% if chart and trows.size > 0 %}
+      <div class="atlas-chart" data-atlas-chart><script type="application/json">{"xlabel": {{ chart.xlabel | jsonify }}, "ylabel": {{ chart.ylabel | jsonify }}, "logy": {{ chart.logy | default: false }}, "xint": {{ chart.xint | default: false }}, "curveName": {{ chart.curve | jsonify }}, "alt": {{ chart.alt | jsonify }}, "points": [{% for r in trows %}{"x": {{ r[chart.x] }}, "y": {% if chart.yminus %}{{ r[chart.y] | minus: chart.yminus }}{% else %}{{ r[chart.y] }}{% endif %}, "level": {{ r.level | default: "null" }}, "href": {{ r.url | jsonify }}, "label": {{ r[chart.label] | jsonify }}, "title": {{ r[chart.title] | prepend: chart.title_prefix | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script></div>
+      {% if chart.caption %}<p class="atlas-source">{{ chart.caption }}</p>{% endif %}
+      {% endif %}
+      {% else %}
+      <p class="atlas-empty">Data tables in preparation.</p>
+      {% endif %}
+    {% endfor %}
+
+
+
+    <h2 class="atlas-ideas-head" id="ideas">Ideas</h2>
     {% for s in sections %}
     {% assign sp = s | split: "|" %}
     {% assign group = cards | where: "section", sp[0] %}
     {% if group.size > 0 %}
-    <h2 id="{{ sp[0] }}">{{ sp[1] }}</h2>
+    <h3 class="atlas-section-head" id="{{ sp[0] }}">{{ sp[1] }}</h3>
     <div class="atlas-card-list">
     {% for c in group %}
       <section class="atlas-box{% if c.callout %} atlas-callout{% endif %}" id="{{ c.slug }}">
@@ -67,30 +94,6 @@ layout: default
     {% else %}
     <p class="atlas-empty">No write-ups posted yet.</p>
     {% endif %}
-
-    <h2 id="data">Data</h2>
-    {% assign tables = page.atlas_tables %}
-    {% if tables == nil %}{% assign tables = "" | split: "" %}{% assign tables = tables | push: "main" %}{% endif %}
-    {% for t in tables %}
-      {% if t == "main" %}{% assign trows = rows %}{% assign cols = page.atlas_columns %}{% assign tcap = page.atlas_caption %}{% assign tsnap = snapshot %}{% assign tnote = page.atlas_note %}
-      {% else %}{% assign tdata = site.data.atlas[t] %}{% assign trows = tdata.rows | default: tdata %}{% assign cols = page[t].columns %}{% assign tcap = page[t].caption %}{% assign tsnap = nil %}{% assign tnote = page[t].note %}{% endif %}
-      {% if tcap %}<h3 class="atlas-table-caption">{{ tcap }}</h3>{% endif %}
-      {% if trows and trows.size > 0 %}
-      <div class="atlas-table-wrap">
-      <table class="atlas-table">
-        <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
-        <tbody>
-        {% for r in trows %}
-          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
-        {% endfor %}
-        </tbody>
-      </table>
-      </div>
-      {% if tsnap %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ tsnap.commit }}, version {{ tsnap.atlas_version }}).{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
-      {% else %}
-      <p class="atlas-empty">Data tables in preparation.</p>
-      {% endif %}
-    {% endfor %}
 
     {% if page.atlas_levels %}
     <p class="atlas-legend"><strong>Levels</strong> say how a value is known:
@@ -125,3 +128,4 @@ layout: default
     </ol>
   </article>
 </div>
+<script src="/assets/atlas/viewer.js"></script>
