@@ -50,7 +50,8 @@
 }
 .atlas-status-proved     { border-color: #2e6b3a; color: #2e6b3a; }
 .atlas-status-report     { border-color: #8c2d19; color: #8c2d19; }
-.atlas-status-sealed     { border-color: #555; color: #fff; background: #555; }
+.atlas-status-sealed     { font-family: "Courier New", Courier, monospace; font-weight: 600; letter-spacing: 0; text-transform: none; border-color: transparent; color: #333; background: none; padding-left: 0; padding-right: 0; }
+.sealed { font-family: "Courier New", Courier, monospace; font-weight: 600; }
 .atlas-status-computed  { border-color: #2a5d8c; color: #2a5d8c; }
 .atlas-status-conjecture { border-style: dashed; }
 

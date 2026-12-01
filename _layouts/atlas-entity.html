@@ -12,7 +12,7 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}{% if page.subtitle %} <span class="atlas-subtitle">{{ page.subtitle }}</span>{% endif %}</h1>
     <p class="atlas-entity-status">
-      {% assign st = page.status_override | default: meta.status %}{% if st %}<span class="atlas-status atlas-status-{{ st }}"{% if page.status_text %} title="{{ page.status_text }}"{% endif %}>{{ st }}</span>{% endif %}
+      {% assign st = page.status_override | default: meta.status %}{% if st %}{% include atlas-status.html st=st title=page.status_text seal=page.seal %}{% endif %}
       {% if page.level != nil %}<span class="atlas-level" title="level of the best value">{{ page.level }}</span>{% endif %}
       {% if page.value %}<span class="atlas-entity-value">{{ page.value_name | default: "value" }} = {{ page.value }}</span>{% endif %}
     </p>
@@ -104,7 +104,7 @@ layout: default
     {% if meta.ideas %}
     <ul class="atlas-idea-list">
     {% for id in meta.ideas %}{% assign parts = id | split: ":" %}{% assign ic = site.atlas_cards | where: "atlas", parts[0] | where: "slug", parts[1] | first %}{% assign icat = site.data.atlas.categories | where: "key", parts[0] | first %}
-      {% if ic %}<li><a href="{{ icat.url }}#{{ parts[1] }}">{{ ic.title }}</a>{% if ic.status %} <span class="atlas-status atlas-status-{{ ic.status }}">{{ ic.status }}</span>{% endif %}{% if parts[0] != page.atlas %} <span class="atlas-muted">({{ icat.title }})</span>{% endif %}</li>{% endif %}
+      {% if ic %}<li><a href="{{ icat.url }}#{{ parts[1] }}">{{ ic.title }}</a>{% if ic.status %} {% include atlas-status.html st=ic.status %}{% endif %}{% if parts[0] != page.atlas %} <span class="atlas-muted">({{ icat.title }})</span>{% endif %}</li>{% endif %}
     {% endfor %}
     </ul>
     {% else %}<p class="atlas-empty">None linked yet.</p>{% endif %}

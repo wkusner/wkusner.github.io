@@ -41,7 +41,7 @@ layout: default
         <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for r in trows %}
-          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}<span class="atlas-status atlas-status-{{ r[f] }}">{{ r[f] }}</span>{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}{% assign stv = r[f] %}{% include atlas-status.html st=stv seal=r.seal %}{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
         {% endfor %}
         </tbody>
       </table>
@@ -67,7 +67,7 @@ layout: default
     <div class="atlas-card-list">
     {% for c in group %}
       <section class="atlas-box{% if c.callout %} atlas-callout{% endif %}" id="{{ c.slug }}">
-        <h3>{{ c.title }}{% if c.status %} <span class="atlas-status atlas-status-{{ c.status }}">{{ c.status }}</span>{% endif %}</h3>
+        <h3>{{ c.title }}{% if c.status %} {% include atlas-status.html st=c.status seal=c.seal %}{% endif %}</h3>
         {{ c.content }}
         {% if c.refs %}<p class="atlas-box-refs">{% for r in c.refs %}<a href="#ref-{{ r }}">[{{ r }}]</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
       </section>
@@ -81,7 +81,7 @@ layout: default
     <ul class="atlas-claims">
       {% for c in claims %}
       <li class="atlas-claim{% if c.placeholder %} atlas-placeholder{% endif %}">
-        <span class="atlas-status atlas-status-{{ c.status }}">{{ c.status }}</span>
+        {% include atlas-status.html st=c.status seal=c.seal %}
         <a href="{{ c.report_url }}">{{ c.id }}</a> · {{ c.title }}
         {% if c.statement %}<div class="atlas-statement">{{ c.statement }}</div>{% endif %}
         <div class="atlas-ids">
@@ -109,7 +109,7 @@ layout: default
       <span class="atlas-status atlas-status-cited">cited</span> a known result, with its source;
       <span class="atlas-status atlas-status-proved">proved</span> proved here or in a published paper;
       <span class="atlas-status atlas-status-report">report</span> stated and argued in a note or report, unrefereed;
-      <span class="atlas-status atlas-status-sealed">sealed</span> proof dated by a hash, not yet public;
+      <span class="atlas-status atlas-status-sealed">[sealed]</span> not published: the argument or data are sealed by their hash in the ledger and released later;
       <span class="atlas-status atlas-status-computed">computed</span> computational evidence, no proof claimed;
       <span class="atlas-status atlas-status-planned">planned</span> not yet built;
       <span class="atlas-status atlas-status-conjecture">conjecture</span>.
