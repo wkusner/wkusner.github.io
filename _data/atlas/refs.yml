@@ -34,7 +34,7 @@
 - key: Kus26
   text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026) and a companion paper, to be sealed together as S-2026-8 in the ledger of *personal communication*."
 - key: Disc
-  text: "W. Kusner, *Discrepancy*: code and data for the spherical cap discrepancy, branch `capdisc`."
+  text: "W. Kusner, *Discrepancy*: code and data for the spherical cap discrepancy, branch `capdisc`, commit `dd96b5d`."
   url: https://github.com/wkusner/Discrepancy/tree/capdisc
 
 # --- Semialgebraic geometry, nonsmooth optimization, verified computation
