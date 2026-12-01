@@ -1,13 +1,13 @@
 # Atlas categories. Order here is the order on /atlas/ and on the homepage.
 # key: matches the data file name (_data/atlas/<key>.csv) and claims' category.
 - key: tammes
-  title: Tammes and the twelve spheres
+  title: Tammes and critical configurations
   url: /atlas/tammes/
   image: /assets/atlas/tammes-12-icosahedron.png
   alt: Twelve equal spherical caps centred at the vertices of an icosahedron
   blurb: >-
-    Spreading N points on the sphere to maximise the least distance, and the
-    configuration spaces of N equal spheres touching a central one.
+    The least distance of N points on the sphere: the Tammes problem, kissing
+    configurations and their critical configurations; the twelve spheres problem.
 - key: discrepancy
   title: Discrepancy
   url: /atlas/discrepancy/

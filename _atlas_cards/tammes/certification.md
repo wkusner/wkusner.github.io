@@ -1,0 +1,12 @@
+---
+title: Certification
+atlas: tammes
+section: techniques
+order: 50
+status: cited
+refs: [Kra69, Rum10, kisscrit]
+---
+- **Krawczyk boxes** [Kra69, Rum10]: for a nondegenerate critical configuration, existence and uniqueness of a zero of the square KKT system in a box, the exact contact graph and a positive stress, in interval arithmetic.
+- **Exact verification:** every identity and inequality checked in $$K=\mathbb Q(c)$$, with $$c$$ given by its minimal polynomial; signs are decided on a rational interval containing exactly one root (Sturm). Floating point decides nothing.
+
+For $$N=12$$ above $$r=1$$: the ten saddles have Krawczyk boxes; eight of the twelve types are exact [kisscrit].
