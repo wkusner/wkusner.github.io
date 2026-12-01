@@ -142,7 +142,7 @@ for pos, (N, k, t, opt_theta, method) in enumerate(entries):
         {"name": "descending index", "value": t.get("descending_index", "—"), "level": 0, "label": "computed"},
         {"name": "kernel dimension", "value": t.get("kernel", "—"), "level": 0, "label": "computed"},
         {"name": "found by", "value": t.get("src", "census"), "level": 0, "label": "computed"},
-        {"name": "hits", "value": t.get("hits", ""), "level": 0, "label": "computed"},
+        {"name": "runs reaching it (hits)", "value": t.get("hits", ""), "level": 0, "label": "computed"},
     ]
     status_text = ("A critical configuration found by the sticky flow: a balanced stop, checked again here (contacts, "
                    "a nonnegative stress, the co-index from the second-order form on the kernel). Level 0: double "

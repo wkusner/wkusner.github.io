@@ -12,7 +12,7 @@ status_text: "A critical configuration found by the sticky flow: a balanced stop
 value_name: "θ"
 value: "120.0000°"
 values: [{"level": 0, "label": "type", "text": "local maximum; r = 6.4641016151"}, {"level": 0, "label": "double precision", "text": "θ = 120.0000000000°,  c = -0.500000000000,  r = 6.4641016151"}]
-properties: [{"name": "contacts", "value": 3, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 12, "level": 0, "label": "computed"}, {"name": "contact system locally rigid (Newton converges, full rank)", "value": "no", "level": 0, "label": "computed"}, {"name": "co-index (ascending directions)", "value": 0, "level": 0, "label": "computed"}, {"name": "descending index", "value": "—", "level": 0, "label": "computed"}, {"name": "kernel dimension", "value": 1, "level": 0, "label": "computed"}, {"name": "found by", "value": "census", "level": 0, "label": "computed"}, {"name": "hits", "value": 24, "level": 0, "label": "computed"}]
+properties: [{"name": "contacts", "value": 3, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 12, "level": 0, "label": "computed"}, {"name": "contact system locally rigid (Newton converges, full rank)", "value": "no", "level": 0, "label": "computed"}, {"name": "co-index (ascending directions)", "value": 0, "level": 0, "label": "computed"}, {"name": "descending index", "value": "—", "level": 0, "label": "computed"}, {"name": "kernel dimension", "value": 1, "level": 0, "label": "computed"}, {"name": "found by", "value": "census", "level": 0, "label": "computed"}, {"name": "runs reaching it (hits)", "value": 24, "level": 0, "label": "computed"}]
 coordinates: [[-0.7733340117, -0.633998822, 0.0], [0.9357260917, -0.3527274887, -0.0], [-0.16239208, 0.9867263108, 0.0]]
 gram: [[1.0, -0.5, -0.5], [-0.5, 1.0, -0.5], [-0.5, -0.5, 1.0]]
 contacts: [{"pair": [0, 1], "sigma": 0.333333}, {"pair": [0, 2], "sigma": 0.333333}, {"pair": [1, 2], "sigma": 0.333333}]
@@ -22,7 +22,7 @@ scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn wi
 graph: {"nodes": [[0.0, 1.0], [-0.866, -0.5], [0.866, -0.5]], "edges": [[0, 1, 0.333333], [0, 2, 0.333333], [1, 2, 0.333333]], "rattlers": [], "outer": null, "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
 subtitle: "the optimum"
 tags_extra: [{"text": "the optimal configuration", "href": "/atlas/tammes/solved-n03/"}]
-provenance: {"source": "census", "text": "census from the sticky-flow test data (numerical record of earlier explorations)"}
+provenance: {"source": "census", "text": "found by sticky growth in earlier explorations (numerical; not complete)"}
 prev: null
 next: "/atlas/tammes/crit-n04-1/"
 ---

@@ -3,10 +3,11 @@ title: Critical radii are algebraic
 atlas: tammes
 section: results
 order: 30
-status: proved
-refs: [BDLS07, kisscrit]
+status: sealed
+seal: S-2026-9
+refs: [TR-2026-3, BDLS07, kisscrit]
 ---
-Every isolated critical configuration has algebraic coordinates, and its critical radius is an algebraic number. The function $$r$$ has finitely many critical values [BDLS07].
+For each $$N\ge3$$ the critical radii are finitely many, and each is an algebraic number [TR-2026-3, Theorem 1; full proof sealed]. Finiteness of the Clarke critical values alone follows from [BDLS07].
 
 <details markdown="1"><summary>Argument</summary>
 

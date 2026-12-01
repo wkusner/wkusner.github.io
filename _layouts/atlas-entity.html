@@ -59,7 +59,7 @@ layout: default
     <h2 id="configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</h2>
     {% if page.parametrization %}{{ page.parametrization | markdownify }}{% endif %}
     {% if page.coordinates %}
-    <details open><summary>Coordinates (one representative up to rotation, reflection and relabeling; 6 decimals)</summary>
+    <details open><summary>Coordinates (one representative up to rotation, reflection and relabeling)</summary>
     <table class="atlas-table atlas-matrix"><thead><tr><th>i</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody>
     {% for p in page.coordinates %}<tr><td>{{ forloop.index0 }}</td><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td></tr>{% endfor %}
     </tbody></table></details>
@@ -135,7 +135,7 @@ layout: default
 
     {% if page.provenance %}
     <h3>Provenance</h3>
-    <p class="atlas-source">{% if page.provenance.source == "critconfig-atlas" %}Snapshot of the atlas of critical configurations, critconfig-atlas {{ page.provenance.commit }} (data version {{ page.provenance.atlas_version }}), entry {{ page.provenance.key }}{% if page.provenance.exported_by != "" %}, exported by <code>{{ page.provenance.exported_by }}</code> in the Discrepancy repository{% endif %}.{% else %}{{ page.provenance.text }}{% endif %}</p>
+    <p class="atlas-source">{% if page.provenance.source == "critconfig-atlas" %}Data snapshot of the Discrepancy repository (branch capdisc), entry {{ page.provenance.key }}.{% else %}{{ page.provenance.text }}{% endif %}</p>
     {% endif %}
 
     <h2 id="notes">Notes</h2>

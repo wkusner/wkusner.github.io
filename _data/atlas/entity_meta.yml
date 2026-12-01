@@ -69,7 +69,7 @@ discrepancy/n05:
     - {step: "Sharp minimum: 2N − 2 worst caps give a square system of area equations; elimination gives P₅.", refs: [Pol87]}
     - {step: "Semialgebraic, so D₅ is algebraic.", refs: [Tar51, Sei54, BCR98, BDLS07]}
     - {step: "Computer-assisted proof of optimality: interval cells, a first-order LP bound, Krawczyk at the minimizer.", refs: [Moo66, Kra69, Rum10, Joh17]}
-    - {step: "Sealed manuscript S-2026-8; code and data public.", refs: [Kus26, Disc]}
+    - {step: "Full proof [sealed] as S-2026-8; code and data public.", refs: [Kus26, Disc]}
 
 discrepancy/n06:
   summary: "A twisted triangular antiprism with dihedral symmetry of order 6, 11 worst caps; D₆ is algebraic of degree 12."
@@ -81,7 +81,7 @@ discrepancy/n06:
     - {step: "Balance; the symmetry forces a redundant worst cap.", refs: [Dan67, Cla83]}
     - {step: "Symmetric area equations: triangles in the planes z = ±2D; elimination gives P₆.", refs: []}
     - {step: "Computer-assisted proof of optimality.", refs: [Moo66, Kra69, Rum10, Joh17]}
-    - {step: "Sealed manuscript S-2026-8; code and data public.", refs: [Kus26, Disc]}
+    - {step: "Full proof [sealed] as S-2026-8; code and data public.", refs: [Kus26, Disc]}
 
 discrepancy/n07:
   summary: "One 2-fold rotation axis through a point, 12 = 2N − 2 worst caps; a strict local minimizer."
@@ -112,7 +112,7 @@ tammes/n12-default:
     - {step: "r is a min-type function; critical configurations carry a balanced stress.", refs: [BBK14, OS19, Con82]}
     - {step: "For a fixed contact graph the critical configurations solve a square KKT system.", refs: [kisscrit]}
     - {step: "Found by sticky exploration and graph solves; not a complete list.", refs: [kisscrit]}
-    - {step: "Krawczyk boxes for the saddles; exact data in Q(c) where available.", refs: [Kra69, Rum10, kisscrit]}
+    - {step: "A Krawczyk test of the KKT system was run for the saddles; co-index in floating point; exact data in Q(c) for eight types.", refs: [Kra69, Rum10, kisscrit]}
     - {step: "Statements, sketches and the census table, with the state of the completeness computation.", refs: [TR-2026-3]}
 
 tammes/n12-dod:
@@ -126,7 +126,7 @@ tammes/n12-dod:
     - {step: "c = 1/√5; exact data verified in Q(c).", refs: [kisscrit]}
 
 tammes/n12-m:
-  summary: "M: the local maximum of r just above r = 1, with 23 contacts and C₂ symmetry."
+  summary: "M: a non-icosahedral strict local maximum of r at r = 1.0010121…, with 23 contacts and C₂ symmetry."
   status: computed
   tags: [{text: "local maximum (co-index 0)"}, {text: "C₂ symmetry"}, {text: "c of degree 6"}, {text: "two-dimensional stress cone"}, {text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}]
   ideas: ["tammes:critical", "tammes:square-system", "tammes:certification", "tammes:sticky-exploration", "tammes:twelve-spheres"]

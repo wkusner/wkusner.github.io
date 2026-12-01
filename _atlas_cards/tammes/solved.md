@@ -6,7 +6,7 @@ order: 10
 status: cited
 refs: [FT43, SvdW51, Dan86, Har86, Bor83, MT12, MT15, Rob61, KKLS18]
 ---
-$$\theta_N$$ is known for $$N\le14$$ and $$N=24$$:
+$$\theta_N$$ is established in the refereed literature for $$N\le14$$ and $$N=24$$:
 
 - $$N=3,4,6,12$$: Fejes Tóth [FT43];
 - $$N=5,7,8,9$$: Schütte and van der Waerden [SvdW51];

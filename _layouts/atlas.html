@@ -46,7 +46,7 @@ layout: default
         </tbody>
       </table>
       </div>
-      {% if tsnap %}<p class="atlas-source">Snapshot of the atlas of critical configurations (critconfig-atlas {{ tsnap.commit }}, version {{ tsnap.atlas_version }}).{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
+      {% if tsnap %}<p class="atlas-source">Data snapshot of the Discrepancy repository (branch capdisc); level 0 unless stated.{% if tnote %} {{ tnote }}{% endif %}</p>{% elsif tnote %}<p class="atlas-source">{{ tnote }}</p>{% endif %}
       {% if chart and trows.size > 0 %}
       <div class="atlas-chart" data-atlas-chart><script type="application/json">{"xlabel": {{ chart.xlabel | jsonify }}, "ylabel": {{ chart.ylabel | jsonify }}, "logy": {{ chart.logy | default: false }}, "xint": {{ chart.xint | default: false }}, "curveName": {{ chart.curve | jsonify }}, "alt": {{ chart.alt | jsonify }}, "points": [{% for r in trows %}{"x": {{ r[chart.x] }}, "y": {% if chart.yminus %}{{ r[chart.y] | minus: chart.yminus }}{% else %}{{ r[chart.y] }}{% endif %}, "level": {{ r.level | default: "null" }}, "href": {{ r.url | jsonify }}, "label": {{ r[chart.label] | jsonify }}, "title": {{ r[chart.title] | prepend: chart.title_prefix | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script></div>
       {% if chart.caption %}<p class="atlas-source">{{ chart.caption }}</p>{% endif %}
@@ -100,8 +100,8 @@ layout: default
       <span class="atlas-level">0</span> double precision;
       <span class="atlas-level">1</span> high precision;
       <span class="atlas-level">2</span> interval enclosure;
-      <span class="atlas-level">3</span> exact (an algebraic number), or proved;
-      <span class="atlas-level">4</span> a certificate accepted by a named checker.
+      <span class="atlas-level">3</span> exact: every identity and sign verified in exact arithmetic (in Q(c) for the contact cosine c);
+      <span class="atlas-level">4</span> accepted by a named independent checker. Hand proofs carry the status <em>proved</em>.
       Floating-point output is never treated as proof.
     </p>
     {% endif %}

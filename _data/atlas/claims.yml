@@ -23,19 +23,19 @@
 - id: TR-2026-2
   category: discrepancy
   title: "Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data"
-  statement: "D_N exactly for N ≤ 6 (by hand for N ≤ 4; computer-assisted and cross-verified for N = 5, 6, with unique optimal configurations), the principles of capture and balance, and the best configurations found for 7 ≤ N ≤ 12."
+  statement: "D_N exactly for N ≤ 6 (by hand for N ≤ 4; computer-assisted, repeated by a second implementation, for N = 5, 6, with unique optimal configurations; full proofs sealed), the principles of capture and balance, and the best configurations found for 7 ≤ N ≤ 12."
   status: report
   report_url: /communications/#tr-2026-2
 - id: TR-2026-3
   category: tammes
   title: "Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data"
-  statement: "Finitely many critical radii, each algebraic, for every N; for twelve spheres with r > 1, twelve certified critical configurations, among them a non-icosahedral strict local maximum M at r ≈ 1.0010121 (a conjecture of KKLS); completeness of the census not claimed."
+  statement: "Finitely many critical radii, each algebraic, for every N (full proofs sealed); for twelve spheres with r > 1, twelve critical configurations found so far, eight verified exactly in Q(c) (level 3) and four at level 1, among them a non-icosahedral strict local maximum M at r ≈ 1.0010121 (a conjecture of KKLS); completeness of the census is not claimed."
   status: report
   report_url: /communications/#tr-2026-3
 - id: S-2026-8
   category: discrepancy
   title: "Minimal spherical cap discrepancy for N = 5 and 6"
-  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof in interval arithmetic. The manuscript is sealed; the proofs for N ≤ 4 are on this page."
+  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof in interval arithmetic. The manuscripts are to be sealed (hash pending); the proofs for N ≤ 4 are on this page."
   status: sealed
   seal: S-2026-8
-  report_url: /communications/#s-2026-8
+  report_url: /communications/#sealed

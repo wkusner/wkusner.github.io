@@ -3,7 +3,7 @@ title: The twelve spheres problem
 atlas: tammes
 section: results
 order: 20
-status: proved
+status: report
 callout: true
 refs: [KKLS18, kisscrit]
 ---

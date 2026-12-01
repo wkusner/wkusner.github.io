@@ -44,6 +44,9 @@ def first(lst):
     return lst[0]["value"] if lst else None
 
 
+LABELS = {"exact (test-verified)": "exact (in Q(D), sealed)"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas", required=True, help="path to a critconfig-atlas checkout")
@@ -84,14 +87,14 @@ def main():
         else:
             dec = float(bv)
         rows.append({"N": N, "value": shown, "decimal": round(dec, 12), "exact": exact, "level": st["level"],
-                     "label": st.get("label", ""), "proof": (st.get("proof") or {}).get("reference", ""),
+                     "label": LABELS.get(st.get("label", ""), st.get("label", "")), "proof": (st.get("proof") or {}).get("reference", ""),
                      "entities": r["entities"], "strata": r["strata"], "key": key, "url": url})
 
         values = []
         for d in sorted(e["value"], key=lambda d: d["status"]["level"]):
             _, _, long = show_value(d["value"])
             v = d["value"]
-            values.append({"level": d["status"]["level"], "label": d["status"].get("label", ""),
+            values.append({"level": d["status"]["level"], "label": LABELS.get(d["status"].get("label", ""), d["status"].get("label", "")),
                            "text": long,
                            "minpoly": v.get("minpoly") if isinstance(v, dict) and len(v.get("minpoly", [])) > 2 else None})
 
@@ -106,7 +109,7 @@ def main():
             if m and sum(len(str(x)) for row in m for x in row) < 900:
                 gex = m
             else:
-                gex_note = ("An exact Gram matrix with entries in Q(D) is verified (" + gexact["status"].get("label", "") + ")"
+                gex_note = ("An exact Gram matrix with entries in Q(D) is verified (" + LABELS.get(gexact["status"].get("label", ""), gexact["status"].get("label", "")) + ")"
                             + (f"; cross-checked: {checks}" if checks else "")
                             + (f"; file {gv['ref']['file']} in the Discrepancy repository, branch capdisc" if isinstance(gv, dict) and gv.get("ref") else "") + ".")
         act = e["active"][0]["value"]
@@ -130,7 +133,7 @@ def main():
             if val is None:
                 return
             stt = src["status"] if src else {}
-            props.append({"name": name, "value": val, "level": stt.get("level"), "label": stt.get("label", "")})
+            props.append({"name": name, "value": val, "level": stt.get("level"), "label": LABELS.get(stt.get("label", ""), stt.get("label", ""))})
         for name, k in [("local type", "local_type"), ("rank among critical configurations", "global"),
                         ("first-order index", "index"), ("co-index (first order)", "coindex"),
                         ("nullity", "nullity"), ("dimension of the critical set", "stratum_dim")]:

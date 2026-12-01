@@ -182,7 +182,8 @@ def main():
                 text = f"c = cos θ = {c_exact};  " + text
             else:
                 text = f"c = cos θ: {cstr};  " + text
-            values.append({"level": 3, "label": "exact", "text": text})
+            values.append({"level": 3, "label": "exact (closed form); r-polynomial as in [KKLS18, Table 2]", "text": text} if c_exact else
+                          {"level": 1, "label": "cited [KKLS18, Table 2]; consistent here to 10⁻⁹", "text": text})
             exact_note = f"minimal polynomial of r_max from [KKLS18, Table 2], checked against this configuration to 10⁻⁹"
         elif c_exact:
             values.append({"level": 3, "label": "exact", "text": f"c = cos θ = {c_exact}"})
@@ -220,14 +221,14 @@ def main():
             {"name": "self-stresses (dimension)", "value": sdim, "level": 0, "label": "computed"},
             {"name": "positive stress on every contact", "value": "yes" if positive else "no", "level": 0, "label": "computed"},
             {"name": "symmetry group order (with reflections)", "value": sym_order(Xm), "level": 0, "label": "computed"},
-            {"name": "optimal configurations", "value": note or "—", "level": 3, "label": "cited"},
+            {"name": "optimal configurations", "value": note or "—", "level": None, "label": "cited"},
         ]
         rows.append({"N": N, "min_angle_deg": f"{theta:.7f}", "kissing_radius": f"{r:.10f}" if math.isfinite(r) else "∞", "contacts": len(E),
                      "configuration": (name or "—") + (" (not unique)" if N == 5 else ""),
                      "status": "cited", "source": ", ".join(src), "url": url})
         fm = {
             "layout": "atlas-entity", "atlas": "tammes", "eid": f"tammes/{slug}", "title": f"Tammes, N = {N}",
-            "subtitle": name, "permalink": url, "level": 3,
+            "subtitle": name, "permalink": url, "level": 3 if c_exact else 1,
             "value_name": "θ", "value": f"{theta:.4f}°",
             "values": values, "gram_exact_note": exact_note,
             "properties": props,

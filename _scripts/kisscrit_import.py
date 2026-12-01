@@ -88,6 +88,8 @@ for pos, i in enumerate(order):
         ]
     X = t["X"]
     G = [[round(sum(X[p][k] * X[q][k] for k in range(3)), 4) for q in range(12)] for p in range(12)]
+    if t["k"] == 30:                                 # DOD: the stored stress is one extreme ray; the uniform weight is a positive stress
+        t = dict(t, sigma=[1 / 30] * 30)
     contacts = [{"pair": list(pq), "sigma": round(s, 6)} for pq, s in zip(t["pairs"], t["sigma"])]
     stressed = {i for pq, s in zip(t["pairs"], t["sigma"]) if s > 1e-9 for i in pq}
     rattlers = [i for i in range(12) if i not in stressed]

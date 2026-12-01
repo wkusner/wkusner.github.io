@@ -28,4 +28,4 @@ $$
 
 The optimal configurations are unique up to rotations, reflections and relabelings: for $$N=5$$, two perpendicular mirror planes and $$8=2N-2$$ worst caps; for $$N=6$$, a twisted triangular antiprism with dihedral symmetry of order 6 and 11 worst caps.
 
-Computer-assisted, in interval arithmetic, in two independent implementations. The proof is sealed [Kus26]; the code and data are public [Disc].
+Computer-assisted, in interval arithmetic (level 2; exact data level 3), repeated by a second, independently written implementation. The full proof is not published: it is <span class="sealed">[sealed]</span> as S-2026-8 [Kus26]; the code and data are public [Disc].
