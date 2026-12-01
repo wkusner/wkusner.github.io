@@ -11,7 +11,7 @@
 - id: N-2026-1
   category: annuli
   title: "The critical catenoid and its torque body: classically to Fraser–Schoen"
-  statement: "A classical, convex-geometric proof that an immersed free boundary minimal annulus in the unit ball with simple edges is the critical catenoid, through the torque body and Minkowski's quadratic inequality."
+  statement: "A proof, by classical topology and convex geometry up to the Fraser–Schoen characterization [FS16, Thm. 6.6], of the theorem of Chodosh–Gianocca, Parise–Zhu and Souam: an immersed free boundary minimal annulus in the unit ball with simple edges is the critical catenoid; through the torque body and Minkowski's quadratic inequality."
   status: report
   report_url: /communications/#n-2026-1
 - id: TR-2026-1

@@ -1,6 +1,6 @@
 {
- "source": "TR-2026-1 (doi:10.5281/zenodo.24173109), Tables 3 and 'Closed annuli'; parameters re-solved here from those tables",
- "solver": "genus one: the symmetric-pair edge equations Psi = 0 of TR-2026-1 (families/E/core_B.Gsym), Newton with r1 fixed (inner band) or delta^2 = S2^2 - 4 P2 fixed (outer band), continuation, and Brent's method on rot = m/n; agreement with r1 in the TR table to 2e-9",
+ "source": "TR-2026-1, Table 3 ('Closed annuli'); genus-one parameters re-solved for this page, in agreement with Table 3",
+ "solver": "Parameters re-solved from the edge equations Ψ = 0 of TR-2026-1 (code in the report's computations.zip): Newton's method at fixed r₁ (inner band) or fixed δ² = S₂² − 4P₂ (outer band), continuation, and root-finding on rot = m/n; r₁ agrees with Table 3 to 2·10⁻⁹.",
  "annuli": [
   {
    "id": "cover1",
@@ -647,8 +647,7 @@
     "n": "11",
     "m": "18",
     "sym": "44"
-   },
-   "mesh": "x32_18_11.npz"
+   }
   },
   {
    "id": "g2-23-14",
@@ -667,8 +666,7 @@
     "n": "14",
     "m": "23",
     "sym": "56"
-   },
-   "mesh": "x32_23_14.npz"
+   }
   },
   {
    "id": "g2-41-25",
@@ -687,8 +685,7 @@
     "n": "25",
     "m": "41",
     "sym": "100"
-   },
-   "mesh": "x32_41_25.npz"
+   }
   },
   {
    "id": "outer-7-3",
@@ -696,7 +693,7 @@
    "rot": "7/3",
    "n": 3,
    "extra": true,
-   "source": "computed (unpublished)",
+   "source": "not in TR-2026-1",
    "params": {
     "r1": 4.869592743099581,
     "S2": 1.0858114926144076,
@@ -720,7 +717,7 @@
    "rot": "8/3",
    "n": 3,
    "extra": true,
-   "source": "computed (unpublished)",
+   "source": "not in TR-2026-1",
    "params": {
     "r1": 4.86959252099972,
     "S2": 1.0858114904769742,
@@ -744,7 +741,7 @@
    "rot": "7/6",
    "n": 6,
    "extra": true,
-   "source": "computed (unpublished)",
+   "source": "not in TR-2026-1",
    "params": {
     "r1": 5.47273038475431,
     "S2": 1.091388678479836,
@@ -768,7 +765,7 @@
    "rot": "8/7",
    "n": 7,
    "extra": true,
-   "source": "computed (unpublished)",
+   "source": "not in TR-2026-1",
    "params": {
     "r1": 5.730252091565345,
     "S2": 1.0936409716666153,
@@ -792,7 +789,7 @@
    "rot": "11/10",
    "n": 10,
    "extra": true,
-   "source": "computed (unpublished)",
+   "source": "not in TR-2026-1",
    "params": {
     "r1": 6.6112755528922085,
     "S2": 1.1008372373963575,
@@ -816,8 +813,7 @@
    "rot": "49/30",
    "n": 30,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_49_30.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "49/30",
@@ -840,8 +836,7 @@
    "rot": "31/19",
    "n": 19,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_31_19.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "31/19",
@@ -864,8 +859,7 @@
    "rot": "57/35",
    "n": 35,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_57_35.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "57/35",
@@ -888,8 +882,7 @@
    "rot": "44/27",
    "n": 27,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_44_27.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "44/27",
@@ -912,8 +905,7 @@
    "rot": "13/8",
    "n": 8,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_13_8.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "13/8",
@@ -936,8 +928,7 @@
    "rot": "60/37",
    "n": 37,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_60_37.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "60/37",
@@ -960,8 +951,7 @@
    "rot": "34/21",
    "n": 21,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_34_21.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "34/21",
@@ -984,8 +974,7 @@
    "rot": "47/29",
    "n": 29,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_47_29.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "47/29",
@@ -1008,8 +997,7 @@
    "rot": "21/13",
    "n": 13,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_21_13.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "21/13",
@@ -1032,8 +1020,7 @@
    "rot": "55/34",
    "n": 34,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_55_34.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "55/34",
@@ -1056,8 +1043,7 @@
    "rot": "50/31",
    "n": 31,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_50_31.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "50/31",
@@ -1080,8 +1066,7 @@
    "rot": "37/23",
    "n": 23,
    "extra": true,
-   "source": "computed (unpublished)",
-   "mesh": "x32_37_23.npz",
+   "source": "not in TR-2026-1",
    "params": {},
    "tr": {
     "rot": "37/23",
@@ -1099,6 +1084,7 @@
    }
   }
  ],
- "extra_source": "Five more outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) from an unpublished closure run of 29 Nov 2026 (Fourier–Newton, accepted at |dS| < 1e-11, residual < 1e-13).",
- "g2_extra_source": "Twelve more genus-two closures on the branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) from an unpublished run of 30 November 2026: closure solve with Fourier truncation N = 110, Krawczyk test in ball arithmetic with truncation (certified, truncated), invariants on the surface."
+ "extra_source": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in TR-2026-1: data not published [sealed].",
+ "g2_extra_source": "Twelve closures on the genus-two branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) not in TR-2026-1: data, the truncated ball-arithmetic test and the invariants not published [sealed].",
+ "source_g2": "TR-2026-1, Theorem 3, Table 2 and the invariants of the genus-two annuli (§4); the surface computed here with the code of TR-2026-1"
 }

@@ -10,9 +10,10 @@ code of TR-2026-1 (computations.zip in the personal-communication repository, un
 One theta-period is computed; the others follow by the rotation that carries the line theta = 0 to theta = P,
 which is fitted to the computed points and checked.  The sphere is fitted to the edges and checked.
 
-  python3 _scripts/annuli_import.py --families ~/path/to/TR-2026-1/families
+  python3 _scripts/annuli_import.py --families <TR-2026-1 computations>/families [--only id,id] [--reuse]
 
-The scripts in families/ import from /home/claude/families/...; the --families path is put on sys.path first.
+The --families path is put on sys.path first. --reuse keeps the 3D scene and the checks of existing pages and
+rewrites only their text (statuses, labels, provenance), so pages built from stored meshes need no recomputation.
 """
 import argparse, csv, json, math, pathlib, sys, time
 import numpy as np
@@ -21,7 +22,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--families", required=True, help="the families/ folder of TR-2026-1's computations.zip")
 ap.add_argument("--rows", type=int, default=240, help="about how many theta rows per annulus")
 ap.add_argument("--only", default="", help="comma-separated ids to (re)compute; the others keep their pages")
-ap.add_argument("--g2-meshes", default="", help="folder of genus-two meshes x32_m_n.npz (V, t, theta); used when an entry names one")
+ap.add_argument("--g2-meshes", default="", help="folder of stored genus-two meshes (V, t, theta), named by the entry's mesh key")
+ap.add_argument("--reuse", action="store_true", help="keep the scene and checks of existing pages; rewrite the text only")
 a = ap.parse_args()
 FAM = pathlib.Path(a.families).expanduser().resolve()
 sys.path[:0] = [str(FAM / "E"), str(FAM / "G2")]
@@ -165,15 +167,15 @@ FAMILY = {
     "genus2": ("Genus-two annulus, rot = {rot}", "genus two"),
 }
 STATUS = {
-    "cover": ("cited", "Classical; Steklov index 2k − 1 proved in TR-2026-1 (N1)."),
-    "inner-proved": ("cited", "Proved by Fernández–Hauswirth–Mira."),
-    "inner-similar": ("cited", "Fernández–Hauswirth–Mira: proved 'similarly' to rot = 3/5."),
-    "inner": ("computed", "Closure computed in TR-2026-1 (Table 'Closed annuli'); the family is FHM's."),
-    "outer": ("computed", "Closure computed in TR-2026-1; existence for rot > R₀ is proved there (R₀ not explicit)."),
-    "outer-cert": ("computed", "Closure computed and certified (truncated) in TR-2026-1; existence for rot > R₀ is proved there."),
-    "outer-extra": ("computed", "Closure computed (unpublished run, 29 Nov 2026) on the outer band of TR-2026-1; not in the report's table."),
-    "genus2-extra": ("computed", "Closure computed and certified (truncated: Krawczyk test in ball arithmetic after Fourier truncation) in an unpublished run of 30 Nov 2026, on the genus-two branch x₃ = 2 of TR-2026-1; not in the report."),
-    "genus2": ("report", "Proved (computer-assisted) in TR-2026-1, Theorem on genus-two annuli (Krawczyk test in ball arithmetic)."),
+    "cover": ("cited", "Classical; the k-fold cover has 2k − 1 Steklov eigenvalues below 1, proved in TR-2026-1 (N1)."),
+    "inner-proved": ("cited", "Proved by Fernández–Hauswirth–Mira [FHM23]; closure and invariants computed in TR-2026-1."),
+    "inner-similar": ("cited", "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23]; closure and invariants computed in TR-2026-1."),
+    "inner": ("computed", "Closure computed in TR-2026-1 (Table 3) on the traced inner-band branch; that this branch is the curve of Fernández–Hauswirth–Mira is proved near the catenoid, given the dictionary of TR-2026-1, and computed along the rest. They conjecture an annulus at every rational period in (1/2, 0.6662)."),
+    "outer": ("computed", "Closure computed in TR-2026-1 (Table 3). TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."),
+    "outer-cert": ("computed", "Closure computed in TR-2026-1 and verified in ball arithmetic after Galerkin truncation (N_G = 64, 80, 128; level 2, truncated; TR-2026-1 calls this 'certified (truncated)'); not a proof. Not known to be covered by the existence theorem (rot > R₀, R₀ not explicit)."),
+    "outer-extra": ("sealed", "Closure computed on the outer band of TR-2026-1; not in TR-2026-1. Data not published; sealed by hash in the ledger of personal communication."),
+    "genus2-extra": ("sealed", "Closure computed on the genus-two branch x₃ = 2 of TR-2026-1, which reports closures at 59 fractions on this branch and publishes 18/11, 23/14, 41/25. This closure and its invariants are not published; sealed by hash in the ledger of personal communication."),
+    "genus2": ("report", "Proved (computer-assisted: Krawczyk test in ball arithmetic, level 2) in TR-2026-1, Theorem 3, relative to standard finite-gap theory (Propositions A–C); unrefereed."),
 }
 
 
@@ -214,11 +216,34 @@ for pos, e in enumerate(entries):
                      "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                      "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                      "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                     "source": e.get("source") or ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                     "source": "not in TR-2026-1" if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                     "seal": e.get("seal", ""),
                      "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
         continue                                     # cover1: the hand-written critical catenoid page
     t0 = time.time()
-    if f == "cover":
+    reuse = a.reuse and page.exists() and slug not in only
+    if reuse:
+        old = {}
+        for line in page.read_text().split("\n"):
+            if ": " in line and not line.startswith("#"):
+                k, v = line.split(": ", 1)
+                try:
+                    old[k] = json.loads(v)
+                except ValueError:
+                    pass
+        scene = old["scene"]; checks = {}
+        names = {"check here: edges on the unit sphere": "edges_on_sphere", "check here: closing after n periods": "closing",
+                 "check here: area (half the edge length)": "area", "rotation per period (degrees)": "rotation_angle_deg"}
+        for pr in old.get("properties", []):
+            if pr["name"] in names:
+                checks[names[pr["name"]]] = float(pr["value"])
+        if old.get("area_computed"):
+            checks["area"] = old["area_computed"]
+        if f == "genus2" and e.get("extra"):
+            checks["from_mesh"] = True
+        if scene.get("surface", {}).get("type") == "grid":
+            checks["rows_per_period"] = len(scene["surface"]["X"]) / n
+    elif f == "cover":
         scene = {"surface": {"type": "catenoid", "h": 1.1996786402577337, "lambda": 0.460485088250134},
                  "alt": "the critical catenoid; this cover runs around it k times"}
         checks = {}
@@ -232,42 +257,54 @@ for pos, e in enumerate(entries):
         else:
             X, checks, E = genus_one(e["params"], n, per)
         assert checks["edges_on_sphere"] < 1e-7 and checks["closing"] < 1e-6, (slug, checks)
+        checks["rows_per_period"] = len(X) / n
+        checks["from_mesh"] = bool(f == "genus2" and e.get("mesh") and a.g2_meshes)
         scene = {"surface": {"type": "grid", "X": rnd(X), "edges": [rnd(E[:, [k]])  for k in (0, 1)]},
                  "alt": f"{title}: drag to rotate; the free boundary in red"}
     p = e["params"]
-    values = [{"level": 3, "label": "exact", "text": f"rot = {e['rot']}: the strip closes after n = {n} periods"}]
+    extra = bool(e.get("extra"))
+    lab = "computed, not published" if extra else "computed (TR-2026-1)"
+    if f == "cover":
+        values = [{"level": 3, "label": "exact", "text": f"rot = 1; the {e['k']}-fold cover is the strip over n = {n} period{'s' if n > 1 else ''}"}]
+    else:
+        values = [{"level": 3, "label": "exact", "text": f"rot = {e['rot']}: the strip closes after n = {n} period{'s' if n > 1 else ''}"}]
     if f != "cover" and tr.get("area"):
-        values.append({"level": 0, "label": "computed (TR-2026-1)", "text": f"area = {tr['area']} (= half the edge length)"})
+        values.append({"level": 0, "label": lab, "text": f"area = {tr['area']} (= half the edge length)"})
     elif f != "cover" and checks.get("area"):
         values.append({"level": 0, "label": "computed here", "text": f"area ≈ {checks['area']:.4f} (= half the edge length; trapezoid rule on the mesh)"})
     else:
         values.append({"level": 3, "label": "exact", "text": f"area = {e['k']} × area of the critical catenoid ≈ {tr['area']}"})
     props = []
-    def prop(name, key, label="computed (TR-2026-1)", level=0):
+    def prop(name, key, label=None, level=0):
+        label = label or lab
         if tr.get(key) not in (None, ""):
             props.append({"name": name, "value": tr[key], "level": level, "label": label})
     prop("θ-periods n", "n", "exact", 3)
-    prop("turning number m of the planar curvature line", "m")
+    if f == "genus2":
+        props.append({"name": "numerator m of rot", "value": e["rot"].split("/")[0], "level": 3, "label": "exact"})
+    else:
+        prop("turning number m of the planar curvature line", "m")
     prop("winding number w", "w")
-    prop("Steklov eigenvalues below 1 (with 0)", "I_St", "proved (TR-2026-1, N1)" if f == "cover" else "computed (TR-2026-1)", 3 if f == "cover" else 0)
+    prop("Steklov eigenvalues below 1 (with 0)", "I_St", "proved (TR-2026-1, N1)" if f == "cover" else lab, 3 if f == "cover" else 0)
     prop("symmetry group order (tested)", "sym")
     prop("self-crossings of one boundary curve", "cr")
     prop("crossings of the two boundary curves", "TxB")
     prop("distance to the axis (or 0, number of axis points)", "axis")
     if f == "genus2":
         prop("σ₁", "sigma1"); prop("interior max |X|", "maxX")
-    props.append({"name": "embedded", "value": embedded, "level": 3 if f == "cover" else 0,
-                  "label": "proved" if f == "cover" else "computed"})
+    props.append({"name": "embedded", "value": embedded, "level": 3,
+                  "label": "proved" if f == "cover" else "proved (an embedded one is the critical catenoid [CG26, PZ26, Sou26])"})
     if checks:
         props.append({"name": "check here: edges on the unit sphere", "value": f"{checks['edges_on_sphere']:.1e}", "level": 0, "label": "computed"})
-        props.append({"name": "check here: closing after n periods", "value": f"{checks['closing']:.1e}", "level": 0, "label": "computed"})
-        if checks.get("area"):
+        if not checks.get("from_mesh"):
+            props.append({"name": "check here: closing after n periods", "value": f"{checks['closing']:.1e}", "level": 0, "label": "computed"})
+        if checks.get("area") and checks.get("rows_per_period", 99) >= 32:
             props.append({"name": "check here: area (half the edge length)", "value": f"{checks['area']:.6f}", "level": 0, "label": "computed"})
         if math.isfinite(checks.get("rotation_angle_deg", float("nan"))):
             props.append({"name": "rotation per period (degrees)", "value": f"{checks['rotation_angle_deg']:.6f}", "level": 0, "label": "computed"})
     if f == "cover":
         par = ("Critical catenoid: $$T\\equiv\\mu^2$$, $$f_{1,2}=e^{\\mp\\mu\\zeta}/\\sqrt{2\\mu}$$, "
-               "$$X=\\frac1{4\\mu^2}(\\cosh2\\mu t\\cos2\\mu\\theta,-\\cosh2\\mu t\\sin2\\mu\\theta,2\\mu t)$$, $$|t|\\le S_{cc}$$, "
+               "$$X=\\frac1{4\\mu^2}(\\cosh2\\mu t\\cos2\\mu\\theta,-\\cosh2\\mu t\\sin2\\mu\\theta,2\\mu t)$$, $$\\lvert t\\rvert\\le S_{cc}$$, "
                f"$$\\theta\\in\\mathbb R/({e['k']}\\pi/\\mu)\\mathbb Z$$ [TR-2026-1, row 1].")
     elif f == "genus2":
         par = ("Genus-two potential in Its–Matveev form: $$f_{1,2}=\\pm\\mathcal N e^{\\pm\\Omega\\zeta}\\theta(U\\zeta+W\\pm A)/\\theta(U\\zeta+W)$$, "
@@ -276,19 +313,22 @@ for pos, e in enumerate(entries):
     else:
         par = ("Normal form $$\\zeta=t+i\\theta$$, $$f''=Tf$$, $$f_1f_2'-f_1'f_2=1$$, "
                "$$\\Phi=\\tfrac12(f_2^2-f_1^2,\\,i(f_1^2+f_2^2),\\,2f_1f_2)$$, $$X=\\operatorname{Re}\\int\\Phi\\,d\\zeta$$, "
-               "$$T'^2=2(T-r_1)(T^2-S_2T+P_2)$$, $$T(0)=r_1$$, symmetric pair, $$|t|\\le S$$ [TR-2026-1, §1]. "
+               "$$T'^2=2(T-r_1)(T^2-S_2T+P_2)$$, $$T(0)=r_1$$, symmetric pair, $$\\lvert t\\rvert\\le S$$ [TR-2026-1, §1]. "
                f"Here $$r_1={p['r1']:.10f}$$, $$S_2={p['S2']:.10f}$$, $$P_2={p['P2']:.10f}$$, $$S={p['S']:.10f}$$, "
                f"$$P={tr['P']}$$.")
     fm = {
         "layout": "atlas-entity", "atlas": "annuli", "eid": f"annuli/{slug}", "meta_default": f"annuli/{f}",
-        "title": title, "permalink": url, "level": 3 if status in ("cited", "report") else 0,
+        "title": title, "permalink": url, "level": 2 if f == "genus2" and not extra else 3 if status == "cited" else 0,
         "status_override": status, "status_text": status_text,
         "value_name": "rot", "value": e["rot"], "values": values, "properties": props,
         "parametrization": par, "scene": scene, "area_computed": checks.get("area"),
+        "tags_extra": ([{"text": "proved (computer-assisted)"}, {"text": "Krawczyk test in ball arithmetic"}, {"text": "not elliptic (proved)"}]
+                       if f == "genus2" and not extra else [{"text": "not in TR-2026-1"}] if extra else []),
         "scene_note": ("the free boundary curves in red; the inside of the surface is shaded blue-grey"
                        if f != "cover" else f"the critical catenoid; the {e['k']}-fold cover runs around it {e['k']} times"),
-        "provenance": {"source": "TR-2026-1", "text": (spec["g2_extra_source"] if f == "genus2" else spec["extra_source"]) if e.get("extra") else
-                       spec["source"] + ". " + (spec["solver"] if f in ("inner", "outer") else "")},
+        "provenance": {"source": "sealed" if extra else "TR-2026-1",
+                       "text": (spec["g2_extra_source"] if f == "genus2" else spec["extra_source"]) if extra else
+                       (spec["source_g2"] if f == "genus2" else spec["source"] + ". " + (spec["solver"] if f in ("inner", "outer") else ""))},
         "prev": ("/atlas/minimal-annuli/critical-catenoid/" if slugs[pos - 1] == "cover1" else f"/atlas/minimal-annuli/{slugs[pos - 1]}/") if pos > 0 else None,
         "next": f"/atlas/minimal-annuli/{slugs[pos + 1]}/" if pos + 1 < len(slugs) else None,
     }
@@ -300,7 +340,8 @@ for pos, e in enumerate(entries):
                  "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                  "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                  "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                 "source": e.get("source") or ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                 "source": "not in TR-2026-1" if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                 "seal": e.get("seal", ""),
                  "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
     print(f"{slug:14s} {time.time() - t0:6.1f}s {checks}", flush=True)
 

@@ -139,7 +139,7 @@ layout: default
     {% endif %}
 
     <h2 id="notes">Notes</h2>
-    {% if note %}<div class="atlas-notes">{{ note | markdownify }}</div>{% else %}<p class="atlas-empty">No notes yet. (Notes live in <code>_data/atlas/notes.yml</code> under <code>{{ page.eid }}</code>.)</p>{% endif %}
+    {% if note %}<div class="atlas-notes">{{ note | markdownify }}</div>{% else %}<p class="atlas-empty">No notes yet.</p>{% endif %}
   </article>
 </div>
 <script src="/assets/atlas/viewer.js"></script>
