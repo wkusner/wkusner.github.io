@@ -21,6 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--families", required=True, help="the families/ folder of TR-2026-1's computations.zip")
 ap.add_argument("--rows", type=int, default=240, help="about how many theta rows per annulus")
 ap.add_argument("--only", default="", help="comma-separated ids to (re)compute; the others keep their pages")
+ap.add_argument("--g2-meshes", default="", help="folder of genus-two meshes x32_m_n.npz (V, t, theta); used when an entry names one")
 a = ap.parse_args()
 FAM = pathlib.Path(a.families).expanduser().resolve()
 sys.path[:0] = [str(FAM / "E"), str(FAM / "G2")]
@@ -134,6 +135,25 @@ def genus_two(key, n, per, nt=15):
     return full, checks, close_up(edges, n, frame)[0]
 
 
+def mesh_from_file(path, rows_target):
+    """a stored closed mesh V[t, theta] (theta over the whole annulus, last row = first): subsample for the page,
+    keep the edges at higher resolution, recentre on the fitted sphere and check it"""
+    z = np.load(path); V = np.asarray(z["V"], float)          # (nt, ntheta, 3)
+    X = np.transpose(V, (1, 0, 2))                             # rows theta, columns t
+    if np.abs(X[0] - X[-1]).max() > 1e-8:                      # close the loop if the file leaves it open
+        X = np.concatenate([X, X[:1]], axis=0)
+    c, Rad = sphere_fit(np.r_[X[:, 0], X[:, -1]]); X = X - c
+    nth, nt = X.shape[0], X.shape[1]
+    rstep = max(1, (nth - 1) // rows_target); cstep = max(1, (nt - 1) // 14)
+    rows = list(range(0, nth - 1, rstep)) + [nth - 1]; cols = list(range(0, nt - 1, cstep)) + [nt - 1]
+    estep = max(1, (nth - 1) // (4 * rows_target))
+    erows = list(range(0, nth - 1, estep)) + [nth - 1]
+    checks = dict(radius=float(Rad), closing=float(np.abs(X[-1] - X[0]).max()),
+                  edges_on_sphere=float(max(abs(np.linalg.norm(X[:, 0], axis=1) - 1).max(), abs(np.linalg.norm(X[:, -1], axis=1) - 1).max())),
+                  period_rotation_fit=0.0, rotation_angle_deg=float("nan"))
+    return X[np.ix_(rows, cols)], checks, X[np.ix_(erows, [0, nt - 1])]
+
+
 def rnd(X, k=3):
     return [[[round(float(v), k) for v in p] for p in row] for row in X]
 
@@ -152,6 +172,7 @@ STATUS = {
     "outer": ("computed", "Closure computed in TR-2026-1; existence for rot > R₀ is proved there (R₀ not explicit)."),
     "outer-cert": ("computed", "Closure computed and certified (truncated) in TR-2026-1; existence for rot > R₀ is proved there."),
     "outer-extra": ("computed", "Closure computed (unpublished run, 29 Nov 2026) on the outer band of TR-2026-1; not in the report's table."),
+    "genus2-extra": ("computed", "Closure computed and certified (truncated: Krawczyk test in ball arithmetic after Fourier truncation) in an unpublished run of 30 Nov 2026, on the genus-two branch x₃ = 2 of TR-2026-1; not in the report."),
     "genus2": ("report", "Proved (computer-assisted) in TR-2026-1, Theorem on genus-two annuli (Krawczyk test in ball arithmetic)."),
 }
 
@@ -161,7 +182,7 @@ def status_of(e):
     if f == "cover": return "cover"
     if f == "inner": return "inner-proved" if r == "3/5" else "inner-similar" if r in ("4/7", "5/8", "5/9") else "inner"
     if f == "outer": return "outer-extra" if e.get("extra") else "outer-cert" if r in ("5/4", "3/2", "2") else "outer"
-    return "genus2"
+    return "genus2-extra" if e.get("extra") else "genus2"
 
 
 def frac(r):
@@ -203,7 +224,9 @@ for pos, e in enumerate(entries):
         checks = {}
     else:
         per = max(10, math.ceil(a.rows / n))
-        if f == "genus2":
+        if f == "genus2" and e.get("mesh") and a.g2_meshes and (pathlib.Path(a.g2_meshes) / e["mesh"]).exists():
+            X, checks, E = mesh_from_file(pathlib.Path(a.g2_meshes) / e["mesh"], max(240, 12 * n))
+        elif f == "genus2":
             per = max(10, min(28, math.ceil(a.rows / n)))
             X, checks, E = genus_two(e["rot"], n, per)
         else:
@@ -240,7 +263,8 @@ for pos, e in enumerate(entries):
         props.append({"name": "check here: closing after n periods", "value": f"{checks['closing']:.1e}", "level": 0, "label": "computed"})
         if checks.get("area"):
             props.append({"name": "check here: area (half the edge length)", "value": f"{checks['area']:.6f}", "level": 0, "label": "computed"})
-        props.append({"name": "rotation per period (degrees)", "value": f"{checks['rotation_angle_deg']:.6f}", "level": 0, "label": "computed"})
+        if math.isfinite(checks.get("rotation_angle_deg", float("nan"))):
+            props.append({"name": "rotation per period (degrees)", "value": f"{checks['rotation_angle_deg']:.6f}", "level": 0, "label": "computed"})
     if f == "cover":
         par = ("Critical catenoid: $$T\\equiv\\mu^2$$, $$f_{1,2}=e^{\\mp\\mu\\zeta}/\\sqrt{2\\mu}$$, "
                "$$X=\\frac1{4\\mu^2}(\\cosh2\\mu t\\cos2\\mu\\theta,-\\cosh2\\mu t\\sin2\\mu\\theta,2\\mu t)$$, $$|t|\\le S_{cc}$$, "
@@ -263,7 +287,7 @@ for pos, e in enumerate(entries):
         "parametrization": par, "scene": scene, "area_computed": checks.get("area"),
         "scene_note": ("the free boundary curves in red; the inside of the surface is shaded blue-grey"
                        if f != "cover" else f"the critical catenoid; the {e['k']}-fold cover runs around it {e['k']} times"),
-        "provenance": {"source": "TR-2026-1", "text": spec["extra_source"] if e.get("extra") else
+        "provenance": {"source": "TR-2026-1", "text": (spec["g2_extra_source"] if f == "genus2" else spec["extra_source"]) if e.get("extra") else
                        spec["source"] + ". " + (spec["solver"] if f in ("inner", "outer") else "")},
         "prev": ("/atlas/minimal-annuli/critical-catenoid/" if slugs[pos - 1] == "cover1" else f"/atlas/minimal-annuli/{slugs[pos - 1]}/") if pos > 0 else None,
         "next": f"/atlas/minimal-annuli/{slugs[pos + 1]}/" if pos + 1 < len(slugs) else None,

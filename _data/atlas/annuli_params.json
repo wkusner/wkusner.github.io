@@ -647,7 +647,8 @@
     "n": "11",
     "m": "18",
     "sym": "44"
-   }
+   },
+   "mesh": "x32_18_11.npz"
   },
   {
    "id": "g2-23-14",
@@ -666,7 +667,8 @@
     "n": "14",
     "m": "23",
     "sym": "56"
-   }
+   },
+   "mesh": "x32_23_14.npz"
   },
   {
    "id": "g2-41-25",
@@ -685,7 +687,8 @@
     "n": "25",
     "m": "41",
     "sym": "100"
-   }
+   },
+   "mesh": "x32_41_25.npz"
   },
   {
    "id": "outer-7-3",
@@ -806,7 +809,296 @@
     "P": "1.489602",
     "sym": "40"
    }
+  },
+  {
+   "id": "g2-49-30",
+   "family": "genus2",
+   "rot": "49/30",
+   "n": 30,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_49_30.npz",
+   "params": {},
+   "tr": {
+    "rot": "49/30",
+    "n": "30",
+    "m": "49",
+    "S": "0.7603528163",
+    "P": "3.8658056480",
+    "area": "289.7563036268",
+    "I_St": "157",
+    "sym": "120",
+    "cr": "2460",
+    "TxB": "3420",
+    "sigma1": "0.00089206",
+    "maxX": "0.9986"
+   }
+  },
+  {
+   "id": "g2-31-19",
+   "family": "genus2",
+   "rot": "31/19",
+   "n": 19,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_31_19.npz",
+   "params": {},
+   "tr": {
+    "rot": "31/19",
+    "n": "19",
+    "m": "31",
+    "S": "0.7515486813",
+    "P": "3.8420123358",
+    "area": "183.3612858140",
+    "I_St": "99",
+    "sym": "76",
+    "cr": "988",
+    "TxB": "1482",
+    "sigma1": "0.00220911",
+    "maxX": "0.9987"
+   }
+  },
+  {
+   "id": "g2-57-35",
+   "family": "genus2",
+   "rot": "57/35",
+   "n": 35,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_57_35.npz",
+   "params": {},
+   "tr": {
+    "rot": "57/35",
+    "n": "35",
+    "m": "57",
+    "S": "0.7364710581",
+    "P": "3.8007305896",
+    "area": "337.3085018772",
+    "I_St": "183",
+    "sym": "140",
+    "cr": "3360",
+    "TxB": "4970",
+    "sigma1": "0.00064731",
+    "maxX": "0.9988"
+   }
+  },
+  {
+   "id": "g2-44-27",
+   "family": "genus2",
+   "rot": "44/27",
+   "n": 27,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_44_27.npz",
+   "params": {},
+   "tr": {
+    "rot": "44/27",
+    "n": "27",
+    "m": "44",
+    "S": "0.7417738069",
+    "P": "3.8153266837",
+    "area": "260.3332755812",
+    "I_St": "141",
+    "sym": "108",
+    "cr": "2025",
+    "TxB": "2862",
+    "sigma1": "0.00109011",
+    "maxX": "0.9988"
+   }
+  },
+  {
+   "id": "g2-13-8",
+   "family": "genus2",
+   "rot": "13/8",
+   "n": 8,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_13_8.npz",
+   "params": {},
+   "tr": {
+    "rot": "13/8",
+    "n": "8",
+    "m": "13",
+    "S": "0.7185950147",
+    "P": "3.7508985710",
+    "area": "76.9790147374",
+    "I_St": "41",
+    "sym": "32",
+    "cr": "160",
+    "TxB": "240",
+    "sigma1": "0.01203834",
+    "maxX": "0.9989"
+   }
+  },
+  {
+   "id": "g2-60-37",
+   "family": "genus2",
+   "rot": "60/37",
+   "n": 37,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_60_37.npz",
+   "params": {},
+   "tr": {
+    "rot": "60/37",
+    "n": "37",
+    "m": "60",
+    "S": "0.7017176219",
+    "P": "3.7029472520",
+    "area": "355.5270665802",
+    "I_St": "193",
+    "sym": "148",
+    "cr": "3811",
+    "TxB": "5550",
+    "sigma1": "0.00056820",
+    "maxX": "0.9990"
+   }
+  },
+  {
+   "id": "g2-34-21",
+   "family": "genus2",
+   "rot": "34/21",
+   "n": 21,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_34_21.npz",
+   "params": {},
+   "tr": {
+    "rot": "34/21",
+    "n": "21",
+    "m": "34",
+    "S": "0.6888816769",
+    "P": "3.6658783589",
+    "area": "201.5778890954",
+    "I_St": "109",
+    "sym": "84",
+    "cr": "1197",
+    "TxB": "1806",
+    "sigma1": "0.00174743",
+    "maxX": "0.9990"
+   }
+  },
+  {
+   "id": "g2-47-29",
+   "family": "genus2",
+   "rot": "47/29",
+   "n": 29,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_47_29.npz",
+   "params": {},
+   "tr": {
+    "rot": "47/29",
+    "n": "29",
+    "m": "47",
+    "S": "0.6970677527",
+    "P": "3.6895793868",
+    "area": "278.5512693460",
+    "I_St": "151",
+    "sym": "116",
+    "cr": "2320",
+    "TxB": "3538",
+    "sigma1": "0.00092193",
+    "maxX": "0.9990"
+   }
+  },
+  {
+   "id": "g2-21-13",
+   "family": "genus2",
+   "rot": "21/13",
+   "n": 13,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_21_13.npz",
+   "params": {},
+   "tr": {
+    "rot": "21/13",
+    "n": "13",
+    "m": "21",
+    "S": "0.6706515947",
+    "P": "3.6123201640",
+    "area": "124.6112844927",
+    "I_St": "67",
+    "sym": "52",
+    "cr": "442",
+    "TxB": "754",
+    "sigma1": "0.00448968",
+    "maxX": "0.9991"
+   }
+  },
+  {
+   "id": "g2-55-34",
+   "family": "genus2",
+   "rot": "55/34",
+   "n": 34,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_55_34.npz",
+   "params": {},
+   "tr": {
+    "rot": "55/34",
+    "n": "34",
+    "m": "55",
+    "S": "0.6819061961",
+    "P": "3.6455126888",
+    "area": "326.1863055514",
+    "I_St": "177",
+    "sym": "136",
+    "cr": "3196",
+    "TxB": "4692",
+    "sigma1": "0.00066512",
+    "maxX": "0.9991"
+   }
+  },
+  {
+   "id": "g2-50-31",
+   "family": "genus2",
+   "rot": "50/31",
+   "n": 31,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_50_31.npz",
+   "params": {},
+   "tr": {
+    "rot": "50/31",
+    "n": "31",
+    "m": "50",
+    "S": "0.6583274021",
+    "P": "3.5754933222",
+    "area": "296.8796830542",
+    "I_St": "161",
+    "sym": "124",
+    "cr": "2635",
+    "TxB": "4030",
+    "sigma1": "0.00078874",
+    "maxX": "0.9992"
+   }
+  },
+  {
+   "id": "g2-37-23",
+   "family": "genus2",
+   "rot": "37/23",
+   "n": 23,
+   "extra": true,
+   "source": "computed (unpublished)",
+   "mesh": "x32_37_23.npz",
+   "params": {},
+   "tr": {
+    "rot": "37/23",
+    "n": "23",
+    "m": "37",
+    "S": "0.6374774245",
+    "P": "3.5120202027",
+    "area": "219.9420978169",
+    "I_St": "119",
+    "sym": "92",
+    "cr": "1426",
+    "TxB": "2162",
+    "sigma1": "0.00141300",
+    "maxX": "0.9992"
+   }
   }
  ],
- "extra_source": "Five more outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) from an unpublished closure run of 29 Nov 2026 (Fourier–Newton, accepted at |dS| < 1e-11, residual < 1e-13)."
+ "extra_source": "Five more outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) from an unpublished closure run of 29 Nov 2026 (Fourier–Newton, accepted at |dS| < 1e-11, residual < 1e-13).",
+ "g2_extra_source": "Twelve more genus-two closures on the branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) from an unpublished run of 30 November 2026: closure solve with Fourier truncation N = 110, Krawczyk test in ball arithmetic with truncation (certified, truncated), invariants on the surface."
 }
