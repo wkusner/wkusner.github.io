@@ -1,3 +1,6 @@
+// Muted text on the Atlas: 6.2:1 on the background ($grey-color is 3.8:1, below the 4.5:1 for text).
+$atlas-muted: #5f5f5f;
+
 // Atlas (/atlas/) and the Atlas block on the homepage.
 
 .atlas-cards {
@@ -12,13 +15,13 @@
   color: $text-color;
   border: 1px solid $grey-color-light;
   padding: $spacing-unit / 2;
-  &:hover { border-color: $grey-color; text-decoration: none; }
+  &:hover { border-color: $atlas-muted; text-decoration: none; }
   img { width: 100%; height: auto; margin-bottom: $spacing-unit / 3; }
 }
 .atlas-card-title { font-weight: bold; }
 .atlas-card-blurb { font-size: $small-font-size; color: $grey-color-dark; }
 
-.atlas-crumb { font-size: $small-font-size; color: $grey-color; margin-bottom: 0; }
+.atlas-crumb { font-size: $small-font-size; color: $atlas-muted; margin-bottom: 0; }
 .atlas-hero {
   margin: 0 0 $spacing-unit 0;
   img { display: block; max-width: 320px; width: 100%; margin: 0 auto; }
@@ -36,7 +39,7 @@
 .atlas-claims { list-style: none; margin-left: 0; }
 .atlas-claim { margin-bottom: $spacing-unit / 2; }
 .atlas-statement { margin-left: 1em; }
-.atlas-ids { margin-left: 1em; font-size: $small-font-size; color: $grey-color; }
+.atlas-ids { margin-left: 1em; font-size: $small-font-size; color: $atlas-muted; }
 
 .atlas-status {
   display: inline-block;
@@ -56,7 +59,7 @@
 .atlas-status-conjecture { border-style: dashed; }
 
 .atlas-legend { font-size: $small-font-size; color: $grey-color-dark; margin-top: $spacing-unit; }
-.atlas-empty { color: $grey-color; font-style: italic; }
+.atlas-empty { color: $atlas-muted; font-style: italic; }
 
 // Draft scaffolding. Remove the marked text before publishing.
 .atlas-placeholder { color: #b0611d; font-style: italic; }
@@ -78,7 +81,7 @@
   border-radius: 50%;
   color: $grey-color-dark;
 }
-.atlas-source { font-size: $small-font-size; color: $grey-color; }
+.atlas-source { font-size: $small-font-size; color: $atlas-muted; }
 
 // Cards
 .atlas-scope { font-style: italic; color: $grey-color-dark; }
@@ -96,7 +99,7 @@
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 .atlas-callout { border-left-color: #8c2d19; background: #fbf7f0; }
-.atlas-box-refs { font-size: $small-font-size; color: $grey-color; }
+.atlas-box-refs { font-size: $small-font-size; color: $atlas-muted; }
 .atlas-status-planned { border-style: dotted; }
 .atlas-table-caption { font-size: 1em; margin-top: $spacing-unit; }
 .atlas-refs { font-size: $small-font-size; li { margin-bottom: 0.3em; } }
@@ -114,16 +117,16 @@
   button.on { background: $grey-color-dark; color: #fff; border-color: $grey-color-dark; }
 }
 .atlas-viewer-sep { font-size: $small-font-size; color: $grey-color-dark; margin-left: 8px; }
-.atlas-viewer-hint, .atlas-stereo-links { font-size: $small-font-size; color: $grey-color; margin: 4px 0; }
+.atlas-viewer-hint, .atlas-stereo-links { font-size: $small-font-size; color: $atlas-muted; margin: 4px 0; }
 .atlas-kv th { font-weight: normal; color: $grey-color-dark; }
 .atlas-matrix td { font-family: Menlo, Consolas, monospace; font-size: 0.8em; white-space: nowrap; }
-.atlas-muted { color: $grey-color; font-size: $small-font-size; }
+.atlas-muted { color: $atlas-muted; font-size: $small-font-size; }
 .atlas-side { font-size: 0.75em; padding: 0 0.4em; border-radius: 3px; color: #fff; }
 .atlas-side-up { background: #8c2d19; }
 .atlas-side-low { background: #2a5d8c; }
 .atlas-tags { margin-top: $spacing-unit / 2; }
 .atlas-tag { display: inline-block; font-size: $small-font-size; border: 1px solid $grey-color-light; border-radius: 10px; padding: 0 0.6em; margin: 0 4px 4px 0; color: $grey-color-dark; background: #faf7f1; }
-a.atlas-tag:hover { border-color: $grey-color; text-decoration: none; }
+a.atlas-tag:hover { border-color: $atlas-muted; text-decoration: none; }
 .atlas-chain li { margin-bottom: 0.3em; }
 .atlas-idea-list { columns: 2; @media (max-width: 600px) { columns: 1; } }
 .atlas-poly { font-size: $small-font-size; code { word-break: break-all; } }
@@ -167,3 +170,7 @@ a.atlas-level:focus-visible, a.atlas-status:focus-visible { outline: 2px solid #
   dd { margin: 0; }
 }
 .atlas-defs-page { font-size: 1em; dt { font-weight: bold; } }
+
+// Links in Atlas text are underlined, so they do not rely on colour alone; badges keep their look.
+.atlas .post-content a { text-decoration: underline; text-underline-offset: 0.15em; }
+.atlas .post-content a.atlas-level, .atlas .post-content a.atlas-status { text-decoration: none; }

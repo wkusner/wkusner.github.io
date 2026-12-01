@@ -34,11 +34,11 @@ layout: default
       {% if t == "main" %}{% assign trows = rows %}{% assign cols = page.atlas_columns %}{% assign tcap = page.atlas_caption %}{% assign tsnap = snapshot %}{% assign tnote = page.atlas_note %}
       {% assign chart = page.atlas_chart %}
       {% else %}{% assign tdata = site.data.atlas[t] %}{% assign trows = tdata.rows | default: tdata %}{% assign cols = page[t].columns %}{% assign tcap = page[t].caption %}{% assign tsnap = nil %}{% assign tnote = page[t].note %}{% assign chart = page[t].chart %}{% endif %}
-      {% if tcap %}<h3 class="atlas-table-caption">{{ tcap }}</h3>{% endif %}
+      {% if tcap %}<h3 class="atlas-table-caption" id="table-{{ t | slugify }}">{{ tcap }}</h3>{% endif %}
       {% if trows and trows.size > 0 %}
-      <div class="atlas-table-wrap">
-      <table class="atlas-table">
-        <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
+      <div class="atlas-table-wrap"{% if tcap %} role="region" tabindex="0" aria-labelledby="table-{{ t | slugify }}"{% endif %}>
+      <table class="atlas-table"{% if tcap %} aria-labelledby="table-{{ t | slugify }}"{% endif %}>
+        <thead><tr>{% for col in cols %}<th scope="col">{{ col[1] }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for r in trows %}
           <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}{% assign stv = r[f] %}{% include atlas-status.html st=stv seal=r.seal %}{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.note %} ({{ p.note }}){% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}{% assign lv = r[f] %}{% if lv != nil and lv != "" %}{% include atlas-level.html level=lv %}{% endif %}{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>

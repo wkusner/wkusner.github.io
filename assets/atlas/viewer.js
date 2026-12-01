@@ -136,7 +136,8 @@
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'atlas-viewer-canvas';
     this.canvas.setAttribute('role', 'img');
-    this.canvas.setAttribute('aria-label', scene.alt || 'interactive 3D view; drag to rotate');
+    this.canvas.setAttribute('aria-label', (scene.alt || 'interactive 3D view') + '; drag, or use the arrow keys, to rotate');
+    this.canvas.tabIndex = 0;
     el.appendChild(this.canvas);
     this.toolbar();
     this.bind();
@@ -174,16 +175,17 @@
     });
     this.el.appendChild(bar);
     var hint = document.createElement('p'); hint.className = 'atlas-viewer-hint';
-    hint.textContent = 'Drag to rotate. Parallel: look through the screen, left eye on the left view. Cross-eyed: cross your eyes until the two views merge.';
+    hint.textContent = 'Drag to rotate, or click the view and use the arrow keys. Parallel: look through the screen, left eye on the left view. Cross-eyed: cross your eyes until the two views merge.';
     this.el.appendChild(hint);
     this.mark();
   };
 
   View.prototype.mark = function () {
-    if (this.bSpin) this.bSpin.classList.toggle('on', this.spin);
-    if (this.bCaps) this.bCaps.classList.toggle('on', this.showCaps);
-    if (this.bLab) this.bLab.classList.toggle('on', this.showLabels);
-    for (var k in this.bStereo) this.bStereo[k].classList.toggle('on', this.stereo === k);
+    function set(b, on) { if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
+    set(this.bSpin, this.spin);
+    set(this.bCaps, this.showCaps);
+    set(this.bLab, this.showLabels);
+    for (var k in this.bStereo) set(this.bStereo[k], this.stereo === k);
   };
 
   View.prototype.bind = function () {
@@ -195,6 +197,15 @@
       self.R = mul(rotX(dy * 0.01), mul(rotY(dx * 0.01), self.R)); self.draw();
     });
     ['pointerup', 'pointercancel'].forEach(function (ev) { self.canvas.addEventListener(ev, function () { last = null; }); });
+    this.canvas.addEventListener('keydown', function (e) {
+      var a = 0.1, k = e.key;
+      if (k === 'ArrowLeft') self.R = mul(rotY(-a), self.R);
+      else if (k === 'ArrowRight') self.R = mul(rotY(a), self.R);
+      else if (k === 'ArrowUp') self.R = mul(rotX(-a), self.R);
+      else if (k === 'ArrowDown') self.R = mul(rotX(a), self.R);
+      else return;
+      e.preventDefault(); self.draw();
+    });
   };
 
   View.prototype.resize = function () {
@@ -317,7 +328,7 @@
       var cls = 'pt lv' + (p.level == null ? 'x' : p.level);
       var dot = '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="5" class="' + cls + '"><title>' + (p.title || p.label || '') + '</title></circle>';
       if (p.label) dot += '<text x="' + (X(p.x) + 7) + '" y="' + (Y(p.y) - 6) + '" class="lb">' + p.label + '</text>';
-      svg.push(p.href ? '<a href="' + p.href + '">' + dot + '</a>' : dot);
+      svg.push(p.href ? '<a href="' + p.href + '" tabindex="-1">' + dot + '</a>' : dot);  // the table below links the same entries for keyboard users
     });
     svg.push('<text x="' + ((m.l + W - m.r) / 2) + '" y="' + (H - 8) + '" class="axl" text-anchor="middle">' + (spec.xlabel || '') + '</text>');
     svg.push('<text transform="translate(14,' + ((m.t + H - m.b) / 2) + ') rotate(-90)" class="axl" text-anchor="middle">' + (spec.ylabel || '') + '</text>');
