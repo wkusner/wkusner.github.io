@@ -16,6 +16,8 @@ collections:
         output: true
     posts:
         output: true    
+    atlas_cards:
+        output: false
 
 # Build settings
 markdown: kramdown
