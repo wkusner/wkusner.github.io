@@ -13,7 +13,7 @@ layout: default
     <h1 class="post-title">{{ page.title }}{% if page.subtitle %} <span class="atlas-subtitle">{{ page.subtitle }}</span>{% endif %}</h1>
     <p class="atlas-entity-status">
       {% assign st = page.status_override | default: meta.status %}{% assign sl = page.seal | default: meta.seal %}{% if st %}{% include atlas-status.html st=st title=page.status_text seal=sl %}{% endif %}
-      {% if page.level != nil %}<span class="atlas-level" title="level of the best value">{{ page.level }}</span>{% endif %}
+      {% if page.level != nil %}{% include atlas-level.html level=page.level note="level of the best value" %}{% endif %}
       {% if page.value %}<span class="atlas-entity-value">{{ page.value_name | default: "value" }} = {{ page.value }}</span>{% endif %}
     </p>
     {% if meta.summary %}<p class="atlas-scope">{{ meta.summary }}</p>{% endif %}
@@ -30,7 +30,7 @@ layout: default
     {% if page.graph %}
     <h2 id="graph">Contact graph</h2>
     <div class="atlas-graph" data-atlas-graph><script type="application/json">{{ page.graph | jsonify }}</script></div>
-    <p class="atlas-viewer-hint">{{ page.graph.note }}.{% if page.stress_note %} {{ page.stress_note | capitalize }}.{% endif %}{% if page.graph.rattlers.size > 0 %} Hollow: {% if page.graph.rattlers.size == 1 %}point {% else %}points {% endif %}{{ page.graph.rattlers | join: ", " }}, which carry no stress.{% endif %} Drag a vertex to move it; hover an edge for its stress.</p>
+    <p class="atlas-viewer-hint">{{ page.graph.note }}.{% if page.stress_note %} {{ page.stress_note | capitalize }}.{% endif %}{% if page.graph.rattlers.size > 0 %} Hollow: {% if page.graph.rattlers.size == 1 %}point {{ page.graph.rattlers | join: ", " }}, which carries{% else %}points {{ page.graph.rattlers | join: ", " }}, which carry{% endif %} no stress.{% endif %} Drag a vertex to move it; hover an edge for its stress.</p>
     {% endif %}
     {% endif %}
 
@@ -39,7 +39,7 @@ layout: default
     <table class="atlas-table atlas-kv">
       <thead><tr><th>level</th><th>how known</th><th>value</th></tr></thead>
       <tbody>
-      {% for v in page.values %}<tr><td>{% if v.level != nil %}<span class="atlas-level">{{ v.level }}</span>{% endif %}</td><td>{{ v.label }}</td><td>{{ v.text }}{% if v.minpoly %}<details class="atlas-poly"><summary>minimal polynomial (coefficients, constant term first)</summary><code>{{ v.minpoly | join: ", " }}</code></details>{% endif %}</td></tr>
+      {% for v in page.values %}<tr><td>{% if v.level != nil %}{% include atlas-level.html level=v.level %}{% endif %}</td><td>{{ v.label }}</td><td>{{ v.text }}{% if v.minpoly %}<details class="atlas-poly"><summary>minimal polynomial (coefficients, constant term first)</summary><code>{{ v.minpoly | join: ", " }}</code></details>{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
@@ -50,7 +50,7 @@ layout: default
     <h2 id="properties">Properties</h2>
     <table class="atlas-table atlas-kv">
       <tbody>
-      {% for p in page.properties %}<tr><th>{{ p.name }}</th><td>{{ p.value }}</td><td>{% if p.level != nil %}<span class="atlas-level">{{ p.level }}</span> {% endif %}<span class="atlas-muted">{{ p.label }}</span></td></tr>
+      {% for p in page.properties %}<tr><th>{{ p.name }}</th><td>{{ p.value }}</td><td>{% if p.level != nil %}{% include atlas-level.html level=p.level %} {% endif %}{% assign lab0 = p.label | split: ";" | first %}{% assign lsd = site.data.atlas.terms.statuses | where: "key", lab0 | first %}<span class="atlas-muted">{% if lsd %}<a href="/atlas/terms/#status-{{ lab0 | slugify }}" title="{{ lab0 }}: {{ lsd.text }}">{{ lab0 }}</a>{{ p.label | remove_first: lab0 }}{% else %}{{ p.label }}{% endif %}</span></td></tr>
       {% endfor %}
       </tbody>
     </table>

@@ -1,0 +1,51 @@
+# Levels, statuses and table terms of the Atlas. The legend on each atlas page, the page /atlas/terms/,
+# and the link and tooltip of every level and status badge are all read from this file.
+levels:
+  - key: "0"
+    name: numerical
+    text: "floating point, no error bound."
+  - key: "1"
+    name: high precision
+    text: "many digits, or an integer relation found by lattice reduction; not verified."
+  - key: "2"
+    name: interval
+    text: "inequalities, existence and uniqueness proved in interval or ball arithmetic, or in floating point with a proved error bound."
+  - key: "2 (truncated)"
+    name: interval, truncated
+    text: "a level 2 test of a finite truncation of the problem only; the truncation error is not bounded."
+  - key: "3"
+    name: exact
+    text: "every identity and sign verified in exact arithmetic (in a number field, or by computer algebra)."
+  - key: "4"
+    name: independently checked
+    text: "accepted by a named independent checker. Nothing on the Atlas is at level 4, and nothing is called certified."
+levels_note: "Floating-point output is never treated as proof."
+statuses:
+  - key: cited
+    text: "a known result, with its source."
+  - key: proved
+    text: "a complete proof is written out, here or in a report, unrefereed. Computer-assisted proofs say so and give their level."
+  - key: report
+    text: "stated and argued in a note or report, unrefereed."
+  - key: sealed
+    label: "[sealed]"
+    text: "not published: the argument, data or test is sealed by its hash in the ledger of personal communication and released later."
+  - key: computed
+    text: "computational evidence; no proof claimed."
+  - key: planned
+    text: "not yet built."
+  - key: conjecture
+    text: "stated as a conjecture; not proved."
+terms:
+  - key: contacts
+    text: "pairs of points at the least distance."
+  - key: self-stress
+    text: "weights on the contacts that balance at every point; a critical configuration of the least distance has a nonzero one with no negative weight."
+  - key: rattlers
+    text: "points that carry no stress in the computed self-stress. Such a point may or may not be free to move."
+  - key: co-index
+    text: "the number of independent directions in which the least distance increases, from the second-order form on the kernel; 0 at an isolated local maximum."
+  - key: max set
+    text: "a point of a set of optimal configurations that is not isolated (Tammes, N = 5); the co-index does not classify it."
+  - key: symmetry order
+    text: "the order of the symmetry group, reflections included."

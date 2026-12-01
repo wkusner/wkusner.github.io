@@ -153,3 +153,17 @@ a.atlas-tag:hover { border-color: $grey-color; text-decoration: none; }
   .lv0 { fill: #9a9a9a; } .lv1 { fill: #2a5d8c; } .lv2 { fill: #b0611d; } .lv3 { fill: #2e6b3a; } .lv4 { fill: #000; } .lvx { fill: #666; }
   a:hover .pt { stroke: #000; }
 }
+
+// Level and status badges are links to /atlas/terms/: keep the badge look, show focus.
+a.atlas-level, a.atlas-status { text-decoration: none; }
+a.atlas-level:hover, a.atlas-status:hover { text-decoration: underline; }
+a.atlas-level:focus-visible, a.atlas-status:focus-visible { outline: 2px solid #2a5d8c; outline-offset: 2px; }
+.atlas-defs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 0.75em;
+  margin: 0.5em 0;
+  dt { font-weight: normal; }
+  dd { margin: 0; }
+}
+.atlas-defs-page { font-size: 1em; dt { font-weight: bold; } }
