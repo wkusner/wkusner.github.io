@@ -185,6 +185,10 @@
   text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, technical report TR-2026-1 in *personal communication*, 2026."
   url: https://wkusner.github.io/communications/#tr-2026-1
   doi: 10.5281/zenodo.24173109
+- key: TR-2026-1v2
+  text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, version 2, technical report TR-2026-1v2 in *personal communication*, 2026. Corrects rows 10 and 11 of TR-2026-1."
+  url: https://wkusner.github.io/communications/#tr-2026-1
+  doi: 10.5281/zenodo.24173109
 - key: TR-2026-2
   text: "W. Kusner, Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data, technical report TR-2026-2 in *personal communication*, 2026."
   url: https://wkusner.github.io/communications/#tr-2026-2

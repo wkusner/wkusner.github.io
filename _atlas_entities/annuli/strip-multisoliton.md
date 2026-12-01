@@ -19,5 +19,5 @@ scene: {"surface": {"type": "grid", "X": [[[-0.833, 0.04, -0.552], [-0.774, 0.03
 scene_note: "the free boundary curves in red; shown: θ from −3.00 to 3.00; points farther than 1.6 from the centre are cut away (planar ends)"
 provenance: {"source": "TR-2026-1", "text": "TR-2026-1, Table 1 row 11; (N4); Theorem 25. Mesh computed for this page by _scripts/strips_build.py in double precision (level 0) from the report's formulas, as implemented in its computations.zip; the checks below are of this mesh."}
 prev: "/atlas/minimal-annuli/strip-pole-twins/"
-next: "/atlas/minimal-annuli/dual-3-5/"
+next: "/atlas/minimal-annuli/strip-nu-train/"
 ---

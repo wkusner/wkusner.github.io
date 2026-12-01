@@ -48,11 +48,14 @@ for sid, kap, s0, L, R in [('soliton', ks, 0.0, 3.2, 1.0), ('pole-kappa2', k2, 0
 m = Csch(nu); k = nu*MU; P = np.pi/k
 t = np.linspace(-SCC, SCC, NT); th = np.linspace(-0.5*P, 1.5*P, NTH); Z = t[None, :] + 1j*th[:, None]; X = m.X(Z)
 cu, su = centre_from_edge(m, X[:, -1], Z[:, -1], -1); cl, sl = centre_from_edge(m, X[:, 0], Z[:, 0], +1)
+Y0 = m.X(t + 0.3j) - cu; Y1 = m.X(t + 1j*(0.3 + P)) - cu                  # the period map theta -> theta + P
+phi = np.angle(np.mean(np.exp(1j*(np.arctan2(Y1[:, 1], Y1[:, 0]) - np.arctan2(Y0[:, 1], Y0[:, 0])))))
 out['csch-end'] = finish(dict(id='csch-end', nu=float(nu), period=float(P), theta=[-0.5*P, 1.5*P], centre=cu.tolist(),
+                              period_rotation=float((phi/(2*np.pi)) % 1), period_z_err=float(np.abs(Y0[:, 2] - Y1[:, 2]).max()),
                               centre_spread=float(max(su, sl, np.abs(cu - cl).max())), poles=[[0.0, 0.0], [0.0, float(P)]]), X - cu, 1.6)
 
 # ---- row 11: Crum strips (integrated)
-for sid, seeds, sgn, th_win, R in [('nu-train', [(ks*MU, 0, 0), (1j*nu*MU, 0j, 0)], -1, (-0.5*np.pi/(nu*MU), 1.5*np.pi/(nu*MU)), 1.6),
+for sid, seeds, sgn, th_win, R in [('nu-train', [(ks*MU, 0, 0), (1j*nu*MU, 0j, 0)], -1, (-6.4, 6.4), 1.6),
                                    ('multisoliton', [(ks*MU, 0, 0), (k2*MU, 0.7j, 1)], +1, (-3.0, 3.0), 1.6)]:
     st = Crum(seeds); th = np.linspace(th_win[0], th_win[1], NTH)
     # poles: zeros of the Wronskian of the seeds; no column may pass within a quarter spacing of one
@@ -149,18 +152,20 @@ P = {
    props=[('closed', 'no: not periodic in θ'), ('poles', '≥ 1 for pairs; ≥ Nₛ − 1 for Nₛ ≥ 3'), ('in the ball', 'no: pairs have a pole'), ('edges', 'both exact for all phases')],
    param="$$T_{N_s}=\\mu^2-2\\,\\frac{d^2}{d\\zeta^2}\\log W(\\varphi_1,\\dots,\\varphi_{N_s})$$, seeds $$\\varphi_j=\\cos(c_j(\\zeta-a_j)-p_j\\pi/2)$$, $$c_j=\\kappa_j\\mu$$ with $$\\kappa_j$$ distinct zeros of the dispersion relations; $$f_\\mp=W(\\varphi_1,\\dots,\\varphi_{N_s},e^{\\mp\\mu\\zeta})/W(\\varphi_1,\\dots,\\varphi_{N_s})$$, normalised to Wronskian 1. Shown: $$N_s=2$$, seeds $$\\kappa^*$$ (cos, $$a=0$$) and $$\\kappa_2$$ (sin, $$a=0.7i$$), the report's example (b).",
    src='TR-2026-1, Table 1 row 11; (N4); Theorem 25'),
- 'nu-train': dict(slug='strip-nu-train', meta='annuli/strip-nu-train', title='Mixed ν-train', level=None, value_name='ν', value='1.5010523490284370',
-   status="Edges exact (reversed): proved by hand, TR-2026-1, Theorem 25.",
-   values=[(1, 'computed (TR-2026-1)', 'ν = 1.5010523490284370; θ-period π/(νμ) = 2.84048; λ = μ²(1 − ν²) < 0')],
-   props=[('closed', 'periodic in θ, period π/(νμ) = 2.84048'), ('poles', '1 per period, on t = 0'), ('in the ball', 'no'), ('edges', 'reversed edges')],
-   param="Crum dressing of the catenoid by the seeds $$\\cos(\\kappa^*\\mu\\zeta)$$ and $$\\cosh(\\nu\\mu\\zeta)$$ (phase $$\\theta_0=0$$); the edge at $$t=S_{cc}$$ is of lower type and the edge at $$t=-S_{cc}$$ of upper type.",
-   src='TR-2026-1, Table 1 row 11'),
+ 'nu-train': dict(slug='strip-nu-train', meta='annuli/strip-nu-train', title='Mixed ν-train', level=1, value_name='phase shift across the soliton', value='2 arctan(κ*/ν)/(νμ) = 1.67457',
+   status="Edges exact (reversed): proved by hand, TR-2026-1, Theorem 25. Not periodic in θ: it is the κ*-soliton on the train of the seed cosh νμζ, as corrected in TR-2026-1v2 (row 11); poles and phase shift at level 1.",
+   values=[(1, 'computed (TR-2026-1v2, 40 digits)', 'poles on t = 0 at θ = 0, ±2.00558, ±4.84368, ±7.68416, …: the zeros of ν sin(νμθ) cosh(κ*μθ) + κ* sinh(κ*μθ) cos(νμθ); the spacing tends to π/(νμ) = 2.84048 exponentially'),
+           (1, 'computed (TR-2026-1v2)', 'phase shift of the train across the soliton 2 arctan(κ*/ν)/(νμ) = 1.67457')],
+   props=[('closed', 'no: not periodic in θ'), ('ends', 'as θ → ±∞ it tends to the csch strip (the end point of row 10) translated in θ'),
+          ('poles', 'on t = 0 (values above)'), ('in the ball', 'no'), ('edges', 'reversed edges')],
+   param="Crum dressing of the catenoid by the seeds $$\\cos(\\kappa^*\\mu\\zeta)$$ and $$\\cosh(\\nu\\mu\\zeta)$$ (phase $$\\theta_0=0$$), $$\\lambda=\\mu^2(1-\\nu^2)<0$$; the edge at $$t=S_{cc}$$ is of lower type and the edge at $$t=-S_{cc}$$ of upper type. The seed $$\\cosh\\nu\\mu\\zeta$$ alone gives the end point of row 10, translated by $$\\pi/(2\\nu\\mu)$$ in $$\\theta$$.",
+   src='TR-2026-1v2, Table 1 row 11 (corrected); TR-2026-1, Theorem 25'),
  'csch-end': dict(slug='strip-csch-end', meta='annuli/strip-csch', title='csch end point of the exterior duals', level=2, value_name='ν', value='1.5010523490284370',
    status="Both edges exact: proved by hand ((N6), Theorem 25(iv)); outside the ball at level 2.",
    values=[(2, 'proved ((N6); interval test)', 'outside the ball'), (3, 'closed form', 'f₁,₂ ∝ (μ ± c_ν coth c_ν ζ) e^{∓μζ}, |t| < S_cc')],
-   props=[('closed', 'no'), ('ends', 'a planar end in each θ-period'), ('poles', '1 per θ-period, at t = 0'), ('in the ball', 'no: outside the ball (level 2)'), ('edges', 'both exact')],
+   props=[('closed', 'no; periodic in θ, period π/(νμ) = 2.84048 (TR-2026-1v2, row 10)'), ('ends', 'a planar end in each θ-period'), ('poles', '1 per θ-period, at t = 0'), ('in the ball', 'no: outside the ball (level 2)'), ('edges', 'both exact')],
    param="Potential $$T=\\mu^2+2c_\\nu^2\\operatorname{csch}^2(c_\\nu\\zeta)$$, $$c_\\nu=\\nu\\mu$$, strip $$\\lvert t\\rvert\\le S_{cc}$$; θ-period $$\\pi/c_\\nu$$; closed-form primitives.",
-   src='TR-2026-1, Table 1 row 10; (N6)'),
+   src='TR-2026-1v2, Table 1 row 10; (N6)'),
 }
 for r, n, ends in [('3-5', 5, 5), ('4-7', 7, 7), ('5-8', 8, 8), ('7-12', 12, 12)]:
     rot = r.replace('-', '/')
@@ -172,7 +177,7 @@ for r, n, ends in [('3-5', 5, 5), ('4-7', 7, 7), ('5-8', 8, 8), ('7-12', 12, 12)
                ('edges', 'exterior edges on one unit sphere'), ('immersed', 'yes, not embedded: the ends cross')],
         param=None, src='TR-2026-1, Table 1 row 10; (N6) table', annulus=f'/atlas/minimal-annuli/fhm-{r}/')
 
-SKIP = {'nu-train'}   # held back: drawn from the seeds as listed, it is periodic in θ only away from θ = 0, not as row 11 states
+SKIP = set()
 order = ['soliton', 'pole-kappa2', 'pole-kappa-o1', 'pole-twins', 'multisoliton', 'nu-train', 'dual-3-5', 'dual-4-7', 'dual-5-8', 'dual-7-12', 'csch-end']
 
 
@@ -184,7 +189,7 @@ for k, sid in enumerate(shown):
     p, d = P[sid], D[sid]
     url = f"/atlas/minimal-annuli/{p['slug']}/"
     vals = [dict(level=l, label=lab, text=txt) for l, lab, txt in p['values']]
-    props = [dict(name=n, value=v, level=None, label='cited; TR-2026-1') for n, v in p['props']]
+    props = [dict(name=n, value=v, level=None, label='cited; ' + p['src'].split(',')[0]) for n, v in p['props']]
     props += [dict(name='free boundary edges, this mesh: max ||X − c| − 1|', value=f"{d['edge_err']:.1e}", level=0, label='computed'),
               dict(name='least |X − c| away from the edges, this mesh', value=f"{d['interior_min']:.4f}", level=0, label='computed')]
     if 'period_rotation' in d:

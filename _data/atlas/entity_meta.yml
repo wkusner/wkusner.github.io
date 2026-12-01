@@ -373,11 +373,12 @@ annuli/strip-multisoliton:
     - {step: "Exact edges for all phases, and at least one pole for pairs (Theorem 25 and its corollary; step (ii) computer-assisted, level 3). Pole counts for Nₛ ≥ 3: level 0.", refs: [TR-2026-1]}
 
 annuli/strip-nu-train:
-  summary: "The mixed ν-train: the catenoid dressed by cos(κ*μζ) and cosh(νμζ). Periodic in θ with one pole per period; its edges are reversed."
-  tags: [{text: "reversed edges"}, {text: "one pole per period"}, {text: "outside the ball away from the edges (this mesh)"}]
+  summary: "The mixed ν-train: the catenoid dressed by cos(κ*μζ) and cosh(νμζ). It is the κ*-soliton on a train of planar ends, so it is not periodic in θ; its edges are reversed."
+  tags: [{text: "not periodic in θ (TR-2026-1v2)"}, {text: "reversed edges"}, {text: "poles on t = 0"}, {text: "phase shift 1.67457 across the soliton"}]
   ideas: ["annuli:fbms"]
   chain:
     - {step: "Exact edges, by hand (Theorem 25).", refs: [TR-2026-1]}
+    - {step: "Not periodic in θ: the κ*-soliton on the train of the seed cosh νμζ, which alone gives the end point of row 10; poles on t = 0 and the phase shift at level 1. This corrects row 11 of version 1.", refs: [TR-2026-1v2]}
 
 annuli/strip-csch:
   summary: "The end point of the exterior duals: potential μ² + 2c_ν² csch²(c_ν ζ). It has a planar end in each θ-period and lies outside the ball."
@@ -385,6 +386,7 @@ annuli/strip-csch:
   ideas: ["annuli:fbms"]
   chain:
     - {step: "Both edges exact, by hand ((N6), Theorem 25(iv)); outside the ball at level 2.", refs: [TR-2026-1]}
+    - {step: "Periodic in θ, with period π/(νμ) and one pole per period.", refs: [TR-2026-1v2]}
 
 annuli/dual:
   summary: "A closed free boundary minimal annulus on the unit sphere with n planar ends, outside the closed ball: the exterior dual of the inner-band annulus with the same rot."
