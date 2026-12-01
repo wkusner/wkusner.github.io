@@ -1,2 +1,2 @@
-id,surface,ambient,boundary_components,genus,embedded,status,source,report,image
-CC,critical catenoid,B³,2,0,yes,cited,"FS11, FS16; unique: CG26, PZ26, Sou26",,/assets/atlas/critical-catenoid.png
+id,surface,ambient,boundary_components,genus,embedded,status,source,url
+CC,critical catenoid,B³,2,0,yes,cited,"FS11, FS16; unique: CG26, PZ26, Sou26",/atlas/minimal-annuli/critical-catenoid/

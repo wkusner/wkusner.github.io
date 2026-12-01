@@ -18,6 +18,8 @@ collections:
         output: true    
     atlas_cards:
         output: false
+    atlas_entities:
+        output: true
 
 # Build settings
 markdown: kramdown

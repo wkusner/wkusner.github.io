@@ -1,6 +1,6 @@
-N,min_angle_deg,kissing_radius,configuration,status,source
-3,120.0000,6.4641016151,"equilateral triangle on a great circle",cited,FT43
-4,109.4712,4.4494897428,"regular tetrahedron",cited,FT43
-5,90.0000,2.4142135624,"not unique; includes the octahedron minus one point",cited,SvdW51
-6,90.0000,2.4142135624,"regular octahedron",cited,FT43
-12,63.4349,1.1085085393,"regular icosahedron",cited,FT43
+N,min_angle_deg,kissing_radius,configuration,status,source,url
+3,120.0000,6.4641016151,equilateral triangle on a great circle,cited,FT43,/atlas/tammes/solved-n03/
+4,109.4712,4.4494897428,regular tetrahedron,cited,FT43,/atlas/tammes/solved-n04/
+5,90.0000,2.4142135624,not unique; this representative is the octahedron minus one point,cited,SvdW51,/atlas/tammes/solved-n05/
+6,90.0000,2.4142135624,regular octahedron,cited,FT43,/atlas/tammes/solved-n06/
+12,63.4349,1.1085085393,regular icosahedron,cited,FT43,/atlas/tammes/solved-n12/

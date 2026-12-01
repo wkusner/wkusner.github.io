@@ -9,299 +9,353 @@
   {
    "N": 1,
    "value": "1",
+   "decimal": 1.0,
    "exact": "1",
    "level": 3,
    "label": "proved (manuscript)",
    "proof": "hand proof in the unpublished manuscript on spherical cap discrepancy (Kusner); the citation replaces this label when the paper appears",
    "entities": 1,
    "strata": 0,
-   "key": "1d3612dade41-1"
+   "key": "1d3612dade41-1",
+   "url": "/atlas/discrepancy/n01/"
   },
   {
    "N": 2,
    "value": "1/2",
+   "decimal": 0.5,
    "exact": "1/2",
    "level": 3,
    "label": "proved (manuscript)",
    "proof": "hand proof in the unpublished manuscript on spherical cap discrepancy (Kusner); the citation replaces this label when the paper appears",
    "entities": 1,
    "strata": 0,
-   "key": "13dcbafd0ceb-1"
+   "key": "13dcbafd0ceb-1",
+   "url": "/atlas/discrepancy/n02/"
   },
   {
    "N": 3,
    "value": "1/2",
+   "decimal": 0.5,
    "exact": "1/2",
    "level": 3,
    "label": "proved (manuscript)",
    "proof": "hand proof in the unpublished manuscript on spherical cap discrepancy (Kusner); the citation replaces this label when the paper appears",
    "entities": 7,
    "strata": 7,
-   "key": "d123e1b26aad-1"
+   "key": "d123e1b26aad-1",
+   "url": "/atlas/discrepancy/n03/"
   },
   {
    "N": 4,
    "value": "3/8",
+   "decimal": 0.375,
    "exact": "3/8",
    "level": 3,
    "label": "proved (manuscript)",
    "proof": "hand proof in the unpublished manuscript on spherical cap discrepancy (Kusner); the citation replaces this label when the paper appears",
    "entities": 5,
    "strata": 3,
-   "key": "7c76fc2219fe-1"
+   "key": "7c76fc2219fe-1",
+   "url": "/atlas/discrepancy/n04/"
   },
   {
    "N": 5,
    "value": "0.323326",
+   "decimal": 0.323325650998,
    "exact": "algebraic of degree 12",
    "level": 3,
    "label": "exact (test-verified)",
    "proof": "",
    "entities": 4,
    "strata": 0,
-   "key": "062ff563df4f-1"
+   "key": "062ff563df4f-1",
+   "url": "/atlas/discrepancy/n05/"
   },
   {
    "N": 6,
    "value": "0.278679",
+   "decimal": 0.278678815176,
    "exact": "algebraic of degree 12",
    "level": 3,
    "label": "exact (test-verified)",
    "proof": "",
    "entities": 2,
    "strata": 0,
-   "key": "63cb2a3c5787-1"
+   "key": "63cb2a3c5787-1",
+   "url": "/atlas/discrepancy/n06/"
   },
   {
    "N": 7,
    "value": "[0.260858, 0.260859]",
+   "decimal": 0.26085880727,
    "exact": "",
    "level": 2,
    "label": "interval-verified",
    "proof": "",
    "entities": 1,
    "strata": 0,
-   "key": "fecc0b44da9a-1"
+   "key": "fecc0b44da9a-1",
+   "url": "/atlas/discrepancy/n07/"
   },
   {
    "N": 8,
    "value": "0.230799",
+   "decimal": 0.23079914618,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 3,
    "strata": 0,
-   "key": "f7e48b77e04d-1"
+   "key": "f7e48b77e04d-1",
+   "url": "/atlas/discrepancy/n08/"
   },
   {
    "N": 9,
    "value": "0.216890",
+   "decimal": 0.216890310774,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "4aef07a2e707-1"
+   "key": "4aef07a2e707-1",
+   "url": "/atlas/discrepancy/n09/"
   },
   {
    "N": 10,
    "value": "0.196933",
+   "decimal": 0.196933488491,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "e8a978d6f53c-1"
+   "key": "e8a978d6f53c-1",
+   "url": "/atlas/discrepancy/n10/"
   },
   {
    "N": 11,
    "value": "0.188619",
+   "decimal": 0.188618700386,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "d96a77b10f38-1"
+   "key": "d96a77b10f38-1",
+   "url": "/atlas/discrepancy/n11/"
   },
   {
    "N": 12,
    "value": "0.175501",
+   "decimal": 0.175500760217,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "8482d93bbe59-1"
+   "key": "8482d93bbe59-1",
+   "url": "/atlas/discrepancy/n12/"
   },
   {
    "N": 13,
    "value": "0.166325",
+   "decimal": 0.166325427084,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "675da8af236b-1"
+   "key": "675da8af236b-1",
+   "url": "/atlas/discrepancy/n13/"
   },
   {
    "N": 14,
    "value": "0.157214",
+   "decimal": 0.157213605263,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "c5bd2693b7f8-1"
+   "key": "c5bd2693b7f8-1",
+   "url": "/atlas/discrepancy/n14/"
   },
   {
    "N": 15,
    "value": "0.150523",
+   "decimal": 0.150523037855,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "44f77918b504-1"
+   "key": "44f77918b504-1",
+   "url": "/atlas/discrepancy/n15/"
   },
   {
    "N": 16,
    "value": "0.142632",
+   "decimal": 0.142632160573,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "5425d08d0376-1"
+   "key": "5425d08d0376-1",
+   "url": "/atlas/discrepancy/n16/"
   },
   {
    "N": 17,
    "value": "0.138183",
+   "decimal": 0.138183038307,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "8e2785a45156-1"
+   "key": "8e2785a45156-1",
+   "url": "/atlas/discrepancy/n17/"
   },
   {
    "N": 18,
    "value": "0.133026",
+   "decimal": 0.133026375122,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "b5b0b5dfd45d-1"
+   "key": "b5b0b5dfd45d-1",
+   "url": "/atlas/discrepancy/n18/"
   },
   {
    "N": 19,
    "value": "0.128221",
+   "decimal": 0.128221262924,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "b876bc129615-1"
+   "key": "b876bc129615-1",
+   "url": "/atlas/discrepancy/n19/"
   },
   {
    "N": 20,
    "value": "0.123382",
+   "decimal": 0.123381715408,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "8aa8013b9763-1"
+   "key": "8aa8013b9763-1",
+   "url": "/atlas/discrepancy/n20/"
   },
   {
    "N": 21,
    "value": "0.119813",
+   "decimal": 0.119812984192,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 35,
    "strata": 0,
-   "key": "17209a41e348-1"
+   "key": "17209a41e348-1",
+   "url": "/atlas/discrepancy/n21/"
   },
   {
    "N": 22,
    "value": "0.113447",
+   "decimal": 0.113446664363,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 33,
    "strata": 0,
-   "key": "42e8fc78d908-1"
+   "key": "42e8fc78d908-1",
+   "url": "/atlas/discrepancy/n22/"
   },
   {
    "N": 23,
    "value": "0.112561",
+   "decimal": 0.112560626658,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 29,
    "strata": 0,
-   "key": "158040d0298a-1"
+   "key": "158040d0298a-1",
+   "url": "/atlas/discrepancy/n23/"
   },
   {
    "N": 24,
    "value": "0.109719",
+   "decimal": 0.109719015995,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 39,
    "strata": 0,
-   "key": "51febff9ef84-1"
+   "key": "51febff9ef84-1",
+   "url": "/atlas/discrepancy/n24/"
   },
   {
    "N": 25,
    "value": "0.106974",
+   "decimal": 0.106974268901,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 27,
    "strata": 0,
-   "key": "32743d33d4e9-1"
+   "key": "32743d33d4e9-1",
+   "url": "/atlas/discrepancy/n25/"
   },
   {
    "N": 26,
    "value": "0.104137",
+   "decimal": 0.104136760004,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "c22dc7cb4b9d-1"
+   "key": "c22dc7cb4b9d-1",
+   "url": "/atlas/discrepancy/n26/"
   },
   {
    "N": 27,
    "value": "0.101555",
+   "decimal": 0.101554564115,
    "exact": "",
    "level": 0,
    "label": "numerical",
    "proof": "",
    "entities": 15,
    "strata": 0,
-   "key": "0ed7e429f3c1-1"
+   "key": "0ed7e429f3c1-1",
+   "url": "/atlas/discrepancy/n27/"
   }
  ]
 }

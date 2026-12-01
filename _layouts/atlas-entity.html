@@ -1,0 +1,130 @@
+---
+layout: default
+---
+{% include mathjax3.html %}
+{% assign cat = site.data.atlas.categories | where: "key", page.atlas | first %}
+{% assign meta = site.data.atlas.entity_meta[page.eid] %}
+{% if meta == nil and page.meta_default %}{% assign meta = site.data.atlas.entity_meta[page.meta_default] %}{% endif %}
+{% if meta == nil %}{% assign dkey = page.atlas | append: "/default" %}{% assign meta = site.data.atlas.entity_meta[dkey] %}{% endif %}
+{% assign note = site.data.atlas.notes[page.eid] %}
+<div class="post atlas atlas-entity">
+  <p class="atlas-crumb"><a href="/atlas/">Atlas</a> · <a href="{{ cat.url }}">{{ cat.title }}</a>{% if page.prev %} · <a href="{{ page.prev }}">previous</a>{% endif %}{% if page.next %} · <a href="{{ page.next }}">next</a>{% endif %}</p>
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}{% if page.subtitle %} <span class="atlas-subtitle">{{ page.subtitle }}</span>{% endif %}</h1>
+    <p class="atlas-entity-status">
+      {% if meta.status %}<span class="atlas-status atlas-status-{{ meta.status }}">{{ meta.status }}</span>{% endif %}
+      {% if page.level != nil %}<span class="atlas-level" title="level of the best value">{{ page.level }}</span>{% endif %}
+      {% if page.value %}<span class="atlas-entity-value">{{ page.value_name | default: "value" }} = {{ page.value }}</span>{% endif %}
+    </p>
+    {% if meta.summary %}<p class="atlas-scope">{{ meta.summary }}</p>{% endif %}
+  </header>
+
+  <article class="post-content">
+    <nav class="atlas-toc"><a href="#view">View</a> · <a href="#values">Values</a> · <a href="#properties">Properties</a> · <a href="#configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</a> · <a href="#ideas">Techniques and ideas</a> · <a href="#chain">References</a> · <a href="#notes">Notes</a></nav>
+
+    {% if page.scene %}
+    <h2 id="view">View</h2>
+    <div class="atlas-viewer" data-atlas-scene><script type="application/json">{{ page.scene | jsonify }}</script></div>
+    <p class="atlas-stereo-links">Stereo view: <a href="#stereo=parallel">parallel</a> · <a href="#stereo=cross">cross-eyed</a> · <a href="#stereo=off">off</a>{% if page.scene_note %} · {{ page.scene_note }}{% endif %}</p>
+    {% endif %}
+
+    {% if page.values %}
+    <h2 id="values">Values</h2>
+    <table class="atlas-table atlas-kv">
+      <thead><tr><th>level</th><th>how known</th><th>value</th></tr></thead>
+      <tbody>
+      {% for v in page.values %}<tr><td><span class="atlas-level">{{ v.level }}</span></td><td>{{ v.label }}</td><td>{{ v.text }}{% if v.minpoly %}<details class="atlas-poly"><summary>minimal polynomial (coefficients, constant term first)</summary><code>{{ v.minpoly | join: ", " }}</code></details>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if page.proof_reference and page.proof_reference != "" %}<p class="atlas-source">Proof reference in the atlas data: {{ page.proof_reference }}</p>{% endif %}
+    {% endif %}
+
+    {% if page.properties %}
+    <h2 id="properties">Properties</h2>
+    <table class="atlas-table atlas-kv">
+      <tbody>
+      {% for p in page.properties %}<tr><th>{{ p.name }}</th><td>{{ p.value }}</td><td>{% if p.level != nil %}<span class="atlas-level">{{ p.level }}</span> {% endif %}<span class="atlas-muted">{{ p.label }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    <h2 id="configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</h2>
+    {% if page.parametrization %}{{ page.parametrization | markdownify }}{% endif %}
+    {% if page.coordinates %}
+    <details open><summary>Coordinates (one representative up to rotation, reflection and relabeling; 6 decimals)</summary>
+    <table class="atlas-table atlas-matrix"><thead><tr><th>i</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody>
+    {% for p in page.coordinates %}<tr><td>{{ forloop.index0 }}</td><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td></tr>{% endfor %}
+    </tbody></table></details>
+    {% endif %}
+    {% if page.gram_exact %}
+    <details open><summary>Gram matrix, exact</summary>
+    <div class="atlas-table-wrap"><table class="atlas-table atlas-matrix"><tbody>
+    {% for row in page.gram_exact %}<tr>{% for x in row %}<td>{{ x }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div></details>
+    {% endif %}
+    {% if page.gram %}
+    <details{% unless page.gram_exact %} open{% endunless %}><summary>Gram matrix ⟨x<sub>i</sub>, x<sub>j</sub>⟩, double precision (4 decimals)</summary>
+    <div class="atlas-table-wrap"><table class="atlas-table atlas-matrix"><tbody>
+    {% for row in page.gram %}<tr>{% for x in row %}<td>{{ x }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div></details>
+    {% if page.gram_exact_note %}<p class="atlas-source">{{ page.gram_exact_note }}</p>{% endif %}
+    {% endif %}
+    {% if page.caps %}
+    <details open><summary>Worst caps ({{ page.caps | size }}): boundary points, side, count, level t, angular radius, balance weight</summary>
+    <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>boundary</th><th>side</th><th>points</th><th>t</th><th>radius (°)</th><th>weight</th></tr></thead><tbody>
+    {% for c in page.caps %}<tr><td>{{ c.boundary | join: ", " }}</td><td><span class="atlas-side atlas-side-{{ c.branch }}">{{ c.branch }}</span></td><td>{{ c.count }}</td><td>{{ c.t }}</td><td>{{ c.radius_deg }}</td><td>{{ c.weight }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="atlas-source">“up”: the cap beyond the plane of its boundary points, away from the center side of the circle; “low”: the complementary cap of the same circle. The weight is a max-min balance weight from the atlas data (level 0).</p>
+    </details>
+    {% endif %}
+    {% if page.contacts %}
+    <details open><summary>Contacts ({{ page.contacts | size }}) with a balanced stress</summary>
+    <div class="atlas-table-wrap"><table class="atlas-table"><thead><tr><th>pair</th><th>stress σ</th></tr></thead><tbody>
+    {% for c in page.contacts %}<tr><td>{{ c.pair | join: "–" }}</td><td>{{ c.sigma }}</td></tr>{% endfor %}
+    </tbody></table></div></details>
+    {% endif %}
+
+    <h2 id="ideas">Techniques and ideas</h2>
+    {% if meta.ideas %}
+    <ul class="atlas-idea-list">
+    {% for id in meta.ideas %}{% assign parts = id | split: ":" %}{% assign ic = site.atlas_cards | where: "atlas", parts[0] | where: "slug", parts[1] | first %}{% assign icat = site.data.atlas.categories | where: "key", parts[0] | first %}
+      {% if ic %}<li><a href="{{ icat.url }}#{{ parts[1] }}">{{ ic.title }}</a>{% if ic.status %} <span class="atlas-status atlas-status-{{ ic.status }}">{{ ic.status }}</span>{% endif %}{% if parts[0] != page.atlas %} <span class="atlas-muted">({{ icat.title }})</span>{% endif %}</li>{% endif %}
+    {% endfor %}
+    </ul>
+    {% else %}<p class="atlas-empty">None linked yet.</p>{% endif %}
+    {% if meta.tags %}
+    <p class="atlas-tags">{% for t in meta.tags %}{% if t.href %}<a class="atlas-tag" href="{{ t.href }}">{{ t.text }}</a>{% else %}<span class="atlas-tag">{{ t.text }}</span>{% endif %} {% endfor %}</p>
+    {% endif %}
+
+    <h2 id="chain">Reference chain</h2>
+    {% assign keys = "" | split: "" %}
+    {% if meta.chain %}
+    <ol class="atlas-chain">
+    {% for s in meta.chain %}<li>{{ s.step }}{% if s.refs and s.refs.size > 0 %} {% for r in s.refs %}<a href="#ref-{{ r }}">[{{ r }}]</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% assign keys = keys | concat: s.refs %}{% endif %}</li>
+    {% endfor %}
+    </ol>
+    {% endif %}
+    {% if meta.refs %}{% assign keys = keys | concat: meta.refs %}{% endif %}
+    {% if page.refs %}{% assign keys = keys | concat: page.refs %}{% endif %}
+    {% assign keys = keys | uniq %}
+    {% if keys.size > 0 %}
+    <h3>Bibliography</h3>
+    <ol class="atlas-refs">
+    {% for r in site.data.atlas.refs %}{% if keys contains r.key %}
+      <li id="ref-{{ r.key }}"><span class="atlas-ref-key">[{{ r.key }}]</span> {{ r.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if r.doi %} <a href="https://doi.org/{{ r.doi }}">doi:{{ r.doi }}</a>{% endif %}{% if r.arxiv %} <a href="https://arxiv.org/abs/{{ r.arxiv }}">arXiv:{{ r.arxiv }}</a>{% endif %}{% if r.url %} <a href="{{ r.url }}">{{ r.url | remove: "https://" }}</a>{% endif %}</li>
+    {% endif %}{% endfor %}
+    </ol>
+    {% endif %}
+
+    {% if page.provenance %}
+    <h3>Provenance</h3>
+    <p class="atlas-source">{% if page.provenance.source == "critconfig-atlas" %}Snapshot of the atlas of critical configurations, critconfig-atlas {{ page.provenance.commit }} (data version {{ page.provenance.atlas_version }}), entry {{ page.provenance.key }}{% if page.provenance.exported_by != "" %}, exported by <code>{{ page.provenance.exported_by }}</code> in the Discrepancy repository{% endif %}.{% else %}{{ page.provenance.text }}{% endif %}</p>
+    {% endif %}
+
+    <h2 id="notes">Notes</h2>
+    {% if note %}<div class="atlas-notes">{{ note | markdownify }}</div>{% else %}<p class="atlas-empty">No notes yet. (Notes live in <code>_data/atlas/notes.yml</code> under <code>{{ page.eid }}</code>.)</p>{% endif %}
+  </article>
+</div>
+<script src="/assets/atlas/viewer.js"></script>

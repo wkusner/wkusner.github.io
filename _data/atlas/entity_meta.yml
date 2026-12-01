@@ -1,0 +1,197 @@
+# Editorial content for Atlas entries, keyed by entry id (<atlas>/<slug>); "<atlas>/default" is the fallback.
+# Hand-edited. The generators never touch this file.
+#   summary: one line under the title
+#   status:  cited | proved | report | sealed | computed | conjecture (see the legend)
+#   tags:    relation tags; {text, href} links a tag to another entry or page
+#   ideas:   cards on the Atlas pages, as "<atlas>:<card slug>"
+#   chain:   the reference chain, in order; each step names its references
+#   refs:    extra references beyond the chain
+
+discrepancy/default:
+  summary: "Best configuration found; a numerical candidate."
+  status: computed
+  tags: [{text: numerical candidate}]
+  ideas: ["discrepancy:discrepancy", "discrepancy:capture", "discrepancy:search", "discrepancy:kkt", "discrepancy:balanced"]
+  chain:
+    - {step: "Capture makes D a finite maximum and computable exactly.", refs: [Nie72, DE93, HH21]}
+    - {step: "Search: sequential linear programming on the frozen max-function, many starts.", refs: []}
+    - {step: "Lower bound for comparison: D(X) ≥ 3/(2N).", refs: [HH25]}
+    - {step: "Snapshot of the atlas of critical configurations.", refs: []}
+
+discrepancy/n01:
+  summary: "One point: the point itself is a cap with f = 1."
+  status: proved
+  tags: [{text: single point}, {text: point cap}]
+  ideas: ["discrepancy:discrepancy", "discrepancy:small-n"]
+  chain:
+    - {step: "Definition of the cap discrepancy.", refs: [Wey16, Sch69]}
+    - {step: "D₁ = 1: proof on the Discrepancy page.", refs: []}
+
+discrepancy/n02:
+  summary: "Two points: the antipodal pairs, D = 1/2."
+  status: proved
+  tags: [{text: antipodal pair}, {text: pairing identity}]
+  ideas: ["discrepancy:discrepancy", "discrepancy:small-n", "discrepancy:capture-set"]
+  chain:
+    - {step: "Pairing identity f_C + f_C' = k/N for a cap and its complement.", refs: []}
+    - {step: "D₂ = 1/2 exactly for antipodal pairs: hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+
+discrepancy/n03:
+  summary: "Three points on a great circle with all arcs at least 2 arccos(2/3): D = 1/2."
+  status: proved
+  tags: [{text: great circle}, {text: positive-dimensional family}, {text: pairing bound attained}]
+  ideas: ["discrepancy:small-n", "discrepancy:lower-bound", "discrepancy:capture", "discrepancy:gram"]
+  chain:
+    - {step: "Pairing bound D ≥ 3/(2N).", refs: [HH25]}
+    - {step: "Equality forces a great circle; the arc condition comes from the pair caps.", refs: []}
+    - {step: "Hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+
+discrepancy/n04:
+  summary: "The optimal tetrahedra are isosceles, with faces at distance 1/4: a one-parameter family, D = 3/8."
+  status: proved
+  tags: [{text: isosceles tetrahedron}, {text: one-parameter family}, {text: complementary pairs balance}, {text: "not the regular tetrahedron (D = 5/12)"}]
+  ideas: ["discrepancy:four-points", "discrepancy:lower-bound", "discrepancy:capture", "discrepancy:balanced", "discrepancy:gram"]
+  chain:
+    - {step: "Capture: only pair caps and triple caps matter.", refs: [Nie72, DE93, HH21]}
+    - {step: "Pairing bound, sharp at N = 4 (bound 3/8 in talks from 2015).", refs: [HH25]}
+    - {step: "Equal face distances with the center inside force an isosceles tetrahedron.", refs: [EHM05]}
+    - {step: "Face condition 1/p² + 1/q² + 1/r² = 16 and max(p, q, r) ≤ 3/4: hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+    - {step: "The stored configuration is the endpoint y = z = (19 + √105)/64 of the arc; its Gram entries involve √105.", refs: []}
+
+discrepancy/n05:
+  summary: "Two perpendicular mirror planes, 8 = 2N − 2 worst caps; D₅ is algebraic of degree 12."
+  status: sealed
+  tags: [{text: two mirror planes}, {text: sharp minimum}, {text: algebraic of degree 12}, {text: "not generic: two triples on great circles"}, {text: "a nearby valley of constant D"}]
+  ideas: ["discrepancy:five-six", "discrepancy:kkt", "discrepancy:area-equations", "discrepancy:verification", "discrepancy:tarski-seidenberg", "discrepancy:search"]
+  chain:
+    - {step: "Capture: D is a finite maximum.", refs: [Nie72, DE93, HH21]}
+    - {step: "Balance (first-order condition for a min-max), without genericity.", refs: [Dan67, Cla83, HH25]}
+    - {step: "Sharp minimum: 2N − 2 worst caps give a square system of area equations; elimination gives P₅.", refs: [Pol87]}
+    - {step: "Semialgebraic, so D₅ is algebraic.", refs: [Tar51, Sei54, BCR98, BDLS07]}
+    - {step: "Computer-assisted proof of optimality: interval cells, a first-order LP bound, Krawczyk at the minimizer.", refs: [Moo66, Kra69, Rum10, Joh17]}
+    - {step: "Sealed manuscript S-2026-8; code and data public.", refs: [Kus26, Disc]}
+
+discrepancy/n06:
+  summary: "A twisted triangular antiprism with dihedral symmetry of order 6, 11 worst caps; D₆ is algebraic of degree 12."
+  status: sealed
+  tags: [{text: twisted triangular antiprism}, {text: "dihedral symmetry, order 6"}, {text: "redundant worst cap (11 > 2N − 2)"}, {text: algebraic of degree 12}, {text: "octahedron has D = 1/3"}]
+  ideas: ["discrepancy:five-six", "discrepancy:kkt", "discrepancy:area-equations", "discrepancy:verification", "discrepancy:tarski-seidenberg", "discrepancy:search"]
+  chain:
+    - {step: "Capture: D is a finite maximum.", refs: [Nie72, DE93, HH21]}
+    - {step: "Balance; the symmetry forces a redundant worst cap.", refs: [Dan67, Cla83]}
+    - {step: "Symmetric area equations: triangles in the planes z = ±2D; elimination gives P₆.", refs: []}
+    - {step: "Computer-assisted proof of optimality.", refs: [Moo66, Kra69, Rum10, Joh17]}
+    - {step: "Sealed manuscript S-2026-8; code and data public.", refs: [Kus26, Disc]}
+
+discrepancy/n07:
+  summary: "One 2-fold rotation axis through a point, 12 = 2N − 2 worst caps; a strict local minimizer."
+  status: computed
+  tags: [{text: one 2-fold axis}, {text: strict local minimizer (local verification)}, {text: interval enclosure}]
+  ideas: ["discrepancy:kkt", "discrepancy:verification", "discrepancy:search", "discrepancy:area-equations"]
+  chain:
+    - {step: "Search: the best class in 59% of 6000 descents.", refs: []}
+    - {step: "Local verification at the minimizer succeeds: a strict local minimizer. Optimality is open.", refs: [Kra69, Rum10]}
+    - {step: "No integer relation of degree ≤ 160 found at 4000 digits.", refs: [Kus26]}
+
+discrepancy/n08:
+  summary: "A rugged landscape: three sharp local minima within 10⁻⁴; the best has a symmetry of order 2."
+  status: computed
+  tags: [{text: rugged landscape}, {text: numerical candidate}]
+  ideas: ["discrepancy:search", "discrepancy:kkt"]
+  chain:
+    - {step: "Search: the best class in 847 of 12000 descents.", refs: []}
+    - {step: "Values computed to 4000 digits; no integer relation of degree ≤ 160.", refs: [Kus26]}
+
+tammes/n12-default:
+  summary: "A critical configuration of the min-distance function for 12 points, above r = 1."
+  status: computed
+  tags: [{text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}, {text: "census not complete"}]
+  ideas: ["tammes:critical", "tammes:square-system", "tammes:sticky-exploration", "tammes:certification", "tammes:representations", "tammes:twelve-spheres"]
+  chain:
+    - {step: "The problem: N spheres of radius r touching a unit sphere; r_max(N) is the Tammes problem.", refs: [Tam30, KKLS18]}
+    - {step: "r is a min-type function; critical configurations carry a balanced stress.", refs: [BBK14, OS19, Con82]}
+    - {step: "For a fixed contact graph the critical configurations solve a square KKT system.", refs: [kisscrit]}
+    - {step: "Found by sticky exploration and graph solves; not a complete list.", refs: [kisscrit]}
+    - {step: "Krawczyk boxes for the saddles; exact data in Q(c) where available.", refs: [Kra69, Rum10, kisscrit]}
+
+tammes/n12-dod:
+  summary: "The regular icosahedron: the global maximum of r for 12 points, 30 contacts."
+  status: cited
+  tags: [{text: regular icosahedron}, {text: "global maximum (co-index 0)"}, {text: "same configuration as the solved case N = 12", href: "/atlas/tammes/solved-n12/"}, {text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}]
+  ideas: ["tammes:solved", "tammes:critical", "tammes:twelve-spheres", "tammes:representations"]
+  chain:
+    - {step: "Optimal for N = 12 (Fejes Tóth).", refs: [FT43]}
+    - {step: "The top of the configuration space of twelve spheres.", refs: [KKLS18]}
+    - {step: "c = 1/√5; exact data verified in Q(c).", refs: [kisscrit]}
+
+tammes/n12-m:
+  summary: "M: the local maximum of r just above r = 1, with 23 contacts and C₂ symmetry."
+  status: computed
+  tags: [{text: "local maximum (co-index 0)"}, {text: "C₂ symmetry"}, {text: "c of degree 6"}, {text: "two-dimensional stress cone"}, {text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}]
+  ideas: ["tammes:critical", "tammes:square-system", "tammes:certification", "tammes:sticky-exploration", "tammes:twelve-spheres"]
+  chain:
+    - {step: "The configuration space of twelve spheres near r = 1.", refs: [KKLS18]}
+    - {step: "Min-type Morse theory: a local maximum of r.", refs: [BBK14, OS19]}
+    - {step: "Exact: c is a root of 29c⁶ − 32c⁵ + 45c⁴ + 40c³ − 9c² − 8c − 1; verified in Q(c).", refs: [kisscrit]}
+
+tammes/solved-n03:
+  summary: "Three points on a great circle at 120°."
+  status: cited
+  tags: [{text: great circle}, {text: equilateral triangle}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
+
+tammes/solved-n04:
+  summary: "The regular tetrahedron, θ = arccos(−1/3)."
+  status: cited
+  tags: [{text: regular tetrahedron}, {text: "compare: the optimal tetrahedra for discrepancy are isosceles", href: "/atlas/discrepancy/n04/"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
+
+tammes/solved-n05:
+  summary: "θ₅ = 90°, as for six points; the optimum is not unique."
+  status: cited
+  tags: [{text: not unique}, {text: "rattler: the top point carries no stress"}, {text: "a two-dimensional maximum set (kisscrit)"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
+    - {step: "The maximum set at r = 1 + √2 is degenerate and two-dimensional.", refs: [kisscrit]}
+
+tammes/solved-n06:
+  summary: "The regular octahedron, θ = 90°."
+  status: cited
+  tags: [{text: regular octahedron}, {text: "for discrepancy the octahedron has D = 1/3", href: "/atlas/discrepancy/n06/"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
+
+tammes/solved-n12:
+  summary: "The regular icosahedron, θ = arccos(1/√5) ≈ 63.43°: the twelve spheres problem starts here."
+  status: cited
+  tags: [{text: regular icosahedron}, {text: "the critical configuration DOD", href: "/atlas/tammes/n12-dod/"}, {text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:twelve-spheres", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
+    - {step: "The configuration space of twelve spheres as r decreases from r_max(12).", refs: [KKLS18]}
+
+annuli/critical-catenoid:
+  summary: "The piece of a catenoid that meets the unit sphere orthogonally; the only embedded free boundary minimal annulus in the ball."
+  status: cited
+  tags: [{text: rotationally symmetric}, {text: "σ₁ = 1"}, {text: "unique among annuli with simple edges"}, {text: "torque body: a convex body with two corners"}]
+  ideas: ["annuli:fbms", "annuli:steklov", "annuli:critical-catenoid", "annuli:uniqueness", "annuli:classical-route", "annuli:fraser-schoen", "annuli:symmetric-cases", "annuli:torque-body"]
+  chain:
+    - {step: "Free boundary minimal surfaces and the first Steklov eigenvalue; the critical catenoid has σ₁ = 1.", refs: [FS11]}
+    - {step: "Characterization: an annulus with σ₁ = 1 is the critical catenoid.", refs: [FS16]}
+    - {step: "Conjecture: it is the only embedded free boundary minimal annulus.", refs: [FL14]}
+    - {step: "Symmetric cases: three mirrors; the antipodal map, with the two-piece property.", refs: [McG18, LM21, KM24]}
+    - {step: "Radial graph and convex edges for genus zero; the convexity statement is credited to W. Kusner.", refs: [KM24, PC-2020-1]}
+    - {step: "Uniqueness among immersed annuli with simple edges.", refs: [CG26, PZ26, Sou26]}
+    - {step: "A classical route through the torque body.", refs: [N-2026-1]}
+    - {step: "Immersed annuli other than the critical catenoid exist; their edges are not simple.", refs: [FHM23, KMc22, TR-2026-1]}
