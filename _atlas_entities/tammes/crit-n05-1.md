@@ -4,15 +4,15 @@ layout: "atlas-entity"
 atlas: "tammes"
 eid: "tammes/crit-n05-1"
 meta_default: "tammes/crit-default"
-title: "N = 5, local maximum"
+title: "N = 5, in the maximum set"
 permalink: "/atlas/tammes/crit-n05-1/"
 level: 0
 status_override: "computed"
 status_text: "A critical configuration found by the sticky flow: a balanced stop, checked again here (contacts, a nonnegative stress, the co-index from the second-order form on the kernel). Level 0: double precision, no error bounds; not a verification."
 value_name: "θ"
 value: "90.0000°"
-values: [{"level": 0, "label": "type", "text": "local maximum; r = 2.4142135624"}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°,  c = 0.000000000000,  r = 2.4142135624"}]
-properties: [{"name": "contacts", "value": 6, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "3×2, 2×3", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 2, "level": 0, "label": "computed"}, {"name": "contact system locally rigid (Newton converges, full rank)", "value": "no", "level": 0, "label": "computed"}, {"name": "co-index (ascending directions)", "value": 0, "level": 0, "label": "computed"}, {"name": "descending index", "value": 0, "level": 0, "label": "computed"}, {"name": "kernel dimension", "value": 2, "level": 0, "label": "computed"}, {"name": "found by", "value": "growth", "level": 0, "label": "computed"}, {"name": "runs reaching it (hits)", "value": 2, "level": 0, "label": "computed"}]
+values: [{"level": 0, "label": "type", "text": "a point of the two-dimensional set of optimal configurations at θ = 90°: a simplicial 2-complex, connected and not contractible [KKLS18, §4.4]. The maximum is not isolated, so the co-index below (from the second-order form on the kernel) does not classify it."}, {"level": 0, "label": "double precision", "text": "θ = 90.0000000000°,  c = 0.000000000000,  r = 2.4142135624"}]
+properties: [{"name": "contacts", "value": 6, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "3×2, 2×3", "level": 0, "label": "computed"}, {"name": "rattlers (points with no stress)", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 1, "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": 2, "level": 0, "label": "computed"}, {"name": "contact equations locally rigid, with every contact held (Newton converges, full rank)", "value": "no", "level": 0, "label": "computed"}, {"name": "co-index (ascending directions)", "value": 0, "level": 0, "label": "computed"}, {"name": "descending index", "value": 0, "level": 0, "label": "computed"}, {"name": "kernel dimension", "value": 2, "level": 0, "label": "computed"}, {"name": "found by", "value": "growth", "level": 0, "label": "computed"}, {"name": "runs reaching it (hits)", "value": 2, "level": 0, "label": "computed"}]
 coordinates: [[0.0, -1.0, 0.0], [-0.0, 1.0, -0.0], [0.1190747807, 0.0, 0.9928852887], [0.9668544945, 0.0, -0.2553279978], [-0.9915488566, -0.0, -0.1297338234]]
 gram: [[1.0, -1.0, -0.0, -0.0, 0.0], [-1.0, 1.0, 0.0, 0.0, -0.0], [-0.0, 0.0, 1.0, -0.1384, -0.2469], [-0.0, 0.0, -0.1384, 1.0, -0.9256], [0.0, -0.0, -0.2469, -0.9256, 1.0]]
 contacts: [{"pair": [0, 2], "sigma": 0.080966}, {"pair": [0, 3], "sigma": 0.207236}, {"pair": [0, 4], "sigma": 0.211798}, {"pair": [1, 2], "sigma": 0.080966}, {"pair": [1, 3], "sigma": 0.207236}, {"pair": [1, 4], "sigma": 0.211798}]
@@ -20,8 +20,8 @@ stress_note: "stress unique up to scale"
 scene: {"points": [[6.009017260550421e-15, -1.0000000000000002, 5.563760946748912e-16], [-6.009017260550421e-15, 1.0000000000000002, -5.563760946748912e-16], [0.11907478069400126, 1.2925612080634562e-15, 0.992885288743204], [0.9668544945016985, 5.763275805862267e-15, -0.2553279978025623], [-0.9915488566236451, -6.106039057836516e-15, -0.1297338233782628]], "labels": true, "pointCaps": 0.7853981633974483, "arcs": [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4]], "arcWeights": [0.08096647481987468, 0.20723572971491003, 0.2117977954652153, 0.08096647481987468, 0.20723572971491003, 0.2117977954652153], "rattlers": [], "alt": "5 points with caps of radius θ/2 and their contact graph"}
 scene_note: "caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress"
 graph: {"nodes": [[-0.7983, 0.6111], [0.1993, -0.1948], [0.8923, 0.4127], [-0.249, -1.0], [-0.0444, 0.171]], "edges": [[0, 2, 0.080966], [0, 3, 0.207236], [0, 4, 0.211798], [1, 2, 0.080966], [1, 3, 0.207236], [1, 4, 0.211798]], "rattlers": [], "outer": [0, 2, 3], "note": "Schlegel drawing: central projection through the largest face of the convex hull, so contact arcs become straight segments; width proportional to stress"}
-subtitle: "the optimum"
-tags_extra: [{"text": "the optimal configuration", "href": "/atlas/tammes/solved-n05/"}]
+subtitle: "a trigonal bipyramid"
+tags_extra: [{"text": "the optimal configurations", "href": "/atlas/tammes/solved-n05/"}]
 provenance: {"source": "census", "text": "sticky growth from 40 seeded starts, then descending release (drop sizes [1, 2]) from each maximum; double precision, level 0; not complete"}
 prev: "/atlas/tammes/crit-n04-2/"
 next: "/atlas/tammes/crit-n05-2/"

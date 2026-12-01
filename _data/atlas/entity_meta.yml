@@ -160,14 +160,15 @@ tammes/solved-n04:
     - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
 
 tammes/solved-n05:
-  summary: "θ₅ = 90°, as for six points; the optimum is not unique."
+  summary: "θ₅ = 90°, as for six points; the optimum is not unique, and the optimal configurations move in a two-dimensional set."
   status: cited
-  tags: [{text: not unique}, {text: "shown: the triangular bipyramid"}, {text: "the square pyramid is also optimal; its apex is a rattler"}, {text: "a two-dimensional maximum set (kisscrit)"}]
+  tags: [{text: not unique}, {text: "shown: the trigonal bipyramid"}, {text: "the square pyramid is also optimal"}, {text: "a two-dimensional optimal set, not contractible [KKLS18]"}]
   ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
   chain:
     - {step: "The Tammes problem.", refs: [Tam30]}
     - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
-    - {step: "The maximum set at r = 1 + √2 is degenerate and two-dimensional.", refs: [kisscrit]}
+    - {step: "The optimal configurations at r = 1 + √2 form a two-dimensional set.", refs: [KKLS18, kisscrit]}
+    - {step: "That set is a simplicial 2-complex, connected and not contractible, with Euler characteristic −10. In the square pyramid the centres are five vertices of an octahedron, and either point of an antipodal pair can move toward the empty sixth vertex (KKLS18, §4.4).", refs: [KKLS18]}
 
 tammes/solved-n06:
   summary: "The regular octahedron, θ = 90°."

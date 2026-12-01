@@ -217,7 +217,7 @@ def main():
         props = [
             {"name": "contacts", "value": len(E), "level": 0, "label": "computed"},
             {"name": "contact degrees", "value": ", ".join(f"{d}×{deg.count(d)}" for d in sorted(set(deg), reverse=True)), "level": 0, "label": "computed"},
-            {"name": "rattlers", "value": ", ".join(map(str, rattlers)) if rattlers else "none", "level": 0, "label": "computed"},
+            {"name": "rattlers (points with no stress)", "value": (("point " if len(rattlers) == 1 else "points ") + ", ".join(map(str, rattlers))) if rattlers else "none", "level": 0, "label": "computed"},
             {"name": "self-stresses (dimension)", "value": sdim, "level": 0, "label": "computed"},
             {"name": "positive stress on every contact", "value": "yes" if positive else "no", "level": 0, "label": "computed"},
             {"name": "symmetry group order (with reflections)", "value": sym_order(Xm), "level": 0, "label": "computed"},

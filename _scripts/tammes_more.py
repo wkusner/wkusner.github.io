@@ -52,17 +52,19 @@ def common(Xm, D, title, slug, eid, level, status_override, status_text, values,
     pol = polish_mp(Xm, D["E"], dps=50)
     if pol is not None:
         import mpmath as mp
+        cval = "0" if abs(pol[1]) < mp.mpf(10) ** -45 else mp.nstr(pol[1], 40)
         values = values + [{"level": 1, "label": "high precision",
-                            "text": f"c = cos θ = {mp.nstr(pol[1], 40)} (Newton on the contact equations, 50 digits)"}]
+                            "text": f"c = cos θ = {cval} (Newton on the contact equations, 50 digits)"}]
     values = values + [{"level": 0, "label": "double precision",
                         "text": f"θ = {D['theta']:.10f}°,  c = {D['c']:.12f},  r = {D['r']:.10f}"}]
     props = [
         {"name": "contacts", "value": len(D["E"]), "level": 0, "label": "computed"},
         {"name": "contact degrees", "value": ", ".join(f"{d}×{D['deg'].count(d)}" for d in sorted(set(D['deg']), reverse=True)), "level": 0, "label": "computed"},
-        {"name": "rattlers", "value": ", ".join(map(str, D["rattlers"])) if D["rattlers"] else "none", "level": 0, "label": "computed"},
+        {"name": "rattlers (points with no stress)", "value": (("point " if len(D["rattlers"]) == 1 else "points ") + ", ".join(map(str, D["rattlers"]))) if D["rattlers"] else "none", "level": 0, "label": "computed"},
         {"name": "self-stresses (dimension)", "value": D["sdim"], "level": 0, "label": "computed"},
-        {"name": "symmetry group order (with reflections)", "value": sym_order(Xm), "level": 0, "label": "computed"},
-        {"name": "contact system locally rigid (Newton converges, full rank)", "value": "yes" if pol is not None else "no", "level": 0, "label": "computed"},
+        {"name": "symmetry group order (with reflections)", "value": sym_order(Xm), "level": 0,
+         "label": "computed; rattlers as placed by the optimizer, so the order depends on them" if D["rattlers"] else "computed"},
+        {"name": "contact equations locally rigid, with every contact held (Newton converges, full rank)", "value": "yes" if pol is not None else "no", "level": 0, "label": "computed"},
     ] + props_extra
     return {
         "layout": "atlas-entity", "atlas": "tammes", "eid": eid, "meta_default": meta_default, "title": title,
@@ -118,6 +120,13 @@ with open(ROOT / "_data/atlas/tammes_best.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
 # ---------------------------------------------------------------- critical configurations (census)
+# N whose maximum is not isolated. For N = 5 the configurations with θ = 90° form a two-dimensional set, a
+# simplicial 2-complex that is connected and not contractible [KKLS18, §4.4]; the census meets it at several
+# points. A point of that set is optimal, whatever the second-order test on the kernel says, and is labelled so.
+MAX_SET = {5: "a point of the two-dimensional set of optimal configurations at θ = 90°: a simplicial 2-complex, "
+              "connected and not contractible [KKLS18, §4.4]. The maximum is not isolated, so the co-index below "
+              "(from the second-order form on the kernel) does not classify it."}
+SHAPE5 = {6: "a trigonal bipyramid", 7: "a trigonal bipyramid with one equatorial contact", 8: "the square pyramid"}
 rows = []
 entries = []
 for Nkey in sorted(census["by_N"], key=int):
@@ -134,8 +143,10 @@ for Nkey in sorted(census["by_N"], key=int):
 for pos, (N, k, t, opt_theta, method) in enumerate(entries):
     Xm = orient(np.array([np.asarray(p) / np.linalg.norm(p) for p in t["X"]]))
     D = describe(Xm)
-    is_opt = opt_theta is not None and abs(D["theta"] - opt_theta) < 5e-7 and t["coindex"] == 0
-    kind = "local maximum" if t["coindex"] == 0 else f"saddle, co-index {t['coindex']}"
+    in_set = N in MAX_SET and opt_theta is not None and abs(D["theta"] - opt_theta) < 5e-7
+    is_opt = opt_theta is not None and abs(D["theta"] - opt_theta) < 5e-7 and (t["coindex"] == 0 or in_set)
+    kind = ("in the maximum set" if in_set else
+            "local maximum" if t["coindex"] == 0 else f"saddle, co-index {t['coindex']}")
     slug = f"crit-n{N:02d}-{k}"
     props = [
         {"name": "co-index (ascending directions)", "value": t["coindex"], "level": 0, "label": "computed"},
@@ -148,16 +159,23 @@ for pos, (N, k, t, opt_theta, method) in enumerate(entries):
                    "a nonnegative stress, the co-index from the second-order form on the kernel). Level 0: double "
                    "precision, no error bounds; not a verification.")
     fm = common(Xm, D, f"N = {N}, {kind}", slug, f"tammes/{slug}", 0, "computed", status_text,
-                [{"level": 0, "label": "type", "text": f"{kind}; r = {D['r']:.10f}"}], props, "tammes/crit-default")
-    fm["subtitle"] = "the optimum" if is_opt else ""
+                [{"level": 0, "label": "type", "text": (MAX_SET[N] if in_set else f"{kind}; r = {D['r']:.10f}")}],
+                props, "tammes/crit-default")
+    fm["subtitle"] = (SHAPE5.get(len(D["E"]), "optimal") if in_set and N == 5 else "the optimum" if is_opt else "")
     if is_opt:
-        fm["tags_extra"] = [{"text": "the optimal configuration", "href": f"/atlas/tammes/{SLUG[N]}/"}]
+        fm["tags_extra"] = [{"text": "the optimal configurations" if in_set else "the optimal configuration",
+                             "href": f"/atlas/tammes/{SLUG[N]}/"}]
+    if in_set and N == 5 and len(D["E"]) == 8:
+        fm["properties"].append({"name": "moves within the optimal set", "value":
+            "the centres are five vertices of an octahedron; either point of an antipodal pair in the square "
+            "can move toward the empty sixth vertex [KKLS18, §4.4]", "level": None, "label": "cited"})
     fm["provenance"] = {"source": "census", "text": method}
     fm["prev"] = f"/atlas/tammes/crit-n{entries[pos - 1][0]:02d}-{entries[pos - 1][1]}/" if pos > 0 else None
     fm["next"] = f"/atlas/tammes/crit-n{entries[pos + 1][0]:02d}-{entries[pos + 1][1]}/" if pos + 1 < len(entries) else None
     page(slug, fm)
-    rows.append({"N": N, "r": f"{D['r']:.10f}", "min_angle_deg": f"{D['theta']:.7f}", "type": "max" if t["coindex"] == 0 else "saddle",
-                 "coindex": t["coindex"], "contacts": len(D["E"]), "rattlers": len(D["rattlers"]),
+    rows.append({"N": N, "r": f"{D['r']:.10f}", "min_angle_deg": f"{D['theta']:.7f}",
+                 "type": "max set" if in_set else "max" if t["coindex"] == 0 else "saddle",
+                 "coindex": "—" if in_set else t["coindex"], "contacts": len(D["E"]), "rattlers": len(D["rattlers"]),
                  "symmetry": fm["properties"][4]["value"], "optimal": "yes" if is_opt else "",
                  "status": "computed", "url": f"/atlas/tammes/{slug}/"})
     print(f"crit N={N} #{k}: {kind} r={D['r']:.8f} contacts={len(D['E'])} rattlers={D['rattlers']} opt={is_opt}")

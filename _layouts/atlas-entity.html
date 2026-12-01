@@ -30,7 +30,7 @@ layout: default
     {% if page.graph %}
     <h2 id="graph">Contact graph</h2>
     <div class="atlas-graph" data-atlas-graph><script type="application/json">{{ page.graph | jsonify }}</script></div>
-    <p class="atlas-viewer-hint">{{ page.graph.note }}.{% if page.stress_note %} {{ page.stress_note | capitalize }}.{% endif %}{% if page.graph.rattlers.size > 0 %} Hollow: rattlers ({{ page.graph.rattlers | join: ", " }}).{% endif %} Drag a vertex to move it; hover an edge for its stress.</p>
+    <p class="atlas-viewer-hint">{{ page.graph.note }}.{% if page.stress_note %} {{ page.stress_note | capitalize }}.{% endif %}{% if page.graph.rattlers.size > 0 %} Hollow: {% if page.graph.rattlers.size == 1 %}point {% else %}points {% endif %}{{ page.graph.rattlers | join: ", " }}, which carry no stress.{% endif %} Drag a vertex to move it; hover an edge for its stress.</p>
     {% endif %}
     {% endif %}
 

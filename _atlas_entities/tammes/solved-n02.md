@@ -11,7 +11,7 @@ value_name: "θ"
 value: "180.0000°"
 values: [{"level": 3, "label": "exact", "text": "c = cos θ = −1"}, {"level": 0, "label": "double precision", "text": "θ = 180.0000000000°,  c = -1.000000000000,  r_max = ∞ (no bound)"}]
 gram_exact_note: ""
-properties: [{"name": "contacts", "value": 1, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "1×2", "level": 0, "label": "computed"}, {"name": "rattlers", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 0, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": "∞", "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "—", "level": null, "label": "cited"}]
+properties: [{"name": "contacts", "value": 1, "level": 0, "label": "computed"}, {"name": "contact degrees", "value": "1×2", "level": 0, "label": "computed"}, {"name": "rattlers (points with no stress)", "value": "none", "level": 0, "label": "computed"}, {"name": "self-stresses (dimension)", "value": 0, "level": 0, "label": "computed"}, {"name": "positive stress on every contact", "value": "yes", "level": 0, "label": "computed"}, {"name": "symmetry group order (with reflections)", "value": "∞", "level": 0, "label": "computed"}, {"name": "optimal configurations", "value": "—", "level": null, "label": "cited"}]
 coordinates: [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]
 gram: [[1.0, -1.0], [-1.0, 1.0]]
 gram_exact: [["1", "c"], ["c", "1"]]

@@ -2,9 +2,9 @@ N,r,min_angle_deg,type,coindex,contacts,rattlers,symmetry,optimal,status,url
 3,6.4641016151,120.0000000,max,0,3,0,12,yes,computed,/atlas/tammes/crit-n03-1/
 4,4.4494897428,109.4712206,max,0,6,0,24,yes,computed,/atlas/tammes/crit-n04-1/
 4,2.4142135624,90.0000000,saddle,1,4,0,16,,computed,/atlas/tammes/crit-n04-2/
-5,2.4142135624,90.0000000,max,0,6,0,2,yes,computed,/atlas/tammes/crit-n05-1/
-5,2.4142135624,90.0000000,max,0,7,0,2,yes,computed,/atlas/tammes/crit-n05-2/
-5,2.4142135624,90.0000000,saddle,1,8,1,8,,computed,/atlas/tammes/crit-n05-3/
+5,2.4142135624,90.0000000,max set,—,6,0,2,yes,computed,/atlas/tammes/crit-n05-1/
+5,2.4142135624,90.0000000,max set,—,7,0,2,yes,computed,/atlas/tammes/crit-n05-2/
+5,2.4142135624,90.0000000,max set,—,8,1,8,yes,computed,/atlas/tammes/crit-n05-3/
 6,2.4142135624,90.0000000,max,0,12,0,48,yes,computed,/atlas/tammes/crit-n06-1/
 6,1.8956439237,81.7867893,saddle,1,9,0,12,,computed,/atlas/tammes/crit-n06-2/
 6,1.0000000000,60.0000000,saddle,3,6,0,24,,computed,/atlas/tammes/crit-n06-3/

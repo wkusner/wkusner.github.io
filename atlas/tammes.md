@@ -52,7 +52,7 @@ tammes_best:
     - [status, "status"]
 tammes_critical:
   caption: "Critical configurations for small N: local maxima and saddles found so far"
-  note: "Balanced configurations of the least distance (min-type Morse theory [BBK14, OS19]): local maxima (co-index 0) and saddles (co-index ≥ 1), found by sticky growth from random starts and by descending release from each maximum, then checked again here. Double precision (level 0); not complete, and a saddle of positive descending index is found only by accident. For N = 13 the census did not reach the optimum, which is added from the solved case. For N = 12 see the next table."
+  note: "Balanced configurations of the least distance (min-type Morse theory [BBK14, OS19]): local maxima (co-index 0) and saddles (co-index ≥ 1), found by sticky growth from random starts and by descending release from each maximum, then checked again here. Double precision (level 0); not complete, and a saddle of positive descending index is found only by accident. For N = 5 the optimum is not isolated: the census meets the two-dimensional set of optimal configurations [KKLS18, §4.4] at three points, listed as \"max set\". For N = 13 the census did not reach the optimum, which is added from the solved case. For N = 12 see the next table."
   chart:
     x: N
     y: r
