@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the sealed ledger of Personal Communications into _data/ledger.csv.
+"""Copy the sealed ledger of personal communication into _data/ledger.csv.
 
 The ledger's home is personal-communication/sealed/LEDGER.md; the website shows it on
 /communications/ and cites seals from the Atlas. Run after every seal:

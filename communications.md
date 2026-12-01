@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Personal Communications
+title: personal communication
 permalink: /communications/
 ---
 
@@ -12,9 +12,9 @@ permalink: /communications/
 **Contents.** [I. Credits](#credits) · [II. Notes and reports](#notes) · [III. Sealed](#sealed) · [Editorial note](#editorial)
 
 **Cite as.**
-- A credit: W. Kusner, *Personal Communications*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
-- A note or report: W. Kusner, *Title*, note N-YYYY-N (or technical report TR-YYYY-N) in *Personal Communications*, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
-- A sealed note, by its hash: W. Kusner, *Personal Communications*, S-YYYY-N, sealed YYYY-MM-DD, SHA-256 `<the 64 hex digits below>`
+- A credit: W. Kusner, *personal communication*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+- A note or report: W. Kusner, *Title*, note N-YYYY-N (or technical report TR-YYYY-N) in *personal communication*, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+- A sealed note, by its hash: W. Kusner, *personal communication*, S-YYYY-N, sealed YYYY-MM-DD, SHA-256 `<the 64 hex digits below>`
 
 ---
 
@@ -56,7 +56,7 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 {% include report-hash.html id="N-2026-1" %}
 
-**Cite as.** W. Kusner, *The critical catenoid and its torque body: classically to Fraser–Schoen*, note N-2026-1 in *Personal Communications*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+**Cite as.** W. Kusner, *The critical catenoid and its torque body: classically to Fraser–Schoen*, note N-2026-1 in *personal communication*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 
 ---
 
@@ -66,7 +66,7 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 **Abstract.** A table of free boundary minimal strips and annuli in the unit ball of ℝ³ given by a Hill equation f″ = Tf with explicit potential, and of related surfaces with planar ends: potentials, Weierstrass data, parameters, closing conditions, relations to the critical catenoid, to the families of Fernández–Hauswirth–Mira and Kapouleas–McGrath and to the outer-band family, and status of each statement. Rows: catenoid covers; one bifurcation diagram with two genus-one branches and their far ends; pole branches; exterior duals; exact multi-soliton strips; two-gap strips and annuli in theta-function form. Propositions: ν is irrational; the potential is a congruence invariant.
 
-**Cite as.** W. Kusner, *Explicit free boundary minimal strips and annuli in the unit ball: a catalogue*, technical report TR-2026-1 in *Personal Communications*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
+**Cite as.** W. Kusner, *Explicit free boundary minimal strips and annuli in the unit ball: a catalogue*, technical report TR-2026-1 in *personal communication*, Zenodo (2026), [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 
 **Use of AI.** Derivations, computations and text drafted by the AI system Claude (Anthropic) at the author's direction. Unrefereed; the proofs were checked by separate AI instances acting as referees.
 

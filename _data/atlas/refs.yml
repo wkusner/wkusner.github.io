@@ -1,6 +1,6 @@
 # One bibliography for the Atlas. Cards cite by key; each page lists only the keys its cards use.
 # Sources: the bibliography of the capdisc manuscript (audited 2026-10-28), the references of
-# N-2026-1 and TR-2026-1 in Personal Communications, and kisscrit's README.
+# N-2026-1 and TR-2026-1 in personal communication, and kisscrit's README.
 
 # --- Discrepancy
 - key: Wey16
@@ -32,7 +32,7 @@
 - key: EHM05
   text: "A. L. Edmonds, M. Hajja, H. Martini, Coincidences of simplex centers and related facial structures, *Beitr. Algebra Geom.* 46 (2005), 491–512."
 - key: Kus26
-  text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026), sealed as S-2026-8 in *Personal Communications*."
+  text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026), sealed as S-2026-8 in *personal communication*."
   url: https://wkusner.github.io/communications/#s-2026-8
 - key: Disc
   text: "W. Kusner, *Discrepancy*: code and data for the spherical cap discrepancy, branch `capdisc`."
@@ -132,7 +132,7 @@
 - key: KM24
   text: "R. Kusner, P. McGrath, On Steklov eigenspaces for free boundary minimal surfaces in the unit ball, *Amer. J. Math.* 146 (2024), 1275–1293."
 - key: PC-2020-1
-  text: "W. Kusner, personal communication to R. Kusner and P. McGrath, 2020; credited in [KM24, Cor. 4.2]; entry PC-2020-1 of *Personal Communications*."
+  text: "W. Kusner, personal communication to R. Kusner and P. McGrath, 2020; credited in [KM24, Cor. 4.2]; entry PC-2020-1 of *personal communication*."
   url: https://wkusner.github.io/communications/#pc-2020-1
 - key: LY21
   text: "J. Lee, E. Yeon, A new approach to the Fraser–Li conjecture with the Weierstrass representation formula (2020; revised 2021)."
@@ -176,10 +176,10 @@
 - key: SH19
   text: "Y. Shenfeld, R. van Handel, Mixed volumes and the Bochner method, *Proc. Amer. Math. Soc.* 147 (2019), 5385–5402."
 - key: N-2026-1
-  text: "W. Kusner, The critical catenoid and its torque body: classically to Fraser–Schoen, note N-2026-1 in *Personal Communications*, 2026."
+  text: "W. Kusner, The critical catenoid and its torque body: classically to Fraser–Schoen, note N-2026-1 in *personal communication*, 2026."
   url: https://wkusner.github.io/communications/#n-2026-1
 - key: TR-2026-1
-  text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, technical report TR-2026-1 in *Personal Communications*, 2026."
+  text: "W. Kusner, Explicit free boundary minimal strips and annuli in the unit ball: a catalogue, technical report TR-2026-1 in *personal communication*, 2026."
   url: https://wkusner.github.io/communications/#tr-2026-1
 - key: Lov01
   text: "L. Lovász, Steinitz representations of polyhedra and the Colin de Verdière number, *J. Combin. Theory Ser. B* 82 (2001), 223–236."

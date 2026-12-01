@@ -4,7 +4,7 @@ title: Atlas
 permalink: /atlas/
 ---
 
-Charts of three problems I work on: examples, data tables, and the results I claim, each claim with a technical report in [*Personal Communications*](/communications/). Reports give statements and sketches; full arguments are sealed by hash until they appear in print.
+Charts of three problems I work on: examples, data tables, and the results I claim, each claim with a technical report in [*personal communication*](/communications/). Reports give statements and sketches; full arguments are sealed by hash until they appear in print.
 
 <div class="atlas-cards">
 {% for c in site.data.atlas.categories %}
