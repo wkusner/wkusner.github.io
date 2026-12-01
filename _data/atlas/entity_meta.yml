@@ -16,7 +16,7 @@ discrepancy/default:
     - {step: "Capture makes D a finite maximum and computable exactly.", refs: [Nie72, DE93, HH21]}
     - {step: "Search: sequential linear programming on the frozen max-function, many starts.", refs: []}
     - {step: "Lower bound for comparison: D(X) ≥ 3/(2N).", refs: [HH25]}
-    - {step: "Snapshot of the atlas of critical configurations.", refs: []}
+    - {step: "Data snapshot of the Discrepancy repository.", refs: [Disc]}
 
 discrepancy/n01:
   summary: "One point: the point itself is a cap with f = 1."
@@ -25,7 +25,7 @@ discrepancy/n01:
   ideas: ["discrepancy:discrepancy", "discrepancy:small-n"]
   chain:
     - {step: "Definition of the cap discrepancy.", refs: [Wey16, Sch69]}
-    - {step: "D₁ = 1: proof on the Discrepancy page.", refs: []}
+    - {step: "D₁ = 1: proved by hand; the proof is on the Discrepancy page.", refs: [TR-2026-2]}
 
 discrepancy/n02:
   summary: "Two points: the antipodal pairs, D = 1/2."
@@ -34,7 +34,7 @@ discrepancy/n02:
   ideas: ["discrepancy:discrepancy", "discrepancy:small-n", "discrepancy:capture-set"]
   chain:
     - {step: "Pairing identity f_C + f_C' = k/N for a cap and its complement.", refs: []}
-    - {step: "D₂ = 1/2 exactly for antipodal pairs: hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+    - {step: "D₂ = 1/2 exactly for antipodal pairs: proved by hand; the proof is on the Discrepancy page.", refs: [TR-2026-2]}
 
 discrepancy/n03:
   summary: "Three points on a great circle with all arcs at least 2 arccos(2/3): D = 1/2."
@@ -44,7 +44,7 @@ discrepancy/n03:
   chain:
     - {step: "Pairing bound D ≥ 3/(2N).", refs: [HH25]}
     - {step: "Equality forces a great circle; the arc condition comes from the pair caps.", refs: []}
-    - {step: "Hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+    - {step: "Proved by hand; the proof is on the Discrepancy page.", refs: [TR-2026-2]}
 
 discrepancy/n04:
   summary: "The optimal tetrahedra are isosceles, with faces at distance 1/4: a one-parameter family, D = 3/8."
@@ -53,14 +53,15 @@ discrepancy/n04:
   ideas: ["discrepancy:four-points", "discrepancy:lower-bound", "discrepancy:capture", "discrepancy:balanced", "discrepancy:gram"]
   chain:
     - {step: "Capture: only pair caps and triple caps matter.", refs: [Nie72, DE93, HH21]}
-    - {step: "Pairing bound, sharp at N = 4 (bound 3/8 in talks from 2015).", refs: [HH25]}
+    - {step: "Pairing bound, sharp at N = 4.", refs: [HH25]}
     - {step: "Equal face distances with the center inside force an isosceles tetrahedron.", refs: [EHM05]}
-    - {step: "Face condition 1/p² + 1/q² + 1/r² = 16 and max(p, q, r) ≤ 3/4: hand proof, 2015 (Discrepancy page).", refs: [Kus26]}
+    - {step: "Face condition 1/p² + 1/q² + 1/r² = 16 and max(p, q, r) ≤ 3/4: proved by hand; the proof is on the Discrepancy page.", refs: [TR-2026-2]}
     - {step: "The stored configuration is the endpoint y = z = (19 + √105)/64 of the arc; its Gram entries involve √105.", refs: []}
 
 discrepancy/n05:
   summary: "Two perpendicular mirror planes, 8 = 2N − 2 worst caps; D₅ is algebraic of degree 12."
-  status: sealed
+  status: report
+  seal: S-2026-8
   tags: [{text: two mirror planes}, {text: sharp minimum}, {text: algebraic of degree 12}, {text: "not generic: two triples on great circles"}, {text: "a nearby valley of constant D"}]
   ideas: ["discrepancy:five-six", "discrepancy:kkt", "discrepancy:area-equations", "discrepancy:verification", "discrepancy:tarski-seidenberg", "discrepancy:search"]
   chain:
@@ -69,11 +70,13 @@ discrepancy/n05:
     - {step: "Sharp minimum: 2N − 2 worst caps give a square system of area equations; elimination gives P₅.", refs: [Pol87]}
     - {step: "Semialgebraic, so D₅ is algebraic.", refs: [Tar51, Sei54, BCR98, BDLS07]}
     - {step: "Computer-assisted proof of optimality: interval cells, a first-order LP bound, Krawczyk at the minimizer.", refs: [Moo66, Kra69, Rum10, Joh17]}
-    - {step: "Full proof [sealed] as S-2026-8; code and data public.", refs: [Kus26, Disc]}
+    - {step: "Stated in TR-2026-2, Theorem 3: computer-assisted (level 2), exact data (level 3), repeated by a second, separately written implementation.", refs: [TR-2026-2]}
+    - {step: "Full proof <span class=\"sealed\">[sealed S-2026-8]</span>; code and data public.", refs: [Kus26, Disc]}
 
 discrepancy/n06:
-  summary: "A twisted triangular antiprism with dihedral symmetry of order 6, 11 worst caps; D₆ is algebraic of degree 12."
-  status: sealed
+  summary: "A twisted triangular antiprism with dihedral rotation group of order 6, 11 worst caps; D₆ is algebraic of degree 12. The re-run of the first implementation after the code audit is pending."
+  status: report
+  seal: S-2026-8
   tags: [{text: twisted triangular antiprism}, {text: "dihedral symmetry, order 6"}, {text: "redundant worst cap (11 > 2N − 2)"}, {text: algebraic of degree 12}, {text: "octahedron has D = 1/3"}]
   ideas: ["discrepancy:five-six", "discrepancy:kkt", "discrepancy:area-equations", "discrepancy:verification", "discrepancy:tarski-seidenberg", "discrepancy:search"]
   chain:
@@ -81,7 +84,8 @@ discrepancy/n06:
     - {step: "Balance; the symmetry forces a redundant worst cap.", refs: [Dan67, Cla83]}
     - {step: "Symmetric area equations: triangles in the planes z = ±2D; elimination gives P₆.", refs: []}
     - {step: "Computer-assisted proof of optimality.", refs: [Moo66, Kra69, Rum10, Joh17]}
-    - {step: "Full proof [sealed] as S-2026-8; code and data public.", refs: [Kus26, Disc]}
+    - {step: "Stated in TR-2026-2, Theorem 3: computer-assisted (level 2), exact data (level 3), repeated by a second, separately written implementation; the re-run of the first implementation after the code audit of 4 November 2026 is pending.", refs: [TR-2026-2]}
+    - {step: "Full proof <span class=\"sealed\">[sealed S-2026-8]</span>; code and data public.", refs: [Kus26, Disc]}
 
 discrepancy/n07:
   summary: "One 2-fold rotation axis through a point, 12 = 2N − 2 worst caps; a strict local minimizer."
@@ -91,7 +95,7 @@ discrepancy/n07:
   chain:
     - {step: "Search: the best class in 59% of 6000 descents.", refs: []}
     - {step: "Local verification at the minimizer succeeds: a strict local minimizer. Optimality is open.", refs: [Kra69, Rum10]}
-    - {step: "No integer relation of degree ≤ 160 found at 4000 digits.", refs: [Kus26]}
+    - {step: "TR-2026-2, Table 1: strict local minimizer (level 2); value to 4000 digits (level 1); no integer relation of degree ≤ 160 found.", refs: [TR-2026-2]}
 
 discrepancy/n08:
   summary: "A rugged landscape: three sharp local minima within 10⁻⁴; the best has a symmetry of order 2."
@@ -100,7 +104,7 @@ discrepancy/n08:
   ideas: ["discrepancy:search", "discrepancy:kkt"]
   chain:
     - {step: "Search: the best class in 847 of 12000 descents.", refs: []}
-    - {step: "Values computed to 4000 digits; no integer relation of degree ≤ 160.", refs: [Kus26]}
+    - {step: "TR-2026-2, Table 1: value to 4000 digits (level 1), sharp at level 0; no integer relation of degree ≤ 160 found.", refs: [TR-2026-2]}
 
 tammes/n12-default:
   summary: "A critical configuration of the min-distance function for 12 points, above r = 1."
@@ -126,14 +130,15 @@ tammes/n12-dod:
     - {step: "c = 1/√5; exact data verified in Q(c).", refs: [kisscrit]}
 
 tammes/n12-m:
-  summary: "M: a non-icosahedral strict local maximum of r at r = 1.0010121…, with 23 contacts and C₂ symmetry."
-  status: computed
+  summary: "M: a non-icosahedral strict local maximum of r at r = 1.0010121…, with 23 contacts and C₂ symmetry; proved (TR-2026-3, Theorem 5; exact data at level 3)."
+  status: report
   tags: [{text: "local maximum (co-index 0)"}, {text: "C₂ symmetry"}, {text: "c of degree 6"}, {text: "two-dimensional stress cone"}, {text: twelve spheres, href: "/atlas/tammes/#twelve-spheres"}]
   ideas: ["tammes:critical", "tammes:square-system", "tammes:certification", "tammes:sticky-exploration", "tammes:twelve-spheres"]
   chain:
     - {step: "The configuration space of twelve spheres near r = 1.", refs: [KKLS18]}
     - {step: "Min-type Morse theory: a local maximum of r.", refs: [BBK14, OS19]}
     - {step: "Exact: c is a root of 29c⁶ − 32c⁵ + 45c⁴ + 40c³ − 9c² − 8c − 1; verified in Q(c).", refs: [kisscrit]}
+    - {step: "A strict local maximum, and components without DOD just below r_M (KKLS Conjecture 6.8): TR-2026-3, Theorem 5 and Corollary 6.", refs: [TR-2026-3]}
     - {step: "A strict local maximum that is not icosahedral: components without the icosahedron for r just below r_M (KKLS Conjecture 6.8).", refs: [TR-2026-3]}
 
 tammes/solved-n03:

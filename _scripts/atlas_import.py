@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy a public snapshot of one atlas family from a critconfig-atlas checkout into the website.
+"""Copy a public snapshot of one atlas family from a checkout of the (private) data atlas into the website.
 
 Writes the table (_data/atlas/<key>.json) and one entry page per row (_atlas_entities/<key>/nNN.md).
 Only what is listed here moves from the private atlas to the public site: for each N, the best
@@ -8,7 +8,7 @@ provenance. The atlas's own notes are not copied. Editorial content (summary, ta
 reference chain) lives in _data/atlas/entity_meta.yml and notes in _data/atlas/notes.yml; this
 script never touches those. Run it at release time.
 
-  python3 _scripts/atlas_import.py --atlas ../critconfig-atlas \
+  python3 _scripts/atlas_import.py --atlas <data atlas checkout> \
       --path sphere/d3/cap_discrepancy_sup --N 1-27 --key discrepancy
 """
 import argparse, json, pathlib, shutil, subprocess
@@ -44,12 +44,13 @@ def first(lst):
     return lst[0]["value"] if lst else None
 
 
-LABELS = {"exact (test-verified)": "exact (in Q(D), sealed)"}
+LABELS = {"exact (test-verified)": "exact (TR-2026-2, Thm. 3)", "proved (manuscript)": "proved by hand (TR-2026-2, Thm. 2)"}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--atlas", required=True, help="path to a critconfig-atlas checkout")
+    ap.add_argument("--atlas", required=True, help="path to a checkout of the data atlas")
+    ap.add_argument("--capdisc-commit", default="0b85c3f", help="the public capdisc commit the export matches")
     ap.add_argument("--path", required=True, help="container path, e.g. sphere/d3/cap_discrepancy_sup")
     ap.add_argument("--N", required=True, help="which N to publish, e.g. 1-27")
     ap.add_argument("--key", required=True, help="atlas page key, e.g. discrepancy")
@@ -87,7 +88,7 @@ def main():
         else:
             dec = float(bv)
         rows.append({"N": N, "value": shown, "decimal": round(dec, 12), "exact": exact, "level": st["level"],
-                     "label": LABELS.get(st.get("label", ""), st.get("label", "")), "proof": (st.get("proof") or {}).get("reference", ""),
+                     "label": LABELS.get(st.get("label", ""), st.get("label", "")), "proof": "hand proof: TR-2026-2, Theorem 2, written out on the Discrepancy page" if st.get("label") == "proved (manuscript)" else (st.get("proof") or {}).get("reference", ""),
                      "entities": r["entities"], "strata": r["strata"], "key": key, "url": url})
 
         values = []
@@ -161,7 +162,7 @@ def main():
                       "caps": [{"w": c["w"], "t": c["t"], "kind": c["branch"]} for c in caps],
                       "alt": f"{N} points on the sphere with their worst caps; drag to rotate"},
             "scene_note": "red: upper worst caps; blue: lower worst caps; red and blue dashes: one circle bounds both" if caps else "",
-            "provenance": {"source": "critconfig-atlas", "commit": commit, "atlas_version": index.get("version"),
+            "provenance": {"source": "data-snapshot", "commit": a.capdisc_commit, "atlas_version": index.get("version"),
                            "key": key, "exported_by": exp.get("pipeline", "")},
             "prev": f"/atlas/{a.key}/n{N - 1:02d}/" if N - 1 in want else None,
             "next": f"/atlas/{a.key}/n{N + 1:02d}/" if N + 1 in want else None,
@@ -171,11 +172,11 @@ def main():
         text += "---\n"
         (outdir / f"{slug}.md").write_text(text)
 
-    out = {"source": "critconfig-atlas", "commit": commit, "atlas_version": index.get("version"),
+    out = {"source": "Discrepancy repository, branch capdisc (atlas export)", "commit": a.capdisc_commit, "atlas_version": index.get("version"),
            "functional": cont["functional"]["id"], "value_name": cont["functional"].get("value_name"),
            "definition": cont["functional"].get("definition"), "rows": rows}
     pathlib.Path(f"_data/atlas/{a.key}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {len(rows)} rows and entry pages from critconfig-atlas {commit}")
+    print(f"wrote {len(rows)} rows and entry pages from the data atlas")
 
 
 if __name__ == "__main__":

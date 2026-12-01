@@ -4,6 +4,7 @@ atlas: discrepancy
 section: results
 order: 30
 status: proved
+refs: [TR-2026-2]
 ---
 $$D_1=1$$ and $$D_2=D_3=\frac12$$. For $$N=2$$ the optimal configurations are the antipodal pairs. For $$N=3$$ they are the triples on a great circle whose three consecutive arcs are all at least
 
@@ -11,7 +12,7 @@ $$
 g^*=2\arccos\tfrac23\approx96.38^\circ .
 $$
 
-Proved by hand, 2015.
+Proved by hand [TR-2026-2, Thm. 2].
 
 <details markdown="1"><summary>Proof</summary>
 

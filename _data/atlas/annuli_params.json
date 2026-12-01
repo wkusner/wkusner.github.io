@@ -1112,7 +1112,7 @@
    "seal": "S-2026-13"
   }
  ],
- "extra_source": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) not in Table 3 of TR-2026-1: data and truncated tests not published [sealed S-2026-14].",
- "g2_extra_source": "Twelve closures on the genus-two branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37) not in Table 2 of TR-2026-1: data, the truncated ball-arithmetic test and the invariants not published [sealed S-2026-13].",
+ "extra_source": "Five outer-band closures (rot = 7/3, 8/3, 7/6, 8/7, 11/10) computed for this page with the code of TR-2026-1 (level 0). TR-2026-1 names them in row 3 and §1 but does not tabulate them; their truncated Krawczyk tests are sealed as S-2026-14.",
+ "g2_extra_source": "Twelve closures on the genus-two branch x₃ = 2 of TR-2026-1 (rot = 13/8, 21/13, 31/19, 34/21, 37/23, 44/27, 47/29, 49/30, 50/31, 55/34, 57/35, 60/37), computed for this page with the code of TR-2026-1, with their invariants (level 0). TR-2026-1 reports them among the 59 closures of §6 but tabulates only 18/11, 23/14, 41/25; their truncated Krawczyk tests (N_G = 110) are sealed as S-2026-13.",
  "source_g2": "TR-2026-1, Theorem 7, Table 2 and the invariants of the genus-two annuli (§6); the surface computed here with the code of TR-2026-1"
 }

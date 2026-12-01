@@ -4,7 +4,7 @@ atlas: discrepancy
 section: results
 order: 40
 status: proved
-refs: [EHM05]
+refs: [TR-2026-2, EHM05]
 ---
 An isosceles tetrahedron inscribed in $$\mathbb S^2$$ is, up to rotation,
 
@@ -18,7 +18,7 @@ $$
 \frac1{p^2}+\frac1{q^2}+\frac1{r^2}=16\qquad\text{and}\qquad\max(p,q,r)\le\frac34 .
 $$
 
-Up to permutation the optimal tetrahedra form one arc; all their faces lie at distance $$\frac14$$ from the center. The regular tetrahedron has $$D=\frac5{12}$$. Proved by hand, 2015; one endpoint of the arc appeared in talks from 2015 on.
+Up to permutation the optimal tetrahedra form one arc; all their faces lie at distance $$\frac14$$ from the center. The regular tetrahedron has $$D=\frac5{12}$$. Proved by hand [TR-2026-2, Thm. 2]; the proof is below.
 
 **Lemma** [EHM05, Thm. 2.1]. A tetrahedron that contains the center of its circumscribed sphere in its interior, with its four face planes at equal distance from that center, is isosceles.
 

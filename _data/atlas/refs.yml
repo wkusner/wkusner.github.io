@@ -32,7 +32,7 @@
 - key: EHM05
   text: "A. L. Edmonds, M. Hajja, H. Martini, Coincidences of simplex centers and related facial structures, *Beitr. Algebra Geom.* 46 (2005), 491–512."
 - key: Kus26
-  text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026) and a companion paper, to be sealed together as S-2026-8 in the ledger of *personal communication*."
+  text: "W. Kusner, manuscript in preparation on small point sets of minimal spherical cap discrepancy (draft of 29 October 2026) and a companion paper, sealed together as S-2026-8 in the ledger of *personal communication*."
 - key: Disc
   text: "W. Kusner, *Discrepancy*: code and data for the spherical cap discrepancy, branch `capdisc`, commit `0b85c3f`."
   url: https://github.com/wkusner/Discrepancy/tree/capdisc

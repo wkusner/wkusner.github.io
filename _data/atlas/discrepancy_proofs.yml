@@ -3,5 +3,5 @@
 - {N: 2, proof: "by hand", card: small-n}
 - {N: 3, proof: "by hand", card: small-n}
 - {N: 4, proof: "by hand", card: four-points}
-- {N: 5, proof: "computer-assisted", card: five-six, seal: S-2026-8}
-- {N: 6, proof: "computer-assisted", card: five-six, seal: S-2026-8}
+- {N: 5, proof: "computer-assisted (level 2)", card: five-six, seal: S-2026-8}
+- {N: 6, proof: "computer-assisted (level 2)", note: "re-run after the code audit pending", card: five-six, seal: S-2026-8}

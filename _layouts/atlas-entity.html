@@ -12,7 +12,7 @@ layout: default
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}{% if page.subtitle %} <span class="atlas-subtitle">{{ page.subtitle }}</span>{% endif %}</h1>
     <p class="atlas-entity-status">
-      {% assign st = page.status_override | default: meta.status %}{% if st %}{% include atlas-status.html st=st title=page.status_text seal=page.seal %}{% endif %}
+      {% assign st = page.status_override | default: meta.status %}{% assign sl = page.seal | default: meta.seal %}{% if st %}{% include atlas-status.html st=st title=page.status_text seal=sl %}{% endif %}
       {% if page.level != nil %}<span class="atlas-level" title="level of the best value">{{ page.level }}</span>{% endif %}
       {% if page.value %}<span class="atlas-entity-value">{{ page.value_name | default: "value" }} = {{ page.value }}</span>{% endif %}
     </p>
@@ -39,7 +39,7 @@ layout: default
     <table class="atlas-table atlas-kv">
       <thead><tr><th>level</th><th>how known</th><th>value</th></tr></thead>
       <tbody>
-      {% for v in page.values %}<tr><td><span class="atlas-level">{{ v.level }}</span></td><td>{{ v.label }}</td><td>{{ v.text }}{% if v.minpoly %}<details class="atlas-poly"><summary>minimal polynomial (coefficients, constant term first)</summary><code>{{ v.minpoly | join: ", " }}</code></details>{% endif %}</td></tr>
+      {% for v in page.values %}<tr><td>{% if v.level != nil %}<span class="atlas-level">{{ v.level }}</span>{% endif %}</td><td>{{ v.label }}</td><td>{{ v.text }}{% if v.minpoly %}<details class="atlas-poly"><summary>minimal polynomial (coefficients, constant term first)</summary><code>{{ v.minpoly | join: ", " }}</code></details>{% endif %}</td></tr>
       {% endfor %}
       </tbody>
     </table>
@@ -135,7 +135,7 @@ layout: default
 
     {% if page.provenance %}
     <h3>Provenance</h3>
-    <p class="atlas-source">{% if page.provenance.source == "critconfig-atlas" %}Data snapshot of the Discrepancy repository (branch capdisc, commit 0b85c3f), entry {{ page.provenance.key }}.{% else %}{{ page.provenance.text }}{% endif %}</p>
+    <p class="atlas-source">{% if page.provenance.source == "data-snapshot" %}Data snapshot of the Discrepancy repository (branch capdisc, commit 0b85c3f), entry {{ page.provenance.key }}.{% else %}{{ page.provenance.text }}{% endif %}</p>
     {% endif %}
 
     <h2 id="notes">Notes</h2>

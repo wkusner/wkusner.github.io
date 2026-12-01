@@ -41,7 +41,7 @@ layout: default
         <thead><tr>{% for col in cols %}<th>{{ col[1] }}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for r in trows %}
-          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}{% assign stv = r[f] %}{% include atlas-status.html st=stv seal=r.seal %}{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
+          <tr>{% for col in cols %}{% assign f = col[0] %}<td>{% if forloop.first and r.url %}<a href="{{ r.url }}">{{ r[f] }}</a>{% elsif f == "report" and r[f] != nil and r[f] != "" %}<a href="/communications/#{{ r[f] | downcase }}">{{ r[f] }}</a>{% elsif f == "status" %}{% assign stv = r[f] %}{% include atlas-status.html st=stv seal=r.seal %}{% elsif f == "proof" %}{% assign p = site.data.atlas[page.atlas_proofs] | where: "N", r.N | first %}{% if p %}{% if p.card %}<a href="#{{ p.card }}">{{ p.proof }}</a>{% else %}{{ p.proof }}{% endif %}{% if p.note %} ({{ p.note }}){% endif %}{% if p.seal %}, {% assign s = site.data.ledger | where: "id", p.seal | first %}{% if s %}<a href="/communications/#{{ s.anchor }}" title="SHA-256 {{ s.sha256 }}">{{ s.id }}</a>{% else %}{{ p.seal }} (to be sealed){% endif %}{% endif %}{% endif %}{% elsif f == "level" %}<span class="atlas-level">{{ r[f] }}</span>{% elsif f == "label" and r.proof != nil and r.proof != "" %}<span title="{{ r.proof }}">{{ r[f] }}</span>{% else %}{{ r[f] }}{% endif %}</td>{% endfor %}</tr>
         {% endfor %}
         </tbody>
       </table>
@@ -97,19 +97,19 @@ layout: default
 
     {% if page.atlas_levels %}
     <p class="atlas-legend"><strong>Levels</strong> say how a value is known:
-      <span class="atlas-level">0</span> double precision;
-      <span class="atlas-level">1</span> high precision;
-      <span class="atlas-level">2</span> interval enclosure;
-      <span class="atlas-level">3</span> exact: every identity and sign verified in exact arithmetic (in Q(c) for the contact cosine c);
-      <span class="atlas-level">4</span> accepted by a named independent checker. Hand proofs carry the status <em>proved</em>.
+      <span class="atlas-level">0</span> numerical (floating point, no error bound);
+      <span class="atlas-level">1</span> high precision (many digits, or an integer relation found by lattice reduction, not verified);
+      <span class="atlas-level">2</span> interval: inequalities, existence and uniqueness proved in interval or ball arithmetic, or in floating point with a proved error bound; <em>level 2 (truncated)</em>: such a test for a finite truncation of the problem only, the truncation error not bounded;
+      <span class="atlas-level">3</span> exact: every identity and sign verified in exact arithmetic (in a number field, or by computer algebra);
+      <span class="atlas-level">4</span> accepted by a named independent checker. Nothing on the Atlas is at level 4, and nothing is called certified.
       Floating-point output is never treated as proof.
     </p>
     {% endif %}
     <p class="atlas-legend"><strong>Status.</strong>
       <span class="atlas-status atlas-status-cited">cited</span> a known result, with its source;
-      <span class="atlas-status atlas-status-proved">proved</span> proved here or in a published paper;
+      <span class="atlas-status atlas-status-proved">proved</span> a complete proof is written out, here or in a report, unrefereed (computer-assisted proofs say so and give their level);
       <span class="atlas-status atlas-status-report">report</span> stated and argued in a note or report, unrefereed;
-      <span class="atlas-status atlas-status-sealed">[sealed]</span> not published: the argument or data are sealed by their hash in the ledger and released later;
+      <span class="atlas-status atlas-status-sealed">[sealed]</span> not published: the argument, data or test is sealed by its hash in the ledger and released later;
       <span class="atlas-status atlas-status-computed">computed</span> computational evidence, no proof claimed;
       <span class="atlas-status atlas-status-planned">planned</span> not yet built;
       <span class="atlas-status atlas-status-conjecture">conjecture</span>.

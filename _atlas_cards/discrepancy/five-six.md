@@ -3,8 +3,9 @@ title: Five and six points
 atlas: discrepancy
 section: results
 order: 50
-status: sealed
-refs: [Kus26, Disc]
+status: report
+seal: S-2026-8
+refs: [TR-2026-2, Kus26, Disc]
 ---
 $$D_5=u_5/5$$ and $$D_6=u_6/6$$, where
 

@@ -4,7 +4,7 @@ atlas: discrepancy
 section: results
 order: 10
 status: proved
-refs: [HH25, Kus26]
+refs: [HH25, TR-2026-2]
 ---
 If $$d(x_i,y_i)\le\varepsilon$$ for all $$i$$, where $$d$$ is angular distance, then $$\lvert D(X)-D(Y)\rvert\le\varepsilon/2$$.
 

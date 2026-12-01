@@ -3,7 +3,7 @@ title: "The pairing bound"
 atlas: discrepancy
 section: results
 order: 20
-status: proved
+status: cited
 refs: [HH25]
 ---
 For $$N\ge3$$, every $$N$$-point configuration has
@@ -14,7 +14,7 @@ $$
 
 with equality only if every circle through three points of $$X$$ contains no further point of $$X$$ and bounds two caps $$C,C'$$ with $$f_C=f_{C'}=\frac3{2N}$$.
 
-The bound is [HH25, Prop. 2.2], in all dimensions; for $$N=4$$ the bound $$\frac38$$ was presented in talks from 2015 on.
+The bound is [HH25, Prop. 2.2], in all dimensions.
 
 <details markdown="1"><summary>Proof</summary>
 

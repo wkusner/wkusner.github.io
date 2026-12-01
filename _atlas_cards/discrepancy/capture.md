@@ -4,7 +4,7 @@ atlas: discrepancy
 section: techniques
 order: 10
 status: proved
-refs: [Nie72, DE93, HH21]
+refs: [Nie72, DE93, HH21, TR-2026-2]
 ---
 **Capture lemma.** For $$N\ge2$$ distinct points,
 
@@ -16,7 +16,7 @@ A cap with $$f_C>0$$ can be shrunk, without losing points and without increasing
 
 **Algorithm.** Evaluate $$f_C$$ on every cap of $$\mathcal C(X)$$: $$O(N^4)$$ operations on $$\mathbb S^2$$, $$O(N^{d+2})$$ on $$\mathbb S^d$$ (caps through $$d+1$$ points). All caps and counts are entries of matrix products (Gram coordinates), so the computation is embarrassingly parallel.
 
-**History.** Capture for the star and isotropic discrepancy: Niederreiter [Nie72]. For halfspaces, with exact algorithms: Dobkin and Eppstein [DE93]; a cap is a halfspace intersected with the sphere. Applied to spherical caps in 2014, with implementations by L. Theran (matrix prototype, 2014) and A. Walker (C, 2015). An enumerative formula on spheres of every dimension, with a complete proof: Heitsch and Henrion [HH21].
+**History.** Capture for the star and isotropic discrepancy: Niederreiter [Nie72]. For halfspaces, with exact algorithms: Dobkin and Eppstein [DE93]; a cap is a halfspace intersected with the sphere. The author applied it to spherical caps in 2014, with a matrix-based prototype written with L. Theran, and a C implementation by A. Walker followed in 2015 [TR-2026-2]. An enumerative formula on spheres of every dimension, with a complete proof: Heitsch and Henrion [HH21].
 
 <details markdown="1"><summary>Proof of the lemma</summary>
 

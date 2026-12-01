@@ -6,13 +6,14 @@ eid: "annuli/cover4"
 meta_default: "annuli/cover"
 title: "Critical catenoid, 4-fold cover"
 permalink: "/atlas/minimal-annuli/cover4/"
-level: 3
+level: null
 status_override: "cited"
 status_text: "Classical; the k-fold cover has 2k − 1 Steklov eigenvalues below 1, proved in TR-2026-1 (N1)."
+seal: null
 value_name: "rot"
 value: "1"
-values: [{"level": 3, "label": "exact", "text": "rot = 1; the 4-fold cover is the strip over n = 4 periods"}, {"level": 3, "label": "exact", "text": "area = 4 × area of the critical catenoid ≈ 20.94956"}]
-properties: [{"name": "θ-periods n", "value": "4", "level": 3, "label": "exact"}, {"name": "turning number m of the planar curvature line", "value": "4", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "winding number w", "value": "4", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "Steklov eigenvalues below 1 (with 0)", "value": "7", "level": 3, "label": "proved (TR-2026-1, N1)"}, {"name": "symmetry group order (tested)", "value": "O(2)×Z₂", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "self-crossings of one boundary curve", "value": "—", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "crossings of the two boundary curves", "value": "0", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "distance to the axis (or 0, number of axis points)", "value": "0.4605", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "embedded", "value": "no", "level": 3, "label": "proved"}]
+values: [{"level": null, "label": "proved (classical)", "text": "rot = 1; the 4-fold cover is the strip over n = 4 periods"}, {"level": null, "label": "k times the critical catenoid", "text": "area = 4 × area of the critical catenoid ≈ 20.94956"}]
+properties: [{"name": "θ-periods n", "value": "4", "level": null, "label": "computed (TR-2026-1)"}, {"name": "turning number m of the planar curvature line", "value": "4", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "winding number w", "value": "4", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "Steklov eigenvalues below 1 (with 0)", "value": "7", "level": null, "label": "proved (TR-2026-1, N1)"}, {"name": "symmetry group order (tested)", "value": "O(2)×Z₂", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "self-crossings of one boundary curve", "value": "—", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "crossings of the two boundary curves", "value": "0", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "distance to the axis (or 0, number of axis points)", "value": "0.4605", "level": 0, "label": "computed (TR-2026-1)"}, {"name": "embedded", "value": "no", "level": null, "label": "proved"}]
 parametrization: "Critical catenoid: $$T\\equiv\\mu^2$$, $$f_{1,2}=e^{\\mp\\mu\\zeta}/\\sqrt{2\\mu}$$, $$X=\\frac1{4\\mu^2}(\\cosh2\\mu t\\cos2\\mu\\theta,-\\cosh2\\mu t\\sin2\\mu\\theta,2\\mu t)$$, $$\\lvert t\\rvert\\le S_{cc}$$, $$\\theta\\in\\mathbb R/(4\\pi/\\mu)\\mathbb Z$$ [TR-2026-1, row 1]."
 scene: {"surface": {"type": "catenoid", "h": 1.1996786402577337, "lambda": 0.460485088250134}, "alt": "the critical catenoid; this cover runs around it k times"}
 area_computed: null

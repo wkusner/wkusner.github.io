@@ -29,3 +29,6 @@ sitemap:
 
 
 exclude: [assets/_dep/, papers/_dep/]
+
+sass:
+  sourcemap: never

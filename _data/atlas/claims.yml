@@ -2,7 +2,7 @@
 #
 # status: one of
 #   cited      a known result by others
-#   proved     published and refereed
+#   proved     a complete proof written out (by hand, or computer-assisted with its level), unrefereed
 #   report     stated and argued in a note or technical report (unrefereed)
 #   sealed     the proof is dated by a hash in the ledger and not yet public; the statement may be
 #   computed   computational evidence (name the run), no proof claimed
@@ -17,25 +17,32 @@
 - id: TR-2026-1
   category: annuli
   title: "Explicit free boundary minimal strips and annuli in the unit ball: a catalogue"
-  statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, the families (critical catenoid and covers, inner band, outer band, genus two) and the status and verification level of each statement; and a proof by hand, unrefereed, that every immersed free boundary minimal annulus in the unit ball is of finite type. Supporting closures and tests sealed as S-2026-10 to S-2026-14."
+  statement: "Free boundary minimal strips and annuli given by a Hill equation with explicit potential: potentials, Weierstrass data, closing conditions, the families (critical catenoid and covers, inner band, outer band, genus two) and the status and verification level of each statement; and a proof, unrefereed, that every immersed free boundary minimal annulus in the unit ball is of finite type. Arguments and data behind the statements marked <span class=\"sealed\">[sealed]</span> are sealed as S-2026-10 to S-2026-14."
   status: report
   report_url: /communications/#tr-2026-1
 - id: TR-2026-2
   category: discrepancy
   title: "Minimal spherical cap discrepancy of N points for N ≤ 12: results, sketches and data"
-  statement: "D_N exactly for N ≤ 6 (by hand for N ≤ 4; computer-assisted, repeated by a second implementation, for N = 5, 6, with unique optimal configurations; full proofs sealed), the principles of capture and balance, and the best configurations found for 7 ≤ N ≤ 12."
+  statement: "D_N exactly for N ≤ 6 (by hand for N ≤ 4; computer-assisted at level 2, exact data at level 3, repeated by a second, separately written implementation, for N = 5, 6, with unique optimal configurations; for N = 6 the re-run of the first implementation after the code audit is pending; full proofs sealed as S-2026-8), the principles of capture and balance, and the best configurations found for 7 ≤ N ≤ 12."
   status: report
   report_url: /communications/#tr-2026-2
 - id: TR-2026-3
   category: tammes
   title: "Critical configurations of twelve spheres touching a sphere, for r > 1: results, sketches and data"
-  statement: "Finitely many critical radii, each algebraic, for every N (full proofs sealed); for twelve spheres with r > 1, twelve critical configurations found so far, eight verified exactly in Q(c) (level 3) and four at level 1, among them a non-icosahedral strict local maximum M at r ≈ 1.0010121 (a conjecture of KKLS); completeness of the census is not claimed."
+  statement: "Finitely many critical radii, each algebraic, for every N (full proofs sealed as S-2026-9); for twelve spheres with r > 1, twelve critical configurations found so far, eight verified exactly in Q(c) (level 3) and four at level 1, among them a non-icosahedral strict local maximum M at r ≈ 1.0010121 (proved; level 3), which proves Conjecture 6.8 of KKLS; completeness of the census is not claimed."
   status: report
   report_url: /communications/#tr-2026-3
 - id: S-2026-8
   category: discrepancy
   title: "Minimal spherical cap discrepancy for N = 5 and 6"
-  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof with proved error bounds (level 2), repeated by a second, separately written implementation; for N = 6 the re-run of the first after the code audit is pending. The manuscripts are to be sealed (hash pending); the proofs for N ≤ 4 are on this page."
+  statement: "The values of the table for N = 5 and 6 are optimal, by a computer-assisted proof with proved error bounds (level 2), repeated by a second, separately written implementation; for N = 6 the re-run of the first after the code audit is pending. The manuscripts are sealed as S-2026-8; the statements are in TR-2026-2, and the proofs for N ≤ 4 are on this page."
   status: sealed
   seal: S-2026-8
+  report_url: /communications/#sealed
+- id: S-2026-9
+  category: tammes
+  title: "Critical radii and the twelve spheres above r = 1: full arguments"
+  statement: "The full arguments behind the statements of TR-2026-3 marked <span class=\"sealed\">[sealed]</span> (Theorem 1, Proposition 2, Claim 9 and Theorem 10) are sealed as S-2026-9; the statements, sketches and data are in TR-2026-3."
+  status: sealed
+  seal: S-2026-9
   report_url: /communications/#sealed

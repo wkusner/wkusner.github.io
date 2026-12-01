@@ -171,10 +171,10 @@ STATUS = {
     "inner-proved": ("cited", "Proved by Fernández–Hauswirth–Mira [FHM23]; closure and invariants computed in TR-2026-1."),
     "inner-similar": ("cited", "Fernández–Hauswirth–Mira prove rot = 3/5 and state that 4/7, 5/8, 5/9 are proved similarly [FHM23]; closure and invariants computed in TR-2026-1."),
     "inner": ("computed", "Closure computed in TR-2026-1 (Table 3) on the traced inner-band branch; that this branch is the curve of Fernández–Hauswirth–Mira is proved near the catenoid, given the dictionary of TR-2026-1, and computed along the rest. They conjecture an annulus at every rational period in (1/2, 0.6662)."),
-    "outer": ("computed", "Closure computed in TR-2026-1 (Table 3; level 0). A Krawczyk test in ball arithmetic for a Galerkin truncation, at two truncation orders, passes (level 2, truncated; not a proof); its data are sealed as S-2026-14. TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; this closure is not known to be covered by that theorem."),
-    "outer-extra": ("sealed", "Closure computed on the outer band of TR-2026-1 (level 0), with a Krawczyk test in ball arithmetic for a Galerkin truncation at two orders (level 2, truncated; not a proof). Not in Table 3 of TR-2026-1; data and tests sealed as S-2026-14 in the ledger of personal communication."),
-    "genus2-extra": ("sealed", "Closure on the genus-two branch x₃ = 2 of TR-2026-1, which reports closures at 59 fractions on this branch and publishes 18/11, 23/14, 41/25. This closure passes a Krawczyk test in ball arithmetic for the Fourier truncation N_G = 110 (level 2, truncated; not a proof); its data, the test and the invariants are sealed as S-2026-13 in the ledger of personal communication."),
-    "genus2": ("report", "Proved (computer-assisted: Krawczyk test in ball arithmetic, level 2) in TR-2026-1, Theorem 7, relative to standard finite-gap theory; unrefereed."),
+    "outer": ("computed", "Closure computed in TR-2026-1 (Table 3; level 0). A Krawczyk test in ball arithmetic for a Galerkin truncation, at two truncation orders, passes (level 2, truncated; not a proof); the test is sealed as S-2026-14. TR-2026-1 proves that the outer band contains an annulus for every rational rot > R₀, with R₀ not explicit; whether R₀ lies below this closure is not known."),
+    "outer-extra": ("computed", "Closure computed with the code of TR-2026-1 and published here (level 0). TR-2026-1 names it (row 3 and §1) but does not tabulate it. Its Krawczyk test for a Galerkin truncation at two orders (level 2, truncated; not a proof) is sealed as S-2026-14."),
+    "genus2-extra": ("computed", "Closure on the genus-two branch x₃ = 2 of TR-2026-1, computed with its code and published here with its invariants (level 0). TR-2026-1 reports closures at 59 fractions on this branch (§6) and tabulates 18/11, 23/14 and 41/25. Its Krawczyk test for the Fourier truncation N_G = 110 (level 2, truncated; not a proof) is sealed as S-2026-13."),
+    "genus2": ("proved", "Proved (computer-assisted, level 2) in TR-2026-1, Theorem 7, relative to standard finite-gap theory; unrefereed."),
 }
 
 
@@ -215,7 +215,7 @@ for pos, e in enumerate(entries):
                      "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                      "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                      "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                     "source": ("not in TR-2026-1 (Table 3)" if f == "outer" else "not in TR-2026-1 (Table 2)") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                     "source": ("TR-2026-1, row 3 and §1 (not in Table 3); computed here" if f == "outer" else "TR-2026-1, §6 (not in Table 2); computed here") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
                      "seal": e.get("seal", ""),
                      "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
         continue                                     # cover1: the hand-written critical catenoid page
@@ -262,37 +262,40 @@ for pos, e in enumerate(entries):
                  "alt": f"{title}: drag to rotate; the free boundary in red"}
     p = e["params"]
     extra = bool(e.get("extra"))
-    lab = "computed, not published" if extra else "computed (TR-2026-1)"
+    lab = "computed here" if extra else "computed (TR-2026-1)"
     if f == "cover":
-        values = [{"level": 3, "label": "exact", "text": f"rot = 1; the {e['k']}-fold cover is the strip over n = {n} period{'s' if n > 1 else ''}"}]
+        values = [{"level": None, "label": "proved (classical)", "text": f"rot = 1; the {e['k']}-fold cover is the strip over n = {n} period{'s' if n > 1 else ''}"}]
     else:
-        values = [{"level": 3, "label": "exact", "text": f"rot = {e['rot']}: the strip closes after n = {n} period{'s' if n > 1 else ''}"}]
+        if status == "cited": rl, rlab = None, "cited [FHM23]"
+        elif f == "genus2" and not extra: rl, rlab = 2, "proved (computer-assisted; TR-2026-1, Theorem 7)"
+        else: rl, rlab = 0, lab
+        values = [{"level": rl, "label": rlab, "text": f"rot = {e['rot']}, so the strip closes after n = {n} period{'s' if n > 1 else ''} (TR-2026-1, Lemma 13)"}]
     if f != "cover" and tr.get("area"):
         values.append({"level": 0, "label": lab, "text": f"area = {tr['area']} (= half the edge length)"})
     elif f != "cover" and checks.get("area"):
         values.append({"level": 0, "label": "computed here", "text": f"area ≈ {checks['area']:.4f} (= half the edge length; trapezoid rule on the mesh)"})
     else:
-        values.append({"level": 3, "label": "exact", "text": f"area = {e['k']} × area of the critical catenoid ≈ {tr['area']}"})
+        values.append({"level": None, "label": "k times the critical catenoid", "text": f"area = {e['k']} × area of the critical catenoid ≈ {tr['area']}"})
     props = []
     def prop(name, key, label=None, level=0):
         label = label or lab
         if tr.get(key) not in (None, ""):
             props.append({"name": name, "value": tr[key], "level": level, "label": label})
-    prop("θ-periods n", "n", "exact", 3)
+    prop("θ-periods n", "n", "", None)
     if f == "genus2":
-        props.append({"name": "numerator m of rot", "value": e["rot"].split("/")[0], "level": 3, "label": "exact"})
+        props.append({"name": "numerator m of rot", "value": e["rot"].split("/")[0], "level": None, "label": ""})
     else:
         prop("turning number m of the planar curvature line", "m")
     prop("winding number w", "w")
-    prop("Steklov eigenvalues below 1 (with 0)", "I_St", "proved (TR-2026-1, N1)" if f == "cover" else lab, 3 if f == "cover" else 0)
+    prop("Steklov eigenvalues below 1 (with 0)", "I_St", "proved (TR-2026-1, N1)" if f == "cover" else lab, None if f == "cover" else 0)
     prop("symmetry group order (tested)", "sym")
     prop("self-crossings of one boundary curve", "cr")
     prop("crossings of the two boundary curves", "TxB")
     prop("distance to the axis (or 0, number of axis points)", "axis")
     if f == "genus2":
         prop("σ₁", "sigma1"); prop("interior max |X|", "maxX")
-    props.append({"name": "embedded", "value": embedded, "level": 3,
-                  "label": "proved" if f == "cover" else "proved (an embedded one is the critical catenoid [CG26, PZ26, Sou26])"})
+    props.append({"name": "embedded", "value": embedded, "level": None,
+                  "label": "proved" if f == "cover" else "cited: an embedded one is the critical catenoid [CG26, PZ26, Sou26]"})
     if checks:
         props.append({"name": "check here: edges on the unit sphere", "value": f"{checks['edges_on_sphere']:.1e}", "level": 0, "label": "computed"})
         if not checks.get("from_mesh"):
@@ -317,15 +320,15 @@ for pos, e in enumerate(entries):
                f"$$P={tr['P']}$$.")
     fm = {
         "layout": "atlas-entity", "atlas": "annuli", "eid": f"annuli/{slug}", "meta_default": f"annuli/{f}",
-        "title": title, "permalink": url, "level": 2 if f == "genus2" and not extra else 3 if status == "cited" else 0,
-        "status_override": status, "status_text": status_text,
+        "title": title, "permalink": url, "level": 2 if f == "genus2" and not extra else None if status in ("cited",) or f == "cover" else 0,
+        "status_override": status, "status_text": status_text, "seal": e.get("seal") or None,
         "value_name": "rot", "value": e["rot"], "values": values, "properties": props,
         "parametrization": par, "scene": scene, "area_computed": checks.get("area"),
         "tags_extra": ([{"text": "proved (computer-assisted)"}, {"text": "Krawczyk test in ball arithmetic"}, {"text": "not elliptic (proved)"}]
-                       if f == "genus2" and not extra else [{"text": "not in TR-2026-1"}] if extra else []),
+                       if f == "genus2" and not extra else [{"text": "not tabulated in TR-2026-1"}, {"text": "computed here"}] if extra else []),
         "scene_note": ("the free boundary curves in red; the inside of the surface is shaded blue-grey"
                        if f != "cover" else f"the critical catenoid; the {e['k']}-fold cover runs around it {e['k']} times"),
-        "provenance": {"source": "sealed" if extra else "TR-2026-1",
+        "provenance": {"source": "computed here" if extra else "TR-2026-1",
                        "text": (spec["g2_extra_source"] if f == "genus2" else spec["extra_source"]) if extra else
                        (spec["source_g2"] if f == "genus2" else spec["source"] + ". " + (spec["solver"] if f in ("inner", "outer") else ""))},
         "prev": ("/atlas/minimal-annuli/critical-catenoid/" if slugs[pos - 1] == "cover1" else f"/atlas/minimal-annuli/{slugs[pos - 1]}/") if pos > 0 else None,
@@ -339,7 +342,7 @@ for pos, e in enumerate(entries):
                  "family": FAMILY[f][1], "rot": e["rot"], "rot_dec": f"{frac(e['rot']):.6f}", "periods": n,
                  "area": tr.get("area") or (f"{checks['area']:.4f}" if checks.get("area") else ""), "steklov_index": tr.get("I_St", ""), "symmetry": tr.get("sym", ""),
                  "self_crossings": tr.get("cr", ""), "embedded": embedded, "status": status,
-                 "source": ("not in TR-2026-1 (Table 3)" if f == "outer" else "not in TR-2026-1 (Table 2)") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
+                 "source": ("TR-2026-1, row 3 and §1 (not in Table 3); computed here" if f == "outer" else "TR-2026-1, §6 (not in Table 2); computed here") if e.get("extra") else ("FS11, FS16" if f == "cover" else "FHM23; TR-2026-1" if f == "inner" else "TR-2026-1"),
                  "seal": e.get("seal", ""),
                  "url": "/atlas/minimal-annuli/critical-catenoid/" if slug == "cover1" else url})
     print(f"{slug:14s} {time.time() - t0:6.1f}s {checks}", flush=True)
