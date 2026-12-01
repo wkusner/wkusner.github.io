@@ -155,7 +155,7 @@ tammes/solved-n04:
 tammes/solved-n05:
   summary: "θ₅ = 90°, as for six points; the optimum is not unique."
   status: cited
-  tags: [{text: not unique}, {text: "rattler: the top point carries no stress"}, {text: "a two-dimensional maximum set (kisscrit)"}]
+  tags: [{text: not unique}, {text: "shown: the triangular bipyramid"}, {text: "the square pyramid is also optimal; its apex is a rattler"}, {text: "a two-dimensional maximum set (kisscrit)"}]
   ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
   chain:
     - {step: "The Tammes problem.", refs: [Tam30]}
@@ -181,6 +181,95 @@ tammes/solved-n12:
     - {step: "Solved for N = 3, 4, 6, 12.", refs: [FT43]}
     - {step: "The configuration space of twelve spheres as r decreases from r_max(12).", refs: [KKLS18]}
 
+tammes/solved-n02:
+  summary: "Two antipodal points, θ = 180°; the kissing radius is unbounded."
+  status: cited
+  tags: [{text: antipodal pair}, {text: trivial}]
+  ideas: ["tammes:min-distance", "tammes:solved"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+
+tammes/solved-n07:
+  summary: "θ₇ ≈ 77.87°: unique and rigid, with 12 contacts and C₃ᵥ symmetry."
+  status: cited
+  tags: [{text: unique and rigid}, {text: "r_max of degree 6"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical", "tammes:square-system"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
+    - {step: "Unique and rigid for 6 ≤ N ≤ 12.", refs: [Dan86]}
+    - {step: "θ₇, r_max(7) and the minimal polynomial of r_max(7).", refs: [KKLS18]}
+
+tammes/solved-n08:
+  summary: "The square antiprism, θ₈ ≈ 74.86°, cos θ₈ = (2√2 − 1)/7."
+  status: cited
+  tags: [{text: square antiprism}, {text: unique and rigid}, {text: "not the cube: the cube has θ = 70.53°"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
+    - {step: "Unique and rigid for 6 ≤ N ≤ 12.", refs: [Dan86]}
+    - {step: "r_max(8) and its minimal polynomial.", refs: [KKLS18]}
+
+tammes/solved-n09:
+  summary: "θ₉ = arccos(1/3) ≈ 70.53°, the same angle as the cube, with 18 contacts and D₃ₕ symmetry."
+  status: cited
+  tags: [{text: unique and rigid}, {text: "r_max(9) = (1 + √3)/2"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
+    - {step: "Unique and rigid for 6 ≤ N ≤ 12.", refs: [Dan86]}
+    - {step: "r_max(9) = (1 + √3)/2.", refs: [KKLS18]}
+
+tammes/solved-n10:
+  summary: "θ₁₀ ≈ 66.15°: unique and rigid, 19 contacts, two points of degree 3."
+  status: cited
+  tags: [{text: unique and rigid}, {text: "r_max of degree 6"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 10 and 11.", refs: [Dan86, Har86]}
+    - {step: "r_max(10) and its minimal polynomial.", refs: [KKLS18]}
+
+tammes/solved-n11:
+  summary: "The icosahedron minus one vertex: θ₁₁ = θ₁₂ ≈ 63.43°."
+  status: cited
+  tags: [{text: "icosahedron minus a vertex"}, {text: "same θ as N = 12", href: "/atlas/tammes/solved-n12/"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 10 and 11.", refs: [Dan86, Bor83]}
+    - {step: "θ₁₁ = θ₁₂.", refs: [KKLS18]}
+
+tammes/solved-n13:
+  summary: "θ₁₃ ≈ 57.14°: the strong thirteen spheres problem, solved with a computer-assisted enumeration of contact graphs."
+  status: cited
+  tags: [{text: "unique up to isometry"}, {text: computer-assisted}, {text: "thirteen spheres"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 13 by enumerating irreducible contact graphs.", refs: [MT12]}
+
+tammes/solved-n14:
+  summary: "θ₁₄ ≈ 55.67°, solved with a computer-assisted enumeration of contact graphs."
+  status: cited
+  tags: [{text: computer-assisted}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 14.", refs: [MT15]}
+
+tammes/solved-n24:
+  summary: "The snub cube, θ₂₄ ≈ 43.69°: the one solved case beyond N = 14."
+  status: cited
+  tags: [{text: snub cube}, {text: chiral}, {text: "Robinson's bound is sharp here"}]
+  ideas: ["tammes:min-distance", "tammes:solved", "tammes:critical"]
+  chain:
+    - {step: "The Tammes problem.", refs: [Tam30]}
+    - {step: "Solved for N = 24.", refs: [Rob61]}
+    - {step: "r_max(24) and its minimal polynomial.", refs: [KKLS18]}
+
 annuli/critical-catenoid:
   summary: "The piece of a catenoid that meets the unit sphere orthogonally; the only embedded free boundary minimal annulus in the ball."
   status: cited
@@ -195,3 +284,36 @@ annuli/critical-catenoid:
     - {step: "Uniqueness among immersed annuli with simple edges.", refs: [CG26, PZ26, Sou26]}
     - {step: "A classical route through the torque body.", refs: [N-2026-1]}
     - {step: "Immersed annuli other than the critical catenoid exist; their edges are not simple.", refs: [FHM23, KMc22, TR-2026-1]}
+
+annuli/cover:
+  summary: "A finite cover of the critical catenoid: the same surface, traversed k times; Steklov index 2k − 1."
+  tags: [{text: "rot = 1"}, {text: "same surface as the critical catenoid", href: "/atlas/minimal-annuli/critical-catenoid/"}, {text: "bounded Jacobi fields are Killing"}]
+  ideas: ["annuli:fbms", "annuli:steklov", "annuli:critical-catenoid", "annuli:immersed"]
+  chain:
+    - {step: "The critical catenoid.", refs: [FS11, FS16]}
+    - {step: "Covers, Steklov index 2k − 1, and Killing Jacobi fields.", refs: [TR-2026-1]}
+
+annuli/inner:
+  summary: "An immersed annulus of the inner band: the family of Fernández, Hauswirth and Mira, rot in (1/2, 2/3)."
+  tags: [{text: "inner band (case I)"}, {text: "Fernández–Hauswirth–Mira"}, {text: "edges self-cross n(m − 1) times"}, {text: "off the axis"}, {text: "far end: Kapouleas–McGrath"}]
+  ideas: ["annuli:fbms", "annuli:immersed", "annuli:steklov", "annuli:uniqueness"]
+  chain:
+    - {step: "Immersed free boundary minimal annuli in the ball from a curve of elliptic data; rot = 3/5 proved, 4/7, 5/8, 5/9 similarly.", refs: [FHM23]}
+    - {step: "The far end of the branch, rot → 1/2, matches the annuli of Kapouleas and McGrath.", refs: [KMc22, TR-2026-1]}
+    - {step: "The branch traced, eight closed annuli and their invariants.", refs: [TR-2026-1]}
+
+annuli/outer:
+  summary: "An immersed annulus of the outer band: rot > 1, from the soliton strip; the annulus meets the axis in 2n points."
+  tags: [{text: "outer band (case II)"}, {text: "meets the axis in 2n points"}, {text: "limit rot → ∞: the soliton strip"}, {text: "symmetry contains the prismatic group of order 4n"}]
+  ideas: ["annuli:fbms", "annuli:immersed", "annuli:steklov"]
+  chain:
+    - {step: "The outer band: an analytic curve from the soliton point; every rational rot > R₀ closes up.", refs: [TR-2026-1]}
+    - {step: "Eleven closed annuli with 9/8 ≤ rot ≤ 3 and their invariants.", refs: [TR-2026-1]}
+
+annuli/genus2:
+  summary: "An immersed annulus whose potential is genus two (not elliptic), from a branch of the outer band near rot = 1.644."
+  tags: [{text: "genus-two potential"}, {text: "proved (computer-assisted)"}, {text: "Krawczyk test in ball arithmetic"}, {text: "symmetry order 4n"}]
+  ideas: ["annuli:fbms", "annuli:immersed"]
+  chain:
+    - {step: "Its–Matveev theta-function form; the free boundary equations on the curve.", refs: [TR-2026-1]}
+    - {step: "The annuli 18/11, 23/14, 41/25, certified.", refs: [TR-2026-1]}

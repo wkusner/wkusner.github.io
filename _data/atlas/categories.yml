@@ -6,8 +6,9 @@
   image: /assets/atlas/tammes-12-icosahedron.png
   alt: Twelve equal spherical caps centred at the vertices of an icosahedron
   blurb: >-
-    The least distance of N points on the sphere: the Tammes problem, kissing
-    configurations and their critical configurations; the twelve spheres problem.
+    The least distance of N points on the sphere: every solved case of the
+    Tammes problem with its contact graph and stresses, and the critical
+    configurations of twelve spheres.
 - key: discrepancy
   title: Discrepancy
   url: /atlas/discrepancy/
@@ -22,5 +23,6 @@
   image: /assets/atlas/critical-catenoid.png
   alt: The critical catenoid inside the unit ball
   blurb: >-
-    Free boundary minimal annuli in the ball, uniqueness of the critical
-    catenoid, and the convexity of their boundary curves.
+    Free boundary minimal annuli in the ball: the critical catenoid and its
+    covers, and the immersed annuli of the inner and outer bands and genus two,
+    each with a 3D view.
