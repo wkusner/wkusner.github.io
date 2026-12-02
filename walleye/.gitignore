@@ -1,2 +1,4 @@
 tests/screenshots/
 examples/_shots/
+node_modules/
+.DS_Store

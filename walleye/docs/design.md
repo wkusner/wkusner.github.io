@@ -1,9 +1,11 @@
 # Walleye: design and contracts
 
 Walleye is a small, dependency-free toolkit for stereo pairs: a viewer, a
-setup tool, a guide to making stereo images, and a library of examples. It
-lives at `/walleye/` on wkusner.github.io and is written so the folder can be
-lifted out into a repository of its own.
+setup tool, a guide to making stereo images, and a library of examples. Its
+source is the repository github.com/wkusner/walleye (Woden, 2026-12-02: "its
+own repo"); wkusner.github.io serves a generated copy at `/walleye/`
+(`tools/sync_to_site.py`). Pages use root-relative `/walleye/` URLs, so the
+same files work in the site and in a local checkout served from its parent.
 
 This file is the contract every part of the toolkit is built against. Change
 it first, then the code.

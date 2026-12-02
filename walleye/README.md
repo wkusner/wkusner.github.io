@@ -3,8 +3,10 @@
 Some shapes are hard to understand from a flat picture. Walleye shows them as
 stereo pairs. It is a small toolkit, written in plain JavaScript with no
 dependencies: a viewer, a setup tool, a guide to making stereo images, and a
-library of examples. It lives at `/walleye/` on wkusner.github.io, and the
-folder is written so that it can be lifted out into a repository of its own.
+library of examples. This repository is the source. The website
+wkusner.github.io serves a copy at `/walleye/`, made with
+`tools/sync_to_site.py`, so the pages work there whether or not this
+repository is public.
 
 The contract for every part is [docs/design.md](docs/design.md).
 
@@ -82,7 +84,15 @@ Every example needs alt text and a credit. See
 
 ## Viewing it locally
 
-From the root of the site (the folder that contains `walleye/`):
+The pages use root-relative URLs (`/walleye/...`), so serve the folder that
+contains this checkout, and keep the checkout's folder named `walleye`:
+
+```
+git clone https://github.com/wkusner/walleye
+cd ..   # the folder that contains walleye/
+```
+
+then, from there:
 
 ```
 python3 -m http.server
@@ -108,6 +118,19 @@ Nothing is loaded from a third-party host.
   a second.
 - Anaglyph and wiggle are offered for readers who cannot free-view.
 - Deep links centre their target.
+
+## Publishing to the website
+
+```
+python3 tools/sync_to_site.py ../wkusner.github.io
+```
+
+copies this repository into the site's `walleye/` folder (skipping test
+screenshots) and writes `walleye/VENDORED.md` with the commit it came from.
+Commit that folder in the site. Edit here, never in the site's copy.
+
+The atlas examples are rebuilt from a site checkout with
+`python3 tools/atlas_to_walleye.py --site ../wkusner.github.io`.
 
 ## Licence
 

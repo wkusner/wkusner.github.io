@@ -24,10 +24,12 @@ import sys
 
 import yaml
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# This repository (the scenes are written here) and the website checkout that holds the atlas
+# (read from there; --site, default: the folder next to this repository named wkusner.github.io).
+WALLEYE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(WALLEYE, "..", "wkusner.github.io"))
 ENTITIES = os.path.join(ROOT, "_atlas_entities")
 ATLAS_PAGES = os.path.join(ROOT, "atlas")
-WALLEYE = os.path.join(ROOT, "walleye")
 SCENES_OUT = os.path.join(WALLEYE, "examples", "scenes")
 MANIFEST_OUT = os.path.join(WALLEYE, "examples", "atlas-manifest.json")
 MAX_CHOSEN = 8
@@ -167,7 +169,13 @@ def write_json(path, data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--all", action="store_true", help="write every converted scene to scenes/atlas/")
+    ap.add_argument("--site", help="path to a checkout of wkusner.github.io (default: ../wkusner.github.io)")
     args = ap.parse_args()
+    global ROOT, ENTITIES, ATLAS_PAGES
+    if args.site:
+        ROOT = os.path.abspath(args.site)
+        ENTITIES = os.path.join(ROOT, "_atlas_entities")
+        ATLAS_PAGES = os.path.join(ROOT, "atlas")
 
     items = collect()
     print(f"converted {len(items)} atlas entity scenes", file=sys.stderr)
