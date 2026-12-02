@@ -41,6 +41,6 @@ and the link lands with the section centred.
 
 ## For the owner to check
 
-- The licence is not chosen (README says so).
+- Licence: MIT for code, CC BY 4.0 for writing and examples (Woden, 2026-12-02).
 - The how-to history gives dates only for events the author was sure of.
   Check them against the sources listed on the page before wide sharing.

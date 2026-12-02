@@ -134,8 +134,9 @@ The atlas examples are rebuilt from a site checkout with
 
 ## Licence
 
-Licence to be chosen by the owner. Until then, no licence is granted. Each
-example carries its own credit and licence.
+Code (`lib/`, `tools/`, `tests/` and page scripts): MIT, in [LICENSE](LICENSE).
+Writing, guide, docs and example scenes and thumbnails: CC BY 4.0, in
+[LICENSE-CONTENT.md](LICENSE-CONTENT.md). Credit: "Walleye, by Woden Kusner".
 
 ## Roadmap (seeds)
 
