@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "atlas-annuli-cover3",
+  "title": "Critical catenoid, 3-fold cover",
+  "alt": "the critical catenoid; this cover runs around it k times",
+  "caption": "The critical catenoid; the 3-fold cover runs around it 3 times",
+  "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover3/",
+  "atlas": {
+    "surface": {
+      "type": "catenoid",
+      "h": 1.1996786402577337,
+      "lambda": 0.460485088250134
+    },
+    "alt": "the critical catenoid; this cover runs around it k times"
+  }
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walleye examples</title>
+<meta name="description" content="Stereo examples for Walleye: historical figures, solids, surfaces, knots, attractors and a few seeds for later work.">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<style>
+  /* page-only additions; everything else comes from walleye.css */
+  .wy-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .5rem; padding: 0; list-style: none; }
+  .wy-chip { font: inherit; font-family: system-ui, sans-serif; font-size: .9rem; min-height: 2.75rem; padding: .4rem 1rem;
+    border-radius: 999px; cursor: pointer; color: inherit; background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+  .wy-chip:focus-visible, .wy-ex a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  .wy-count { font-family: system-ui, sans-serif; font-size: .9rem; margin: 0 0 1rem; opacity: .8; }
+  #grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .wy-ex { scroll-margin-block: 5rem; display: flex; flex-direction: column; gap: .5rem; padding: .75rem;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .5rem; }
+  .wy-ex[hidden] { display: none; }
+  .wy-ex:target { outline: 2px solid color-mix(in srgb, currentColor 50%, transparent); }
+  .wy-ex .thumb { display: block; aspect-ratio: 3 / 2; width: 100%; background-color: currentColor;
+    -webkit-mask: var(--thumb) center / contain no-repeat; mask: var(--thumb) center / contain no-repeat; }
+  .wy-ex .thumb.none { background: none; -webkit-mask: none; mask: none; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
+    display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: .85rem; opacity: .75; }
+  .wy-ex h2 { font-size: 1.05rem; line-height: 1.3; margin: 0; }
+  .wy-ex h2 a { color: inherit; text-decoration: none; }
+  .wy-ex h2 a:hover, .wy-ex h2 a:focus-visible { text-decoration: underline; }
+  .wy-ex .meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-family: system-ui, sans-serif; font-size: .8rem; }
+  .wy-ex p { margin: 0; font-size: .95rem; }
+  .wy-ex .links { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the examples</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/">Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/">Home</a>
+    <a href="/walleye/viewer/">Viewer</a>
+    <a href="/walleye/examples/" aria-current="page">Examples</a>
+    <a href="/walleye/setup/">Set up</a>
+    <a href="/walleye/how-to/">How to</a>
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main class="wy-main" id="main" tabindex="-1">
+  <h1>Examples</h1>
+  <p class="wy-lede">Figures to look at in stereo: a few reconstructed from early stereoscope papers, some solids and surfaces, knots, an attractor, and seeds for later work. Open one and choose a viewing mode.</p>
+
+  <div role="group" aria-labelledby="filter-label">
+    <p id="filter-label" class="wy-count" style="margin-bottom:0">Show</p>
+    <ul class="wy-chips" id="chips"></ul>
+  </div>
+  <p class="wy-count" id="count" role="status" aria-live="polite"></p>
+
+  <ul id="grid" class="wy-grid" aria-label="Examples"></ul>
+
+  <noscript>
+<!-- noscript:start -->
+<ul>
+<li id="ns-wheatstone-frustum"><a href="/walleye/viewer/?scene=examples/scenes/wheatstone-frustum.json&amp;from=wheatstone-frustum">Frustum of a square pyramid (after Wheatstone, 1838)</a> (historical, intro). A square pyramid with its top cut off, drawn as an outline and set to be seen from above, as in Wheatstone&#x27;s first stereoscope figures.</li>
+<li id="ns-wheatstone-cube"><a href="/walleye/viewer/?scene=examples/scenes/wheatstone-cube.json&amp;from=wheatstone-cube">A cube in outline (after Wheatstone, 1838)</a> (historical, intro). The simplest outline solid, a cube with all twelve edges drawn, of the kind used to show that a flat pair of drawings can give a solid.</li>
+<li id="ns-julesz-random-dot"><a href="/walleye/viewer/?scene=examples/scenes/julesz-random-dot.json&amp;from=julesz-random-dot">Random-dot field with a hidden square (after Julesz)</a> (historical, intermediate). About 2,600 dots on two depth planes: seen from the front the square is invisible, and with both eyes it floats in front of the field.</li>
+<li id="ns-public-domain-stereographs">Public-domain stereographs: pairs to be added (historical, intro, seed). A place held for photographic stereo pairs from public-domain collections, each to be added with its catalogue record.</li>
+<li id="ns-platonic-solids"><a href="/walleye/viewer/?scene=examples/scenes/platonic-solids.json&amp;from=platonic-solids">The five Platonic solids</a> (educational, intro). Tetrahedron, cube, octahedron, dodecahedron and icosahedron, left to right, each drawn as its edges inside a unit sphere.</li>
+<li id="ns-cube-diagonals"><a href="/walleye/viewer/?scene=examples/scenes/cube-diagonals.json&amp;from=cube-diagonals">A cube with its four space diagonals</a> (educational, intro). The four long diagonals of a cube all cross at its centre, and each is the square root of three times an edge.</li>
+<li id="ns-axes-unit-cube"><a href="/walleye/viewer/?scene=examples/scenes/axes-unit-cube.json&amp;from=axes-unit-cube">Coordinate axes and the unit cube</a> (educational, intro). The x, y and z axes from the origin and the cube with corners at 0 and 1, to get used to which way is which in depth.</li>
+<li id="ns-double-helix"><a href="/walleye/viewer/?scene=examples/scenes/double-helix.json&amp;from=double-helix">A double helix (schematic)</a> (educational, intro). Two right-handed strands joined by rungs every 36 degrees, a drawing of the idea and not a model of real DNA.</li>
+<li id="ns-cubic-lattices"><a href="/walleye/viewer/?scene=examples/scenes/cubic-lattices.json&amp;from=cubic-lattices">Simple, body-centred and face-centred cubic cells</a> (educational, intro). The three cubic unit cells side by side, with atoms as dots and nearest-neighbour contacts highlighted.</li>
+<li id="ns-right-hand-rule"><a href="/walleye/viewer/?scene=examples/scenes/right-hand-rule.json&amp;from=right-hand-rule">The right-hand rule</a> (educational, intro). Curl the fingers of your right hand from the x axis (red-orange) toward y (the up axis) and the thumb points along z.</li>
+<li id="ns-catenoid"><a href="/walleye/viewer/?scene=examples/scenes/catenoid.json&amp;from=catenoid">The catenoid</a> (mathematics, intermediate). The surface of revolution of a catenary, a minimal surface with zero mean curvature, shaped like a soap film between two rings.</li>
+<li id="ns-helicoid"><a href="/walleye/viewer/?scene=examples/scenes/helicoid.json&amp;from=helicoid">The helicoid</a> (mathematics, intermediate). A spiral ramp swept out by a horizontal line that turns as it climbs; it is also a minimal surface.</li>
+<li id="ns-enneper"><a href="/walleye/viewer/?scene=examples/scenes/enneper.json&amp;from=enneper">Enneper&#x27;s surface</a> (mathematics, intermediate). A self-intersecting minimal surface given by simple cubic polynomials, shown for parameters from -1.3 to 1.3.</li>
+<li id="ns-torus"><a href="/walleye/viewer/?scene=examples/scenes/torus.json&amp;from=torus">A torus</a> (mathematics, intro). The doughnut: a circle of radius 0.4 carried once around an axis at distance 1.</li>
+<li id="ns-trefoil-tube"><a href="/walleye/viewer/?scene=examples/scenes/trefoil-tube.json&amp;from=trefoil-tube">The trefoil knot as a tube</a> (mathematics, intermediate). The simplest nontrivial knot, thickened into a tube so that over and under are easy to see.</li>
+<li id="ns-torus-knot-3-5"><a href="/walleye/viewer/?scene=examples/scenes/torus-knot-3-5.json&amp;from=torus-knot-3-5">The (3,5) torus knot</a> (mathematics, intermediate). A closed curve that winds 3 times around the torus one way and 5 times the other, drawn over a faint torus.</li>
+<li id="ns-hopf-fibration"><a href="/walleye/viewer/?scene=examples/scenes/hopf-fibration.json&amp;from=hopf-fibration">Hopf fibres, stereographically projected</a> (mathematics, advanced). Thirty circles in space, each one a fibre of the Hopf map from the 3-sphere to the 2-sphere, any two of which link once.</li>
+<li id="ns-clifford-torus"><a href="/walleye/viewer/?scene=examples/scenes/clifford-torus.json&amp;from=clifford-torus">The Clifford torus, projected</a> (mathematics, advanced). The flat torus sitting in the 3-sphere, stereographically projected to a round torus of revolution in ordinary space.</li>
+<li id="ns-klein-bottle"><a href="/walleye/viewer/?scene=examples/scenes/klein-bottle.json&amp;from=klein-bottle">A Klein bottle (figure-eight immersion)</a> (mathematics, advanced). A one-sided closed surface that cannot sit in 3-space without crossing itself; this is the figure-eight form.</li>
+<li id="ns-roman-surface"><a href="/walleye/viewer/?scene=examples/scenes/roman-surface.json&amp;from=roman-surface">Steiner&#x27;s Roman surface</a> (mathematics, advanced). The image of the unit sphere under (x, y, z) to (yz, zx, xy): a projective plane squeezed into space with three double lines.</li>
+<li id="ns-tammes-12"><a href="/walleye/viewer/?scene=examples/scenes/tammes-12.json&amp;from=tammes-12">Twelve points on a sphere (the Tammes problem, N=12)</a> (mathematics, intermediate). The icosahedron&#x27;s vertices are the best way to place 12 points on a sphere so that the closest pair is as far apart as possible, about 63.43 degrees.</li>
+<li id="ns-atlas-tammes-best-n15"><a href="/walleye/viewer/?scene=examples/scenes/atlas-tammes-best-n15.json&amp;from=atlas-tammes-best-n15">Tammes, N = 15</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
+<li id="ns-atlas-tammes-best-n16"><a href="/walleye/viewer/?scene=examples/scenes/atlas-tammes-best-n16.json&amp;from=atlas-tammes-best-n16">Tammes, N = 16</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
+<li id="ns-atlas-tammes-best-n17"><a href="/walleye/viewer/?scene=examples/scenes/atlas-tammes-best-n17.json&amp;from=atlas-tammes-best-n17">Tammes, N = 17</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
+<li id="ns-atlas-annuli-cover2"><a href="/walleye/viewer/?scene=examples/scenes/atlas-annuli-cover2.json&amp;from=atlas-annuli-cover2">Critical catenoid, 2-fold cover</a> (mathematics, advanced). The critical catenoid; the 2-fold cover runs around it 2 times.</li>
+<li id="ns-atlas-annuli-cover3"><a href="/walleye/viewer/?scene=examples/scenes/atlas-annuli-cover3.json&amp;from=atlas-annuli-cover3">Critical catenoid, 3-fold cover</a> (mathematics, advanced). The critical catenoid; the 3-fold cover runs around it 3 times.</li>
+<li id="ns-atlas-annuli-cover4"><a href="/walleye/viewer/?scene=examples/scenes/atlas-annuli-cover4.json&amp;from=atlas-annuli-cover4">Critical catenoid, 4-fold cover</a> (mathematics, advanced). The critical catenoid; the 4-fold cover runs around it 4 times.</li>
+<li id="ns-atlas-annuli-critical-catenoid"><a href="/walleye/viewer/?scene=examples/scenes/atlas-annuli-critical-catenoid.json&amp;from=atlas-annuli-critical-catenoid">The critical catenoid</a> (mathematics, advanced). The two edges are drawn in red.</li>
+<li id="ns-lorenz-attractor"><a href="/walleye/viewer/?scene=examples/scenes/lorenz-attractor.json&amp;from=lorenz-attractor">The Lorenz attractor</a> (science, intermediate). One trajectory of the Lorenz system with sigma 10, rho 28, beta 8/3, wrapping around its two unstable fixed points.</li>
+<li id="ns-methane"><a href="/walleye/viewer/?scene=examples/scenes/methane.json&amp;from=methane">Methane, CH4</a> (science, intro). One carbon at the centre bonded to four hydrogens at the corners of a tetrahedron, every H-C-H angle 109.47 degrees.</li>
+<li id="ns-sodium-chloride"><a href="/walleye/viewer/?scene=examples/scenes/sodium-chloride.json&amp;from=sodium-chloride">The sodium chloride lattice</a> (science, intro). Table salt in the rock-salt structure: each ion has six neighbours of the opposite kind, shown for a 3 by 3 by 3 block.</li>
+<li id="ns-dipole-field"><a href="/walleye/viewer/?scene=examples/scenes/dipole-field.json&amp;from=dipole-field">Field lines of a magnetic dipole</a> (science, intermediate). Twenty-four field lines of a point dipole pointing up, on three nested shells, the same shape as a bar magnet far from its ends.</li>
+<li id="ns-inner-solar-system"><a href="/walleye/viewer/?scene=examples/scenes/inner-solar-system.json&amp;from=inner-solar-system">Orbits of Mercury, Venus, Earth and Mars</a> (science, intermediate). The four inner planets&#x27; orbits to scale in size, eccentricity and tilt, with each planet at its J2000 position and the Sun at the centre.</li>
+<li id="ns-random-walk-3d"><a href="/walleye/viewer/?scene=examples/scenes/random-walk-3d.json&amp;from=random-walk-3d">A random walk in three dimensions</a> (new, intro). Twenty-five hundred unit steps in uniformly random directions, coloured in three stretches from start to finish.</li>
+<li id="ns-fcc-packing-fragment"><a href="/walleye/viewer/?scene=examples/scenes/fcc-packing-fragment.json&amp;from=fcc-packing-fragment">A fragment of the face-centred cubic packing</a> (new, intermediate). The sphere centres of the densest-known lattice packing within two radii of one sphere, joined where spheres touch.</li>
+<li id="ns-tesseract"><a href="/walleye/viewer/?scene=examples/scenes/tesseract.json&amp;from=tesseract">The tesseract (4D hypercube), seen from 4D</a> (seeds, advanced, seed). A cube inside a cube: the 16 vertices and 32 edges of the 4D hypercube, projected to 3D by perspective from a viewpoint on the fourth axis.</li>
+<li id="ns-24-cell"><a href="/walleye/viewer/?scene=examples/scenes/24-cell.json&amp;from=24-cell">The 24-cell, projected</a> (seeds, advanced, seed). The 96 edges of the 24-cell, a regular 4D polytope with no 3D analogue, rotated a little in 4D and projected by perspective.</li>
+<li id="ns-rotation-4d-seed"><a href="/walleye/viewer/?scene=examples/scenes/rotation-4d-seed.json&amp;from=rotation-4d-seed">A tesseract at one angle of a 4D rotation</a> (seeds, advanced, seed). The tesseract after turning in the xw, yw and zw planes, with edges coloured by their original axis; animating the rotation is planned.</li>
+<li id="ns-poincare-ball-geodesics"><a href="/walleye/viewer/?scene=examples/scenes/poincare-ball-geodesics.json&amp;from=poincare-ball-geodesics">Geodesics in the Poincare ball</a> (seeds, advanced, seed). A few straight lines of hyperbolic space drawn in the ball model: arcs of circles that meet the boundary sphere at right angles.</li>
+</ul>
+<!-- noscript:end -->
+  </noscript>
+</main>
+
+<footer class="wy-footer">
+  <p>Walleye is a small toolkit with no dependencies. Historical figures here are reconstructions after published figures, not tracings or copies; each example gives its source.</p>
+</footer>
+
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CATS = [
+    ['all', 'All'], ['historical', 'Historical'], ['educational', 'Educational'],
+    ['mathematics', 'Mathematics'], ['science', 'Science'], ['new', 'New'], ['seeds', 'Seeds']
+  ];
+  var LABEL = {};
+  CATS.forEach(function (c) { LABEL[c[0]] = c[1]; });
+  var LEVEL = { intro: 'Intro', intermediate: 'Intermediate', advanced: 'Advanced' };
+  var BASE = '/walleye/';
+  var grid = document.getElementById('grid');
+  var chips = document.getElementById('chips');
+  var count = document.getElementById('count');
+  var items = [];
+  var current = 'all';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function readFilter() {
+    var m = /[?&]category=([a-z]+)/.exec(location.search);
+    return m && LABEL[m[1]] ? m[1] : 'all';
+  }
+
+  function writeFilter(cat) {
+    var p = new URLSearchParams(location.search);
+    if (cat === 'all') p.delete('category'); else p.set('category', cat);
+    var qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  function card(m) {
+    var li = el('li', 'wy-card wy-ex');
+    li.id = m.id;
+    li.setAttribute('data-category', m.category || '');
+    var href = m.scene ? BASE + 'viewer/?scene=' + encodeURI(m.scene) + '&from=' + encodeURIComponent(m.id) : null;
+
+    var th = el('span', 'thumb');
+    th.setAttribute('aria-hidden', 'true');
+    if (m.thumb) {
+      th.style.setProperty('--thumb', 'url("' + BASE + m.thumb + '")');
+    } else {
+      th.className = 'thumb none';
+      th.textContent = m.scene ? 'no preview' : 'no image yet';
+    }
+    li.appendChild(th);
+
+    var h = el('h2');
+    var link = null;
+    if (href) {
+      link = el('a', null, m.title);
+      link.href = href;
+      h.appendChild(link);
+    } else {
+      h.textContent = m.title;
+    }
+    li.appendChild(h);
+
+    var meta = el('div', 'meta');
+    meta.appendChild(el('span', 'wy-badge', LABEL[m.category] || m.category));
+    if (m.seed) meta.appendChild(el('span', 'wy-badge wy-badge--seed', 'seed'));
+    meta.appendChild(el('span', null, LEVEL[m.level] || m.level || ''));
+    li.appendChild(meta);
+
+    li.appendChild(el('p', null, m.blurb));
+
+    if (m.links && m.links.length) {
+      var ls = el('div', 'links');
+      m.links.forEach(function (l) {
+        var a = el('a', null, l.label);
+        a.href = l.url;
+        a.rel = 'noopener';
+        ls.appendChild(a);
+      });
+      li.appendChild(ls);
+      link = link || ls.firstChild;
+    }
+    li._focus = link;
+    return li;
+  }
+
+  function apply(cat, write) {
+    current = cat;
+    var shown = 0;
+    items.forEach(function (it) {
+      var on = cat === 'all' || it.m.category === cat;
+      it.li.hidden = !on;
+      if (on) shown++;
+    });
+    var buttons = chips.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-cat') === cat ? 'true' : 'false');
+    }
+    count.textContent = shown + (shown === 1 ? ' example' : ' examples') + (cat === 'all' ? '' : ' in ' + LABEL[cat].toLowerCase());
+    if (write) writeFilter(cat);
+  }
+
+  function reduced() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function goToHash() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!id) return;
+    var it = items.filter(function (x) { return x.m.id === id; })[0];
+    if (!it) return;
+    if (it.li.hidden) apply('all', true);
+    it.li.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    if (it.li._focus) it.li._focus.focus({ preventScroll: true });
+  }
+
+  function build(list) {
+    list.forEach(function (m) {
+      var li = card(m);
+      items.push({ m: m, li: li });
+      grid.appendChild(li);
+    });
+    var n = {};
+    list.forEach(function (m) { n[m.category] = (n[m.category] || 0) + 1; });
+    CATS.forEach(function (c) {
+      if (c[0] !== 'all' && !n[c[0]]) return;
+      var li = el('li');
+      var b = el('button', 'wy-btn wy-chip', c[1] + ' (' + (c[0] === 'all' ? list.length : n[c[0]]) + ')');
+      b.type = 'button';
+      b.setAttribute('data-cat', c[0]);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { apply(c[0], true); });
+      li.appendChild(b);
+      chips.appendChild(li);
+    });
+    var start = readFilter();
+    if (start !== 'all' && !n[start]) start = 'all';
+    apply(start, false);
+    goToHash();
+  }
+
+  fetch(BASE + 'examples/manifest.json')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) { build(Array.isArray(data) ? data : (data.examples || [])); })
+    .catch(function () {
+      count.textContent = 'The list could not be loaded. Try reloading the page.';
+    });
+
+  window.addEventListener('hashchange', goToHash);
+})();
+</script>
+<script src="/ga.js" async></script>
+</body>
+</html>

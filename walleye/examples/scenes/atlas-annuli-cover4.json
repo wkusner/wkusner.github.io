@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "atlas-annuli-cover4",
+  "title": "Critical catenoid, 4-fold cover",
+  "alt": "the critical catenoid; this cover runs around it k times",
+  "caption": "The critical catenoid; the 4-fold cover runs around it 4 times",
+  "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover4/",
+  "atlas": {
+    "surface": {
+      "type": "catenoid",
+      "h": 1.1996786402577337,
+      "lambda": 0.460485088250134
+    },
+    "alt": "the critical catenoid; this cover runs around it k times"
+  }
+}

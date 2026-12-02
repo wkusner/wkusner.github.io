@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up · Walleye</title>
+<meta name="description" content="Four steps to set up stereo viewing: measure your screen, choose how to look, practise, and save.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/walleye/lib/walleye.js" defer></script>
+<script src="/ga.js" async></script>
+<style>
+  .su-step { margin: 2.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--wy-line); }
+  .su-step h2 { margin-top: 0.75rem; }
+  .su-cardbox { position: relative; margin: 1rem 0; min-height: 12rem; overflow: hidden; }
+  .su-card {
+    position: relative; width: 20rem; aspect-ratio: 85.6 / 53.98; max-width: 100%;
+    border: 2px solid var(--wy-accent); border-radius: 3.18mm; background: var(--wy-accent-soft);
+    display: grid; place-items: center; font-family: var(--wy-sans); color: var(--wy-ink);
+  }
+  .su-card.is-portrait { aspect-ratio: 53.98 / 85.6; }
+  .su-card span { font-size: 0.9rem; text-align: center; padding: 0.5rem; }
+  .su-handle {
+    position: absolute; right: -2px; top: 50%; width: 1.5rem; height: 3rem; transform: translate(50%, -50%);
+    background: var(--wy-accent); border-radius: 0.4rem; cursor: ew-resize; touch-action: none;
+  }
+  .su-handle::after { content: ""; position: absolute; inset: 0.75rem 0.6rem; border-left: 2px solid var(--wy-accent-ink); border-right: 2px solid var(--wy-accent-ink); }
+  .su-next { margin-top: 0.5rem; }
+  .su-summary { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; font-family: var(--wy-sans); font-size: 0.95rem; margin: 1rem 0; }
+  .su-summary dt { color: var(--wy-muted); }
+  .su-summary dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .su-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .su-status { font-family: var(--wy-sans); min-height: 1.5em; }
+  .su-hint { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); max-width: 42rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the content</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/">Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/">Home</a>
+    <a href="/walleye/viewer/">Viewer</a>
+    <a href="/walleye/examples/">Examples</a>
+    <a href="/walleye/setup/" aria-current="page">Set up</a>
+    <a href="/walleye/how-to/">How to</a>
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main" tabindex="-1">
+  <h1>Set up your eyes</h1>
+  <p class="wy-lede">Four short steps. They tell the viewer how big your screen's pixels are and how you like to look, so the two views sit at a distance your eyes can manage. Nothing leaves this browser.</p>
+  <ol class="wy-steps">
+    <li><a href="#step-size">Size</a>: match an outline to a bank card.</li>
+    <li><a href="#step-eyes">Eyes</a>: choose parallel, cross-eyed, anaglyph or wiggle.</li>
+    <li><a href="#step-practise">Practise</a>: fuse the dots and find the cube.</li>
+    <li><a href="#step-save">Save</a>: keep the settings for every Walleye page.</li>
+  </ol>
+  <noscript><p class="wy-note">This page needs JavaScript. Without it, the viewer uses 96 pixels per inch and a 60 mm limit between the two views.</p></noscript>
+
+  <!-- 1. Size -->
+  <section class="su-step" id="step-size" aria-labelledby="h-size">
+    <h2 id="h-size" tabindex="-1">1. Size</h2>
+    <p>Hold a bank card (or any card of the same size: 85.6 by 54 mm) flat against the screen, at the top-left corner of the outline. Drag the handle, or use the slider, until the outline is exactly the size of the card. A ruler works too.</p>
+    <div class="wy-field">
+      <label><input type="checkbox" id="portrait"> Card on its side (for narrow screens)</label>
+    </div>
+    <div class="su-cardbox" id="cardbox">
+      <div class="su-card" id="card"><span id="card-label">85.6 mm</span><div class="su-handle" id="handle" aria-hidden="true"></div></div>
+    </div>
+    <div class="wy-field">
+      <label for="width">Outline width</label>
+      <button type="button" class="wy-btn" id="narrower" aria-label="Narrower">&minus;</button>
+      <input type="range" id="width" min="100" max="900" step="1" value="324">
+      <button type="button" class="wy-btn" id="wider" aria-label="Wider">+</button>
+    </div>
+    <p class="wy-output" id="ppmm-out" aria-live="polite"></p>
+    <p class="su-hint">If you change the browser's zoom later, come back and do this step again. Without a card or ruler, leave it: the default assumes 96 pixels per inch.</p>
+    <label class="wy-check"><input type="checkbox" data-check="size"> The outline matches my card (or ruler).</label>
+    <button type="button" class="wy-btn su-next" data-next="step-eyes">Next: Eyes</button>
+  </section>
+
+  <!-- 2. Eyes -->
+  <section class="su-step" id="step-eyes" aria-labelledby="h-eyes">
+    <h2 id="h-eyes" tabindex="-1">2. Eyes</h2>
+    <fieldset class="wy-choices">
+      <legend>How do you want to look?</legend>
+      <label class="wy-choice"><input type="radio" name="mode" value="parallel"><span><strong>Parallel</strong><small>Look through the screen, as at something far away. The left eye takes the left view. Comfortable for small pairs.</small></span></label>
+      <label class="wy-choice"><input type="radio" name="mode" value="cross"><span><strong>Cross-eyed</strong><small>Cross your eyes a little, as at a fingertip in front of the screen. The left eye takes the right view. Works for large pairs.</small></span></label>
+      <label class="wy-choice"><input type="radio" name="mode" value="anaglyph"><span><strong>Anaglyph</strong><small>Red-cyan glasses, red over the left eye. No eye training needed.</small></span></label>
+      <label class="wy-choice"><input type="radio" name="mode" value="wiggle"><span><strong>Wiggle</strong><small>The view rocks between the two eyes. Needs nothing, and works with one eye. Stays still if your system asks for less motion.</small></span></label>
+    </fieldset>
+    <div class="wy-field">
+      <label for="eye">Distance between your pupils</label>
+      <input type="number" id="eye" min="45" max="80" step="1" value="63"> <span>mm</span>
+    </div>
+    <p class="su-hint">63 mm is a common adult value; an optician's prescription often gives the exact number (PD). In parallel mode the two views are kept 3 mm closer than this, so your eyes never have to turn outward.</p>
+    <label class="wy-check"><input type="checkbox" data-check="eyes"> I have chosen a way to look.</label>
+    <button type="button" class="wy-btn su-next" data-next="step-practise">Next: Practise</button>
+  </section>
+
+  <!-- 3. Practise -->
+  <section class="su-step" id="step-practise" aria-labelledby="h-practise">
+    <h2 id="h-practise" tabindex="-1">3. Practise</h2>
+    <p>Use the viewer below. The instructions under it change with the mode; the picture itself stays put.</p>
+    <div id="practice" class="wy-reserve"><div class="wy-stage"></div></div>
+    <p id="practise-how" aria-live="polite"></p>
+    <div class="wy-field" id="size-field">
+      <label for="pair" id="pair-label">Distance between the two views</label>
+      <input type="range" id="pair" min="30" max="80" step="1" value="60">
+      <span class="wy-output" id="pair-out"></span>
+    </div>
+    <p class="su-hint">Smaller is easier to fuse. If the cube seems to sit behind the wall, you are looking the other way: press <kbd>S</kbd> or choose the other mode.</p>
+    <label class="wy-check"><input type="checkbox" data-check="practise"> I see three dots at the top, and the cube stands in front of the wall.</label>
+    <button type="button" class="wy-btn su-next" data-next="step-save">Next: Save</button>
+  </section>
+
+  <!-- 4. Save -->
+  <section class="su-step" id="step-save" aria-labelledby="h-save">
+    <h2 id="h-save" tabindex="-1">4. Save</h2>
+    <dl class="su-summary" id="summary"></dl>
+    <p class="su-hint" id="unchecked"></p>
+    <div class="su-actions">
+      <button type="button" class="wy-btn wy-btn--primary" id="save">Save these settings</button>
+      <button type="button" class="wy-btn" id="reset">Back to the defaults</button>
+    </div>
+    <p class="su-status" id="save-status" role="status"></p>
+    <p>Then <a href="/walleye/examples/">open the examples</a> or <a href="/walleye/viewer/">the viewer</a>. The settings are kept in this browser only; you can come back here at any time.</p>
+  </section>
+</main>
+
+<footer class="wy-footer">
+  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/how-to/">How to look at stereo pairs</a> · <a href="/walleye/docs/api.md">API</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  if (!window.Walleye) return;
+  var W = window.Walleye, CARD_W = 85.6, CARD_H = 53.98;
+  var $ = function (id) { return document.getElementById(id); };
+  var draft = Object.assign({}, W.settings);
+  if (draft.mode === 'mono') draft.mode = 'parallel';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+
+  /* ---------- 1. size ---------- */
+  var card = $('card'), box = $('cardbox'), range = $('width'), portrait = $('portrait');
+  function cardMm() { return portrait.checked ? CARD_H : CARD_W; }
+  function maxWidth() { return Math.max(120, box.clientWidth - 16); }
+  function setWidth(px, fromUser) {
+    range.max = String(Math.round(maxWidth()));
+    px = clamp(Math.round(px), +range.min, +range.max);
+    card.style.width = px + 'px';
+    range.value = String(px);
+    if (fromUser) draft.pxPerMm = px / cardMm();
+    $('card-label').textContent = (portrait.checked ? CARD_H : CARD_W) + ' mm';
+    $('ppmm-out').textContent = draft.pxPerMm.toFixed(2) + ' pixels per mm (' + Math.round(draft.pxPerMm * 25.4) + ' per inch, in CSS pixels).';
+    changed();
+  }
+  function syncCard() { setWidth(draft.pxPerMm * cardMm(), false); }
+  portrait.checked = box.clientWidth < CARD_W * draft.pxPerMm + 24;
+  card.classList.toggle('is-portrait', portrait.checked);
+  portrait.addEventListener('change', function () { card.classList.toggle('is-portrait', portrait.checked); syncCard(); });
+  range.addEventListener('input', function () { setWidth(+range.value, true); });
+  $('narrower').addEventListener('click', function () { setWidth(+range.value - 1, true); });
+  $('wider').addEventListener('click', function () { setWidth(+range.value + 1, true); });
+  (function drag() {
+    var h = $('handle'), start = null;
+    h.addEventListener('pointerdown', function (e) { start = { x: e.clientX, w: card.getBoundingClientRect().width }; h.setPointerCapture(e.pointerId); e.preventDefault(); });
+    h.addEventListener('pointermove', function (e) { if (start) setWidth(start.w + e.clientX - start.x, true); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { h.addEventListener(t, function () { start = null; }); });
+  })();
+  window.addEventListener('resize', function () { range.max = String(Math.round(maxWidth())); });
+
+  /* ---------- 2. eyes ---------- */
+  var radios = document.querySelectorAll('input[name="mode"]'), eye = $('eye');
+  function syncRadios() { radios.forEach(function (r) { r.checked = r.value === draft.mode; }); }
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) { draft.mode = r.value; if (viewer) viewer.setMode(r.value); changed(); } });
+  });
+  eye.value = String(Math.round(draft.eyeMm));
+  eye.addEventListener('change', function () {
+    var v = clamp(+eye.value || 63, 45, 80); eye.value = String(v);
+    draft.eyeMm = v; draft.separationMm = clamp(v - 3, 30, 80); changed();
+  });
+
+  /* ---------- 3. practise: a cube in front of a gridded wall ---------- */
+  function practiceScene() {
+    var wall = { vertices: [], faces: [], color: 'surface', grid: true }, nx = 12, ny = 8, i, j;
+    for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) wall.vertices.push([-1.3 + 2.6 * i / nx, -0.9 + 1.8 * j / ny, -0.5]);
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var a = j * (nx + 1) + i; wall.faces.push([a, a + 1, a + nx + 2, a + nx + 1]); }
+    var h = 0.32, c = [0, -0.05, 0.45], v = [];
+    [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].forEach(function (s) { v.push([c[0] + h * s[0], c[1] + h * s[1], c[2] + h * s[2]]); });
+    var cube = { vertices: v, faces: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]], color: 'accent', wire: true };
+    return {
+      version: 1, id: 'setup-practice', title: 'Practice: a cube in front of a wall',
+      alt: 'A small cube floating in front of a flat gridded wall.',
+      view: { yaw: 16, pitch: 10, zoom: 1.3 }, guides: { axes: false, floor: false, sphere: false }, mesh: [wall, cube]
+    };
+  }
+  var HOW = {
+    parallel: 'Parallel: sit an arm’s length away. Look through the screen as if at a far wall until the two dots at the top drift together and you see three. Hold the middle one and let the picture under it sharpen.',
+    cross: 'Cross-eyed: hold a fingertip between your eyes and the screen and look at it, then move it until the two dots at the top become three. Look past the finger at the middle picture.',
+    anaglyph: 'Anaglyph: put on red-cyan glasses, red over the left eye. The cube should stand out from the wall.',
+    wiggle: 'Wiggle: the view rocks a little between your two eyes; the cube moves more than the wall, which shows it is in front.'
+  };
+  var viewer = W.mount($('practice'), practiceScene(), { mode: draft.mode, settings: draft, setupHref: null, views: false, coach: false });
+  viewer.root.addEventListener('walleye:change', function (e) {
+    if (e.detail.reason === 'mode' && e.detail.mode !== draft.mode) { draft.mode = e.detail.mode; syncRadios(); changed(); }
+  });
+  var pair = $('pair');
+  function syncPair() {
+    var m = draft.mode, f = $('size-field');
+    f.hidden = !(m === 'parallel' || m === 'cross');
+    if (m === 'parallel') {
+      $('pair-label').textContent = 'Distance between the two views';
+      pair.min = '30'; pair.max = String(Math.round(draft.eyeMm)); pair.value = String(Math.round(draft.separationMm));
+      $('pair-out').textContent = Math.round(draft.separationMm) + ' mm';
+    } else if (m === 'cross') {
+      $('pair-label').textContent = 'Largest width of each view';
+      pair.min = '30'; pair.max = '200'; pair.value = String(draft.crossMaxMm > 0 ? Math.round(draft.crossMaxMm) : 200);
+      $('pair-out').textContent = draft.crossMaxMm > 0 ? Math.round(draft.crossMaxMm) + ' mm' : 'no limit';
+    }
+    $('practise-how').textContent = HOW[m] || HOW.parallel;
+  }
+  pair.addEventListener('input', function () {
+    if (draft.mode === 'parallel') draft.separationMm = +pair.value;
+    else if (draft.mode === 'cross') draft.crossMaxMm = +pair.value >= 200 ? 0 : +pair.value;
+    changed();
+  });
+
+  /* ---------- 4. save ---------- */
+  var NAMES = { parallel: 'parallel', cross: 'cross-eyed', anaglyph: 'anaglyph', wiggle: 'wiggle', mono: 'mono' };
+  function summary() {
+    var rows = [
+      ['Mode', NAMES[draft.mode]], ['Screen', draft.pxPerMm.toFixed(2) + ' px per mm'],
+      ['Pupils', Math.round(draft.eyeMm) + ' mm apart'], ['Parallel views', 'at most ' + Math.round(draft.separationMm) + ' mm apart'],
+      ['Cross-eyed views', draft.crossMaxMm > 0 ? 'at most ' + Math.round(draft.crossMaxMm) + ' mm wide' : 'full width']
+    ], dl = $('summary');
+    dl.textContent = '';
+    rows.forEach(function (r) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd);
+    });
+    var open = [];
+    document.querySelectorAll('[data-check]').forEach(function (c) { if (!c.checked) open.push(c.getAttribute('data-check')); });
+    $('unchecked').textContent = open.length ? 'Not yet confirmed: ' + open.join(', ') + '. You can save anyway and come back.' : 'All four steps confirmed.';
+  }
+  document.querySelectorAll('[data-check]').forEach(function (c) { c.addEventListener('change', summary); });
+  $('save').addEventListener('click', function () {
+    var ok = W.saveSettings(draft);
+    $('save-status').textContent = ok ? 'Saved in this browser. Every Walleye page will use these settings.' : 'This browser would not store the settings (private window or blocked storage). They will last until the page is closed.';
+  });
+  $('reset').addEventListener('click', function () {
+    W.resetSettings();
+    draft = Object.assign({}, W.settings, { mode: 'parallel' });
+    viewer.opts.settings = draft;
+    eye.value = String(Math.round(draft.eyeMm));
+    portrait.checked = box.clientWidth < CARD_W * draft.pxPerMm + 24;
+    card.classList.toggle('is-portrait', portrait.checked);
+    syncRadios(); syncCard(); viewer.setMode(draft.mode);
+    $('save-status').textContent = 'Back to the defaults: 96 pixels per inch, 63 mm pupils, views at most 60 mm apart.';
+  });
+
+  /* ---------- wiring ---------- */
+  function changed() {
+    if (viewer) { viewer.opts.settings = draft; viewer.refresh(); }
+    syncPair(); summary();
+  }
+  document.querySelectorAll('[data-next]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = $(b.getAttribute('data-next')), h = sec.querySelector('h2');
+      sec.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      h.focus({ preventScroll: true });
+    });
+  });
+  syncRadios(); syncCard();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "atlas-tammes-best-n15",
+    "title": "Tammes, N = 15",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-tammes-best-n15.json",
+    "thumb": null,
+    "blurb": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+    "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n15/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-tammes-best-n16",
+    "title": "Tammes, N = 16",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-tammes-best-n16.json",
+    "thumb": null,
+    "blurb": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+    "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n16/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-tammes-best-n17",
+    "title": "Tammes, N = 17",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-tammes-best-n17.json",
+    "thumb": null,
+    "blurb": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+    "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n17/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-annuli-cover2",
+    "title": "Critical catenoid, 2-fold cover",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-annuli-cover2.json",
+    "thumb": null,
+    "blurb": "The critical catenoid; the 2-fold cover runs around it 2 times.",
+    "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover2/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-annuli-cover3",
+    "title": "Critical catenoid, 3-fold cover",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-annuli-cover3.json",
+    "thumb": null,
+    "blurb": "The critical catenoid; the 3-fold cover runs around it 3 times.",
+    "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover3/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-annuli-cover4",
+    "title": "Critical catenoid, 4-fold cover",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-annuli-cover4.json",
+    "thumb": null,
+    "blurb": "The critical catenoid; the 4-fold cover runs around it 4 times.",
+    "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover4/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  },
+  {
+    "id": "atlas-annuli-critical-catenoid",
+    "title": "The critical catenoid",
+    "category": "mathematics",
+    "scene": "examples/scenes/atlas-annuli-critical-catenoid.json",
+    "thumb": null,
+    "blurb": "The two edges are drawn in red.",
+    "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/critical-catenoid/",
+    "tags": [
+      "atlas"
+    ],
+    "level": "advanced"
+  }
+]
