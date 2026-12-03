@@ -199,3 +199,19 @@
   doi: 10.5281/zenodo.24173109
 - key: Lov01
   text: "L. Lovász, Steinitz representations of polyhedra and the Colin de Verdière number, *J. Combin. Theory Ser. B* 82 (2001), 223–236."
+
+# --- Spherical designs
+- key: HS96
+  text: "R. H. Hardin, N. J. A. Sloane, McLaren's improved snub cube and other new spherical designs in three dimensions, *Discrete Comput. Geom.* 15 (1996), 429–441."
+  arxiv: math/0207211
+- key: HSD
+  text: "R. H. Hardin, N. J. A. Sloane, Spherical designs in three dimensions (tables), accessed 3 November 2026 through a summary; not re-read for this page."
+  url: "https://neilsloane.com/sphdesigns/"
+- key: DGS77
+  text: "P. Delsarte, J.-M. Goethals, J. J. Seidel, Spherical codes and designs, *Geom. Dedicata* 6 (1977), 363–388."
+- key: BRV13
+  text: "A. Bondarenko, D. Radchenko, M. Viazovska, Optimal asymptotic bounds for spherical designs, *Ann. of Math.* 178 (2013), 443–452."
+  arxiv: "1009.4407"
+- key: Wom18
+  text: "R. S. Womersley, Efficient spherical designs with good geometric properties, arXiv preprint (venue not checked here)."
+  arxiv: "1709.01624"
