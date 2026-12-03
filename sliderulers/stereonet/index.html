@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereonet trainer · Slide rules</title>
+<meta name="description" content="Practise the stereonet: plot lines, planes and poles on a Wulff or Schmidt net, find angles and intersections, restore tilted bedding, and see the same planes in 3D.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<link rel="stylesheet" href="stereonet.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/walleye/lib/walleye.js" defer></script>
+<script src="stereonet.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the content</a>
+<header class="wy-header">
+  <a class="wy-brand" href="../">Slide rules</a>
+  <nav class="wy-nav" aria-label="Slide rules">
+    <a href="./" aria-current="page">Stereonet trainer</a>
+    <a href="/walleye/start.html">Walleye</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main sn-main">
+  <h1>Stereonet trainer</h1>
+  <p class="wy-lede">Practise the stereonet the way it is done on paper: a tracing turns over a fixed net. Pick a drill, answer on the net or in the boxes, and check. The same planes and lines appear in the bowl below.</p>
+
+  <section class="sn-drills" aria-labelledby="sn-drills-h">
+    <h2 id="sn-drills-h" class="wy-sr">Drills</h2>
+    <div id="sn-drills" class="sn-drill-list" role="group" aria-label="Drill"></div>
+  </section>
+
+  <div class="sn-layout">
+    <div class="sn-netcol">
+      <svg id="sn-net" class="sn-net" viewBox="-312 -312 624 624" tabindex="0" role="application"
+           aria-label="Stereonet, lower hemisphere. Click inside the net to place an answer; drag the rim, or press [ and ], to turn the overlay. Arrow keys move your answer; Enter checks."
+           aria-describedby="sn-turn"></svg>
+      <div class="sn-turnbar">
+        <span class="sn-turnlabel">Turn the overlay</span>
+        <span class="wy-group" role="group" aria-label="Turn the overlay">
+          <button type="button" class="wy-btn" data-turn="-10" aria-label="Turn 10 degrees anticlockwise">↺ 10°</button>
+          <button type="button" class="wy-btn" data-turn="-1" aria-label="Turn 1 degree anticlockwise">↺ 1°</button>
+          <button type="button" class="wy-btn" data-turn="1" aria-label="Turn 1 degree clockwise">↻ 1°</button>
+          <button type="button" class="wy-btn" data-turn="10" aria-label="Turn 10 degrees clockwise">↻ 10°</button>
+          <button type="button" class="wy-btn" data-turn="0">North to index</button>
+        </span>
+        <p id="sn-turn" class="wy-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sn-side">
+      <section class="sn-card" aria-labelledby="sn-drill-name">
+        <h2 id="sn-drill-name" class="sn-drill-name">Drill</h2>
+        <p id="sn-prompt" class="sn-prompt"></p>
+        <button type="button" id="sn-typed-toggle" class="sn-linkbtn" aria-controls="sn-typed" aria-expanded="false">Type the answer instead</button>
+        <div id="sn-typed" class="sn-typed">
+          <div id="sn-fields" class="sn-fields"></div>
+          <p id="sn-typed-note" class="sn-small"></p>
+        </div>
+        <div class="sn-actions">
+          <button type="button" id="sn-check" class="wy-btn wy-btn--primary">Check</button>
+          <button type="button" id="sn-hint" class="wy-btn">Hint</button>
+          <button type="button" id="sn-show" class="wy-btn">Show answer</button>
+          <button type="button" id="sn-next" class="wy-btn">Next</button>
+        </div>
+        <p id="sn-status" class="sn-status" role="status" aria-live="polite"></p>
+        <ol id="sn-hints" class="sn-hints" hidden></ol>
+      </section>
+
+      <section class="sn-card" aria-labelledby="sn-settings-h">
+        <h2 id="sn-settings-h" class="sn-cardh">Settings</h2>
+        <div class="sn-settings">
+          <label for="sn-netkind">Net</label>
+          <select id="sn-netkind">
+            <option value="wulff">Wulff (equal-angle)</option>
+            <option value="schmidt">Schmidt (equal-area)</option>
+          </select>
+          <label for="sn-notation">Planes as</label>
+          <select id="sn-notation">
+            <option value="strike">strike and dip (right-hand rule)</option>
+            <option value="dipdir">dip and dip direction</option>
+          </select>
+          <label for="sn-tol">Allow</label>
+          <select id="sn-tol">
+            <option value="2">2° of error</option>
+            <option value="3">3° of error</option>
+            <option value="5">5° of error</option>
+          </select>
+        </div>
+        <p class="sn-small"><span id="sn-score"></span> <button type="button" id="sn-reset-score" class="sn-linkbtn">Reset</button></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="sn-bowl" aria-labelledby="sn-bowl-h">
+    <h2 id="sn-bowl-h">In the bowl</h2>
+    <p>The net is a picture of a bowl, the lower half of a sphere, seen from above. A plane is a card through the centre of the bowl; it cuts the bowl in a great circle. A pencil standing perpendicular to the card is its normal, and the point where the pencil touches the bowl is the plane’s pole. Turn the bowl, or press “As on the net” to look straight down into it. Parallel, cross-eyed, anaglyph and wiggle views are in the toolbar (<a href="/walleye/setup/">set up your eyes</a> first).</p>
+    <div id="sn-3d" class="wy-reserve"><div class="wy-stage"></div></div>
+    <p id="sn-3d-missing" class="sn-small" hidden>The 3D view needs Walleye (/walleye/lib/walleye.js), which did not load.</p>
+  </section>
+
+  <section class="sn-notes" aria-labelledby="sn-notes-h">
+    <h2 id="sn-notes-h">Reading the net</h2>
+    <p><b>Lower hemisphere.</b> Lines that point down are drawn where they meet the lower half of the sphere: the rim is horizontal, the centre is straight down. Trend is read clockwise from north on the overlay’s rim; plunge is counted from the rim toward the centre.</p>
+    <p><b>Two nets.</b> The Wulff net (stereographic, equal-angle) keeps angles and draws every circle on the sphere as a circle. The Schmidt net (equal-area) keeps areas, so clusters of poles can be counted fairly; geologists use it for data. Both are counted the same way, along a straight diameter or along a meridian.</p>
+    <p><b>The overlay.</b> As with tracing paper on a pinned net, you turn the overlay, not the net. Counting is only true along the net’s meridians and small circles, so turn the overlay until what you need lies along them. Your marks are on the overlay, and turn with it.</p>
+    <p><b>The meridians and small circles.</b> The meridians are planes that strike north, at every 2° of dip. The small circles are the paths of points turned about the net’s north–south axis. Turning about that axis is a slide along the small circles; turning the overlay is a rotation about the vertical. Those two moves give every rotation, which is the idea behind the Stereonet Slide Rule, and why bedding can be restored on the net.</p>
+    <p><b>Right-hand rule.</b> Face along the strike: the plane dips to your right. The dip direction is the strike plus 90°.</p>
+  </section>
+</main>
+
+<footer class="wy-footer">
+  <p>Slide rules: tools that compute by moving one scale against another. The 3D view is drawn by <a href="/walleye/start.html">Walleye</a>.</p>
+</footer>
+</body>
+</html>
