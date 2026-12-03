@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cipher Disk and Slide</title>
+<meta name="description" content="Alberti's cipher disk, the Vigenère cipher on a sliding strip, and breaking a shift by sliding letter frequencies into place.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.ring{fill:var(--scale);stroke:var(--scale-edge);stroke-width:2;}
+.ring2{fill:none;stroke:var(--scale-edge);stroke-width:1.5;}
+.tick{stroke:var(--scale-edge);stroke-width:1;}
+.outer{fill:var(--ink);font-family:var(--display);font-weight:600;}
+.outer.hl{fill:var(--accent);}
+.inner{fill:#E7DCC2;stroke:var(--brass);stroke-width:2;}
+.innerl{fill:#5A3A1C;font-family:var(--mono);font-weight:500;}
+.innerl.key{fill:var(--hair);font-weight:700;}
+.hub{fill:var(--panel);stroke:var(--brass);stroke-width:1.5;}
+.pin{fill:var(--brass);}
+.index{fill:var(--hair);}
+#dk-inner{cursor:grab;touch-action:none;}
+#dk-inner:focus{outline:none;}
+#dk-inner:focus-visible .inner{stroke:var(--accent);stroke-width:4;}
+#dk-svg{max-width:440px;display:block;margin:0 auto;}
+.stock{fill:var(--scale);stroke:var(--scale-edge);stroke-width:1.5;}
+.slider{fill:#E7DCC2;stroke:var(--brass);stroke-width:1.5;}
+.mask{fill:var(--bg);}
+.col{fill:var(--ma);}
+.bar.ct{fill:var(--amber);}
+.bar.en{fill:var(--accent);opacity:.8;}
+.bar.fit{fill:var(--line);}
+.bar.fit.now{fill:var(--hair);}
+.tl.e{fill:var(--hair);font-weight:700;}
+.textout{font:15px/1.5 var(--mono);background:var(--scale);border:1px solid var(--scale-edge);border-radius:6px;padding:8px 10px;min-height:2.5em;overflow-wrap:anywhere;}
+.textout mark{background:var(--mr);color:inherit;font-weight:600;}
+textarea.msg{width:100%;box-sizing:border-box;min-height:70px;font:15px/1.5 var(--mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;}
+input.key{font:14px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 8px;width:120px;text-transform:uppercase;}
+#dk-k,#dk-every,#dk-step{width:60px;}
+@media (max-width:600px){#sl-svg,#br-svg{min-width:620px;}}
+</style>
+<script src="cipher.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Cipher <span>Disk and Slide</span></h1>
+    <p class="tag">A cipher disk is a circular slide rule for letters: turn one alphabet against another and every letter is added to the shift. Turn it as you go and the code gets much harder; slide a table of letter frequencies along the ciphertext and a simple shift falls apart.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="disk">The disk</button>
+    <button type="button" data-t="slide">The slide</button>
+    <button type="button" data-t="break">Breaking a shift</button>
+  </nav>
+
+  <!-- DISK -->
+  <section id="p-disk" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="dk-svg" class="fig" viewBox="0 0 400 400" role="group" aria-label="A cipher disk: capital letters on the fixed ring, small letters on the turning disk"></svg></div>
+        <div id="dk-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Encode</h2>
+        <label class="small" for="dk-in">Message</label>
+        <textarea id="dk-in" class="msg" spellcheck="false">Meet me by the old mill at noon</textarea>
+        <div class="row"><label class="small" for="dk-k">Shift</label><input id="dk-k" type="number" min="0" max="25" value="3"><label class="small"><input type="checkbox" id="dk-dec"> decode</label></div>
+        <div class="row"><label class="small" for="dk-every">Turn the disk every</label><input id="dk-every" type="number" min="0" value="0"><label class="small" for="dk-step">letters, by</label><input id="dk-step" type="number" value="1"></div>
+        <div id="dk-out" class="textout" aria-live="polite"></div>
+        <p class="small">Drag the inner disk round, or Tab to it and use the arrow keys, or type the letter that A should become. Leave "every" at 0 for a plain shift.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Alberti's disk</h2>
+      <p><b>A shift is an addition.</b> Number the letters 0 to 25: a shift of k adds k to each, going round past Z, which is arithmetic mod 26. Julius Caesar, says Suetonius, shifted by three. The disk does the sum, as a circular slide rule adds logarithms.</p>
+      <p><b>Turning it.</b> Leon Battista Alberti described his disk in 1467: a fixed ring of capitals and a movable ring of small letters. His new idea was to turn the inner ring every few words, so that one letter is enciphered several ways. That is the first polyalphabetic cipher in Europe, and it defeats counting letters.</p>
+      <p><b>Try it.</b> Encode "AAAAAA" with the disk turned every 2 letters: the A's no longer look alike. Set the same start and turns, tick decode, and paste the result back to get the message.</p>
+    </section>
+  </section>
+
+  <!-- SLIDE -->
+  <section id="p-slide" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="sl-svg" class="fig" viewBox="0 0 640 110" role="img" aria-label="A fixed alphabet above a sliding alphabet, set by the key letter"></svg></div>
+        <div id="sl-read" class="read" aria-live="polite"></div>
+        <div id="sl-out" class="textout" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Encode with a key word</h2>
+        <label class="small" for="sl-in">Message</label>
+        <textarea id="sl-in" class="msg" spellcheck="false">attack at dawn</textarea>
+        <div class="row"><label class="small" for="sl-key">Key word</label><input id="sl-key" class="key" type="text" value="LEMON" spellcheck="false" autocomplete="off"></div>
+        <div class="row"><button type="button" id="sl-prev">Previous letter</button><button type="button" id="sl-next" class="primary">Next letter</button></div>
+        <p class="small">For each letter of the message, set the slide by the next letter of the key, so that the key letter lies under A. Read the cipher letter under the message letter. The key word repeats as long as the message runs.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>The indecipherable cipher</h2>
+      <p><b>Vigenère.</b> Giovan Battista Bellaso published this cipher in 1553; it took the name of Blaise de Vigenère, who described a stronger one in 1586. Each letter of the key is a different Caesar shift, so the cipher is a disk turned to a new setting for every letter.</p>
+      <p><b>The slide.</b> French officers did it with a Saint-Cyr slide, named after the military school: a strip of card with the alphabet on it twice, slid under a fixed alphabet. It is a straight slide rule for addition mod 26.</p>
+      <p><b>Broken.</b> It was called le chiffre indéchiffrable for three centuries. Charles Babbage broke it in the 1850s and Friedrich Kasiski published a method in 1863: repeated fragments in the ciphertext give away the length of the key, and then each letter of the key is only a shift, broken as on the next plate.</p>
+    </section>
+  </section>
+
+  <!-- BREAK -->
+  <section id="p-break" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="br-svg" class="fig" viewBox="0 0 640 360" role="img" aria-label="Letter counts of the ciphertext above English letter frequencies, slid by the chosen shift, and the misfit for every shift"></svg></div>
+        <div id="br-read" class="read" aria-live="polite"></div>
+        <div id="br-out" class="textout" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Slide until it fits</h2>
+        <div class="ctl"><label for="br-s">Shift</label><input id="br-s" type="range" min="0" max="25" step="1" value="0"><output id="br-so"></output></div>
+        <div class="row"><button type="button" id="br-best" class="primary">Best fit</button><button type="button" id="br-new">New secret</button></div>
+        <label class="small" for="br-in">Ciphertext (paste your own)</label>
+        <textarea id="br-in" class="msg" spellcheck="false"></textarea>
+        <p class="small">The amber bars are how often each letter comes in the ciphertext; the blue bars are English. Slide English along until its tall E, T, A and O stand under tall amber bars. The text below the picture is the ciphertext shifted back.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Counting letters</h2>
+      <p><b>Al-Kindi.</b> In the ninth century al-Kindi wrote the first known account of frequency analysis: count the letters of the secret text, count them in ordinary text, and match the commonest to the commonest. A shift keeps the shape of the frequency chart and only moves it along.</p>
+      <p><b>The misfit.</b> For each of the 26 shifts the page computes chi-square, the sum of (observed − expected)² / expected over the letters. The true shift is usually far below the rest once there are a hundred letters or so; with a dozen letters it may not be.</p>
+      <p><b>Why the disk helps.</b> Turn the disk as you go, or use a key word, and each shift covers only some of the letters, so the chart flattens. Kasiski's step is to split the text by position in the key and slide each part separately.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Counting on the Hands</title>
+<meta name="description" content="Two hands count to 1023 in binary, multiply 6 to 10 by folding fingers, and count to sixty by finger bones.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.palm{fill:#E8C9A6;stroke:#8C6440;stroke-width:1.5;}
+.finger{fill:#D9B18A;stroke:#8C6440;stroke-width:1.5;}
+.finger.up{fill:#E8C9A6;}
+.finger.ten{fill:var(--ma);stroke:var(--accent);stroke-width:2;}
+.finger.unit:not(.up){fill:var(--mb);stroke:var(--amber);stroke-width:2;}
+.finger.unit.up{fill:var(--mb);stroke:var(--amber);stroke-width:2;}
+#fb-svg .finger{cursor:pointer;}
+#fb-svg .finger.up{fill:var(--ma);stroke:var(--accent);stroke-width:2;}
+#fb-svg .finger:focus{outline:none;}
+#fb-svg .finger:focus-visible{stroke:var(--ink);stroke-width:3;}
+.val{fill:var(--muted);font-family:var(--mono);}
+.val.on{fill:var(--accent);font-weight:600;}
+.crease{stroke:#8C6440;stroke-width:1;}
+.bone{fill:#F4E3CE;stroke:#8C6440;stroke-width:1;}
+.bone.done{fill:var(--ma);stroke:var(--accent);}
+.bone.here{fill:var(--accent);stroke:var(--accent);}
+.bn{fill:#6B4A2B;font-family:var(--mono);}
+.bn.done{fill:var(--ink);}
+.bone.here + .bn{fill:var(--accent-ink);font-weight:600;}
+#fb-n{width:90px;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .palm,:root:not([data-theme="light"]) .finger.up{fill:#B8936E;}:root:not([data-theme="light"]) .finger{fill:#9C7A58;}}
+:root[data-theme="dark"] .palm,:root[data-theme="dark"] .finger.up{fill:#B8936E;}
+:root[data-theme="dark"] .finger{fill:#9C7A58;}
+</style>
+<script src="hands.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Counting <span>on the Hands</span></h1>
+    <p class="tag">The first calculator is the one you carry. Ten fingers count to ten, or to 1023 if each one is a bit; folded fingers multiply; and the thumb, walking over the finger bones, counts by twelves to sixty.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="binary">Finger binary</button>
+    <button type="button" data-t="multiply">Multiply on the fingers</button>
+    <button type="button" data-t="bones">Finger bones to sixty</button>
+  </nav>
+
+  <!-- BINARY -->
+  <section id="p-binary" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="fb-svg" class="fig" viewBox="25 0 470 330" role="group" aria-label="Two hands; each raised finger is a 1"></svg></div>
+        <div id="fb-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Raise fingers</h2>
+        <div class="row"><label class="small" for="fb-n">Number (0 to 1023)</label><input id="fb-n" type="number" min="0" max="1023" step="1"></div>
+        <p class="small">Click a finger to raise or fold it, or Tab to it and press Enter. A raised finger is a 1. Read left to right the ten fingers spell the number in binary, the left little finger worth 512 and the right little finger 1.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Ten bits</h2>
+      <p><b>Why 1023.</b> Counting one finger per thing stops at ten. Letting each finger be up or down gives 2 × 2 × ... × 2 = 2<sup>10</sup> = 1024 patterns, so two hands hold 0 to 1023. One hand alone counts to 31.</p>
+      <p><b>Counting up.</b> To add one, fold every raised finger from the right until you reach a folded one, and raise that. It is the marble counter on the Gates page, and the carry is the same.</p>
+      <p><b>Other bases.</b> A finger that can be up, half bent or down gives three states, so ten of them count to 3<sup>10</sup> − 1 = 59,048. Any base works if the fingers can hold its digits apart.</p>
+    </section>
+  </section>
+
+  <!-- MULTIPLY -->
+  <section id="p-multiply" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="fm-svg" class="fig" viewBox="25 0 470 310" role="img" aria-label="Two hands with some fingers raised and some folded"></svg></div>
+        <div id="fm-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Multiply</h2>
+        <div class="row"><label class="small" for="fm-mode">Rule</label><select id="fm-mode"><option value="six">6 to 10</option><option value="nine">the nines</option></select></div>
+        <div id="fm-six" class="row"><label class="small" for="fm-a">a</label><select id="fm-a"><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select><label class="small" for="fm-b">× b</label><select id="fm-b"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select></div>
+        <div id="fm-nine" class="row" hidden><label class="small" for="fm-n">9 ×</label><select id="fm-n"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+        <p class="small">6 to 10: on each hand raise as many fingers as the number is above 5. Raised fingers (blue) are tens, added; folded fingers (amber) are units, multiplied. The nines: number the fingers 1 to 10 from the left and fold finger n.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Why it works</h2>
+      <p><b>The algebra.</b> Write a = 5 + x and b = 5 + y. Then 10(x + y) + (5 − x)(5 − y) = 25 + 5x + 5y + xy = (5 + x)(5 + y). The rule needs the times table only up to 5 × 5, which is why it was worth knowing: it was taught in Europe for centuries to people who had learned no further.</p>
+      <p><b>A carry, sometimes.</b> For 6 × 6 the folded fingers give 4 × 4 = 16 units, more than nine; the 1 carries into the tens, 20 + 16 = 36. From 7 up the units never pass 9.</p>
+      <p><b>The nines.</b> 9n = 10(n − 1) + (10 − n): folding finger n leaves n − 1 fingers on one side and 10 − n on the other. The digits of a multiple of nine add to 9, as the fingers show.</p>
+    </section>
+  </section>
+
+  <!-- BONES -->
+  <section id="p-bones" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="ph-svg" class="fig" viewBox="25 0 470 320" role="img" aria-label="The right hand's finger bones numbered 1 to 12, and the left hand keeping the dozens"></svg></div>
+        <div id="ph-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Count to sixty</h2>
+        <div class="ctl"><label for="ph-n">Count</label><input id="ph-n" type="range" min="0" max="60" step="1" value="29"><output id="ph-no"></output></div>
+        <div class="row"><button type="button" id="ph-step" class="primary">Count one more</button></div>
+        <p class="small">The right thumb touches the bones of the four fingers in turn, three to a finger, twelve in all; here from the base of the index finger to the tip of the little finger, though the order varies. At twelve, raise a finger on the left hand and start again. Five dozens fill both hands: sixty.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Twelves and sixties</h2>
+      <p><b>Twelve on one hand.</b> Each finger has three bones, so a thumb can count twelve on one hand without moving anything else. People in parts of South and West Asia still count this way, and it gives the dozen a natural place.</p>
+      <p><b>Sixty on two.</b> Keep the dozens on the other hand and you reach 5 × 12 = 60, the base of Babylonian arithmetic and of our minutes and seconds. That this is where base sixty came from has been suggested but is not proved; sixty's many divisors are the usual reason given.</p>
+      <p><b>Bede.</b> In 725 the monk Bede opened his book on the reckoning of time with a chapter on counting and speaking with the fingers: one hand for units and tens, the other for hundreds and thousands, and positions against the body beyond that. Calendar arithmetic was done on the hands for a thousand years.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>
