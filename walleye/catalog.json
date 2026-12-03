@@ -1,0 +1,245 @@
+{
+ "title": "walleye",
+ "items": [
+  {
+   "id": "test-ball",
+   "title": "Test: a ball before a wall (synthetic)",
+   "group": "Tests",
+   "kind": "pair",
+   "L": "items/test-ball-L.jpg",
+   "R": "items/test-ball-R.jpg",
+   "aspect": 1.2806804374240583,
+   "note": "",
+   "align": {
+    "matches": 2299,
+    "rot_deg": 2.0003199409297743,
+    "scale": 0.9851763564693993,
+    "v_shift_px": -11.820894099856224,
+    "v_residual_px": 0.05242919921875,
+    "parallax_pct": [
+     -5.117368698120117,
+     0.01794138178229332
+    ]
+   }
+  },
+  {
+   "id": "cat1",
+   "title": "Critical catenoid, 1-fold",
+   "group": "Annuli: Critical catenoid covers",
+   "kind": "grid",
+   "src": "data/cat1.json",
+   "ball": true,
+   "note": "m = 1, w = 1, 1 period; area 5.2374"
+  },
+  {
+   "id": "cat2",
+   "title": "Critical catenoid, 2-fold",
+   "group": "Annuli: Critical catenoid covers",
+   "kind": "grid",
+   "src": "data/cat2.json",
+   "ball": true,
+   "note": "m = 2, w = 2, 2 periods; area 10.4748"
+  },
+  {
+   "id": "cat3",
+   "title": "Critical catenoid, 3-fold",
+   "group": "Annuli: Critical catenoid covers",
+   "kind": "grid",
+   "src": "data/cat3.json",
+   "ball": true,
+   "note": "m = 3, w = 3, 3 periods; area 15.7122"
+  },
+  {
+   "id": "cat4",
+   "title": "Critical catenoid, 4-fold",
+   "group": "Annuli: Critical catenoid covers",
+   "kind": "grid",
+   "src": "data/cat4.json",
+   "ball": true,
+   "note": "m = 4, w = 4, 4 periods; area 20.9496"
+  },
+  {
+   "id": "fhm_3-5",
+   "title": "Rot 3/5",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_3-5.json",
+   "ball": true,
+   "note": "m = 3, w = 3, 5 periods; area 16.2012"
+  },
+  {
+   "id": "fhm_4-7",
+   "title": "Rot 4/7",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_4-7.json",
+   "ball": true,
+   "note": "m = 4, w = 4, 7 periods; area 22.2984"
+  },
+  {
+   "id": "fhm_5-8",
+   "title": "Rot 5/8",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_5-8.json",
+   "ball": true,
+   "note": "m = 5, w = 5, 8 periods; area 26.4986"
+  },
+  {
+   "id": "fhm_5-9",
+   "title": "Rot 5/9",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_5-9.json",
+   "ball": true,
+   "note": "m = 5, w = 5, 9 periods; area 28.4927"
+  },
+  {
+   "id": "fhm_6-11",
+   "title": "Rot 6/11",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_6-11.json",
+   "ball": true,
+   "note": "m = 6, w = 6, 11 periods; area 34.7249"
+  },
+  {
+   "id": "fhm_7-12",
+   "title": "Rot 7/12",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_7-12.json",
+   "ball": true,
+   "note": "m = 7, w = 7, 12 periods; area 38.4605"
+  },
+  {
+   "id": "fhm_7-13",
+   "title": "Rot 7/13",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_7-13.json",
+   "ball": true,
+   "note": "m = 7, w = 7, 13 periods; area 40.9753"
+  },
+  {
+   "id": "fhm_8-15",
+   "title": "Rot 8/15",
+   "group": "Annuli: FHM branch",
+   "kind": "grid",
+   "src": "data/fhm_8-15.json",
+   "ball": true,
+   "note": "m = 8, w = 8, 15 periods; area 47.2359"
+  },
+  {
+   "id": "out_2",
+   "title": "Rot 2",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_2.json",
+   "ball": true,
+   "note": "m = 2, w = 1, 1 period; area 11.5754"
+  },
+  {
+   "id": "out_3",
+   "title": "Rot 3",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_3.json",
+   "ball": true,
+   "note": "m = 3, w = 2, 1 period; area 16.8128"
+  },
+  {
+   "id": "out_3-2",
+   "title": "Rot 3/2",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_3-2.json",
+   "ball": true,
+   "note": "m = 3, w = 1, 2 periods; area 17.9133"
+  },
+  {
+   "id": "out_4-3",
+   "title": "Rot 4/3",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_4-3.json",
+   "ball": true,
+   "note": "m = 4, w = 1, 3 periods; area 24.2497"
+  },
+  {
+   "id": "out_5-2",
+   "title": "Rot 5/2",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_5-2.json",
+   "ball": true,
+   "note": "m = 5, w = 3, 2 periods; area 28.3882"
+  },
+  {
+   "id": "out_5-3",
+   "title": "Rot 5/3",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_5-3.json",
+   "ball": true,
+   "note": "m = 5, w = 2, 3 periods; area 29.4888"
+  },
+  {
+   "id": "out_5-4",
+   "title": "Rot 5/4",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_5-4.json",
+   "ball": true,
+   "note": "m = 5, w = 1, 4 periods; area 30.5826"
+  },
+  {
+   "id": "out_6-5",
+   "title": "Rot 6/5",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_6-5.json",
+   "ball": true,
+   "note": "m = 6, w = 1, 5 periods; area 36.9113"
+  },
+  {
+   "id": "out_7-4",
+   "title": "Rot 7/4",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_7-4.json",
+   "ball": true,
+   "note": "m = 7, w = 3, 4 periods; area 41.0642"
+  },
+  {
+   "id": "out_7-5",
+   "title": "Rot 7/5",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_7-5.json",
+   "ball": true,
+   "note": "m = 7, w = 2, 5 periods; area 42.1636"
+  },
+  {
+   "id": "out_9-8",
+   "title": "Rot 9/8",
+   "group": "Annuli: Outer band",
+   "kind": "grid",
+   "src": "data/out_9-8.json",
+   "ball": true,
+   "note": "m = 9, w = 1, 8 periods; area 55.8724"
+  },
+  {
+   "id": "trefoil",
+   "title": "Trefoil knot (test print)",
+   "group": "Prints",
+   "kind": "mesh",
+   "src": "items/trefoil.mesh.json",
+   "format": "json",
+   "up": "z",
+   "color": null,
+   "note": "",
+   "original": "trefoil.stl"
+  }
+ ]
+}

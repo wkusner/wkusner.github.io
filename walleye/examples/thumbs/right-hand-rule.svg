@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" color="#000">
+<path d="M78.1 106.7L166.0 77.8" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M78.1 106.7L78.1 12.0" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M78.1 106.7L139.6 148.0" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M166.0 77.8L159.5 82.8" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.0 77.8L153.7 79.0" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.0 77.8L156.6 85.3" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.0 77.8L156.6 76.5" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M78.1 12.0L75.2 20.2" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M78.1 12.0L81.0 24.0" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M78.1 12.0L74.0 23.5" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M78.1 12.0L82.2 20.8" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M139.6 148.0L126.8 144.3" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M139.6 148.0L136.7 141.1" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M139.6 148.0L131.8 148.0" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M139.6 148.0L131.8 137.4" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M124.5 84.4L124.2 82.4L123.8 80.4L123.3 78.5L122.7 76.6L122.1 74.7L121.3 72.9L120.5 71.2L119.6 69.6L118.6 68.0L117.6 66.5L116.4 65.0L115.2 63.7L114.0 62.4L112.6 61.2L111.3 60.1L109.8 59.1L108.3 58.1L106.7 57.3L105.1 56.5L103.4 55.9L101.7 55.3L99.9 54.8L98.1 54.5L96.3 54.2L94.4 54.0L92.5 53.9L90.6 53.9L88.6 54.0L86.6 54.2L84.6 54.6" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M84.6 54.6L91.0 51.0" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M84.6 54.6L96.8 54.8" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M84.6 54.6L93.3 57.5" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M84.6 54.6L94.5 48.3" stroke-opacity="0.90" stroke-width="1.38"/>
+<g fill="currentColor" stroke="none">
+<circle cx="78.1" cy="106.7" r="2.4"/>
+</g>
+</svg>

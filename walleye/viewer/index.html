@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer · Walleye</title>
+<meta name="description" content="The Walleye stereo viewer: one scene, seen in mono, parallel, cross-eyed, anaglyph or wiggle.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/walleye/lib/walleye.js" defer></script>
+<script src="/ga.js" async></script>
+<style>
+  .vw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .vw-head h1 { margin-bottom: 0.25rem; }
+  .vw-meta { font-family: var(--wy-sans); font-size: 0.9rem; color: var(--wy-muted); margin: 0.25rem 0 0; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#stage">Skip to the viewer</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/start.html">Home</a>
+    <a href="/walleye/viewer/" aria-current="page">Viewer</a>
+    <a href="/walleye/examples/">Examples</a>
+    <a href="/walleye/setup/">Set up</a>
+    <a href="/walleye/how-to/">How to</a>
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <p class="wy-crumb"><a id="back" href="/walleye/examples/">&larr; Back to the gallery</a></p>
+  <div class="vw-head">
+    <h1 id="title">Viewer</h1>
+    <span id="seed" class="wy-badge wy-badge--seed" hidden>seed</span>
+  </div>
+
+  <div id="viewer" class="wy-reserve">
+    <div class="wy-stage" id="stage"></div>
+  </div>
+  <noscript><p class="wy-note">The viewer draws with JavaScript, which is turned off in this browser.</p></noscript>
+
+  <p class="vw-meta" id="meta" hidden></p>
+
+  <aside class="wy-note" aria-label="Viewing help">
+    <p>New to free-viewing? <a href="/walleye/setup/">Set up your eyes</a> first: it measures your screen so the two views sit the right distance apart, and lets you practise. Anaglyph needs red-cyan glasses; wiggle needs nothing.</p>
+    <p>Press <kbd>?</kbd> for the keys. <kbd>0</kbd> or Home always brings the starting view back.</p>
+  </aside>
+</main>
+
+<footer class="wy-footer">
+  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/reference/api.md">API</a> · <a href="/walleye/reference/scene-format.md">Scene format</a> · <a href="/walleye/reference/design.md">Design</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  if (!window.Walleye) return;
+  var W = window.Walleye;
+  var params = new URLSearchParams(location.search);
+  var base = new URL('../', location.href);              // the walleye/ folder: ?scene= paths are relative to it
+  var titleEl = document.getElementById('title'), meta = document.getElementById('meta');
+
+  // Back to the gallery, to the card that opened this scene (the gallery centres and focuses it)
+  var from = params.get('from');
+  if (from && /^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(from)) {
+    document.getElementById('back').href = new URL('examples/', base).pathname + '#' + from;
+  }
+
+  // a scene path must stay on this site
+  function sceneUrl(p) {
+    if (!p || /^[a-z][a-z0-9+.-]*:/i.test(p) || p.indexOf('//') === 0 || p.indexOf('\\') >= 0) return null;
+    try { var u = new URL(p, base); return u.origin === location.origin ? u.href : null; } catch (e) { return null; }
+  }
+
+  // the demo shown when no scene is named
+  var demo = {
+    version: 1, id: 'demo', title: 'A trefoil knot',
+    alt: 'A knotted tube that passes over and under itself three times, above a faint floor ring.',
+    caption: 'The simplest knot that cannot be untied without cutting. Try the modes above; Home brings this view back.',
+    view: { yaw: 20, pitch: 22, zoom: 1 },
+    surface: { type: 'param', expr: 'trefoil', tube: 0.11, sides: 12, t: [0, 6.283185307179586, 220], color: 'surface' },
+    guides: { axes: true, floor: true, sphere: false }
+  };
+
+  var raw = params.get('scene'), url = sceneUrl(raw), mode = params.get('mode');
+  var opts = { keys: 'page', mode: W.modes.indexOf(mode) >= 0 ? mode : null };
+  var viewer = W.mount(document.getElementById('viewer'), url || demo, opts);
+
+  if (raw && !url) {
+    meta.hidden = false;
+    meta.textContent = 'The scene address was not used: it must be a path inside this site, such as examples/scenes/torus.json. Showing the demo.';
+  }
+
+  viewer.root.addEventListener('walleye:load', function (e) {
+    var s = e.detail.scene;
+    titleEl.textContent = s.title || 'Untitled scene';
+    document.title = (s.title || 'Viewer') + ' · Walleye';
+    document.getElementById('seed').hidden = !s.seed;
+    if (url) {
+      meta.hidden = false;
+      meta.textContent = 'Scene file: ';
+      var a = document.createElement('a'); a.href = url; a.textContent = raw; meta.appendChild(a);
+    }
+  });
+  viewer.root.addEventListener('walleye:error', function () {
+    titleEl.textContent = 'This scene could not be shown';
+    document.title = 'Scene not available · Walleye';
+  });
+
+  // keep the mode in the query string; replaceState never scrolls and never touches the hash
+  viewer.root.addEventListener('walleye:change', function (e) {
+    if (e.detail.reason !== 'mode') return;
+    var q = new URLSearchParams(location.search);
+    q.set('mode', e.detail.mode);
+    history.replaceState(history.state, '', location.pathname + '?' + q.toString());
+  });
+
+});
+</script>
+</body>
+</html>

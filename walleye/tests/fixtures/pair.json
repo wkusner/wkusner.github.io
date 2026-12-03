@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "test-pair",
+  "title": "Test pair: random dots with a hidden square",
+  "alt": "A field of black and white dots; with both eyes a rectangle floats in front of it.",
+  "caption": "A test fixture for the smoke test: a side-by-side random-dot pair, left eye on the left.",
+  "credit": "Generated for the Walleye smoke test.",
+  "pair": { "src": "pair-random-dot.png", "layout": "lr" }
+}

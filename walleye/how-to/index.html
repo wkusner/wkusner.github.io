@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make and view stereo images · Walleye</title>
+<meta name="description" content="How binocular depth works, how to free-view a stereo pair, and how to photograph, render or draw one.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<style>
+  .howto-toc ol { columns: 1; padding-left: 1.4em; }
+  @media (min-width: 40em) { .howto-toc ol { columns: 2; } }
+  .howto-toc li { margin: .2em 0; }
+  pre { max-width: 100%; overflow-x: auto; padding: .75em; border: 1px solid currentColor; border-radius: 4px; font-size: .85rem; }
+  table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: .3em .6em; border-bottom: 1px solid currentColor; vertical-align: top; }
+  .howto-refs li { margin: .4em 0; }
+  .howto-main h2 { margin-top: 2em; }
+  .howto-main { overflow-wrap: break-word; }
+</style>
+<script src="/ga.js" async></script>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the content</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/start.html">Home</a>
+    <a href="/walleye/viewer/">Viewer</a>
+    <a href="/walleye/examples/">Examples</a>
+    <a href="/walleye/setup/">Set up</a>
+    <a href="/walleye/how-to/" aria-current="page">How to</a>
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main howto-main">
+  <h1>How to make and view stereo images</h1>
+  <p class="wy-lede">A stereo pair is two pictures of the same thing from two nearby points. This page explains why that gives depth, how to see it without a device, and how to make pairs from photographs, from 3D models and by hand.</p>
+
+  <nav class="howto-toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">Contents</h2>
+    <ol>
+      <li><a href="#depth">How depth works</a></li>
+      <li><a href="#parallel-cross">Free-viewing: parallel and cross-eyed</a></li>
+      <li><a href="#comfort">Comfort, and when to stop</a></li>
+      <li><a href="#alternatives">Anaglyph, wiggle, and no stereo vision</a></li>
+      <li><a href="#photos">Taking stereo photographs</a></li>
+      <li><a href="#aligning">Aligning and cropping a pair</a></li>
+      <li><a href="#rendering">Rendering pairs of models and mathematics</a></li>
+      <li><a href="#drawing">Drawing a pair by hand</a></li>
+      <li><a href="#history">A short history</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="depth">
+    <h2 id="depth">How depth works</h2>
+    <p>Your eyes are about 6 cm apart, so each sees the world from a slightly different place. A near object lands at different positions on the two retinas. A far object lands at nearly the same position. The difference in position is called <strong>disparity</strong>. The brain reads it as depth.</p>
+    <p>Two other things happen when you look at something. The eyes turn inward until both point at it: this is <strong>convergence</strong>. The lenses change shape to bring it into focus: this is <strong>accommodation</strong>. In ordinary life the two agree. A near object needs strong convergence and strong focus.</p>
+    <p>A screen breaks the agreement. The picture is flat and at a fixed distance, so focus stays at the screen. Convergence, though, follows the depth you are shown. This conflict is one reason stereo images tire some people, especially when the depth is large (Hoffman and others, 2008).</p>
+    <h3 id="why-limited">Why parallel viewing has a limit and cross-eyed viewing does not</h3>
+    <p>In <em>parallel</em> viewing the left image is on the left. For a point at infinity your eyes look straight ahead, so the two images of it should be as far apart as your eyes are. If corresponding points in the pair are further apart than that, your eyes would have to point outward, which most people cannot do. So corresponding points in the two panes can be at most about one eye separation apart, roughly 6 to 6.5 cm on the screen. This limits how wide each pane can be. That is why the <a href="/walleye/setup/">setup page</a> asks for your screen size.</p>
+    <p>In <em>cross-eyed</em> viewing the images are swapped: the left image is on the right. The eyes turn inward, which they can do by a large amount, so the panes can be as wide as you like. The price is that the eyes converge nearer than the screen, which is more tiring for many people, and that an image made for parallel viewing looks inside out until you swap it.</p>
+  </section>
+
+  <section aria-labelledby="parallel-cross">
+    <h2 id="parallel-cross">Free-viewing: parallel and cross-eyed</h2>
+    <p>Start with the <a href="/walleye/setup/">setup page</a> so the pair is the right size. Then try one method. Most people find one easier than the other. Which one does not say anything about you.</p>
+    <h3 id="parallel">Parallel (wall-eyed)</h3>
+    <ol class="wy-steps">
+      <li>Sit comfortably, about an arm's length from the screen, with your head level.</li>
+      <li>Look at the two dots above the pair as if they were far away. Let your eyes relax, as if looking through the screen at a distant wall.</li>
+      <li>The two dots will drift together and become three. Keep still. The middle dot is the one both eyes agree on.</li>
+      <li>When the middle dot is steady, move your attention slowly to the picture. The middle image is the one with depth. The outer two are extra and can be ignored.</li>
+    </ol>
+    <h3 id="cross">Cross-eyed</h3>
+    <ol class="wy-steps">
+      <li>Switch the viewer to cross-eyed (key <kbd>S</kbd> swaps modes), so the images are in the right order.</li>
+      <li>Hold a finger between your eyes and the screen, in line with the dots. Look at the finger. The dots will double.</li>
+      <li>Move the finger until the inner two copies of the dots merge into one. Then you have three dots.</li>
+      <li>Slowly take the finger away, keeping your eyes where they are. Shift your attention to the middle image.</li>
+    </ol>
+    <p class="wy-note">If the depth looks reversed, with near things behind far ones, you are viewing the wrong way. Swap the mode.</p>
+  </section>
+
+  <section aria-labelledby="comfort">
+    <h2 id="comfort">Comfort, and when to stop</h2>
+    <ul>
+      <li>Fusion often comes first as a flicker. Give it a minute, not ten.</li>
+      <li>Keep the head level. If the pair is tilted against your eyes, the images will not fuse.</li>
+      <li>Reduce glare. A plain, dim background behind the pair helps.</li>
+      <li>Make the depth small to begin with. Large depth is harder.</li>
+      <li>Look away from time to time. Rest your eyes on something distant.</li>
+      <li><strong>Stop if you get a headache, nausea or eye pain.</strong> Do not push through it. If it happens every time, use anaglyph or wiggle, or see an eye-care professional.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="alternatives">
+    <h2 id="alternatives">Anaglyph, wiggle, and no stereo vision</h2>
+    <p><strong>Anaglyph</strong> puts the left view in red and the right in cyan. With red-cyan glasses each eye sees one view. No eye training is needed. Colour is poor, and some people see ghosting.</p>
+    <p><strong>Wiggle</strong> (a wigglegram) alternates the two views several times a second. There is no binocular fusion. The depth comes from motion: near things move more than far things. It works with one eye. Walleye turns it off under the reduced-motion setting and gives a manual left and right toggle instead.</p>
+    <p>Some people cannot fuse a stereo pair, because of a squint, a large difference between the eyes, or sight in one eye only. A few percent of people are affected, and the exact figure depends on how it is tested, so none is given here. These readers can still get depth from motion. In Walleye, turning the object (the turntable) is also a depth cue, and so is wiggle. Both are first-class options in the viewer.</p>
+  </section>
+
+  <section aria-labelledby="photos">
+    <h2 id="photos">Taking stereo photographs</h2>
+    <h3 id="cha-cha">One camera: the cha-cha</h3>
+    <p>For still scenes you need only one camera. Take a picture, shift the camera sideways by a few centimetres, and take another. Shift your weight from one foot to the other, keeping the camera level and aimed the same way. This is called the cha-cha. The first picture is the left view; the second is the right one.</p>
+    <h3 id="baseline">How far to shift</h3>
+    <p>A starting rule of thumb is the <strong>1/30 rule</strong>: the baseline is about one thirtieth of the distance to the nearest object. A nearest object at 3 m suggests 10 cm. The rule is a start, not a law. It gives mild, comfortable depth for ordinary scenes. It fails for very close subjects, where the baseline needed is small and the pair is easy to over-do, and for far landscapes, where a larger baseline (hyper-stereo) makes the scene look like a model. A large baseline also makes things look smaller. When in doubt, take several pairs with different baselines and keep the one that fuses easily.</p>
+    <h3 id="two-cameras">Two cameras</h3>
+    <p>Two cameras on a bar, or two phones side by side, take both pictures at once and so handle moving subjects. They must be level with each other, point the same way, and have the same zoom and settings. Trigger them together as closely as you can. A baseline of 6 to 7 cm matches human eyes, but the cameras are usually wider than that, and the 1/30 rule then sets the closest subject.</p>
+    <h3 id="photo-rules">Rules that matter</h3>
+    <ul>
+      <li><strong>Keep the horizon level.</strong> Tilt of the camera between the shots turns the pair against itself.</li>
+      <li><strong>Avoid vertical disparity.</strong> Corresponding points must lie on the same horizontal line. If one camera is higher, or tilted, they do not, and the eyes cannot fuse.</li>
+      <li><strong>Avoid motion between shots.</strong> With one camera, anything that moves (people, water, leaves) will be at different places in the two views and will look wrong or fail to fuse.</li>
+      <li>Include something near, something middle, something far. A flat scene gives little to see.</li>
+      <li>Keep the nearest object away from the frame edge. See the stereo window below.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="aligning">
+    <h2 id="aligning">Aligning and cropping a pair</h2>
+    <p>After shooting, put the two images side by side and fix three things, in this order.</p>
+    <ol class="wy-steps">
+      <li><strong>Rotate and shift vertically</strong> until corresponding points lie on the same horizontal line. Check with a few features far apart.</li>
+      <li><strong>Shift horizontally</strong> to choose where the scene sits relative to the screen. This sets the <em>stereo window</em>: the plane of the screen. Points with no horizontal offset appear at the screen. Points offset one way appear behind it, the other way in front of it.</li>
+      <li><strong>Crop</strong> both images the same way, so the edges match.</li>
+    </ol>
+    <p>A common choice is to put the nearest object at or just behind the window, which keeps everything behind the screen and is comfortable.</p>
+    <h3 id="window-violations">Window violations</h3>
+    <p>A <em>window violation</em> happens when an object appears in front of the window but is cut by the frame edge. Depth says the object is in front of the frame, while the edge says the frame is in front of the object. The two cues disagree and it looks wrong. Fixes: shift the pair so the object moves back behind the window; crop in from the edge on both images; or add a border in front (a floating window) by cropping one side more than the other. Without a fix, keep near objects out of the edges when you shoot.</p>
+  </section>
+
+  <section aria-labelledby="rendering">
+    <h2 id="rendering">Rendering pairs of models and mathematics</h2>
+    <p>For a 3D model you are free to place the two cameras exactly, so you can avoid most problems of photography.</p>
+    <h3 id="offaxis">Off-axis, not toe-in</h3>
+    <p>There are two ways to set up the cameras. In <strong>toe-in</strong> both cameras are turned inward to point at the centre of the scene. In <strong>off-axis</strong> (parallel) both cameras look in the same direction, and each camera's frustum is skewed so the two images of the screen plane coincide. Toe-in is simple but it tilts the two image planes against each other. A square far from the centre of the picture then has different heights in the two views. This is <strong>vertical parallax</strong>, and it grows towards the corners. It makes fusion harder. Off-axis gives only horizontal disparity, which is what the eyes expect. A parallel pair with a horizontal image shift (for example cropped or offset) is equivalent.</p>
+    <p>Which method the Walleye library uses is written in <a href="/walleye/reference/api.md">the API notes</a>.</p>
+    <h3 id="render-baseline">Baseline relative to distance</h3>
+    <p>Use a baseline proportional to the distance from the cameras to the object, not a fixed number. Walleye's default is 6% of that distance, about 3.4 degrees between the two lines of sight. The 1/30 rule above is about 3.3% of the distance to the nearest point, so 6% is stronger. Reduce it if the pair is hard to fuse. Frame the object once, from its bounding sphere, so it does not change size as you turn it.</p>
+    <h3 id="scene-json">Using Walleye scene JSON</h3>
+    <p>A scene is a small JSON file. The smallest useful one is a cube drawn as lines. Save it as <code>examples/scenes/cube.json</code> (or anywhere) and mount it. The full list of fields is in <a href="/walleye/reference/scene-format.md">the scene format notes</a>.</p>
+<pre><code>{
+  "version": 1,
+  "id": "cube",
+  "title": "A cube",
+  "alt": "A wire cube seen in perspective.",
+  "caption": "A unit cube.",
+  "credit": "Made for this guide.",
+  "lines": [
+    {"pts": [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]], "closed": true},
+    {"pts": [[-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]], "closed": true},
+    {"pts": [[-1,-1,-1],[-1,-1,1]]},
+    {"pts": [[ 1,-1,-1],[ 1,-1,1]]},
+    {"pts": [[ 1, 1,-1],[ 1, 1,1]]},
+    {"pts": [[-1, 1,-1],[-1, 1,1]]}
+  ]
+}</code></pre>
+    <p>To put it on a page, add the library and a <code>div</code>:</p>
+<pre><code>&lt;script src="/walleye/lib/walleye.js"&gt;&lt;/script&gt;
+&lt;div data-walleye data-src="/walleye/examples/scenes/cube.json"&gt;&lt;/div&gt;</code></pre>
+    <p>Here is a live example from the library, made the same way:</p>
+    <figure class="wy-figure">
+      <div data-walleye data-src="/walleye/examples/scenes/tammes-12.json"></div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="drawing">
+    <h2 id="drawing">Drawing a pair by hand</h2>
+    <p>Wheatstone drew his first stereo pairs by hand, as outline drawings of the same object seen from two points. You can do the same, with a ruler.</p>
+    <ol class="wy-steps">
+      <li>Draw the object as seen from the front, on the left half of the page. Mark a few key points.</li>
+      <li>Copy it to the right half, directly beside it, at the same height.</li>
+      <li>Choose a depth for each point. Points at the screen plane stay where they are in both drawings.</li>
+      <li>For a point <strong>nearer</strong> than the plane, shift it a little to the right in the left drawing and a little to the left in the right drawing, by the same amount. For a point <strong>farther</strong>, shift the other way. Larger depth means larger shift.</li>
+      <li>Only shift horizontally. Keep heights identical.</li>
+      <li>Redraw the lines between the shifted points. View the pair in parallel, or swap the halves for cross-eyed.</li>
+    </ol>
+    <p>Keep shifts small, a few millimetres at most for a pane about 6 cm wide, so the pair stays easy to fuse. If you draw a pair for cross-eyed viewing, swap the halves.</p>
+  </section>
+
+  <section aria-labelledby="history">
+    <h2 id="history">A short history</h2>
+    <ul>
+      <li><strong>1838.</strong> Charles Wheatstone describes the mirror stereoscope and shows that two flat drawings, each seen by one eye, give depth (Wheatstone, 1838).</li>
+      <li><strong>1849.</strong> David Brewster describes a stereoscope that uses lenses (a lenticular stereoscope), which is smaller and easier to use than mirrors. See Brewster (1856) for his account.</li>
+      <li><strong>1861.</strong> Oliver Wendell Holmes designs a light hand-held viewer, which was widely copied and made stereographs popular (Holmes, 1859, writes on the stereoscope; the hand viewer followed).</li>
+      <li><strong>1939.</strong> The View-Master brings stereo pairs on a disc of film to a mass audience.</li>
+      <li><strong>1960.</strong> Bela Julesz shows with computer-generated random-dot stereograms that depth can be seen from disparity alone, with no recognisable shape in either image (Julesz, 1960).</li>
+      <li><strong>1990s.</strong> Autostereograms, single images that hide a stereo pair in a repeating pattern, become popular (Tyler and Clarke, 1990).</li>
+    </ul>
+    <p>The gallery has reconstructions of some historical figures. They are redrawn from the published figure with the source named, and are labelled as reconstructions.</p>
+  </section>
+
+  <section aria-labelledby="checklist">
+    <h2 id="checklist">Checklist</h2>
+    <ul>
+      <li>Is the pair level, with corresponding points on the same horizontal lines?</li>
+      <li>Is the baseline modest, about 1/30 of the nearest distance for photographs?</li>
+      <li>Is the nearest object at or behind the stereo window, and clear of the frame edge?</li>
+      <li>Is the order right: left image on the left for parallel, swapped for cross-eyed?</li>
+      <li>For parallel viewing, are corresponding points no further apart than the eyes (about 6 cm)?</li>
+      <li>Is the background plain?</li>
+      <li>Is there an anaglyph or wiggle option, and is there a text description (alt text) of the image?</li>
+      <li>Are the source, credit and licence of every photograph written down?</li>
+    </ul>
+    <p>Next: <a href="/walleye/viewer/">open the viewer</a> or <a href="/walleye/examples/">browse the examples</a>.</p>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <ul class="howto-refs">
+      <li>Brewster, D. <em>The Stereoscope: Its History, Theory, and Construction</em>, 1856.</li>
+      <li>Hoffman, D. M., Girshick, A. R., Akeley, K. and Banks, M. S. "Vergence-accommodation conflicts hinder visual performance and cause visual fatigue", <em>Journal of Vision</em>, 2008.</li>
+      <li>Holmes, O. W. "The Stereoscope and the Stereograph", <em>The Atlantic Monthly</em>, 1859.</li>
+      <li>Howard, I. P. and Rogers, B. J. <em>Binocular Vision and Stereopsis</em>, 1995.</li>
+      <li>Julesz, B. "Binocular depth perception of computer-generated patterns", <em>Bell System Technical Journal</em>, 1960.</li>
+      <li>Tyler, C. W. and Clarke, M. B. "The autostereogram", <em>Proceedings of SPIE</em>, 1990.</li>
+      <li>Wheatstone, C. "Contributions to the physiology of vision. Part the first. On some remarkable, and hitherto unobserved, phenomena of binocular vision", <em>Philosophical Transactions of the Royal Society</em>, 1838.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wy-footer">
+  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/start.html">Home</a> · <a href="/walleye/reference/contributing.md">Contributing</a></p>
+</footer>
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  function go(smooth) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'center', behavior: (smooth && !reduce) ? 'smooth' : 'auto' });
+  }
+  window.addEventListener('load', function () { go(false); setTimeout(function () { go(false); }, 300); });
+  window.addEventListener('hashchange', function (e) { go(true); });
+})();
+</script>
+</body>
+</html>
