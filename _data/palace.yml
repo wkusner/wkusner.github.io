@@ -57,6 +57,7 @@ links:    # the directory at the Entry: the plain way through the site
   - {title: "Collections", href: "/collections/"}
   - {title: "Code", href: "/code/"}
   - {title: "Puzzles & Devices", href: "/puzzles/", note: "every device, as a plain list"}
+  - {title: "Walleye", href: "/walleye/", note: "stereo pairs: a viewer, a setup page and a gallery"}
   - {title: "Contact", href: "/contact/"}
 
 catalog:   # the Archive's log book; the archivist writes to it from /palace/catalog/
@@ -294,6 +295,8 @@ rooms:
     - {to: 7, wall: front, when: "night|dusk", title: "a trapdoor, open after dark"}
   objects:
     - {kind: device, icon: net, title: "Stereonet Slide Rule", href: "/stereonet/", note: "The SO(3) slide rule: a Wulff net with a turning overlay and a frame-matching challenge."}
+    - {kind: device, icon: net, title: "Walleye: the sphere in depth", href: "/walleye/viewer/?scene=examples/scenes/hopf-fibration.json&from=hopf-fibration", note: "Hopf fibres, stereographically projected, as a stereo pair: the same projection as the dome, one dimension up. Parallel, cross-eyed, anaglyph or wiggle."}
+    - {kind: device, icon: net, title: "Walleye: all the examples", href: "/walleye/examples/", note: "The stereo gallery, including the Tammes points and the critical catenoids from the Atlas."}
     - {kind: device, icon: orrery, title: "The planet book", action: planets, note: "Every planet tracked: where it is now, rising and setting, brightness, distance, and constellation."}
 
 - id: 5
