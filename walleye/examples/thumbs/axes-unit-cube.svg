@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" color="#000">
+<path d="M77.0 113.4L166.6 89.9" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M77.0 113.4L77.0 12.0" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M77.0 113.4L139.8 147.0" stroke-opacity="0.90" stroke-width="1.38"/>
+<path d="M166.6 89.9L160.8 93.5" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.6 89.9L155.6 90.7" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.6 89.9L158.2 96.3" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M166.6 89.9L158.2 88.0" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M77.0 12.0L74.5 20.2" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M77.0 12.0L79.6 22.9" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M77.0 12.0L73.3 22.5" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M77.0 12.0L80.7 20.6" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M139.8 147.0L130.2 144.8" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M139.8 147.0L137.6 142.9" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M139.8 147.0L133.9 148.0" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M139.8 147.0L133.9 139.6" stroke-opacity="0.90" stroke-width="1.10"/>
+<path d="M77.0 113.4L113.9 133.2" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M77.0 113.4L77.0 53.8" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M77.0 113.4L129.7 99.6" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M113.9 133.2L113.9 73.5" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M113.9 133.2L166.7 119.3" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M77.0 53.8L113.9 73.5" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M77.0 53.8L129.7 39.9" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M113.9 73.5L166.7 59.7" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M129.7 99.6L166.7 119.3" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M129.7 99.6L129.7 39.9" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M166.7 119.3L166.7 59.7" stroke-opacity="0.90" stroke-width="0.70"/>
+<path d="M129.7 39.9L166.7 59.7" stroke-opacity="0.90" stroke-width="0.70"/>
+<g fill="currentColor" stroke="none">
+<circle cx="77.0" cy="113.4" r="2.4"/>
+</g>
+</svg>

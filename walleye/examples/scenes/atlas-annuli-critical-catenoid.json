@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "atlas-annuli-critical-catenoid",
+  "title": "The critical catenoid",
+  "alt": "the critical catenoid inside the unit sphere; drag to rotate",
+  "caption": "The two edges are drawn in red",
+  "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/critical-catenoid/",
+  "atlas": {
+    "sphere": true,
+    "surface": {
+      "type": "catenoid",
+      "h": 1.1996786402577337,
+      "lambda": 0.460485088250134
+    },
+    "alt": "the critical catenoid inside the unit sphere; drag to rotate"
+  }
+}

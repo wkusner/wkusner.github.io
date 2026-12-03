@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walleye: stereo pairs for the screen</title>
+<meta name="description" content="Walleye is a small toolkit for looking at stereo pairs: a viewer, a setup page, a guide and a library of examples.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script src="/ga.js" async></script>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the content</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/start.html" aria-current="page">Home</a>
+    <a href="/walleye/viewer/">Viewer</a>
+    <a href="/walleye/examples/">Examples</a>
+    <a href="/walleye/setup/">Set up</a>
+    <a href="/walleye/how-to/">How to</a>
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <h1>Walleye</h1>
+  <p class="wy-lede">Some shapes are hard to understand from a flat picture. Walleye shows them as a stereo pair, two views a few degrees apart, so that your eyes can see depth. It is small, has no dependencies, and runs in the browser.</p>
+
+  <section aria-labelledby="doors">
+    <h2 id="doors">Where to start</h2>
+    <div class="wy-grid">
+      <article class="wy-card">
+        <h3><a href="/walleye/viewer/">Viewer</a></h3>
+        <p>Turn an object, zoom, and switch between parallel, cross-eyed, anaglyph and wiggle views.</p>
+        <a class="wy-btn" href="/walleye/viewer/">Open the viewer</a>
+      </article>
+      <article class="wy-card">
+        <h3><a href="/walleye/examples/">Examples</a></h3>
+        <p>A library of pairs: mathematics, science, teaching, and reconstructions of historical stereographs.</p>
+        <a class="wy-btn" href="/walleye/examples/">Browse the examples</a>
+      </article>
+      <article class="wy-card">
+        <h3><a href="/walleye/setup/">Set up your eyes</a></h3>
+        <p>Four short steps: screen size, which way you view, a practice pair, and saving the result.</p>
+        <a class="wy-btn" href="/walleye/setup/">Set up</a>
+      </article>
+      <article class="wy-card">
+        <h3><a href="/walleye/how-to/">How to make stereo images</a></h3>
+        <p>How depth works, how to free-view, and how to photograph, render or draw a pair.</p>
+        <a class="wy-btn" href="/walleye/how-to/">Read the guide</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="look">
+    <h2 id="look">How to look</h2>
+    <p>You do not need glasses. You need to point your eyes in a slightly unusual way. This takes a few minutes to learn, and some people never find it comfortable. Anaglyph (red and cyan glasses) and wiggle views are there for them.</p>
+    <ol class="wy-steps">
+      <li>Sit about an arm's length from the screen. Choose <strong>parallel</strong> or <strong>cross-eyed</strong> in the toolbar under the picture.</li>
+      <li>Parallel: look through the screen as if at something far away, until the two images drift together. Cross-eyed: look at a point in front of the screen, such as a fingertip, until they do.</li>
+      <li>When three images seem to be there, the middle one is the one with depth. Let it settle. Do not strain.</li>
+      <li>If your eyes hurt, stop. Come back later, or use anaglyph or wiggle.</li>
+    </ol>
+    <p>The <a href="/walleye/setup/">setup page</a> measures your screen so the two panes are the right distance apart. The <a href="/walleye/how-to/#parallel-cross">guide</a> has the step by step version.</p>
+
+    <figure class="wy-figure">
+      <div data-walleye data-src="/walleye/examples/scenes/tammes-12.json"></div>
+      <figcaption>The twelve vertices of an icosahedron on the sphere, a solution of Tammes's problem for twelve points. Drag to turn it.</figcaption>
+    </figure>
+    <noscript><p class="wy-note">The live example needs JavaScript. The guide and the setup instructions work without it.</p></noscript>
+  </section>
+
+  <section aria-labelledby="fits">
+    <h2 id="fits">Where it fits</h2>
+    <p>Walleye works with the <a href="/atlas/">Atlas</a>: the scenes there can be opened in Walleye. It also sits in the <a href="/palace/">Wending House</a>.</p>
+    <p class="wy-note">Walleye stands alone. The folder has no dependencies and can be embedded in any page with one script tag and one <code>div</code>. See the <a href="https://github.com/wkusner/wkusner.github.io/blob/HEAD/walleye/README.md">README</a> and the <a href="/walleye/reference/api.md">API notes</a>.</p>
+  </section>
+</main>
+
+<footer class="wy-footer">
+  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/reference/design.md">Design</a> · <a href="/walleye/reference/scene-format.md">Scene format</a> · <a href="/walleye/reference/api.md">API</a> · <a href="/walleye/reference/contributing.md">Contributing</a></p>
+</footer>
+<script src="/walleye/lib/walleye.js"></script>
+</body>
+</html>

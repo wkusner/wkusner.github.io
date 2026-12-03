@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" color="#000">
+<path d="M120.0 70.6L195.2 25.8" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M120.0 70.6L140.1 96.6" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M120.0 70.6L44.8 12.0" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M120.0 70.6L99.9 148.0" stroke-opacity="0.90" stroke-width="1.60"/>
+<path d="M195.2 25.8L140.1 96.6" stroke-opacity="0.35" stroke-width="0.70"/>
+<path d="M195.2 25.8L44.8 12.0" stroke-opacity="0.35" stroke-width="0.70"/>
+<path d="M195.2 25.8L99.9 148.0" stroke-opacity="0.35" stroke-width="0.70"/>
+<path d="M140.1 96.6L44.8 12.0" stroke-opacity="0.35" stroke-width="0.70"/>
+<path d="M140.1 96.6L99.9 148.0" stroke-opacity="0.35" stroke-width="0.70"/>
+<path d="M44.8 12.0L99.9 148.0" stroke-opacity="0.35" stroke-width="0.70"/>
+<g fill="currentColor" stroke="none">
+<circle cx="120.0" cy="70.6" r="2.4"/>
+<circle cx="195.2" cy="25.8" r="2.4"/>
+<circle cx="140.1" cy="96.6" r="2.4"/>
+<circle cx="44.8" cy="12.0" r="2.4"/>
+<circle cx="99.9" cy="148.0" r="2.4"/>
+</g>
+</svg>
