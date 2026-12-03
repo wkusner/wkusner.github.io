@@ -116,7 +116,7 @@ input[type=range]{width:100%;accent-color:#1f6f86;min-height:30px}
   </div>
   <p class="check" id="spacing-note"></p>
   <h2>Check which way you are looking</h2>
-  <p>The test sphere is a ball marked FRONT, REAR, LEFT, RIGHT, TOP and BOTTOM, with FRONT turned toward you. Fuse the two pictures. If FRONT stands out of the screen and REAR sinks behind the ball, you are viewing the way the page expects; if REAR comes forward, your eyes are doing the other kind of viewing: change the mode, or change how you look. Drag it to turn it, and the labels go with it. <kbd>O</kbd> puts the same labels around any surface or model.</p>
+  <p>The test sphere is a glass ball with a wire cube inside and three points on a diameter: <i>near</i> in vermilion, <i>centre</i>, and <i>far</i> in teal. Fuse the two pictures. The near point should float toward you, the far one should sink behind the centre, and the cube should look solid. If near and far are swapped, change between cross-eyed and parallel, or change how you look. Drag it to turn it. <kbd>O</kbd> marks the front, rear, left, right, top and bottom around any surface or model.</p>
   <p><button type="button" id="test-sphere">Show the test sphere</button></p>
   <p>The test card puts a square marked FRONT in front of the frame and a circle marked BACK behind it, for the mode chosen above. Fuse the two pictures. If FRONT comes toward you and BACK sinks into the screen, you are viewing the way the page expects. If they are the other way round, your eyes are doing the other kind of viewing: change the mode, or change how you look.</p>
   <p><button type="button" id="test-card" aria-pressed="false">Show the test card</button></p>
@@ -278,10 +278,10 @@ async function meshObj(it) {
 // say which way the object is facing, and fused the right way FRONT stands out of the screen while REAR sinks behind.
 const SIDES = [['FRONT', [0, 0, 1], '#c0432b'], ['REAR', [0, 0, -1], '#2a5d8c'], ['RIGHT', [1, 0, 0], '#7a4a86'],
                ['LEFT', [-1, 0, 0], '#3c7a54'], ['TOP', [0, 1, 0], '#8a6a1e'], ['BOTTOM', [0, -1, 0], '#5b6976']];
-function label(text, color, h) {
+function label(text, color, h, font = '600 64px system-ui, sans-serif') {
   const c = document.createElement('canvas'), x = c.getContext('2d'), px = 64;
-  x.font = `600 ${px}px system-ui, sans-serif`; const w = Math.ceil(x.measureText(text).width) + 28;
-  c.width = w; c.height = px + 24; x.font = `600 ${px}px system-ui, sans-serif`;
+  x.font = font; const w = Math.ceil(x.measureText(text).width) + 28;
+  c.width = w; c.height = px + 24; x.font = font;
   x.fillStyle = 'rgba(255,255,255,.88)'; x.beginPath(); x.roundRect(0, 0, w, c.height, 14); x.fill();
   x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, c.height / 2 + 2);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
@@ -305,16 +305,35 @@ function marksObj(r, full) {
   return g;
 }
 function sphereObj() {
-  const g = new THREE.Group();
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.97, 64, 48), new THREE.MeshPhongMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.35, depthWrite: false, shininess: 30 }));
-  g.add(shell);
-  const grid = []; for (let k = 1; k < 6; k++) { const a = -Math.PI / 2 + k * Math.PI / 6, y = Math.sin(a), rr = Math.cos(a), n = 128;   // parallels every 30 degrees
-    for (let j = 0; j < n; j++) { const b = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(rr * Math.cos(b), y, rr * Math.sin(b), rr * Math.cos(c), y, rr * Math.sin(c)); } }
-  for (let k = 0; k < 6; k++) { const b = k * Math.PI / 6, n = 128;                                                                    // meridians every 30 degrees
-    for (let j = 0; j < n; j++) { const a = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b), Math.cos(c) * Math.cos(b), Math.sin(c), Math.cos(c) * Math.sin(b)); } }
-  g.add(segs(grid, lineMat(0x22303c, .7, { transparent: true, opacity: .3 })));
-  g.add(marksObj(1, true));
-  g.scale.setScalar(0.84);                 // room for the labels inside the picture
+  // the test sphere, ported from the stereo set-up of "The critical catenoid, in pictures": a glass ball with a wire cube
+  // inside and three points, near (vermilion), centre and far (teal), on a diameter. Fused the right way, near floats toward
+  // you, far sinks behind the centre and the cube looks solid; if near and far swap, change the mode.
+  // The scene is z-up as in the original; the item's yaw and pitch open it on the original's view.
+  const g = new THREE.Group(), z = new THREE.Group(); z.rotation.x = -Math.PI / 2; g.add(z);
+  const INK = 0x22303c, PX = 1 / 220;                       // the original drew one unit as 220 px
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 64), new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide, depthWrite: false }));
+  rim.renderOrder = 0; z.add(rim);                          // the ball's outline, seen from either eye
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.995, 96, 64), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glass.renderOrder = 1; z.add(glass);                      // white inside the outline; its depth splits the equator front from back
+  const eqF = segs(ring([0, 0, 1], 1), lineMat(0x59646d, 1)); eqF.renderOrder = 2; z.add(eqF);
+  const dash = lineMat(0x7a8794, 0.9, { dashed: true, dashSize: 0.02, gapSize: 0.022 }); dash.depthFunc = THREE.GreaterDepth;
+  const eqB = segs(ring([0, 0, 1], 1), dash); eqB.computeLineDistances(); eqB.renderOrder = 3; z.add(eqB);
+  const c = [], h = 0.5;                                    // the wire cube [-1/2, 1/2]^3, drawn over everything as in the original
+  for (const i of [0, 1, 2]) for (const s1 of [-h, h]) for (const s2 of [-h, h]) {
+    const A = [0, 0, 0], B = [0, 0, 0]; A[i] = -h; B[i] = h; A[(i + 1) % 3] = B[(i + 1) % 3] = s1; A[(i + 2) % 3] = B[(i + 2) % 3] = s2; c.push(...A, ...B);
+  }
+  const cubeMat = lineMat(INK, 1.3); cubeMat.depthTest = false;
+  const cube = segs(c, cubeMat); cube.renderOrder = 4; z.add(cube);
+  const P = [0.18534, -0.91258, -0.08746];
+  [[P, '#c0432b', 'near', 'end', -14, 4], [[0, 0, 0], '#22303c', 'centre', 'start', 10, -8], [P.map(v => -v), '#1f6f86', 'far', 'start', 12, 4]]
+    .forEach(([v, col, t, anchor, dx, dy]) => {
+      const halo = new THREE.Mesh(new THREE.SphereGeometry(6.7 * PX, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfbfaf7, depthTest: false }));
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(5.5 * PX, 24, 16), new THREE.MeshBasicMaterial({ color: col, depthTest: false }));
+      halo.renderOrder = 5; dot.renderOrder = 6; halo.position.set(...v); dot.position.set(...v); z.add(halo, dot);
+      const sp = label(t, col, 0.17, "400 64px 'STIX Two Text', Georgia, serif"); sp.position.set(...v);
+      const ws = sp.scale.x, hs = sp.scale.y;                 // offset in px as in the original, measured from the point
+      sp.center.set((anchor === 'end' ? 1 : 0) - dx * PX / ws, 0.5 + dy * PX / hs); z.add(sp);
+    });
   return g;
 }
 let marks = null;                         // the labels around an ordinary item, shown with O
@@ -379,7 +398,7 @@ async function go(i, push = true) {
   eyes.forEach(E => { E.canvas.hidden = false; E.img.hidden = true; });
   try {
     const g = await objectFor(it); if (my !== token) return;
-    holder.clear(); holder.add(g); showMarks(); yaw = YAW0; pitch = PITCH0; applyGlass();
+    holder.clear(); holder.add(g); showMarks(); yaw = it.yaw ?? YAW0; pitch = it.pitch ?? PITCH0; applyGlass();
     eyes.forEach(E => { E.wait.hidden = true; }); draw();
   } catch (e) { eyes.forEach(E => { E.wait.textContent = 'Could not load ' + it.src; }); }
   const nx = items[(cur + 1) % items.length]; if (nx.kind !== 'pair') objectFor(nx).catch(() => {});
@@ -471,7 +490,7 @@ function turn(dx, dy) {
   yaw -= dx * rate; pitch = Math.max(-1.45, Math.min(1.45, pitch + dy * rate));
   redraw();
 }
-function center() { const it = items[cur]; if (!it) return; if (it.kind === 'pair') { delete set.nudge[it.id]; save(); showPair(it); } else { yaw = YAW0; pitch = PITCH0; redraw(); } }
+function center() { const it = items[cur]; if (!it) return; if (it.kind === 'pair') { delete set.nudge[it.id]; save(); showPair(it); } else { yaw = it.yaw ?? YAW0; pitch = it.pitch ?? PITCH0; redraw(); } }
 eyes.forEach(E => {
   let last = null;
   E.el.addEventListener('pointerdown', ev => { if (ev.button > 0 || menu.open || items[cur]?.kind === 'pair') return; last = [ev.clientX, ev.clientY]; try { E.el.setPointerCapture(ev.pointerId); } catch (e) {} });

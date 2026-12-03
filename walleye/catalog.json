@@ -3,11 +3,13 @@
  "items": [
   {
    "id": "test-sphere",
-   "title": "Test: a sphere marked front, rear, left, right, top and bottom",
+   "title": "Test: a glass ball with a cube, and points near, centre and far",
    "group": "Tests",
    "kind": "sphere",
    "short": "sphere",
-   "note": "FRONT starts toward you. Fused the right way, FRONT stands out of the screen and REAR sinks behind the ball; if REAR comes forward, change the mode."
+   "yaw": 0.6684,
+   "pitch": 0.2624,
+   "note": "From the stereo set-up of The critical catenoid, in pictures. The vermilion point marked near should float toward you, the teal one marked far should sink behind the centre, and the cube should look solid. If near and far are swapped, change the mode."
   },
   {
    "id": "test-ball",
