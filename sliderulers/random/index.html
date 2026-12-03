@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Number Tables</title>
+<meta name="description" content="A page of random digits and how to sample with it, a test of how random you are, the Galton board, and Buffon's needle.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+#rt-table{font:14px/1.55 var(--mono);font-variant-numeric:tabular-nums;background:var(--scale);border:1px solid var(--scale-edge);border-radius:6px;padding:10px 12px;overflow-x:auto;}
+.trow{white-space:nowrap;}
+.ln{color:var(--muted);margin-right:14px;}
+.grp{margin-right:12px;}
+.d{cursor:pointer;padding:0 1px;border-radius:2px;}
+.d:hover{background:var(--line);}
+.d.pick{background:var(--ma);color:var(--accent);font-weight:600;}
+.d.skip{color:var(--muted);text-decoration:line-through;}
+.d.start{outline:2px solid var(--hair);outline-offset:0;}
+#rt-N,#rt-k,#rt-page{width:72px;}
+textarea#ar-mine{width:100%;box-sizing:border-box;min-height:110px;font:15px/1.5 var(--mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;}
+.bar.mine{fill:var(--amber);}
+.bar.table{fill:var(--accent);}
+.expect{stroke:var(--hair);stroke-dasharray:5 4;stroke-width:1.5;}
+.axis{stroke:var(--ink);stroke-width:1.5;}
+.peg{fill:var(--ink);}
+.heap{fill:var(--ma);stroke:var(--accent);stroke-width:1;}
+.wall{stroke:var(--line);stroke-width:1;}
+.curve{fill:none;stroke:var(--hair);stroke-width:2;}
+.path{fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;}
+.ball{fill:var(--amber);}
+.rule{stroke:var(--ink);stroke-width:1.5;}
+.needle{stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.75;}
+.needle.cross{stroke:var(--hair);opacity:.9;}
+</style>
+<script src="random.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Random <span>Number Tables</span></h1>
+    <p class="tag">Before computers, chance came printed in books: pages of digits with no pattern, to draw samples and run simulations by hand. Here is a page of one, a test of how random you are, and two machines that turn chance into a shape and into π.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="table">The table</button>
+    <button type="button" data-t="you">Are you random?</button>
+    <button type="button" data-t="galton">The Galton board</button>
+    <button type="button" data-t="buffon">Buffon's needle</button>
+  </nav>
+
+  <!-- TABLE -->
+  <section id="p-table" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div id="rt-table" aria-label="A page of random digits in groups of five; click a digit to start reading there"></div>
+        <p id="rt-where" class="small"></p>
+        <div id="rt-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Draw a sample</h2>
+        <div class="row"><label class="small" for="rt-k">Draw</label><input id="rt-k" type="number" min="1" value="6"><label class="small" for="rt-N">from 1 to</label><input id="rt-N" type="number" min="2" max="999" value="80"></div>
+        <div class="row"><button type="button" id="rt-rand">Random start</button><button type="button" id="rt-draw" class="primary">Draw</button></div>
+        <div class="row"><label class="small" for="rt-page">Page</label><input id="rt-page" type="number" min="1" value="1"></div>
+        <p class="small">Start anywhere, then read the digits in twos (threes for 100 to 999). Keep each number from 1 to N that you have not had; skip the rest. Starting somewhere you did not choose on purpose matters: always starting at the top would give everyone the same sample.</p>
+        <p id="rt-test" class="small"></p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Chance in print</h2>
+      <p><b>Tippett, 1927.</b> L. H. C. Tippett's <i>Random Sampling Numbers</i> gave 41,600 digits taken from the areas of parishes in census reports, for statisticians who needed samples and could not trust themselves to pick them.</p>
+      <p><b>Testing a table.</b> In 1938 Kendall and Babington Smith made 100,000 digits with a spinning disc and asked what random should mean for a finite table. Their tests (are the digits even? the pairs? hands of five, as in poker? the gaps between repeats?) are still how generators are checked.</p>
+      <p><b>A million digits.</b> RAND's <i>A Million Random Digits with 100,000 Normal Deviates</i> (1955) came from an electronic roulette wheel; when the tests found a slight bias, the digits were mixed again before printing. It sold for decades, and its reviews are a running joke about a book with no plot.</p>
+    </section>
+  </section>
+
+  <!-- YOU -->
+  <section id="p-you" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="ar-svg" class="fig" viewBox="0 0 520 180" role="img" aria-label="How often each digit appears in your digits and in the table"></svg></div>
+        <div id="ar-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Type at random</h2>
+        <label class="small" for="ar-mine">Type digits as randomly as you can (spaces are ignored)</label>
+        <textarea id="ar-mine" inputmode="numeric" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row"><span id="ar-count" class="small"></span><button type="button" id="ar-clear">Clear</button></div>
+        <p class="small">Your digits get the table makers' tests: is each digit as common as the others, and does a digit follow itself a tenth of the time?</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>People are bad dice</h2>
+      <p><b>Too few repeats.</b> Asked to be random, people avoid putting a digit next to itself and avoid runs, because they look planned. A fair source repeats the last digit one time in ten; most people manage far fewer. Psychologists have found this again and again.</p>
+      <p><b>Too even.</b> People also spread the digits out too fairly. Real chance is lumpy: in 100 fair digits some digit usually comes 15 times and another 5. A chi-square near zero is as suspicious as a large one.</p>
+      <p><b>Why tables.</b> This is why the tables were printed: a choice that only feels random lets in the chooser's habits, and a sample chosen by habit is biased in ways no one can correct afterwards.</p>
+    </section>
+  </section>
+
+  <!-- GALTON -->
+  <section id="p-galton" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="gb-svg" class="fig" viewBox="0 0 560 420" role="img" aria-label="A triangle of pegs above a row of bins, with a heap of balls and the binomial curve"></svg></div>
+        <div id="gb-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Drop balls</h2>
+        <div class="row"><label class="small" for="gb-rows">Rows of pegs</label><select id="gb-rows"><option>4</option><option>6</option><option>8</option><option selected>10</option><option>12</option><option>16</option></select></div>
+        <div class="row"><button type="button" id="gb-1" class="primary">Drop one</button><button type="button" id="gb-100">Drop 100</button><button type="button" id="gb-1000">Drop 1,000</button><button type="button" id="gb-reset">Reset</button></div>
+        <p class="small">At each peg a ball goes left or right with even chances. Its bin is the number of times it went right. The amber line is the last ball's path; the red line is what theory expects.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Order out of chance</h2>
+      <p><b>The quincunx.</b> Francis Galton built this board in the 1870s, with lead shot falling through pins, to show how many small chances add up to the bell curve. He called it a quincunx, after the pattern of five on a die face that the pins repeat.</p>
+      <p><b>Counting paths.</b> To land in bin k a ball must go right k times out of n, and there are C(n, k) orders to do it in, each with chance 1/2<sup>n</sup>. That is Pascal's triangle, and the pegs are laid out as one.</p>
+      <p><b>The bell.</b> With many rows the heap takes the shape of the normal curve, by the central limit theorem: a sum of many small independent pushes is nearly normal, whatever the pushes are.</p>
+    </section>
+  </section>
+
+  <!-- BUFFON -->
+  <section id="p-buffon" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="bn-svg" class="fig" viewBox="0 -25 560 350" role="img" aria-label="Needles scattered on ruled lines; those crossing a line are red"></svg></div>
+        <div id="bn-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Drop needles</h2>
+        <div class="ctl"><label for="bn-ratio">Needle ÷ gap</label><input id="bn-ratio" type="range" min="0.2" max="1" step="0.05" value="0.8"><output id="bn-ro"></output></div>
+        <div class="row"><button type="button" id="bn-10" class="primary">Drop 10</button><button type="button" id="bn-100">Drop 100</button><button type="button" id="bn-1000">Drop 1,000</button><button type="button" id="bn-reset">Reset</button></div>
+        <p class="small">A needle no longer than the gap between the lines crosses one with chance 2l / (πd). Count the crossings and solve for π. The picture keeps the last 400 needles; the count keeps them all.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>π from a floor</h2>
+      <p><b>Buffon, 1777.</b> Georges-Louis Leclerc, Comte de Buffon, asked how often a needle dropped on a floor of boards lies across a crack. The answer has π in it because the needle's angle is uniform round a circle.</p>
+      <p><b>Slow.</b> The error shrinks only like one over the square root of the number of needles: a hundred times the needles for each extra figure. It is the first Monte Carlo method, and it shows that method's weakness as well as its charm.</p>
+      <p><b>Too good.</b> In 1901 Mario Lazzarini reported 3,408 needles giving 355/113, π to six places. With so few needles that is wildly lucky, and the count is just what you would choose to land on that fraction: almost certainly he stopped when he got there.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>
