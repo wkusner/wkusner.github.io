@@ -199,3 +199,19 @@
   doi: 10.5281/zenodo.24173109
 - key: Lov01
   text: "L. Lovász, Steinitz representations of polyhedra and the Colin de Verdière number, *J. Combin. Theory Ser. B* 82 (2001), 223–236."
+
+# --- Energies
+- key: Tho04
+  text: "J. J. Thomson, On the structure of the atom: an investigation of the stability and periods of oscillation of a number of corpuscles arranged at equal intervals around the circumference of a circle, *Phil. Mag.* (6) 7 (1904), 237–265."
+- key: ThW
+  text: "Thomson problem, Wikipedia, table of minimum energies for N = 2 to 100 (marked [citation needed] there), read 3 December 2026. The table gives the data of the Cambridge Cluster Database, from Wales and Ulker, *Phys. Rev. B* 74 (2006), 212101."
+  url: "https://en.wikipedia.org/wiki/Thomson_problem"
+- key: CK07
+  text: "H. Cohn and A. Kumar, Universally optimal distribution of points on spheres, *J. Amer. Math. Soc.* 20 (2007), 99–148."
+  doi: 10.1090/S0894-0347-06-00546-7
+- key: Sch13
+  text: "R. E. Schwartz, The five-electron case of Thomson's problem, *Experiment. Math.* 22 (2013), 157–186."
+  doi: 10.1080/10586458.2013.766570
+- key: AFDLV25
+  text: "P. Amore, V. Figueroa, E. Diaz, J. A. López and T. Vincent, Exploring the energy landscape of the Thomson problem: local minima and stationary states, 2025. Not compared with the saddles here."
+  arxiv: "2506.08398"
