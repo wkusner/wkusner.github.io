@@ -1,0 +1,9 @@
+{% comment %} Header "Projects" drop-down. Driven by _data/projects.yml. Behaviour in /assets/projects-menu.js. {% endcomment %}
+<div class="nav-drop" data-projects-menu>
+  <button type="button" class="page-link nav-drop-button" aria-expanded="false" aria-controls="projects-menu-list">Projects <span aria-hidden="true" class="nav-drop-caret">&#9662;</span></button>
+  <ul class="nav-drop-menu" id="projects-menu-list">
+    {% for p in site.data.projects %}
+    <li><a href="{{ p.url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}{% if p.note %}<span class="nav-drop-note">{{ p.note }}</span>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</div>
