@@ -116,7 +116,7 @@ input[type=range]{width:100%;accent-color:#1f6f86;min-height:30px}
   </div>
   <p class="check" id="spacing-note"></p>
   <h2>Check which way you are looking</h2>
-  <p>The test sphere is a ball marked FRONT, REAR, LEFT, RIGHT, TOP and BOTTOM, with FRONT turned toward you. Fuse the two pictures. If FRONT stands out of the screen and REAR sinks behind the ball, you are viewing the way the page expects; if REAR comes forward, your eyes are doing the other kind of viewing: change the mode, or change how you look. Drag it to turn it, and the labels go with it. <kbd>O</kbd> puts the same labels around any surface or model.</p>
+  <p>The test sphere is a ball of points with one point marked FRONT, turned toward you, and one marked BACK on the far side. Fuse the two pictures. If FRONT stands out of the screen and BACK sinks behind the ball, you are viewing the way the page expects; if BACK comes forward, your eyes are doing the other kind of viewing: change the mode, or change how you look. Drag it to turn it. <kbd>O</kbd> marks the front, rear, left, right, top and bottom around any surface or model.</p>
   <p><button type="button" id="test-sphere">Show the test sphere</button></p>
   <p>The test card puts a square marked FRONT in front of the frame and a circle marked BACK behind it, for the mode chosen above. Fuse the two pictures. If FRONT comes toward you and BACK sinks into the screen, you are viewing the way the page expects. If they are the other way round, your eyes are doing the other kind of viewing: change the mode, or change how you look.</p>
   <p><button type="button" id="test-card" aria-pressed="false">Show the test card</button></p>
@@ -305,16 +305,19 @@ function marksObj(r, full) {
   return g;
 }
 function sphereObj() {
-  const g = new THREE.Group();
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.97, 64, 48), new THREE.MeshPhongMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.35, depthWrite: false, shininess: 30 }));
-  g.add(shell);
-  const grid = []; for (let k = 1; k < 6; k++) { const a = -Math.PI / 2 + k * Math.PI / 6, y = Math.sin(a), rr = Math.cos(a), n = 128;   // parallels every 30 degrees
-    for (let j = 0; j < n; j++) { const b = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(rr * Math.cos(b), y, rr * Math.sin(b), rr * Math.cos(c), y, rr * Math.sin(c)); } }
-  for (let k = 0; k < 6; k++) { const b = k * Math.PI / 6, n = 128;                                                                    // meridians every 30 degrees
-    for (let j = 0; j < n; j++) { const a = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b), Math.cos(c) * Math.cos(b), Math.sin(c), Math.cos(c) * Math.sin(b)); } }
-  g.add(segs(grid, lineMat(0x22303c, .7, { transparent: true, opacity: .3 })));
-  g.add(marksObj(1, true));
-  g.scale.setScalar(0.84);                 // room for the labels inside the picture
+  // the test sphere: points spread evenly over a ball, one marked FRONT on the near side and one marked BACK on the far side.
+  // Fused the right way, FRONT stands out of the screen and BACK sinks behind it.
+  const g = new THREE.Group(), n = 240, ga = Math.PI * (3 - Math.sqrt(5)), pos = [];
+  for (let k = 0; k < n; k++) { const y = 1 - 2 * (k + 0.5) / n, r = Math.sqrt(1 - y * y), a = k * ga; pos.push(r * Math.cos(a), y, r * Math.sin(a)); }
+  const dot = new THREE.SphereGeometry(0.022, 12, 8), ink = new THREE.MeshPhongMaterial({ color: 0x22303c });
+  const pts = new THREE.InstancedMesh(dot, ink, n), m = new THREE.Matrix4();
+  for (let k = 0; k < n; k++) { m.makeTranslation(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2]); pts.setMatrixAt(k, m); }
+  g.add(pts);
+  [['FRONT', [0, 0, 1], '#c0432b'], ['BACK', [0, 0, -1], '#2a5d8c']].forEach(([t, v, col]) => {
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), new THREE.MeshPhongMaterial({ color: col })); d.position.set(...v); g.add(d);
+    const sp = label(t, col, 0.16); sp.position.set(v[0], v[1] + 0.17, v[2]); g.add(sp);
+  });
+  g.scale.setScalar(0.9);
   return g;
 }
 let marks = null;                         // the labels around an ordinary item, shown with O
