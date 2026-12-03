@@ -11,6 +11,9 @@
  *     "extent": 1.5 }                   radius of the region shown (default 1, the unit ball); grid points may be null (cut away),
  *                                        and surface.maxEdge drops grid quads with a longer side;
  *     "inverted": { "type": "grid", ... }  the surface after inversion in the unit sphere, behind an "Inverted" button
+ * Meshes: data-atlas-mesh="/assets/atlas/meshes/<id>.bin.gz" (and data-atlas-mesh-inverted) on the element draws the
+ *   surface from a fine mesh with WebGL 2 (depth buffer, smooth per-pixel shading, front orange / back blue, tube
+ *   boundary, glass sphere); without WebGL 2 the grid in the scene JSON is drawn as before.
  * Stereo: off, parallel (left eye left) or cross-eyed (left eye right). #stereo=parallel|cross selects it.
  * Charts: data-atlas-chart with JSON {points:[{x,y,label,level,href}], xlabel, ylabel, logy, xint}.
  */
@@ -145,8 +148,151 @@
              rattlers: (scene.rattlers || []).reduce(function (o, i) { o[i] = true; return o; }, {}) };
   }
 
+  /* ---------- WebGL meshes ---------- */
+  var VS = '#version 300 es\nin vec3 p; in vec3 n; uniform mat3 R; uniform float F, D, E; out vec3 vn; out vec3 vq;\n' +
+    'void main(){ vec3 q = R * p; vn = R * n; vq = q; float w = D - q.z; gl_Position = vec4(q.x * F, q.y * F, -q.z / (3.0 * E) * w, w); }';
+  var FS = '#version 300 es\nprecision highp float; in vec3 vn; in vec3 vq; uniform int mode; uniform vec3 C1, C2; out vec4 o;\n' +
+    'void main(){ vec3 n = normalize(vn); vec3 c = C1;\n' +
+    ' if (mode == 2) { float a = 0.025 + 0.30 * pow(1.0 - abs(n.z), 3.0); o = vec4(vec3(0.55, 0.57, 0.62), a); return; }\n' +
+    ' if (!gl_FrontFacing) { n = -n; if (mode == 0) c = C2; }\n' +
+    ' vec3 L1 = normalize(vec3(-0.45, 0.65, 0.75)), L2 = normalize(vec3(0.7, -0.2, 0.5)), V = vec3(0.0, 0.0, 1.0);\n' +
+    ' float d1 = max(dot(n, L1), 0.0), d2 = max(dot(n, L2), 0.0), sp = pow(max(dot(n, normalize(L1 + V)), 0.0), 48.0);\n' +
+    ' vec3 col = c * (0.30 + 0.62 * d1 + 0.22 * d2 + 0.12 * max(n.z, 0.0)) + 0.22 * sp;\n' +
+    ' o = vec4(pow(col, vec3(0.92)), 1.0); }';
+
+  function glProgram(gl) {
+    function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.bindAttribLocation(pr, 0, 'p'); gl.bindAttribLocation(pr, 1, 'n'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    var u = {}; ['R', 'F', 'D', 'E', 'mode', 'C1', 'C2'].forEach(function (k) { u[k] = gl.getUniformLocation(pr, k); });
+    return { pr: pr, u: u };
+  }
+  function smoothNormals(P, T) {
+    var N = new Float32Array(P.length);
+    for (var t = 0; t < T.length; t += 3) {
+      var a = 3 * T[t], b = 3 * T[t + 1], c = 3 * T[t + 2];
+      var ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
+      var vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;   // area-weighted
+      for (var k = 0; k < 3; k++) { var i = 3 * T[t + k]; N[i] += nx; N[i + 1] += ny; N[i + 2] += nz; }
+    }
+    return N;
+  }
+  function tubes(lines, r) {                       // boundary curves as thin tubes, parallel-transported frames
+    var P = [], Nn = [], T = [], K = 8;
+    lines.forEach(function (L) {
+      if (L.length < 2) return;
+      var t0 = norm([L[1][0] - L[0][0], L[1][1] - L[0][1], L[1][2] - L[0][2]]), u = basis(t0)[0];
+      for (var i = 0; i < L.length; i++) {
+        var a = L[Math.max(i - 1, 0)], b = L[Math.min(i + 1, L.length - 1)], t = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+        u = norm(cross(cross(t, u), t)); var v = cross(t, u), base = P.length / 3;
+        for (var k = 0; k < K; k++) {
+          var an = 2 * Math.PI * k / K, c = Math.cos(an), s = Math.sin(an), d = [c * u[0] + s * v[0], c * u[1] + s * v[1], c * u[2] + s * v[2]];
+          P.push(L[i][0] + r * d[0], L[i][1] + r * d[1], L[i][2] + r * d[2]); Nn.push(d[0], d[1], d[2]);
+          if (i) { var p0 = base - K + k, p1 = base - K + (k + 1) % K, q0 = base + k, q1 = base + (k + 1) % K; T.push(p0, q0, q1, p0, q1, p1); }
+        }
+      }
+    });
+    return { P: new Float32Array(P), N: new Float32Array(Nn), T: new Uint32Array(T) };
+  }
+  function uvSphere(n) {
+    var P = [], T = [];
+    for (var i = 0; i <= n; i++) for (var j = 0; j <= 2 * n; j++) {
+      var th = Math.PI * i / n, ph = Math.PI * j / n; P.push(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph));
+      if (i < n && j < 2 * n) { var a = i * (2 * n + 1) + j, b = a + 2 * n + 1; T.push(a, b, a + 1, a + 1, b, b + 1); }
+    }
+    P = new Float32Array(P); return { P: P, N: P, T: new Uint32Array(T) };
+  }
+  function loadMesh(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ': ' + r.status);
+      var body = /\.gz$/.test(url) && r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream
+        ? r.body.pipeThrough(new DecompressionStream('gzip')) : r.body;
+      return new Response(body).arrayBuffer();
+    }).then(function (buf) {
+      var h = new DataView(buf); if (h.getUint32(0, true) !== 0x48534d41) throw new Error('not a mesh: ' + url);
+      var nV = h.getUint32(8, true), nF = h.getUint32(12, true), nB = h.getUint32(16, true), nL = h.getUint32(20, true), sc = h.getFloat32(24, true);
+      var ver = h.getUint32(4, true), rows = h.getUint32(28, true);
+      var o = 32, T = new Uint32Array(buf.slice(o, o + 12 * nF)); o += 12 * nF;
+      var Ls = new Uint32Array(buf.slice(o, o + 4 * nL)); o += 4 * nL;
+      var Q = new Int16Array(buf.slice(o, o + 6 * nV)); o += 6 * nV;
+      var B = new Int16Array(buf.slice(o, o + 6 * nB)), k = sc / 32767;
+      var P = new Float32Array(Q.length); for (var i = 0; i < Q.length; i++) P[i] = Q[i] * k;
+      var lines = [], s0 = 0;
+      for (var l = 0; l < nL; l++) { var L = []; for (var m = 0; m < Ls[l]; m++) { var j = 3 * (s0 + m); L.push([B[j] * k, B[j + 1] * k, B[j + 2] * k]); } lines.push(L); s0 += Ls[l]; }
+      if (ver >= 2) {                              // a plain grid (rows x cols), closed round the rows when ver = 2
+        var C = nV / rows, closed = ver === 2, nr = closed ? rows : rows - 1, tt = [];
+        var d2 = function (a, b) { var x = P[3 * a] - P[3 * b], y = P[3 * a + 1] - P[3 * b + 1], z = P[3 * a + 2] - P[3 * b + 2]; return x * x + y * y + z * z; };
+        for (var r = 0; r < nr; r++) for (var c = 0; c < C - 1; c++) {
+          var a0 = r * C + c, a1 = ((r + 1) % rows) * C + c, a2 = a1 + 1, a3 = a0 + 1;
+          if (d2(a0, a2) <= d2(a1, a3)) tt.push(a0, a1, a2, a0, a2, a3); else tt.push(a0, a1, a3, a1, a2, a3);
+        }
+        T = new Uint32Array(tt);
+        [0, C - 1].forEach(function (c) {
+          var L = []; for (var r = 0; r <= (closed ? rows : rows - 1); r++) { var i = 3 * ((r % rows) * C + c); L.push([P[i], P[i + 1], P[i + 2]]); }
+          lines.push(L);
+        });
+      }
+      return { P: P, N: smoothNormals(P, T), T: T, lines: lines };
+    });
+  }
+  function GLMesh(gl, m) {
+    var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    [[0, m.P], [1, m.N]].forEach(function (a) {
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a[1], gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], 3, gl.FLOAT, false, 0, 0);
+    });
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.T, gl.STATIC_DRAW);
+    gl.bindVertexArray(null); return { vao: vao, n: m.T.length };
+  }
+
+  View.prototype.initGL = function () {
+    var gl = this.canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) return false;
+    try { this.prog = glProgram(gl); } catch (e) { console.warn(e); return false; }
+    this.gl = gl; this.glSphere = GLMesh(gl, uvSphere(48)); this.meshes = {};
+    this.useMesh(this.meshUrl); return true;
+  };
+  View.prototype.useMesh = function (url) {
+    var self = this, gl = this.gl;
+    if (this.meshes[url]) { this.cur = this.meshes[url]; this.draw(); return; }
+    this.cur = null; this.draw();
+    loadMesh(url).then(function (m) {
+      var r = 0.0055 * Math.max(1, self.extent);
+      self.meshes[url] = { surf: GLMesh(gl, m), edge: GLMesh(gl, tubes(m.lines, r)) };
+      if ((self.inverted ? self.meshInv : self.meshUrl) === url) { self.cur = self.meshes[url]; self.draw(); }
+    }).catch(function (e) { console.warn(e); });
+  };
+  View.prototype.drawGL = function () {
+    var gl = this.gl, c = this.canvas, pr = this.prog, u = pr.u, self = this;
+    gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(pr.pr); gl.enable(gl.DEPTH_TEST);
+    var ext = this.extent, D = 4.6 * ext;
+    function one(x0, w, yaw) {
+      gl.viewport(x0, 0, w, c.height);
+      var R = mul(rotY(yaw), self.R), M = new Float32Array([R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
+      gl.uniformMatrix3fv(u.R, false, M); gl.uniform1f(u.F, 0.84 * D / ext * 0.98); gl.uniform1f(u.D, D); gl.uniform1f(u.E, ext);
+      if (self.cur) {
+        gl.disable(gl.BLEND); gl.depthMask(true);
+        gl.uniform1i(u.mode, 0); gl.uniform3f(u.C1, 0.90, 0.60, 0.33); gl.uniform3f(u.C2, 0.33, 0.52, 0.80);
+        gl.bindVertexArray(self.cur.surf.vao); gl.drawElements(gl.TRIANGLES, self.cur.surf.n, gl.UNSIGNED_INT, 0);
+        gl.uniform1i(u.mode, 1); gl.uniform3f(u.C1, 0.66, 0.16, 0.10); gl.uniform3f(u.C2, 0.66, 0.16, 0.10);
+        gl.bindVertexArray(self.cur.edge.vao); gl.drawElements(gl.TRIANGLES, self.cur.edge.n, gl.UNSIGNED_INT, 0);
+      }
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.uniform1i(u.mode, 2); gl.bindVertexArray(self.glSphere.vao); gl.drawElements(gl.TRIANGLES, self.glSphere.n, gl.UNSIGNED_INT, 0);
+      gl.depthMask(true); gl.bindVertexArray(null);
+    }
+    if (this.stereo === 'off') { one(0, c.width, 0); return; }
+    var half = Math.floor(c.width / 2), eye = 0.06, left = this.stereo === 'parallel' ? -eye / 2 : eye / 2;
+    one(0, half, left); one(half, half, -left);
+  };
+
   function View(el, scene) {
     this.el = el; this.scene = scene; this.geo = buildGeometry(scene);
+    this.meshUrl = el.dataset.atlasMesh || null; this.meshInv = el.dataset.atlasMeshInverted || null;
     this.R = mul(rotX(-0.35), rotY(0.5));
     this.spin = false; this.showCaps = true; this.showLabels = !!scene.labels;
     this.inverted = false; this.extent = scene.extent || 1;
@@ -158,6 +304,7 @@
     this.canvas.setAttribute('aria-label', (scene.alt || 'interactive 3D view') + '; drag, or use the arrow keys, to rotate');
     this.canvas.tabIndex = 0;
     el.appendChild(this.canvas);
+    if (this.meshUrl && !this.initGL()) this.meshUrl = null;
     this.toolbar();
     this.bind();
     this.resize();
@@ -181,11 +328,12 @@
     }
     btn('Reset', function () { self.R = mul(rotX(-0.35), rotY(0.5)); });
     this.bSpin = btn('Spin', function () { self.spin = !self.spin; });
-    if (this.geo.lines.some(function (l) { return l.cap; })) this.bCaps = btn('Caps', function () { self.showCaps = !self.showCaps; });
-    if (this.geo.points.length) this.bLab = btn('Labels', function () { self.showLabels = !self.showLabels; });
+    if (!this.gl && this.geo.lines.some(function (l) { return l.cap; })) this.bCaps = btn('Caps', function () { self.showCaps = !self.showCaps; });
+    if (!this.gl && this.geo.points.length) this.bLab = btn('Labels', function () { self.showLabels = !self.showLabels; });
     // scene.inverted: the same surface after inversion in the unit sphere (x -> x/|x|^2), drawn in the unit ball
-    if (this.scene.inverted) this.bInv = btn('Inverted', function () {
+    if (this.scene.inverted || (this.gl && this.meshInv)) this.bInv = btn('Inverted', function () {
       self.inverted = !self.inverted;
+      if (self.gl) { self.extent = self.inverted ? 1 : (self.scene.extent || 1); self.useMesh(self.inverted && self.meshInv ? self.meshInv : self.meshUrl); return; }
       var sc = {}; for (var k in self.scene) sc[k] = self.scene[k];
       if (self.inverted) { sc.surface = self.scene.inverted; sc.extent = 1; }
       self.geo = buildGeometry(sc); self.extent = sc.extent || 1;
@@ -241,11 +389,12 @@
     var dpr = window.devicePixelRatio || 1;
     this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
     this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
-    this.ctx = this.canvas.getContext('2d'); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!this.gl) { this.ctx = this.canvas.getContext('2d'); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     this.W = w; this.H = h; this.draw(); this.mark();
   };
 
   View.prototype.draw = function () {
+    if (this.gl) { this.drawGL(); return; }
     var ctx = this.ctx; if (!ctx) return;
     ctx.clearRect(0, 0, this.W, this.H);
     if (this.stereo === 'off') { this.drawView(0, 0, this.W, 0); return; }

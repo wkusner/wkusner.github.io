@@ -25,13 +25,8 @@ layout: default
 
     {% if page.scene %}
     <h2 id="view">View</h2>
-    {% assign rslug = page.eid | split: "/" | last %}{% if site.data.atlas.renders contains rslug %}{% assign rinv = rslug | append: "-inverted" %}{% assign rb = "/assets/atlas/renders/" | append: rslug %}
-    <figure class="atlas-render">
-      <img src="{{ rb }}-front.jpg" alt="Rendered view of {{ page.title }}, with its free boundary curves in red on the unit sphere" width="1200" height="1200" loading="lazy">
-      <figcaption>Rendered in Blender (Cycles) from the mesh below. <a href="{{ rb }}-stereo.jpg">Stereo pair (parallel)</a> · <a href="{{ rb }}-top.jpg">view from above</a> · <a href="{{ rb }}-turntable.mp4">turntable</a>{% if site.data.atlas.renders contains rinv %} · inverted: <a href="/assets/atlas/renders/{{ rinv }}-front.jpg">view</a>, <a href="/assets/atlas/renders/{{ rinv }}-stereo.jpg">stereo pair</a>, <a href="/assets/atlas/renders/{{ rinv }}-turntable.mp4">turntable</a>{% endif %}. <a href="/atlas/gallery/">All renders</a>.</figcaption>
-    </figure>
-    {% endif %}
-    <div class="atlas-viewer" data-atlas-scene><script type="application/json">{{ page.scene | jsonify }}</script></div>
+    {% assign rslug = page.eid | split: "/" | last %}{% assign rinv = rslug | append: "-inverted" %}
+    <div class="atlas-viewer" data-atlas-scene{% if site.data.atlas.meshes contains rslug %} data-atlas-mesh="/assets/atlas/meshes/{{ rslug }}.bin.gz"{% if site.data.atlas.meshes contains rinv %} data-atlas-mesh-inverted="/assets/atlas/meshes/{{ rinv }}.bin.gz"{% endif %}{% endif %}><script type="application/json">{{ page.scene | jsonify }}</script></div>
     <p class="atlas-stereo-links">Stereo view: <a href="#stereo=parallel">parallel</a> · <a href="#stereo=cross">cross-eyed</a> · <a href="#stereo=off">off</a>{% if page.scene_note %} · {{ page.scene_note }}{% endif %}</p>
     {% if page.graph %}
     <h2 id="graph">Contact graph</h2>
