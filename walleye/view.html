@@ -116,6 +116,8 @@ input[type=range]{width:100%;accent-color:#1f6f86;min-height:30px}
   </div>
   <p class="check" id="spacing-note"></p>
   <h2>Check which way you are looking</h2>
+  <p>The test sphere is a ball marked FRONT, REAR, LEFT, RIGHT, TOP and BOTTOM, with FRONT turned toward you. Fuse the two pictures. If FRONT stands out of the screen and REAR sinks behind the ball, you are viewing the way the page expects; if REAR comes forward, your eyes are doing the other kind of viewing: change the mode, or change how you look. Drag it to turn it, and the labels go with it. <kbd>O</kbd> puts the same labels around any surface or model.</p>
+  <p><button type="button" id="test-sphere">Show the test sphere</button></p>
   <p>The test card puts a square marked FRONT in front of the frame and a circle marked BACK behind it, for the mode chosen above. Fuse the two pictures. If FRONT comes toward you and BACK sinks into the screen, you are viewing the way the page expects. If they are the other way round, your eyes are doing the other kind of viewing: change the mode, or change how you look.</p>
   <p><button type="button" id="test-card" aria-pressed="false">Show the test card</button></p>
   <h2>Practise merging the dots</h2>
@@ -272,11 +274,61 @@ async function meshObj(it) {
   outer.scale.setScalar(1 / (sph.radius || 1));
   return outer;
 }
+// the test sphere: a ball marked FRONT, REAR, LEFT, RIGHT, TOP and BOTTOM. It turns with the view, so the labels
+// say which way the object is facing, and fused the right way FRONT stands out of the screen while REAR sinks behind.
+const SIDES = [['FRONT', [0, 0, 1], '#c0432b'], ['REAR', [0, 0, -1], '#2a5d8c'], ['RIGHT', [1, 0, 0], '#7a4a86'],
+               ['LEFT', [-1, 0, 0], '#3c7a54'], ['TOP', [0, 1, 0], '#8a6a1e'], ['BOTTOM', [0, -1, 0], '#5b6976']];
+function label(text, color, h) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), px = 64;
+  x.font = `600 ${px}px system-ui, sans-serif`; const w = Math.ceil(x.measureText(text).width) + 28;
+  c.width = w; c.height = px + 24; x.font = `600 ${px}px system-ui, sans-serif`;
+  x.fillStyle = 'rgba(255,255,255,.88)'; x.beginPath(); x.roundRect(0, 0, w, c.height, 14); x.fill();
+  x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, c.height / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, depthTest: false })); sp.scale.set(h * w / c.height, h, 1); sp.renderOrder = 9;
+  return sp;
+}
+function ring(axis, r, n = 192) {
+  const out = [], b = axis[0] ? [[0, 1, 0], [0, 0, 1]] : axis[1] ? [[1, 0, 0], [0, 0, 1]] : [[1, 0, 0], [0, 1, 0]];
+  const P = a => [0, 1, 2].map(k => r * (Math.cos(a) * b[0][k] + Math.sin(a) * b[1][k]));
+  for (let k = 0; k < n; k++) out.push(...P(2 * Math.PI * k / n), ...P(2 * Math.PI * (k + 1) / n));
+  return out;
+}
+// marks: the six labels and the three great circles through them, at radius r (models and surfaces sit in the unit ball)
+function marksObj(r, full) {
+  const g = new THREE.Group();
+  g.add(segs([...ring([0, 1, 0], r), ...ring([1, 0, 0], r), ...ring([0, 0, 1], r)], lineMat(0x7a8794, full ? 1.2 : 0.9, { transparent: true, opacity: full ? .75 : .5 })));
+  SIDES.forEach(([t, v, col]) => {
+    if (full) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), new THREE.MeshPhongMaterial({ color: col })); d.position.set(...v.map(c => c * r)); g.add(d); }
+    const sp = label(t, col, full ? 0.15 : 0.11); sp.position.set(...v.map(c => c * (r + (full ? 0.16 : 0.05)))); g.add(sp);
+  });
+  return g;
+}
+function sphereObj() {
+  const g = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.97, 64, 48), new THREE.MeshPhongMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.35, depthWrite: false, shininess: 30 }));
+  g.add(shell);
+  const grid = []; for (let k = 1; k < 6; k++) { const a = -Math.PI / 2 + k * Math.PI / 6, y = Math.sin(a), rr = Math.cos(a), n = 128;   // parallels every 30 degrees
+    for (let j = 0; j < n; j++) { const b = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(rr * Math.cos(b), y, rr * Math.sin(b), rr * Math.cos(c), y, rr * Math.sin(c)); } }
+  for (let k = 0; k < 6; k++) { const b = k * Math.PI / 6, n = 128;                                                                    // meridians every 30 degrees
+    for (let j = 0; j < n; j++) { const a = 2 * Math.PI * j / n, c = 2 * Math.PI * (j + 1) / n; grid.push(Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b), Math.cos(c) * Math.cos(b), Math.sin(c), Math.cos(c) * Math.sin(b)); } }
+  g.add(segs(grid, lineMat(0x22303c, .7, { transparent: true, opacity: .3 })));
+  g.add(marksObj(1, true));
+  g.scale.setScalar(0.84);                 // room for the labels inside the picture
+  return g;
+}
+let marks = null;                         // the labels around an ordinary item, shown with O
+function showMarks() {
+  const it = items[cur], want = !!set.orient && it && it.kind !== 'pair' && it.kind !== 'sphere';
+  if (want && !marks) marks = marksObj(1.0, false);
+  if (marks) { if (want) holder.add(marks); else holder.remove(marks); }
+}
+function toggleOrient() { set.orient = !set.orient; save(); showMarks(); hud(); redraw(); }
 const objCache = new Map();
 async function objectFor(it) {
   if (objCache.has(it.id)) return objCache.get(it.id);
   const g = new THREE.Group();
-  g.add(it.kind === 'grid' ? await gridObj(it) : await meshObj(it));
+  g.add(it.kind === 'sphere' ? sphereObj() : it.kind === 'grid' ? await gridObj(it) : await meshObj(it));
   if (it.ball) g.add(ballObj());
   objCache.set(it.id, g); return g;
 }
@@ -327,7 +379,7 @@ async function go(i, push = true) {
   eyes.forEach(E => { E.canvas.hidden = false; E.img.hidden = true; });
   try {
     const g = await objectFor(it); if (my !== token) return;
-    holder.clear(); holder.add(g); yaw = YAW0; pitch = PITCH0; applyGlass();
+    holder.clear(); holder.add(g); showMarks(); yaw = YAW0; pitch = PITCH0; applyGlass();
     eyes.forEach(E => { E.wait.hidden = true; }); draw();
   } catch (e) { eyes.forEach(E => { E.wait.textContent = 'Could not load ' + it.src; }); }
   const nx = items[(cur + 1) % items.length]; if (nx.kind !== 'pair') objectFor(nx).catch(() => {});
@@ -336,10 +388,10 @@ function text(it) {
   const k = it.kind === 'pair'
     ? 'Arrow keys move the right picture against the left (the stereo window): <kbd>←</kbd><kbd>→</kbd> push the scene back or bring it forward, <kbd>↑</kbd><kbd>↓</kbd> fix a vertical mismatch; <kbd>C</kbd> undoes it.'
     : 'Drag a picture, or use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>, to turn it; <kbd>C</kbd> returns it to centre.';
-  $('card').innerHTML = `<h1>${esc(it.title)}</h1><p class="group">${esc(it.group || '')}${it.kind === 'mesh' ? ' · ' + esc((it.original ? it.original.split('.').pop() : it.format).toUpperCase()) + ' model' : it.kind === 'pair' ? ' · photograph pair' : ' · computed surface'}</p>`
+  $('card').innerHTML = `<h1>${esc(it.title)}</h1><p class="group">${esc(it.group || '')}${it.kind === 'mesh' ? ' · ' + esc((it.original ? it.original.split('.').pop() : it.format).toUpperCase()) + ' model' : it.kind === 'pair' ? ' · photograph pair' : it.kind === 'sphere' ? ' · test object' : ' · computed surface'}</p>`
     + (it.note ? `<p>${esc(it.note)}</p>` : '')
     + (it.align ? `<p class="group">Aligned from ${it.align.matches} matched points: turned ${it.align.rot_deg.toFixed(2)}°, scaled ${it.align.scale.toFixed(3)}, vertical mismatch left ${it.align.v_residual_px.toFixed(2)} px; parallax ${it.align.parallax_pct[0].toFixed(1)}% to ${it.align.parallax_pct[1].toFixed(1)}% of the width.</p>` : '')
-    + `<p class="keys">${k} <kbd>N</kbd> and <kbd>P</kbd> (or the wheel, or <kbd>Page Down</kbd> and <kbd>Page Up</kbd>) go to the next and previous item. <kbd>A</kbd> spins a surface or model, <kbd>T</kbd> makes it see-through. <kbd>G</kbd> (or <kbd>/</kbd>) opens the list inside the pictures: type to find, <kbd>↑</kbd><kbd>↓</kbd> and <kbd>Enter</kbd> to go, <kbd>Esc</kbd> to close. <kbd>M</kbd> changes parallel, cross-eyed and one picture; <kbd>+</kbd> and <kbd>−</kbd> resize; <kbd>F</kbd> turns the fused cursor off; <kbd>S</kbd> opens the set-up.</p>`;
+    + `<p class="keys">${k} <kbd>N</kbd> and <kbd>P</kbd> (or the wheel, or <kbd>Page Down</kbd> and <kbd>Page Up</kbd>) go to the next and previous item. <kbd>A</kbd> spins a surface or model, <kbd>T</kbd> makes it see-through, <kbd>O</kbd> marks its sides (front, rear, left, right, top, bottom). <kbd>G</kbd> (or <kbd>/</kbd>) opens the list inside the pictures: type to find, <kbd>↑</kbd><kbd>↓</kbd> and <kbd>Enter</kbd> to go, <kbd>Esc</kbd> to close. <kbd>M</kbd> changes parallel, cross-eyed and one picture; <kbd>+</kbd> and <kbd>−</kbd> resize; <kbd>F</kbd> turns the fused cursor off; <kbd>S</kbd> opens the set-up.</p>`;
   $('text').scrollTop = 0;
   eyes[0].el.setAttribute('aria-label', it.title);
 }
@@ -352,10 +404,10 @@ function hud() {
   const solid = it.kind !== 'pair';
   const html = `<div class="t">${esc(it.title)}</div><div class="w">${esc(it.group || '')} · ${cur + 1} of ${items.length} · ${MODE[set.mode]}</div>`
     + (it.note ? `<div class="w">${esc(it.note)}</div>` : '')
-    + `<div class="b"><button type="button" data-a="prev">◀</button><button type="button" data-a="menu">List</button><button type="button" data-a="center">Centre</button><button type="button" data-a="mode">Mode</button>${solid ? `<button type="button" data-a="spin" aria-pressed="${spinning}">Spin</button><button type="button" data-a="glass" aria-pressed="${!!set.glass}">Glass</button>` : ''}<button type="button" data-a="next">▶</button></div>`;
+    + `<div class="b"><button type="button" data-a="prev">◀</button><button type="button" data-a="menu">List</button><button type="button" data-a="center">Centre</button><button type="button" data-a="mode">Mode</button>${solid ? `<button type="button" data-a="spin" aria-pressed="${spinning}">Spin</button><button type="button" data-a="glass" aria-pressed="${!!set.glass}">Glass</button>${it.kind !== 'sphere' ? `<button type="button" data-a="orient" aria-pressed="${!!set.orient}" title="Front, rear, left, right, top and bottom marked around the item">Sides</button>` : ''}` : ''}<button type="button" data-a="next">▶</button></div>`;
   huds.forEach(h => { h.innerHTML = html; });
 }
-const ACT = { prev: () => go(cur - 1), next: () => go(cur + 1), center, mode: cycleMode, spin: toggleSpin, glass: toggleGlass, menu: () => (menu.open ? closeMenu() : openMenu()) };
+const ACT = { prev: () => go(cur - 1), next: () => go(cur + 1), center, mode: cycleMode, spin: toggleSpin, glass: toggleGlass, orient: toggleOrient, menu: () => (menu.open ? closeMenu() : openMenu()) };
 huds.forEach(h => h.addEventListener('click', ev => { const b = ev.target.closest('button[data-a]'); if (b) ACT[b.dataset.a](); }));
 
 const menu = { open: false, sel: 0, q: '', rows: [], top: 0 };
@@ -446,6 +498,7 @@ function openSetup() {
     b.addEventListener('click', () => { set.mode = b.dataset.m; save(); fusedClass(); hud(); layout(); sync(); box.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (items[cur]?.kind === 'pair') showPair(items[cur]); }); });
   $('start').addEventListener('click', () => closeSetup(true));
   $('test-card').addEventListener('click', () => setTest(!testMode));
+  $('test-sphere').addEventListener('click', () => { const k = items.findIndex(it => it.kind === 'sphere'); if (k >= 0) go(k); });
   sync(); $('text').scrollTop = 0;
 }
 function closeSetup(show) { if (!setupOpen) return; setupOpen = false; if (testMode) setTest(false); if (show && items[cur]) text(items[cur]); }
@@ -463,7 +516,7 @@ document.addEventListener('keydown', ev => {
     n: () => go(cur + 1), N: () => go(cur + 1), PageDown: () => go(cur + 1), ']': () => go(cur + 1),
     p: () => go(cur - 1), P: () => go(cur - 1), PageUp: () => go(cur - 1), '[': () => go(cur - 1),
     g: openMenu, G: openMenu, '/': openMenu, Enter: openMenu,
-    m: cycleMode, M: cycleMode, s: openSetup, S: openSetup, a: toggleSpin, A: toggleSpin, t: toggleGlass, T: toggleGlass,
+    m: cycleMode, M: cycleMode, s: openSetup, S: openSetup, a: toggleSpin, A: toggleSpin, t: toggleGlass, T: toggleGlass, o: toggleOrient, O: toggleOrient,
     f: () => { set.fused = !set.fused; save(); fusedClass(); if (!set.fused) fcur.forEach(f => { f.hidden = true; }); }, F: () => act.f(),
     '+': () => resize(20), '=': () => resize(20), '-': () => resize(-20), '−': () => resize(-20),
   };

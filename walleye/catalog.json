@@ -2,6 +2,14 @@
  "title": "walleye",
  "items": [
   {
+   "id": "test-sphere",
+   "title": "Test: a sphere marked front, rear, left, right, top and bottom",
+   "group": "Tests",
+   "kind": "sphere",
+   "short": "sphere",
+   "note": "FRONT starts toward you. Fused the right way, FRONT stands out of the screen and REAR sinks behind the ball; if REAR comes forward, change the mode."
+  },
+  {
    "id": "test-ball",
    "title": "Test: a ball before a wall (synthetic)",
    "group": "Tests",
