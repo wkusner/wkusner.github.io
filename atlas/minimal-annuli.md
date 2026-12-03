@@ -30,7 +30,16 @@ atlas_columns:
   - [embedded, "embedded"]
   - [status, "status"]
   - [source, "source"]
-atlas_tables: [main, strips]
+atlas_tables: [main, strips, pending_annuli]
+pending_annuli:
+  caption: "Pending: results computed at level 0, not yet in a report or sealed (2 December 2026)"
+  note: "Shown before any write-up: they may change or be withdrawn, and none of them is cited from TR-2026-1. At the catenoid end, the shift −2 arctan(1/κ*)/μ = −1.2606 of the catenoid soliton splits into a θ-shift and a rotation; the extrapolated θ-shift, about −1.166, is not yet accounted for."
+  columns:
+    - [id, "id"]
+    - [what, "what it is"]
+    - [status, "status"]
+    - [level, "level"]
+    - [how, "how known"]
 strips:
   caption: "Strips and exterior surfaces of TR-2026-1 that are not annuli in the ball (Table 1, rows 2, 9, 10 and 11)"
   note: "Each has its free boundary on one unit sphere, and none is an annulus in the ball: the strips do not close up, or leave the ball near their poles, and the exterior duals are closed but lie outside the closed ball, with planar ends. The soliton strip is the limit of the outer band as rot → ∞ [TR-2026-1, Theorem 17]. Every member of the multi-soliton family is covered by Theorem 25. The exterior duals have the parameters of the inner-band annuli with the same rot, from the (N6) table. All values are from TR-2026-1. Each entry has a 3D view computed here in double precision (level 0) from the report's formulas, with the surface cut off where it runs to infinity. Rows 10 and 11 are as corrected in TR-2026-1v2 (1 December 2026): the end point of row 10 is periodic in θ, and the mixed ν-train is not."

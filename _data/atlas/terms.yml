@@ -32,6 +32,8 @@ statuses:
     text: "not published: the argument, data or test is sealed by its hash in the ledger of personal communication and released later."
   - key: computed
     text: "computational evidence; no proof claimed."
+  - key: pending
+    text: "computed and shown at level 0 before any write-up or seal; it may change or be withdrawn."
   - key: planned
     text: "not yet built."
   - key: conjecture

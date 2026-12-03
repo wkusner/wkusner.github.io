@@ -320,6 +320,9 @@ for pos, e in enumerate(entries):
                "$$T'^2=2(T-r_1)(T^2-S_2T+P_2)$$, $$T(0)=r_1$$, symmetric pair, $$\\lvert t\\rvert\\le S$$ [TR-2026-1, §1]. "
                f"Here $$r_1={p['r1']:.10f}$$, $$S_2={p['S2']:.10f}$$, $$P_2={p['P2']:.10f}$$, $$S={p['S']:.10f}$$, "
                f"$$P={tr['P']}$$.")
+        if f == "outer" and 0 <= p["r1"] - 4.8695925175519131 < 1e-6:     # near the soliton end, 10 digits of r1 do not fix rot
+            par += (f" Near the soliton end $$r_1^*=4.8695925175519131$$, ten digits do not fix rot: "
+                    f"$$r_1-r_1^*={p['r1'] - 4.8695925175519131:.1e}$$, $$r_1={p['r1']:.15f}$$.")
     fm = {
         "layout": "atlas-entity", "atlas": "annuli", "eid": f"annuli/{slug}", "meta_default": f"annuli/{f}",
         "title": title, "permalink": url, "level": 2 if (f == "genus2" and not extra) or (f == "inner" and status == "proved") else None if status in ("cited",) or f == "cover" else 0,
