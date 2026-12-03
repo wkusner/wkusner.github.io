@@ -142,6 +142,11 @@
 - key: FHM23
   text: "I. Fernández, L. Hauswirth, P. Mira, Free boundary minimal annuli immersed in the unit ball, *Arch. Ration. Mech. Anal.* 247 (2023), Paper No. 108."
   arxiv: "2208.14998"
+- key: Cer25
+  text: "Cerezo, Free boundary minimal annuli in geodesic balls of ℍ³ (2025)."
+  arxiv: "2502.20303"
+- key: Mee81
+  text: "W. H. Meeks III, The classification of complete minimal surfaces in ℝ³ with total curvature greater than −8π, *Duke Math. J.* 48 (1981), 523–535."
 - key: KMc22
   text: "N. Kapouleas, P. McGrath, Free boundary minimal annuli immersed in the unit 3-ball."
   arxiv: "2212.09680"
