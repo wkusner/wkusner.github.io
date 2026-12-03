@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Table of Logarithms</title>
+<meta name="description" content="A four-figure table of logarithms to multiply and divide with, the tables used before logarithms, and why the first pages of a log table wear out first (Benford's law).">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="logtables.css">
+<script src="logtables.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>The Table <span>of Logarithms</span></h1>
+    <p class="tag">The slide rule's paper twin. Look two numbers up, add what you find, and look the sum up backwards: that is multiplication, to four figures. Then two tables from before logarithms, and the reason the first pages of every log table wore out first.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="lookup">Look it up</button>
+    <button type="button" data-t="before">Before logarithms</button>
+    <button type="button" data-t="benford">The first page wears out</button>
+  </nav>
+
+  <!-- PLATE 1 -->
+  <section id="p-lookup" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div id="lt-tablebox" class="tablebox" tabindex="0" role="region" aria-label="Four-figure table of common logarithms">
+          <table id="lt-table" class="logs"></table>
+        </div>
+        <p class="small">Each entry is the mantissa of a three-figure number, in ten-thousandths: row 31, column 4 is log 3.14 = 0.4969. The proportional parts on the right add the fourth figure.</p>
+      </div>
+      <div class="card">
+        <h2>Compute</h2>
+        <div class="row">
+          <label class="small" for="lt-a">a</label><input id="lt-a" type="number" step="any" value="3.1416">
+          <select id="lt-op" aria-label="Operation"><option value="mul">×</option><option value="div">÷</option></select>
+          <label class="small" for="lt-b">b</label><input id="lt-b" type="number" step="any" value="27.18">
+        </div>
+        <div id="lt-result" aria-live="polite"></div>
+        <ol id="lt-steps" class="steps"></ol>
+        <p class="small">In the table, a is marked in blue, b in amber, and the answer read back in red.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>How it works</h2>
+      <p><b>Same as the rule.</b> The slide rule adds lengths proportional to log x; the table writes those lengths down as numbers. Sliding is adding; reading under the hairline is the antilogarithm.</p>
+      <p><b>Characteristic and mantissa.</b> log x = k + m, where 10<sup>k</sup> is the size of x and the mantissa m, from the table, depends only on its digits. A slide rule shows you only the mantissa: you keep track of the decimal point yourself, exactly as with k here.</p>
+      <p><b>Negative characteristics.</b> log 0.0314 = −2 + 0.4969, written <span class="barc">2</span>.4969 with a bar over the 2, so the mantissa stays a table entry.</p>
+      <p><b>Proportional parts.</b> Between two entries the logarithm is nearly straight, so the fourth figure adds that fraction of the row's difference. On rows 10 to 19 the curve bends most and the parts are least accurate; printed tables often split those rows in two.</p>
+    </section>
+  </section>
+
+  <!-- PLATE 2 -->
+  <section id="p-before" class="panel" hidden>
+    <div class="cols">
+      <div class="card">
+        <h2>Prosthaphaeresis</h2>
+        <p class="small">In the decades before Napier, astronomers multiplied with a table of cosines, using cos A · cos B = ½[cos(A − B) + cos(A + B)]: two lookups, an addition, a subtraction, a halving.</p>
+        <div class="row"><label class="small" for="pa-a">a</label><input id="pa-a" type="number" step="any" value="0.7071"><label class="small" for="pa-b">b</label><input id="pa-b" type="number" step="any" value="0.4384"></div>
+        <ol id="pa-steps" class="steps" aria-live="polite"></ol>
+      </div>
+      <div class="card">
+        <h2>Quarter squares</h2>
+        <p class="small">ab = ¼[(a + b)² − (a − b)²], and the quarters cancel when you drop them: tables of ⌊n²/4⌋ multiplied whole numbers exactly, and were still being printed in the nineteenth century.</p>
+        <div class="row"><label class="small" for="qs-a">a</label><input id="qs-a" type="number" step="1" min="0" value="347"><label class="small" for="qs-b">b</label><input id="qs-b" type="number" step="1" min="0" value="219"></div>
+        <ol id="qs-steps" class="steps" aria-live="polite"></ol>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Why logarithms won</h2>
+      <p><b>Turning × into +.</b> Both older methods use an identity that turns a product into sums and differences. Logarithms do it with one identity, log ab = log a + log b, and their table works for division, powers and roots too.</p>
+      <p><b>A homomorphism.</b> All three are the same idea: find a map that carries multiplication to addition. The logarithm is the one that is also a smooth, order-preserving map of the positive reals onto the line, which is why it can be drawn as a ruler.</p>
+    </section>
+  </section>
+
+  <!-- PLATE 3 -->
+  <section id="p-benford" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="bf-svg" role="img" class="fig" viewBox="0 0 700 340" aria-label="First-digit frequencies against Benford's law, and the slide rule's D scale"></svg></div>
+        <div class="ctl">
+          <label for="bf-c">Units</label><input id="bf-c" type="range" min="0" max="1" step="0.001" value="0"><output id="bf-co"></output>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3,000 lookups</h2>
+        <div class="row">
+          <label class="small" for="bf-src">Numbers</label>
+          <select id="bf-src"><option value="powers2">Powers of 2</option><option value="fib">Fibonacci numbers</option><option value="products" selected>Products of random numbers</option><option value="uniform">Whole numbers 1 to 999, evenly</option></select>
+        </div>
+        <div class="ctl" id="bf-kwrap"><label for="bf-k">Factors k</label><input id="bf-k" type="range" min="1" max="8" step="1" value="3"><output id="bf-ko"></output></div>
+        <p id="bf-note" class="small"></p>
+        <div class="row"><button type="button" id="bf-again">New sample</button><button type="button" id="bf-units">Random change of units</button></div>
+        <div id="bf-read" class="read" aria-live="polite"></div>
+        <h2>The nine pages, by wear</h2>
+        <ol id="bf-pages" class="pages"></ol>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>What is going on</h2>
+      <p><b>The dirty pages.</b> In 1881 Simon Newcomb noticed that the first pages of log tables were far more worn than the last. In 1938 Frank Benford counted twenty thousand numbers from rivers, populations, physical constants and newspapers: the first digit is d with probability log(1 + 1/d), so 1 leads 30.1% of the time and 9 only 4.6%.</p>
+      <p><b>It is the slide rule's scale.</b> A number's first digit is d exactly when its mantissa lies between log d and log(d + 1). If mantissas are spread evenly along the scale, digit d gets the stretch of the D scale from d to d + 1. Benford's law is the statement that the hairline lands anywhere on the rule with equal chance.</p>
+      <p><b>Why change of units does nothing.</b> Measuring in other units multiplies every number by c: on the rule, it slides everything by log c, wrapping around at 10. The only spread of positions that a slide leaves unchanged is the even one. So if a law of first digits holds in every unit system, it has to be Benford's. Move the Units slider: the Benford sources stay put, the even one does not.</p>
+      <p><b>Why products get there.</b> Multiplying random numbers adds their positions on the rule, wrapped around; sums of independent positions on a circle spread out towards the even distribution. That is why data built from many factors, like sizes, prices and populations, tends to be Benford, and why a single even draw is not.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

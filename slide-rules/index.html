@@ -55,6 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media (max-width:900px){.inst{grid-template-columns:1fr;}}
 .stage{display:flex;flex-direction:column;gap:10px;min-width:0;}
 .svgbox{overflow-x:auto;}
+@media (max-width:760px){.svgbox svg.rule{min-width:720px;}}
 svg.rule{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;}
 svg.round{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;}
 .drag{cursor:grab;} .drag:active{cursor:grabbing;}
@@ -84,6 +85,18 @@ select{font-family:var(--sans);width:auto;}
 .lm{fill:var(--brass);}
 .lmt{fill:var(--brass);font-family:var(--mono);}
 .grid{stroke:var(--muted);}
+.shelves{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--line);padding-top:18px;}
+.shelves>h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.04em;text-transform:uppercase;margin:0;}
+.shelves>p{margin:0;color:var(--muted);max-width:70ch;}
+.shelf h3{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--muted);}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.shelf li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;}
+.shelf li a{font-weight:600;color:var(--ink);text-decoration-color:var(--brass);text-underline-offset:3px;}
+.shelf li a:hover{color:var(--accent);}
+.shelf li a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.shelf li span{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+.jump{font-size:14px;margin:0;}
+.jump a,.shelf p a{color:var(--accent);}
 </style>
 
 <style>body{margin:0}</style>
@@ -94,6 +107,7 @@ select{font-family:var(--sans);width:auto;}
   <header>
     <h1>Slide Rule <span>Cabinet</span></h1>
     <p class="tag">Five instruments that turn a group operation into sliding or turning: the straight and circular log rules, a complex rule on a cylinder, finite-field wheels, and a relativistic velocity rule. Drag the slides and cursors, or use the controls.</p>
+    <p class="jump"><a href="#collection">The whole collection</a>: more rules, the instruments, and the tables.</p>
   </header>
   <nav id="tabs" aria-label="Instruments">
     <button type="button" data-t="straight">Straight</button>
@@ -107,7 +121,7 @@ select{font-family:var(--sans);width:auto;}
   <section id="p-straight" class="panel">
     <div class="inst">
       <div class="stage">
-        <div class="svgbox"><svg id="sv-straight" class="rule" viewBox="0 0 1000 270" aria-label="Straight slide rule"></svg></div>
+        <div class="svgbox"><svg id="sv-straight" role="img" class="rule" viewBox="0 0 1000 270" aria-label="Straight slide rule"></svg></div>
         <div class="ctl">
           <label for="st-off">Slide</label><input id="st-off" type="range" min="-1" max="1" step="0.0005" value="0.30103"><output id="st-offo"></output>
           <label for="st-cur">Cursor</label><input id="st-cur" type="range" min="0" max="1" step="0.0005" value="0.77815"><output id="st-curo"></output>
@@ -118,7 +132,7 @@ select{font-family:var(--sans);width:auto;}
         <div id="st-read" class="read"></div>
         <div class="row"><label class="small" for="st-a">a</label><input id="st-a" type="number" step="any" value="2"><label class="small" for="st-b">b</label><input id="st-b" type="number" step="any" value="3"></div>
         <div class="row"><button id="st-mul" class="primary" type="button">Set up a × b</button><button id="st-div" type="button">Set up a ÷ b</button></div>
-        <div class="note small"><p>Group: ℝ<sub>&gt;0</sub> under ×. The scale is log₁₀, so sliding adds logarithms. Faded copies of C show the neighboring decades: reading from them multiplies or divides by 10.</p></div>
+        <div class="note small"><p>Group: ℝ<sub>&gt;0</sub> under ×. The scale is log₁₀, so sliding adds logarithms. Faded copies of C show the neighboring decades: reading from them multiplies or divides by 10.</p><p>Drag the slide or the red cursor, or use the sliders under the rule (arrow keys work on them).</p></div>
       </div>
     </div>
   </section>
@@ -127,7 +141,7 @@ select{font-family:var(--sans);width:auto;}
   <section id="p-circular" class="panel" hidden>
     <div class="inst">
       <div class="stage">
-        <svg id="sv-circular" class="round" viewBox="-280 -280 560 560" aria-label="Circular slide rule"></svg>
+        <svg id="sv-circular" role="img" class="round" viewBox="-280 -280 560 560" aria-label="Circular slide rule"></svg>
         <div class="ctl">
           <label for="ci-rot">Disk</label><input id="ci-rot" type="range" min="0" max="360" step="0.1" value="108.37"><output id="ci-roto"></output>
           <label for="ci-cur">Cursor</label><input id="ci-cur" type="range" min="0" max="360" step="0.1" value="280.13"><output id="ci-curo"></output>
@@ -145,7 +159,7 @@ select{font-family:var(--sans);width:auto;}
   <section id="p-complex" class="panel" hidden>
     <div class="inst">
       <div class="stage">
-        <div class="svgbox"><svg id="sv-complex" class="rule" viewBox="0 0 1000 520" aria-label="Complex slide rule"></svg></div>
+        <div class="svgbox"><svg id="sv-complex" role="img" class="rule" viewBox="0 0 1000 520" aria-label="Complex slide rule"></svg></div>
         <div class="ctl">
           <label for="cx-dx">log|z|</label><input id="cx-dx" type="range" min="0" max="1" step="0.0005" value="0.150515"><output id="cx-dxo"></output>
           <label for="cx-dy">arg z</label><input id="cx-dy" type="range" min="0" max="360" step="0.25" value="45"><output id="cx-dyo"></output>
@@ -165,7 +179,7 @@ select{font-family:var(--sans);width:auto;}
   <section id="p-field" class="panel" hidden>
     <div class="inst">
       <div class="stage">
-        <svg id="sv-field" class="round" viewBox="-280 -280 560 560" aria-label="Finite field wheel"></svg>
+        <svg id="sv-field" role="img" class="round" viewBox="-280 -280 560 560" aria-label="Finite field wheel"></svg>
         <div class="ctl">
           <label for="ff-rot">Turn</label><input id="ff-rot" type="range" min="0" max="9" step="1" value="3"><output id="ff-roto"></output>
         </div>
@@ -178,9 +192,9 @@ select{font-family:var(--sans);width:auto;}
           <label class="small" for="ff-mode">Operation</label>
           <select id="ff-mode"><option value="mul">multiply</option><option value="add">add</option></select>
         </div>
-        <div class="row"><label class="small"><input id="ff-sq" type="checkbox"> mark the squares</label></div>
+        <div class="row"><label class="small" for="ff-x">x</label><select id="ff-x"></select><label class="small"><input id="ff-sq" type="checkbox"> mark the squares</label></div>
         <div id="ff-read" class="read"></div>
-        <div class="note small"><p>There is no exponential over 𝔽<sub>p</sub>, but 𝔽<sub>p</sub><sup>×</sup> is cyclic, so a primitive root g gives a discrete logarithm and the multiplication wheel is a circular slide rule with p − 1 ticks. Click an inner number to pick x. −1 sits exactly halfway around, and the squares sit at even positions.</p></div>
+        <div class="note small"><p>There is no exponential over 𝔽<sub>p</sub>, but 𝔽<sub>p</sub><sup>×</sup> is cyclic, so a primitive root g gives a discrete logarithm and the multiplication wheel is a circular slide rule with p − 1 ticks. Click an inner number, or choose it in the list, to pick x. −1 sits exactly halfway around, and the squares sit at even positions.</p></div>
       </div>
     </div>
   </section>
@@ -189,7 +203,7 @@ select{font-family:var(--sans);width:auto;}
   <section id="p-relativity" class="panel" hidden>
     <div class="inst">
       <div class="stage">
-        <div class="svgbox"><svg id="sv-relativity" class="rule" viewBox="0 0 1000 270" aria-label="Relativistic velocity slide rule"></svg></div>
+        <div class="svgbox"><svg id="sv-relativity" role="img" class="rule" viewBox="0 0 1000 270" aria-label="Relativistic velocity slide rule"></svg></div>
         <div class="ctl">
           <label for="rl-off">Slide</label><input id="rl-off" type="range" min="-3" max="3" step="0.001" value="0.5493"><output id="rl-offo"></output>
           <label for="rl-cur">Cursor</label><input id="rl-cur" type="range" min="-3" max="3" step="0.001" value="1.0986"><output id="rl-curo"></output>
@@ -200,8 +214,43 @@ select{font-family:var(--sans);width:auto;}
         <div id="rl-read" class="read"></div>
         <div class="row"><label class="small" for="rl-a">v₁/c</label><input id="rl-a" type="number" step="any" value="0.5"><label class="small" for="rl-b">v₂/c</label><input id="rl-b" type="number" step="any" value="0.5"></div>
         <div class="row"><button id="rl-add" class="primary" type="button">Set up v₁ ⊕ v₂</button></div>
-        <div class="note small"><p>Collinear velocities combine by (β₁+β₂)/(1+β₁β₂). Rapidities φ = artanh β simply add, so the rule is spaced by φ and labelled by β = v/c above and by the Doppler factor k = e<sup>φ</sup> below, which multiplies (Bondi's k-calculus). It is an ordinary log rule relabelled. Nothing reaches β = 1.</p></div>
+        <div class="note small"><p>Collinear velocities combine by (β₁+β₂)/(1+β₁β₂). Rapidities φ = artanh β simply add, so the rule is spaced by φ and labelled by β = v/c above and by the Doppler factor k = e<sup>φ</sup> below, which multiplies (Bondi's k-calculus). It is an ordinary log rule relabelled. Nothing reaches β = 1.</p><p>Drag the slide or the red cursor, or use the sliders under the rule.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="collection" class="shelves" aria-labelledby="collection-h">
+    <h2 id="collection-h">The collection</h2>
+    <p>Tools that do mathematics by being slid, turned, traced or read. This cabinet is the front door; everything else is one click away.</p>
+    <div class="shelf">
+      <h3>Slide rules</h3>
+      <ul>
+        <li><a href="#straight">This cabinet</a><span>Straight, circular, complex, finite-field and relativity rules.</span></li>
+        <li><a href="/stereonet/">Stereonet Slide Rule</a><span>SO(3) by turning and sliding on a Wulff net, with a frame-matching challenge.</span></li>
+        <li><a href="/sliderulers/stereonet/">Stereonet trainer</a><span>The geologist's drills: lines, planes, poles, angles, intersections, restoring bedding.</span></li>
+        <li><a href="/tropical/">Tropical Slide Rule</a><span>Addition turns into max as the base of the log scale grows.</span></li>
+        <li><a href="/slide-rule/">The Slide Rule</a><span>A plain Mannheim rule, its scales, and Gunter's line (a folio).</span></li>
+        <li><a href="/so3-rule/">The Rule of Turns</a><span>A slide rule for SO(3) on an engraved globe (a folio).</span></li>
+      </ul>
+    </div>
+    <div class="shelf">
+      <h3>Instruments</h3>
+      <p class="small" style="margin:0 0 8px">Most of these are folios of <a href="/folio/">Of Instruments</a>, drawn as plates in a manuscript.</p>
+      <ul>
+        <li><a href="/sector/">The Sector</a><span>Galileo's compass of proportion: lines of lines, planes and solids.</span></li>
+        <li><a href="/napier/">Napier's Bones</a><span>The bones, Genaille–Lucas rulers that carry for you, and the binary chessboard.</span></li>
+        <li><a href="/vernier/">The Vernier</a><span>A tenth of a division read by coincidence: caliper, sextant arc, micrometer.</span></li>
+        <li><a href="/planimeters/">Planimeter Bench</a><span>Area by tracing, with five instruments and a running error budget.</span></li>
+        <li><a href="/cross-ratio/">Cross-Ratio Ruler</a><span>True distances read off a picture, by the one invariant of projection.</span></li>
+        <li><a href="/turns/">Hamilton's Turns</a><span>Rotations composed by laying arcs head to tail on a sphere.</span></li>
+        <li><a href="/p-adic/">p-adic Ruler</a><span>A branching ruler where nearness means sharing a long ending.</span></li>
+      </ul>
+    </div>
+    <div class="shelf">
+      <h3>Tables</h3>
+      <ul>
+        <li><a href="/sliderulers/log-tables/">The Table of Logarithms</a><span>Multiply with a four-figure table, the tables used before logarithms, and why the first pages wore out first.</span></li>
+      </ul>
     </div>
   </section>
 </div>
@@ -212,6 +261,7 @@ const NS="http://www.w3.org/2000/svg", $=id=>document.getElementById(id);
 function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 function T(txt,attrs,parent){const e=E("text",attrs,parent);e.textContent=txt;return e;}
 const frac=x=>x-Math.floor(x);
+function follow(svg,x,viewW){const box=svg.parentNode; if(!box||box.scrollWidth<=box.clientWidth+1)return; box.scrollLeft=x/viewW*svg.clientWidth-box.clientWidth/2;}
 const fmt=(x,d=4)=>{if(!isFinite(x))return"—";const s=Number(x.toPrecision(d));return String(s);};
 function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
 function dragger(svg,el,onStart,onMove){
@@ -261,10 +311,11 @@ const TL=[7,11,15,20];
   }
   dragger(svg,slide,()=>off,(p,p0,o)=>{off=Math.max(-1,Math.min(1,o+(p.x-p0.x)/L));draw();});
   dragger(svg,cur,()=>cx,(p,p0,o)=>{cx=Math.max(0,Math.min(1,o+(p.x-p0.x)/L));draw();});
-  $("st-off").oninput=e=>{off=+e.target.value;draw();}; $("st-cur").oninput=e=>{cx=+e.target.value;draw();};
+  const show=()=>follow(svg,X0+cx*L,1000);
+  $("st-off").oninput=e=>{off=+e.target.value;draw();show();}; $("st-cur").oninput=e=>{cx=+e.target.value;draw();show();};
   const norm=v=>{let l=Math.log10(Math.abs(v));return frac(l);};
-  $("st-mul").onclick=()=>{const a=+$("st-a").value,b=+$("st-b").value;if(!(a>0&&b>0))return;off=norm(a);cx=frac(norm(a)+norm(b));draw();};
-  $("st-div").onclick=()=>{const a=+$("st-a").value,b=+$("st-b").value;if(!(a>0&&b>0))return;off=norm(a)-norm(b);cx=frac(off);if(cx<0)cx+=1;draw();};
+  $("st-mul").onclick=()=>{const a=+$("st-a").value,b=+$("st-b").value;if(!(a>0&&b>0))return;off=norm(a);cx=frac(norm(a)+norm(b));draw();show();};
+  $("st-div").onclick=()=>{const a=+$("st-a").value,b=+$("st-b").value;if(!(a>0&&b>0))return;off=norm(a)-norm(b);cx=frac(off);if(cx<0)cx+=1;draw();show();};
   draw();
 })();
 
@@ -349,6 +400,7 @@ const TL=[7,11,15,20];
   }
   dragger(svg,sheet,()=>({dx,dy}),(p,p0,s)=>{dx=Math.max(0,Math.min(1,s.dx+(p.x-p0.x)/W));dy=(((s.dy-(p.y-p0.y)/H*360)%360)+360)%360;draw();});
   dragger(svg,tgt,()=>({tf,td}),(p,p0,s)=>{tf=Math.max(0,Math.min(1,s.tf+(p.x-p0.x)/W));td=(((s.td-(p.y-p0.y)/H*360)%360)+360)%360;draw();});
+  const show=()=>follow(svg,X0+tf*W,1000);
   $("cx-dx").oninput=e=>{dx=+e.target.value;draw();}; $("cx-dy").oninput=e=>{dy=+e.target.value;draw();};
   function parseC(s){s=s.replace(/\s+/g,"").replace(/sqrt(\d+(\.\d+)?)/g,(m,n)=>String(Math.sqrt(+n))).replace(/√(\d+(\.\d+)?)/g,(m,n)=>String(Math.sqrt(+n))).replace(/−/g,"-");
     const m=s.match(/^([+-]?[\d.]+(?:e[+-]?\d+)?)?(?:([+-])([\d.]*)\*?i)?$/i); const mi=s.match(/^([+-]?[\d.]*)\*?i$/i);
@@ -356,7 +408,7 @@ const TL=[7,11,15,20];
     if(!m)return null; const a=m[1]?+m[1]:0; let b=0; if(m[2]){b=m[3]===""?1:+m[3]; if(m[2]==="-")b=-b;} return[a,b];}
   $("cx-mul").onclick=()=>{const z=parseC($("cx-z").value),w=parseC($("cx-w").value);if(!z||!w||(!z[0]&&!z[1])||(!w[0]&&!w[1]))return;
     const pol=v=>[Math.log10(Math.hypot(v[0],v[1])),((Math.atan2(v[1],v[0])*180/Math.PI)+360)%360];
-    const [lz,az]=pol(z),[lw,aw]=pol(w); dx=frac(lz); dy=az; tf=frac(lz+lw); td=(az+aw)%360; draw();};
+    const [lz,az]=pol(z),[lw,aw]=pol(w); dx=frac(lz); dy=az; tf=frac(lz+lw); td=(az+aw)%360; draw();show();};
   draw();
 })();
 
@@ -394,12 +446,15 @@ const TL=[7,11,15,20];
     if(mode==="mul")out+=`<br><span class="small">−1 = ${p-1} is at position ${(p-1)/2}, halfway round.</span>`;
     $("ff-read").innerHTML=out;
     const r=$("ff-rot"); r.max=n-1; r.value=s; $("ff-roto").value=s;
+    const xs=$("ff-x"), want=(mode==="mul"?p-1:p)+":"+mode; if(xs.dataset.k!==want){xs.innerHTML='<option value="">none</option>'+Array.from({length:mode==="mul"?p-1:p},(_,i)=>`<option>${mode==="mul"?i+1:i}</option>`).join("");xs.dataset.k=want;}
+    xs.value=pick===null||pick===undefined?"":String(pick);
     const angAt=pt=>((Math.atan2(pt.y,pt.x)*180/Math.PI+90)%360+360)%360;
     dragger(svg,disk,pt=>({s0:s,a:angAt(pt)}),(pt,p0,st)=>{const ns=((st.s0+Math.round((angAt(pt)-st.a)/360*n))%n+n)%n;if(ns!==s){s=ns;draw();}});
   }
   $("ff-p").onchange=e=>{p=+e.target.value;s=Math.min(s,p-2);pick=null;draw();};
   $("ff-mode").onchange=e=>{mode=e.target.value;pick=null;draw();};
   $("ff-sq").onchange=e=>{sq=e.target.checked;draw();};
+  $("ff-x").onchange=e=>{pick=e.target.value===""?null:+e.target.value;draw();};
   $("ff-rot").oninput=e=>{s=+e.target.value;draw();};
   pick=7; draw();
 })();
@@ -441,21 +496,25 @@ const TL=[7,11,15,20];
   }
   dragger(svg,slide,()=>off,(p,p0,o)=>{off=Math.max(-F,Math.min(F,o+(p.x-p0.x)/L*2*F));draw();});
   dragger(svg,cur,()=>cu,(p,p0,o)=>{cu=Math.max(-F,Math.min(F,o+(p.x-p0.x)/L*2*F));draw();});
-  $("rl-off").oninput=e=>{off=+e.target.value;draw();}; $("rl-cur").oninput=e=>{cu=+e.target.value;draw();};
-  $("rl-add").onclick=()=>{const a=+$("rl-a").value,b=+$("rl-b").value;if(!(Math.abs(a)<1&&Math.abs(b)<1))return;off=Math.max(-F,Math.min(F,Math.atanh(a)));cu=Math.max(-F,Math.min(F,Math.atanh(a)+Math.atanh(b)));draw();};
+  const show=()=>follow(svg,X(cu),1000);
+  $("rl-off").oninput=e=>{off=+e.target.value;draw();show();}; $("rl-cur").oninput=e=>{cu=+e.target.value;draw();show();};
+  $("rl-add").onclick=()=>{const a=+$("rl-a").value,b=+$("rl-b").value;if(!(Math.abs(a)<1&&Math.abs(b)<1))return;off=Math.max(-F,Math.min(F,Math.atanh(a)));cu=Math.max(-F,Math.min(F,Math.atanh(a)+Math.atanh(b)));draw();show();};
   draw();
 })();
 
 /* ============ tabs ============ */
+function followAll(){follow($("sv-straight"),50+900*+$("st-cur").value,1000);follow($("sv-relativity"),50+(+$("rl-cur").value+3)/6*900,1000);}
 const names=["straight","circular","complex","field","relativity"];
 function show(t){ if(!names.includes(t)) t="straight";
   for(const n of names){ $("p-"+n).hidden=(n!==t); }
-  for(const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on",b.dataset.t===t);
+  for(const b of document.querySelectorAll("#tabs button")){ b.classList.toggle("on",b.dataset.t===t); b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false"); }
+  requestAnimationFrame(followAll);
   try{ localStorage.setItem("rules-tab",t); }catch(e){}
 }
 for(const b of document.querySelectorAll("#tabs button")) b.onclick=()=>{ show(b.dataset.t); try{history.replaceState(null,"","#"+b.dataset.t);}catch(e){} };
 let first=(location.hash||"").slice(1); if(!names.includes(first)){ try{ first=localStorage.getItem("rules-tab")||"straight"; }catch(e){ first="straight"; } }
 show(first);
+window.addEventListener("hashchange",()=>{const t=(location.hash||"").slice(1); if(names.includes(t)) show(t);});
 })();
 </script>
 
