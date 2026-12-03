@@ -29,7 +29,18 @@ function loadPlaywright() {
 }
 const { chromium } = loadPlaywright();
 
-const SITE = path.resolve(__dirname, '..', '..');
+// Serve the folder that holds walleye/. In the walleye repository the pages live in docs/,
+// so serve a temporary folder in which walleye/ links to docs/.
+const DOCS = path.resolve(__dirname, '..');
+let SITE = path.resolve(DOCS, '..');
+if (path.basename(DOCS) !== 'walleye') {
+  SITE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'walleye-site-'));
+  fs.symlinkSync(DOCS, path.join(SITE, 'walleye'));
+  // site-wide files the pages load from wkusner.github.io
+  fs.writeFileSync(path.join(SITE, 'ga.js'), '');
+  fs.writeFileSync(path.join(SITE, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  fs.writeFileSync(path.join(SITE, 'favicon.ico'), '');
+}
 const SHOTS = path.join(__dirname, 'screenshots');
 const MODES = ['mono', 'parallel', 'cross', 'anaglyph', 'wiggle'];
 const WIDTHS = [1280, 375];

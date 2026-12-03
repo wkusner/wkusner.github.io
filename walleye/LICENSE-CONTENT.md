@@ -1,6 +1,6 @@
 # Licence for the content
 
-Copyright (c) 2026 Woden Kusner.
+Copyright (c) 2026 Wöden Kusner.
 
 The code (`lib/`, `tools/`, `tests/`, and the scripts in the HTML pages) is
 under the MIT License in `LICENSE`.
@@ -10,7 +10,7 @@ example scenes in `examples/scenes/` and the thumbnails in `examples/thumbs/`
 — are under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
-Credit: "Walleye, by Woden Kusner", with a link to the source where possible.
+Credit: "Walleye, by Wöden Kusner", with a link to the source where possible.
 
 Scenes converted from the Atlas of critical configurations (`atlas-*.json`)
 carry the credit line in each file. Each example's own credit line names the

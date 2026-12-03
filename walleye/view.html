@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>walleye</title>
+<meta name="description" content="Stereo pairs, one at a time, for parallel or cross-eyed free viewing: photographs, models and computed surfaces.">
+<style>
+/* A stereo viewing stand: one item at a time, the pair fixed on the screen,
+   and everything needed to move around drawn under both pictures so it fuses with them. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#131b22);--ink:light-dark(#22303c,#e4e9ed);--soft:light-dark(#5b6976,#9eabb6);
+  --rule:light-dark(#dde2e6,#2a3642);--teal:light-dark(#1f6f86,#7cc0d2);--edge:light-dark(#c0432b,#e88a74);
+  --plate:#ffffff;--wash:light-dark(#f3f6f7,#1a242d)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'STIX Two Text',Georgia,serif;
+  display:grid;grid-template-rows:auto auto auto minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1.5px solid var(--rule);border-radius:22px;
+  padding:.38rem .9rem;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:10px max(3vw,14px) 4px;border-bottom:1px solid var(--rule)}
+.bar .name{font-weight:500;font-size:17px;margin:0}
+.bar .where{color:var(--soft);font-size:15px;margin:0;flex:1}
+.bar nav{display:flex;gap:14px;font-size:15px}
+
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 0 8px;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--rule)}
+.dots,.pair,.huds{display:flex;justify-content:center}
+.dots span{display:block;height:12px;position:relative}
+.dots i{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink)}
+.eye{position:relative;background:var(--plate);border:1px solid var(--rule);border-radius:4px;overflow:hidden;cursor:grab;touch-action:none}
+.eye canvas,.eye img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eye img{object-fit:fill}
+.eye .wait{position:absolute;inset:0;display:grid;place-items:center;color:#5b6976;font-size:15px;background:var(--plate)}
+.hud{position:relative;font-size:14px;line-height:1.3;text-align:center;padding:6px 4px 2px}
+.hud .t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .w{color:var(--soft);font-size:12.5px;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .b{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:5px}
+.hud button{min-height:28px;padding:.05rem .55rem;font-size:13px}
+.hud .b{flex-wrap:wrap}
+.hud button[aria-pressed="true"]{background:var(--ink,#222);color:#fff}
+.fam{display:flex;flex-wrap:wrap;gap:2px 10px;padding:4px 16px;font-size:13px;border-bottom:1px solid #e3e3e3}
+.fam span{color:#777;margin-left:8px}
+.fam button{border:0;background:none;padding:1px 4px;cursor:pointer;font:inherit}
+.fam button[aria-current="true"]{background:#222;color:#fff;border-radius:3px}
+.stage.fused,.stage.fused .eye,.stage.fused button{cursor:none}
+.fcur{position:absolute;width:17px;height:17px;margin:-8px 0 0 -8px;pointer-events:none;z-index:5}
+.fcur::before,.fcur::after{content:"";position:absolute;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+.fcur::before{left:8px;top:0;width:1.5px;height:17px}.fcur::after{top:8px;left:0;height:1.5px;width:17px}
+.menu{position:absolute;inset:0;z-index:3;background:rgba(255,255,255,.94);color:#22303c;overflow:hidden;display:flex;flex-direction:column;font-size:13.5px;line-height:1.3;text-align:left}
+.menu .q{padding:7px 10px 5px;border-bottom:1px solid #dde2e6;color:#5b6976;white-space:nowrap;overflow:hidden}
+.menu .q b{color:#22303c;font-weight:500}
+.menu ol{list-style:none;margin:0;padding:4px 0;overflow:hidden;flex:1}
+.menu li{padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu li.sec{color:#5b6976;font-size:12px;padding-top:6px}
+.menu li.on{background:#22303c;color:#fff}
+.menu li.here::after{content:" ·";color:#1f6f86}
+
+.text{overflow-y:auto;padding:16px max(3vw,14px) 28px}
+.text .in{max-width:66ch;margin:0 auto}
+h1{font-weight:500;font-size:24px;line-height:1.15;margin:0 0 4px}
+.group{color:var(--soft);font-size:15px;margin:0 0 10px}
+.keys{color:var(--soft);font-size:14.5px;margin:18px 0 0}
+kbd{font:inherit;font-size:13.5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 .35em}
+.form{display:grid;grid-template-columns:max-content minmax(0,1fr) 5.5em;gap:10px 14px;align-items:center;margin:8px 0 14px}
+.form label,.form output{font-size:15px}.form output{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#1f6f86;min-height:30px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.card{height:0;border:2px solid var(--ink);border-radius:9px;margin:10px 0;position:relative}
+.card span{position:absolute;left:10px;top:8px;font-size:13px;color:var(--soft)}
+.check{background:var(--wash);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+@media (max-width:600px){.bar .where{flex-basis:100%;order:3}.form{grid-template-columns:minmax(0,1fr) 4.6em}.form label{grid-column:1/-1;margin-bottom:-8px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
+</head>
+<body>
+<header class="bar">
+  <p class="name" id="cat-title">walleye</p>
+  <p class="where" id="where" aria-live="polite"></p>
+  <nav aria-label="Pages"><a href="#setup" id="to-setup">Set-up</a></nav>
+</header>
+
+<nav class="fam" id="fam" aria-label="Items" hidden></nav>
+<div class="stage" id="stage" aria-label="Stereo pair">
+  <div class="dots" aria-hidden="true"><span id="dot0"><i></i></span><span id="dot1"><i></i></span></div>
+  <div class="pair">
+    <div class="eye" id="eye0" role="img"><canvas></canvas><img alt="" hidden><div class="wait">Loading</div><div class="menu" hidden></div></div>
+    <div class="eye" id="eye1" aria-hidden="true"><canvas></canvas><img alt="" hidden><div class="wait">Loading</div><div class="menu" hidden></div></div>
+  </div>
+  <div class="huds"><div class="hud" id="hud0"></div><div class="hud" id="hud1" aria-hidden="true"></div></div>
+  <div class="fcur" id="fcur0" hidden></div><div class="fcur" id="fcur1" hidden></div>
+</div>
+
+<main class="text" id="text"><div class="in" id="card"></div></main>
+
+<template id="setup-tpl">
+  <h1>Setting up</h1>
+  <p>Each item is shown twice, as two eyes would see it. In <b>parallel</b> viewing the left picture is for the left eye: look through the screen as if at something far away until the two dots drift together. In <b>cross-eyed</b> viewing the pictures swap sides: look at a fingertip held halfway to the screen until the dots make three, then at the middle one.</p>
+  <div class="modes" role="group" aria-label="Viewing">
+    <button type="button" data-m="parallel">Parallel</button><button type="button" data-m="cross">Cross-eyed</button><button type="button" data-m="mono">One picture</button>
+  </div>
+  <p>Parallel viewing needs the centres of the two pictures no farther apart than your eyes, so the page needs to know how big a millimetre is here. Hold a bank card to the screen and match the outline to it.</p>
+  <div class="card" id="card-outline"><span>bank card, 85.6 mm</span></div>
+  <div class="form">
+    <label for="f-card">Card outline</label><input type="range" id="f-card" min="150" max="900" step="1"><output id="o-card"></output>
+    <label for="f-ipd">Your eye spacing</label><input type="range" id="f-ipd" min="50" max="72" step="1"><output id="o-ipd"></output>
+    <label for="f-size">Picture size</label><input type="range" id="f-size" min="120" max="620" step="10"><output id="o-size"></output>
+    <label for="f-gap">Gap between them</label><input type="range" id="f-gap" min="0" max="160" step="2"><output id="o-gap"></output>
+    <label for="f-depth">Depth (models)</label><input type="range" id="f-depth" min="0" max="10" step="0.5"><output id="o-depth"></output>
+  </div>
+  <p class="check" id="spacing-note"></p>
+  <h2>Check which way you are looking</h2>
+  <p>The test card puts a square marked FRONT in front of the frame and a circle marked BACK behind it, for the mode chosen above. Fuse the two pictures. If FRONT comes toward you and BACK sinks into the screen, you are viewing the way the page expects. If they are the other way round, your eyes are doing the other kind of viewing: change the mode, or change how you look.</p>
+  <p><button type="button" id="test-card" aria-pressed="false">Show the test card</button></p>
+  <h2>Practise merging the dots</h2>
+  <p>Start small: press <kbd>−</kbd> a few times so the pictures are small and close. Look at the two dots above the pictures and let them drift into one; the pictures fuse below it. Then press <kbd>+</kbd> a step at a time, keeping the dot merged, up to a size you can hold without strain. The test card's centre crosses are another target: merge them into one cross. <kbd>C</kbd> always brings a surface back to the common starting view.</p>
+  <p><button type="button" id="start">Start</button></p>
+</template>
+
+<script type="module">
+import * as THREE from 'three';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = (() => { try { const s = localStorage; s.setItem('_t', '1'); s.removeItem('_t'); return s; } catch (e) { return null; } })();
+const DEF = { mode: 'parallel', pxmm: 96 / 25.4, ipd: 62, size: 300, gap: 16, depth: 4, fused: true, nudge: {} };
+const set = Object.assign({}, DEF, (() => { try { return JSON.parse(store?.getItem('walleye') || '{}'); } catch (e) { return {}; } })());
+const save = () => { try { store?.setItem('walleye', JSON.stringify(set)); } catch (e) {} };
+const CAT = new URLSearchParams(location.search).get('catalog') || 'catalog.json';
+
+const eyes = [0, 1].map(i => { const el = $('eye' + i); return { el, canvas: el.querySelector('canvas'), img: el.querySelector('img'), wait: el.querySelector('.wait'), menu: el.querySelector('.menu') }; });
+let items = [], cur = -1, S = 300, H = 300, setupOpen = false;
+
+/* ------------------------------------------------------------------ layout: the pair never moves; parallel spacing never exceeds the eyes */
+function spacing() {           // centre-to-centre in px, and whether it was held back
+  const want = S + set.gap, cap = set.ipd * set.pxmm;
+  return set.mode === 'parallel' && want > cap ? [cap, true] : [want, false];
+}
+function layout() {
+  const vw = document.documentElement.clientWidth, vh = innerHeight, it = items[cur];
+  const aspect = it && it.kind === 'pair' ? it.aspect : 1;
+  let s = Math.min(set.size, (vw - 24 - set.gap) / 2, (vh * 0.66 - 120) * aspect);
+  if (set.mode === 'parallel') s = Math.min(s, set.ipd * set.pxmm - Math.min(set.gap, 0.25 * set.ipd * set.pxmm));
+  if (set.mode === 'mono') s = Math.min(Math.max(set.size, 300) * 1.4, vw - 24, (vh * 0.66 - 120) * aspect);
+  S = Math.max(100, Math.round(s)); H = Math.round(S / aspect);
+  const gap = set.mode === 'mono' ? 0 : Math.max(0, Math.round(spacing()[0] - S));
+  eyes.forEach((E, i) => { Object.assign(E.el.style, { width: S + 'px', height: H + 'px', marginLeft: i ? gap + 'px' : '0' }); E.el.hidden = set.mode === 'mono' && i === 1; });
+  ['dot', 'hud'].forEach(k => [0, 1].forEach(i => { const d = $(k + i); d.style.width = S + 'px'; d.style.marginLeft = i ? gap + 'px' : '0'; d.hidden = set.mode === 'mono' && i === 1; }));
+  $('dot0').parentNode.hidden = set.mode === 'mono';
+  sizeGL(); draw(); if (testMode) showTest();
+}
+
+/* ------------------------------------------------------------------ 3D: one scene, one renderer per eye */
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 50); scene.add(cam);
+const head = new THREE.DirectionalLight(0xffffff, 1.5); head.position.set(0.4, 0.7, 1); cam.add(head);
+scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+const holder = new THREE.Group(); scene.add(holder);        // turned by the user
+const R = eyes.map(E => { const r = new THREE.WebGLRenderer({ canvas: E.canvas, antialias: true }); r.setClearColor(0xffffff, 1); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); return r; });
+const lineMats = new Set();
+function lineMat(color, width, o = {}) { const m = new LineMaterial({ color, linewidth: width, ...o }); if (S && H) m.resolution.set(S, H); lineMats.add(m); return m; }  // lines made after the last layout get the current size too
+function segs(pts, mat) { const g = new LineSegmentsGeometry(); g.setPositions(pts); return new LineSegments2(g, mat); }
+function sizeGL() { R.forEach(r => r.setSize(S, H, false)); lineMats.forEach(m => m.resolution.set(S, H)); }
+// orbit about the vertical axis with up kept up, tilt clamped short of the poles; start at a three-quarter view
+const YAW0 = 0.5, PITCH0 = 0.38; let yaw = YAW0, pitch = PITCH0;
+const DIST = 7.0;
+function draw() {
+  const it = items[cur]; if (!it || it.kind === 'pair') return;
+  const th = set.depth * Math.PI / 180;
+  eyes.forEach((E, i) => {
+    if (set.mode === 'mono' && i === 1) return;
+    // parallel: left picture = left eye; cross-eyed: left picture = right eye
+    const sgn = set.mode === 'mono' ? 0 : (set.mode === 'cross' ? (i === 0 ? 1 : -1) : (i === 0 ? -1 : 1));
+    const a = sgn * th / 2;
+    cam.position.set(DIST * Math.cos(pitch) * Math.sin(yaw + a), DIST * Math.sin(pitch), DIST * Math.cos(pitch) * Math.cos(yaw + a)); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0);
+    cam.aspect = S / H; cam.updateProjectionMatrix();
+    R[i].render(scene, cam);
+  });
+}
+let raf = 0; const redraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+
+function ballObj() {
+  const g = new THREE.Group();
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+    vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 p = modelViewMatrix*vec4(position,1.); n = normalize(normalMatrix*normal); v = normalize(-p.xyz); gl_Position = projectionMatrix*p; }',
+    fragmentShader: 'varying vec3 n; varying vec3 v; void main(){ float r = 1.-abs(dot(n,v)); gl_FragColor = vec4(.13,.19,.24, pow(r,7.)*.85+.02); }' });
+  const s = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), m); s.renderOrder = 5; g.add(s);
+  const c = []; for (let k = 0; k < 256; k++) { const a = 2 * Math.PI * k / 256, b = 2 * Math.PI * (k + 1) / 256; c.push(Math.cos(a), Math.sin(a), 0, Math.cos(b), Math.sin(b), 0); }
+  g.add(segs(c, lineMat(0x7a8794, 1, { transparent: true, opacity: .6 })));
+  return g;
+}
+function surfaceMats(color) {
+  const c = new THREE.Color(color || '#dfe6ec'), back = c.clone().multiplyScalar(0.86);
+  const opt = { shininess: 16, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
+  const ms = [new THREE.MeshPhongMaterial({ color: c, side: THREE.FrontSide, ...opt }), new THREE.MeshPhongMaterial({ color: back, side: THREE.BackSide, ...opt })];
+  ms.forEach(m => surfMats.add(m)); return ms;
+}
+const surfMats = new Set();
+function applyGlass() { surfMats.forEach(m => { m.transparent = !!set.glass; m.opacity = set.glass ? 0.42 : 1; m.depthWrite = !set.glass; m.needsUpdate = true; }); }
+function toggleGlass() { set.glass = !set.glass; save(); applyGlass(); hud(); redraw(); }
+// spin: a slow turn about the vertical axis, off until asked for
+let spinning = false;
+function toggleSpin() { spinning = !spinning; hud(); if (spinning) spinStep(); }
+function spinStep() { if (!spinning) return; yaw += 0.006; draw(); requestAnimationFrame(spinStep); }
+// a computed surface on its parameter grid (walleye annulus format): rows x cols, last column repeats the first
+async function gridObj(it) {
+  const d = await (await fetch(it.src)).json(), bin = atob(d.X), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const q = new Int16Array(u8.buffer), X = new Float32Array(q.length); for (let i = 0; i < q.length; i++) X[i] = q[i] / d.quant;
+  const Rr = d.rows, C = d.cols, Cp = C - 1, P = (i, j) => 3 * (i * C + j), nrm = new Float32Array(X.length);
+  for (let i = 0; i < Rr; i++) for (let j = 0; j < C; j++) {
+    const a = P(Math.min(Rr - 1, i + 1), j), b = P(Math.max(0, i - 1), j), c = P(i, (j + 1) % Cp), e = P(i, (j - 1 + Cp) % Cp);
+    const tx = X[a] - X[b], ty = X[a + 1] - X[b + 1], tz = X[a + 2] - X[b + 2], sx = X[c] - X[e], sy = X[c + 1] - X[e + 1], sz = X[c + 2] - X[e + 2];
+    const nx = ty * sz - tz * sy, ny = tz * sx - tx * sz, nz = tx * sy - ty * sx, L = Math.hypot(nx, ny, nz) || 1, k = P(i, j);
+    nrm[k] = nx / L; nrm[k + 1] = ny / L; nrm[k + 2] = nz / L;
+  }
+  const idx = new Uint32Array((Rr - 1) * (C - 1) * 6); let t = 0;
+  for (let i = 0; i < Rr - 1; i++) for (let j = 0; j < C - 1; j++) { const a = i * C + j; idx.set([a, a + C, a + 1, a + 1, a + C, a + C + 1], t); t += 6; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(X, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const grp = new THREE.Group(); surfaceMats(it.color).forEach(m => grp.add(new THREE.Mesh(g, m)));
+  const row = i => { const a = []; for (let j = 0; j < C - 1; j++) { const p = P(i, j), r = P(i, j + 1); a.push(X[p], X[p + 1], X[p + 2], X[r], X[r + 1], X[r + 2]); } return a; };
+  const col = j => { const a = []; for (let i = 0; i < Rr - 1; i++) { const p = P(i, j), r = P(i + 1, j); a.push(X[p], X[p + 1], X[p + 2], X[r], X[r + 1], X[r + 2]); } return a; };
+  const net = [], n = d.n || 1, per = (C - 1) / n;
+  for (let k = 0; k < n; k++) for (const f of [0, .25, .5, .75]) net.push(...col(Math.round(k * per + f * per) % (C - 1)));
+  for (const i of [Math.round((Rr - 1) * .25), Math.round((Rr - 1) * .75)]) net.push(...row(i));
+  grp.add(segs(net, lineMat(0x22303c, .8, { transparent: true, opacity: .45 })));
+  grp.add(segs(row((Rr - 1) / 2), lineMat(0x1f6f86, 1.6)));
+  grp.add(segs([...row(0), ...row(Rr - 1)], lineMat(0xc0432b, 2.6)));
+  grp.rotation.x = -Math.PI / 2;                          // data are z-up
+  return grp;
+}
+// a model file: centred and scaled to the unit ball, its up axis turned to the screen's up
+async function meshObj(it) {
+  const f = it.format; let obj;
+  if (f === 'json') {                                       // tools/add_mesh.py --pack
+    const d = await (await fetch(it.src)).json(), b64 = t => { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b64(d.V)), 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(d.F)), 1));
+    if (d.C) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(b64(d.C)), 3, true));
+    g.computeVertexNormals();
+    const mats = surfaceMats(it.color); if (d.C) mats.forEach(m => { m.vertexColors = true; m.color.set(0xffffff); });
+    obj = new THREE.Group(); mats.forEach(m => obj.add(new THREE.Mesh(g, m)));
+  } else if (f === 'stl' || f === 'ply') {
+    const g = await (f === 'stl' ? new STLLoader() : new PLYLoader()).loadAsync(it.src);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const hasColor = !!g.attributes.color;
+    const mats = surfaceMats(it.color); if (hasColor) mats.forEach(m => { m.vertexColors = true; m.color.set(0xffffff); });
+    obj = new THREE.Group(); mats.forEach(m => obj.add(new THREE.Mesh(g, m)));
+  } else if (f === 'obj') {
+    obj = await new OBJLoader().loadAsync(it.src);
+    obj.traverse(o => { if (o.isMesh) { o.geometry.computeVertexNormals(); o.material = surfaceMats(it.color)[0]; o.material.side = THREE.DoubleSide; } });
+  } else {
+    obj = (await new GLTFLoader().loadAsync(it.src)).scene;
+  }
+  const wrap = new THREE.Group(); wrap.add(obj);
+  if (it.up === 'z') obj.rotation.x = -Math.PI / 2; else if (it.up === 'x') obj.rotation.z = Math.PI / 2;
+  wrap.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj), sph = box.getBoundingSphere(new THREE.Sphere());
+  const outer = new THREE.Group(); outer.add(wrap); wrap.position.copy(sph.center).multiplyScalar(-1);
+  outer.scale.setScalar(1 / (sph.radius || 1));
+  return outer;
+}
+const objCache = new Map();
+async function objectFor(it) {
+  if (objCache.has(it.id)) return objCache.get(it.id);
+  const g = new THREE.Group();
+  g.add(it.kind === 'grid' ? await gridObj(it) : await meshObj(it));
+  if (it.ball) g.add(ballObj());
+  objCache.set(it.id, g); return g;
+}
+
+/* ------------------------------------------------------------------ photographs: the two shots, with the window nudged by hand if wanted */
+let testMode = false;
+function testImage(eye) {             // eye: -1 left, +1 right, 0 one picture
+  const c = document.createElement('canvas'), w = S * 2, h = H * 2; c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.strokeStyle = '#222'; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20);
+  const d = 0.025 * w * eye;           // disparity: + in the left image brings a thing forward in parallel viewing
+  x.lineWidth = 3; x.beginPath(); x.moveTo(w / 2 - 30, h / 2); x.lineTo(w / 2 + 30, h / 2); x.moveTo(w / 2, h / 2 - 30); x.lineTo(w / 2, h / 2 + 30); x.stroke();
+  x.fillStyle = '#c0432b'; x.fillRect(w * 0.18 - d, h * 0.28, w * 0.26, w * 0.26);
+  x.fillStyle = '#2a5d8c'; x.beginPath(); x.arc(w * 0.69 + d, h * 0.66, w * 0.13, 0, 2 * Math.PI); x.fill();
+  x.font = `bold ${Math.round(w * 0.06)}px sans-serif`; x.textAlign = 'center'; x.fillStyle = '#fff';
+  x.fillText('FRONT', w * 0.31 - d, h * 0.28 + w * 0.15); x.fillText('BACK', w * 0.69 + d, h * 0.66 + w * 0.02);
+  return c.toDataURL();
+}
+function showTest() {
+  const L = testImage(set.mode === 'mono' ? 0 : -1), Rr = testImage(set.mode === 'mono' ? 0 : 1);
+  eyes.forEach((E, i) => { E.canvas.hidden = true; E.img.hidden = false; E.wait.hidden = true; E.img.style.transform = '';
+    const left = set.mode === 'cross' ? i === 1 : i === 0; E.img.src = set.mode === 'mono' || left ? L : Rr; });
+}
+function setTest(on) { testMode = on; const b = document.getElementById('test-card'); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Hide the test card' : 'Show the test card'; } if (on) showTest(); else if (items[cur]) go(cur, false); }
+function showPair(it) {
+  const nd = set.nudge[it.id] || [0, 0];
+  eyes.forEach((E, i) => {
+    E.canvas.hidden = true; E.img.hidden = false;
+    // parallel: left picture = left shot; cross-eyed: swapped
+    const left = set.mode === 'cross' ? i === 1 : i === 0, src = set.mode === 'mono' ? it.L : (left ? it.L : it.R);
+    E.img.src = src; E.img.style.transform = (src === it.R ? `translate(${nd[0] / 10}%, ${nd[1] / 10}%)` : '');
+    E.img.onload = () => { E.wait.hidden = true; };
+  });
+}
+
+/* ------------------------------------------------------------------ items */
+let token = 0;
+async function go(i, push = true) {
+  if (!items.length) return;
+  closeSetup(false);
+  cur = (i + items.length) % items.length; const it = items[cur], my = ++token;
+  if (push && location.hash.slice(1) !== it.id) history.replaceState(null, '', '#' + encodeURIComponent(it.id));
+  $('where').textContent = `${it.group || ''}`;
+  hud(); if (menu.open) renderMenu();
+  document.querySelectorAll('#fam button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.k === cur)));
+  text(it); layout();
+  eyes.forEach(E => { E.wait.hidden = false; E.wait.textContent = 'Loading'; });
+  if (it.kind === 'pair') { showPair(it); return; }
+  eyes.forEach(E => { E.canvas.hidden = false; E.img.hidden = true; });
+  try {
+    const g = await objectFor(it); if (my !== token) return;
+    holder.clear(); holder.add(g); yaw = YAW0; pitch = PITCH0; applyGlass();
+    eyes.forEach(E => { E.wait.hidden = true; }); draw();
+  } catch (e) { eyes.forEach(E => { E.wait.textContent = 'Could not load ' + it.src; }); }
+  const nx = items[(cur + 1) % items.length]; if (nx.kind !== 'pair') objectFor(nx).catch(() => {});
+}
+function text(it) {
+  const k = it.kind === 'pair'
+    ? 'Arrow keys move the right picture against the left (the stereo window): <kbd>←</kbd><kbd>→</kbd> push the scene back or bring it forward, <kbd>↑</kbd><kbd>↓</kbd> fix a vertical mismatch; <kbd>C</kbd> undoes it.'
+    : 'Drag a picture, or use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>, to turn it; <kbd>C</kbd> returns it to centre.';
+  $('card').innerHTML = `<h1>${esc(it.title)}</h1><p class="group">${esc(it.group || '')}${it.kind === 'mesh' ? ' · ' + esc((it.original ? it.original.split('.').pop() : it.format).toUpperCase()) + ' model' : it.kind === 'pair' ? ' · photograph pair' : ' · computed surface'}</p>`
+    + (it.note ? `<p>${esc(it.note)}</p>` : '')
+    + (it.align ? `<p class="group">Aligned from ${it.align.matches} matched points: turned ${it.align.rot_deg.toFixed(2)}°, scaled ${it.align.scale.toFixed(3)}, vertical mismatch left ${it.align.v_residual_px.toFixed(2)} px; parallax ${it.align.parallax_pct[0].toFixed(1)}% to ${it.align.parallax_pct[1].toFixed(1)}% of the width.</p>` : '')
+    + `<p class="keys">${k} <kbd>N</kbd> and <kbd>P</kbd> (or the wheel, or <kbd>Page Down</kbd> and <kbd>Page Up</kbd>) go to the next and previous item. <kbd>A</kbd> spins a surface or model, <kbd>T</kbd> makes it see-through. <kbd>G</kbd> (or <kbd>/</kbd>) opens the list inside the pictures: type to find, <kbd>↑</kbd><kbd>↓</kbd> and <kbd>Enter</kbd> to go, <kbd>Esc</kbd> to close. <kbd>M</kbd> changes parallel, cross-eyed and one picture; <kbd>+</kbd> and <kbd>−</kbd> resize; <kbd>F</kbd> turns the fused cursor off; <kbd>S</kbd> opens the set-up.</p>`;
+  $('text').scrollTop = 0;
+  eyes[0].el.setAttribute('aria-label', it.title);
+}
+
+/* ------------------------------------------------------------------ the fused layer: HUD, list, cursor */
+const huds = [$('hud0'), $('hud1')];
+const MODE = { parallel: 'parallel', cross: 'cross-eyed', mono: 'one picture' };
+function hud() {
+  const it = items[cur]; if (!it) return;
+  const solid = it.kind !== 'pair';
+  const html = `<div class="t">${esc(it.title)}</div><div class="w">${esc(it.group || '')} · ${cur + 1} of ${items.length} · ${MODE[set.mode]}</div>`
+    + (it.note ? `<div class="w">${esc(it.note)}</div>` : '')
+    + `<div class="b"><button type="button" data-a="prev">◀</button><button type="button" data-a="menu">List</button><button type="button" data-a="center">Centre</button><button type="button" data-a="mode">Mode</button>${solid ? `<button type="button" data-a="spin" aria-pressed="${spinning}">Spin</button><button type="button" data-a="glass" aria-pressed="${!!set.glass}">Glass</button>` : ''}<button type="button" data-a="next">▶</button></div>`;
+  huds.forEach(h => { h.innerHTML = html; });
+}
+const ACT = { prev: () => go(cur - 1), next: () => go(cur + 1), center, mode: cycleMode, spin: toggleSpin, glass: toggleGlass, menu: () => (menu.open ? closeMenu() : openMenu()) };
+huds.forEach(h => h.addEventListener('click', ev => { const b = ev.target.closest('button[data-a]'); if (b) ACT[b.dataset.a](); }));
+
+const menu = { open: false, sel: 0, q: '', rows: [], top: 0 };
+function renderMenu() {
+  const q = menu.q.toLowerCase(), rows = []; let last = null;
+  items.forEach((it, i) => {
+    if (q && !(it.title + ' ' + (it.group || '') + ' ' + it.id).toLowerCase().includes(q)) return;
+    if ((it.group || '') !== last) { rows.push({ sec: it.group || '' }); last = it.group || ''; }
+    rows.push({ i, t: it.title });
+  });
+  menu.rows = rows; const pick = rows.filter(r => r.i !== undefined);
+  if (!pick.some(r => r.i === menu.sel) && pick.length) menu.sel = pick[0].i;
+  const vis = Math.max(4, Math.floor((H - 40) / 17.5)), at = rows.findIndex(r => r.i === menu.sel);
+  if (at < menu.top + 1) menu.top = Math.max(0, at - 1); if (at > menu.top + vis - 2) menu.top = at - vis + 2;
+  menu.top = Math.max(0, Math.min(menu.top, Math.max(0, rows.length - vis)));
+  const body = rows.slice(menu.top, menu.top + vis).map(r => r.sec !== undefined ? `<li class="sec">${esc(r.sec)}</li>`
+    : `<li data-i="${r.i}" class="${r.i === menu.sel ? 'on' : ''}${r.i === cur ? ' here' : ''}">${esc(r.t)}</li>`).join('');
+  const html = `<div class="q">${menu.q ? 'Find: <b>' + esc(menu.q) + '</b>' : 'Go to: type to find, ↑↓ Enter, Esc'}</div><ol>${body}</ol>`;
+  eyes.forEach(E => { E.menu.innerHTML = html; E.menu.hidden = false; });
+}
+function openMenu() { menu.open = true; menu.sel = cur; menu.q = ''; menu.top = 0; renderMenu(); }
+function closeMenu() { menu.open = false; eyes.forEach(E => { E.menu.hidden = true; }); }
+function moveSel(d) { const p = menu.rows.filter(r => r.i !== undefined), k = p.findIndex(r => r.i === menu.sel); if (p.length) menu.sel = p[Math.max(0, Math.min(p.length - 1, k + d))].i; renderMenu(); }
+function menuKey(ev) {
+  const k = ev.key;
+  if (k === 'Escape') return closeMenu(), true;
+  if (k === 'ArrowDown') return moveSel(1), true; if (k === 'ArrowUp') return moveSel(-1), true;
+  if (k === 'PageDown') return moveSel(8), true; if (k === 'PageUp') return moveSel(-8), true;
+  if (k === 'Enter') { const i = menu.sel; closeMenu(); go(i); return true; }
+  if (k === 'Backspace') { menu.q = menu.q.slice(0, -1); renderMenu(); return true; }
+  if (k.length === 1) { if (k === '/' && !menu.q) return true; menu.q += k; renderMenu(); return true; }
+  return false;
+}
+eyes.forEach(E => {
+  E.menu.addEventListener('click', ev => { const li = ev.target.closest('li[data-i]'); if (li) { closeMenu(); go(+li.dataset.i); } });
+  E.menu.addEventListener('pointermove', ev => { const li = ev.target.closest('li[data-i]'); if (li && +li.dataset.i !== menu.sel) { menu.sel = +li.dataset.i; renderMenu(); } });
+});
+
+const stage = $('stage'), fcur = [$('fcur0'), $('fcur1')];
+let wAcc = 0, wT = 0;
+stage.addEventListener('wheel', ev => {
+  ev.preventDefault(); const now = performance.now(); if (now - wT > 400) wAcc = 0; wAcc += ev.deltaY; wT = now;
+  if (Math.abs(wAcc) < 60) return; const d = Math.sign(wAcc); wAcc = 0; menu.open ? moveSel(d) : go(cur + d);
+}, { passive: false });
+function fusedClass() { stage.classList.toggle('fused', set.fused && set.mode !== 'mono'); }
+stage.addEventListener('pointermove', ev => {
+  if (!set.fused || set.mode === 'mono') return;
+  const sb = stage.getBoundingClientRect(), r0 = eyes[0].el.getBoundingClientRect(), r1 = eyes[1].el.getBoundingClientRect();
+  const rr = ev.clientX < (r0.right + r1.left) / 2 ? r0 : r1, dx = ev.clientX - rr.left, y = ev.clientY - sb.top;
+  [r0, r1].forEach((r, i) => { fcur[i].hidden = false; fcur[i].style.left = (r.left - sb.left + dx) + 'px'; fcur[i].style.top = y + 'px'; });
+});
+stage.addEventListener('pointerleave', () => fcur.forEach(f => { f.hidden = true; }));
+
+/* ------------------------------------------------------------------ turning and nudging */
+function turn(dx, dy) {
+  const it = items[cur]; if (!it) return;
+  if (it.kind === 'pair') {
+    const nd = set.nudge[it.id] || [0, 0]; nd[0] += Math.sign(dx); nd[1] += Math.sign(dy); set.nudge[it.id] = nd; save(); showPair(it); return;
+  }
+  const rate = Math.PI / S;
+  yaw -= dx * rate; pitch = Math.max(-1.45, Math.min(1.45, pitch + dy * rate));
+  redraw();
+}
+function center() { const it = items[cur]; if (!it) return; if (it.kind === 'pair') { delete set.nudge[it.id]; save(); showPair(it); } else { yaw = YAW0; pitch = PITCH0; redraw(); } }
+eyes.forEach(E => {
+  let last = null;
+  E.el.addEventListener('pointerdown', ev => { if (ev.button > 0 || menu.open || items[cur]?.kind === 'pair') return; last = [ev.clientX, ev.clientY]; try { E.el.setPointerCapture(ev.pointerId); } catch (e) {} });
+  E.el.addEventListener('pointermove', ev => { if (!last) return; const dx = ev.clientX - last[0], dy = ev.clientY - last[1]; last = [ev.clientX, ev.clientY]; turn(dx, dy); });
+  const up = () => { last = null; }; E.el.addEventListener('pointerup', up); E.el.addEventListener('pointercancel', up);
+});
+function cycleMode() { const m = ['parallel', 'cross', 'mono']; set.mode = m[(m.indexOf(set.mode) + 1) % 3]; save(); fusedClass(); hud(); layout(); if (items[cur]?.kind === 'pair') showPair(items[cur]); }
+
+/* ------------------------------------------------------------------ set-up */
+function openSetup() {
+  setupOpen = true; const box = $('card'); box.innerHTML = ''; box.appendChild($('setup-tpl').content.cloneNode(true));
+  const sync = () => {
+    $('card-outline').style.width = (85.6 * set.pxmm) + 'px'; $('card-outline').style.height = (53.98 * set.pxmm) + 'px';
+    const [sp, held] = spacing();
+    $('spacing-note').innerHTML = set.mode === 'parallel'
+      ? `Centres ${(sp / set.pxmm).toFixed(0)} mm apart${held ? ', held at your eye spacing' : ''}. Parallel pairs farther apart than your eyes make the eyes turn outward, which is what strains them; the page will not do that.`
+      : set.mode === 'cross' ? `Centres ${(sp / set.pxmm).toFixed(0)} mm apart. Cross-eyed pairs are easier small and close together; widen the gap for a bigger fused picture.` : 'One picture: no stereo.';
+  };
+  const bind = (id, key, fmt, scale = 1) => { const inp = $('f-' + id), out = $('o-' + id); inp.value = set[key] * scale; out.textContent = fmt(set[key]);
+    inp.addEventListener('input', () => { set[key] = +inp.value / scale; out.textContent = fmt(set[key]); save(); layout(); sync(); }); };
+  bind('card', 'pxmm', v => (v * 25.4).toFixed(0) + ' px/in', 85.6); bind('ipd', 'ipd', v => v + ' mm'); bind('size', 'size', v => v + ' px');
+  bind('gap', 'gap', v => v + ' px'); bind('depth', 'depth', v => v + '°');
+  box.querySelectorAll('[data-m]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.m === set.mode));
+    b.addEventListener('click', () => { set.mode = b.dataset.m; save(); fusedClass(); hud(); layout(); sync(); box.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (items[cur]?.kind === 'pair') showPair(items[cur]); }); });
+  $('start').addEventListener('click', () => closeSetup(true));
+  $('test-card').addEventListener('click', () => setTest(!testMode));
+  sync(); $('text').scrollTop = 0;
+}
+function closeSetup(show) { if (!setupOpen) return; setupOpen = false; if (testMode) setTest(false); if (show && items[cur]) text(items[cur]); }
+$('to-setup').addEventListener('click', ev => { ev.preventDefault(); openSetup(); });
+
+/* ------------------------------------------------------------------ keys */
+document.addEventListener('keydown', ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const t = ev.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'), k = ev.key;
+  if (t && t.tagName === 'BUTTON' && (k === 'Enter' || k === ' ')) return;
+  if (menu.open && !typing && menuKey(ev)) { ev.preventDefault(); return; }
+  const st = 12, act = {
+    ArrowLeft: () => turn(-st, 0), ArrowRight: () => turn(st, 0), ArrowUp: () => turn(0, -st), ArrowDown: () => turn(0, st),
+    c: center, C: center, Home: center, 0: center,
+    n: () => go(cur + 1), N: () => go(cur + 1), PageDown: () => go(cur + 1), ']': () => go(cur + 1),
+    p: () => go(cur - 1), P: () => go(cur - 1), PageUp: () => go(cur - 1), '[': () => go(cur - 1),
+    g: openMenu, G: openMenu, '/': openMenu, Enter: openMenu,
+    m: cycleMode, M: cycleMode, s: openSetup, S: openSetup, a: toggleSpin, A: toggleSpin, t: toggleGlass, T: toggleGlass,
+    f: () => { set.fused = !set.fused; save(); fusedClass(); if (!set.fused) fcur.forEach(f => { f.hidden = true; }); }, F: () => act.f(),
+    '+': () => resize(20), '=': () => resize(20), '-': () => resize(-20), '−': () => resize(-20),
+  };
+  const f = act[k]; if (!f || (typing && k.startsWith('Arrow'))) return;
+  ev.preventDefault(); f();
+});
+function resize(d) { set.size = Math.max(120, Math.min(620, set.size + d)); save(); layout(); }
+addEventListener('resize', layout);
+addEventListener('hashchange', () => { const i = items.findIndex(it => it.id === decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i !== cur) go(i, false); });
+
+/* ------------------------------------------------------------------ start */
+fusedClass();
+try {
+  const c = await (await fetch(CAT)).json(); items = c.items; if (c.title) { $('cat-title').textContent = c.title; document.title = c.title; }
+  if (items.length <= 80) {
+    const bar = $('fam'); let g = null, h = '';
+    items.forEach((it, k) => { if (it.group !== g) { g = it.group; h += `<span>${esc((g || '').replace(/^Annuli: /, ''))}</span>`; } h += `<button type="button" data-k="${k}">${esc(it.short || (/^Rot /.test(it.title) ? it.title.slice(4) : /(\d+)-fold$/.test(it.title) ? 'k = ' + it.title.match(/(\d+)-fold$/)[1] : it.title))}</button>`; });
+    bar.innerHTML = h; bar.hidden = false; bar.addEventListener('click', ev => { const b = ev.target.closest('button[data-k]'); if (b) go(+b.dataset.k); });
+  }
+  const i = items.findIndex(it => it.id === decodeURIComponent(location.hash.slice(1)));
+  await go(i >= 0 ? i : 0);
+  if (!store?.getItem('walleye')) openSetup();
+} catch (e) { $('card').textContent = 'This viewer needs its catalog (' + CAT + ') beside it.'; }
+</script>
+</body>
+</html>

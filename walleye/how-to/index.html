@@ -24,9 +24,9 @@
 <body class="wy-page">
 <a class="wy-skip" href="#main">Skip to the content</a>
 <header class="wy-header">
-  <a class="wy-brand" href="/walleye/">Walleye</a>
+  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
   <nav class="wy-nav" aria-label="Walleye">
-    <a href="/walleye/">Home</a>
+    <a href="/walleye/start.html">Home</a>
     <a href="/walleye/viewer/">Viewer</a>
     <a href="/walleye/examples/">Examples</a>
     <a href="/walleye/setup/">Set up</a>
@@ -143,11 +143,11 @@
     <p>For a 3D model you are free to place the two cameras exactly, so you can avoid most problems of photography.</p>
     <h3 id="offaxis">Off-axis, not toe-in</h3>
     <p>There are two ways to set up the cameras. In <strong>toe-in</strong> both cameras are turned inward to point at the centre of the scene. In <strong>off-axis</strong> (parallel) both cameras look in the same direction, and each camera's frustum is skewed so the two images of the screen plane coincide. Toe-in is simple but it tilts the two image planes against each other. A square far from the centre of the picture then has different heights in the two views. This is <strong>vertical parallax</strong>, and it grows towards the corners. It makes fusion harder. Off-axis gives only horizontal disparity, which is what the eyes expect. A parallel pair with a horizontal image shift (for example cropped or offset) is equivalent.</p>
-    <p>Which method the Walleye library uses is written in <a href="/walleye/docs/api.md">the API notes</a>.</p>
+    <p>Which method the Walleye library uses is written in <a href="/walleye/reference/api.md">the API notes</a>.</p>
     <h3 id="render-baseline">Baseline relative to distance</h3>
     <p>Use a baseline proportional to the distance from the cameras to the object, not a fixed number. Walleye's default is 6% of that distance, about 3.4 degrees between the two lines of sight. The 1/30 rule above is about 3.3% of the distance to the nearest point, so 6% is stronger. Reduce it if the pair is hard to fuse. Frame the object once, from its bounding sphere, so it does not change size as you turn it.</p>
     <h3 id="scene-json">Using Walleye scene JSON</h3>
-    <p>A scene is a small JSON file. The smallest useful one is a cube drawn as lines. Save it as <code>examples/scenes/cube.json</code> (or anywhere) and mount it. The full list of fields is in <a href="/walleye/docs/scene-format.md">the scene format notes</a>.</p>
+    <p>A scene is a small JSON file. The smallest useful one is a cube drawn as lines. Save it as <code>examples/scenes/cube.json</code> (or anywhere) and mount it. The full list of fields is in <a href="/walleye/reference/scene-format.md">the scene format notes</a>.</p>
 <pre><code>{
   "version": 1,
   "id": "cube",
@@ -230,7 +230,7 @@
 </main>
 
 <footer class="wy-footer">
-  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/">Home</a> · <a href="/walleye/docs/contributing.md">Contributing</a></p>
+  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/start.html">Home</a> · <a href="/walleye/reference/contributing.md">Contributing</a></p>
 </footer>
 <script src="/walleye/lib/walleye.js"></script>
 <script>
