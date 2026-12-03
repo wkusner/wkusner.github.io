@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derivimeter and Integraph</title>
+<meta name="description" content="Calculus by instrument: a mirror that finds the slope of a drawn curve, and a carriage that draws the integral of a curve as it traces it.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.axis{stroke:var(--muted);stroke-width:1;}
+.curve{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;}
+.curve.faint{stroke:var(--line);stroke-width:2;}
+.curve.image{stroke:var(--amber);stroke-dasharray:7 4;}
+.mirror{stroke:var(--accent);stroke-width:5;stroke-linecap:round;opacity:.85;}
+.knob{fill:var(--accent);stroke:var(--panel);stroke-width:2;cursor:grab;touch-action:none;}
+.foot{fill:var(--panel);stroke:var(--ink);stroke-width:2;cursor:ew-resize;touch-action:none;}
+.knob:focus,.foot:focus{outline:none;}
+.knob:focus-visible,.foot:focus-visible{stroke:var(--hair);stroke-width:4;}
+.pen{fill:none;stroke:var(--hair);stroke-width:2.5;}
+.carriage{stroke:var(--scale-edge);stroke-width:8;opacity:.6;}
+.radius{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4;}
+.pole{fill:var(--accent);}
+.wheel{stroke:var(--accent);stroke-width:5;stroke-linecap:round;}
+.tracer{fill:var(--ink);}
+.penpt{fill:var(--hair);}
+#dm-x,#dm-phi{width:80px;}
+#dm-svg,#ig-svg{max-width:640px;display:block;margin:0 auto;touch-action:none;}
+</style>
+<script src="derivimeter.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Derivimeter <span>and Integraph</span></h1>
+    <p class="tag">Calculus with instruments: a mirror laid across a drawn curve finds its slope, and a carriage with a steering wheel traces a curve and draws its integral beside it. No formula is needed, only the drawing.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="mirror">The derivimeter</button>
+    <button type="button" data-t="integraph">The integraph</button>
+  </nav>
+
+  <!-- MIRROR -->
+  <section id="p-mirror" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="dm-svg" class="fig" viewBox="0 0 600 400" role="group" aria-label="A curve, a mirror across it, and the reflection of the curve in the mirror"></svg></div>
+        <div id="dm-read" class="read" aria-live="polite"></div>
+        <div id="dm-status" class="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Turn the mirror</h2>
+        <div class="row"><label class="small" for="dm-curve">Curve</label><select id="dm-curve"><option value="sin">y = sin x</option><option value="para">y = x²/4 − 1</option><option value="cubic">y = x³/6 − x</option><option value="bell">y = 2e^(−x²)</option><option value="abs">y = |x| − 1</option></select></div>
+        <div class="row"><label class="small" for="dm-x">At x</label><input id="dm-x" type="number" min="-3" max="3" step="0.02"><label class="small" for="dm-phi">mirror (°)</label><input id="dm-phi" type="number" min="0.1" max="179.9" step="0.5"></div>
+        <div class="row"><button type="button" id="dm-show">Show me</button></div>
+        <p class="small">Drag the blue knob to turn the mirror, and the white dot to move along the curve (or Tab to them and use the arrow keys). Solid: the curve in front of the mirror. Dashed: its reflection. When the two join with no corner, the mirror is on the normal and the tangent is at right angles to it.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>A mirror for slopes</h2>
+      <p><b>Why a mirror.</b> A mirror held across a curve shows the curve in front of it and, in the glass, that piece turned back. If the mirror is at right angles to the curve, the reflection carries on where the curve leaves off with no corner; tilt the mirror by an angle and the join bends by twice that angle. The eye is very good at seeing a bend, so the method is surprisingly accurate.</p>
+      <p><b>The instrument.</b> Derivimeters, or tangent meters, put a small mirror or prism on a protractor. Set it on the curve, turn it until the join is smooth, read the angle, and the slope is the tangent of the angle less 90°. Draftsmen used plain mirror rulers to draw normals the same way.</p>
+      <p><b>Where it fails.</b> Try y = |x| − 1 at x = 0: no angle makes the join smooth, because the curve has no tangent there. The instrument shows what a derivative is, and when there is none.</p>
+    </section>
+  </section>
+
+  <!-- INTEGRAPH -->
+  <section id="p-integraph" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="ig-svg" class="fig" viewBox="0 0 600 400" role="img" aria-label="A curve in black and its integral, drawn by the integraph's pen, in red"></svg></div>
+        <div id="ig-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Trace the curve</h2>
+        <div class="row"><label class="small" for="ig-curve">Curve</label><select id="ig-curve"><option value="sin">y = sin x</option><option value="para">y = x²/4 − 1</option><option value="cubic">y = x³/6 − x</option><option value="bell">y = 2e^(−x²)</option><option value="abs">y = |x| − 1</option></select><label class="small" for="ig-a">pole distance a</label><select id="ig-a"><option>1</option><option>2</option></select></div>
+        <div class="ctl"><label for="ig-x">Carriage at x</label><input id="ig-x" type="range" min="-3" max="3" step="0.01" value="-3"><output id="ig-xo"></output></div>
+        <div class="row"><button type="button" id="ig-run" class="primary">Trace from −3 to 3</button></div>
+        <p class="small">The black dot follows the curve. A pole rides a distance a behind it on the axis; the dashed radius runs from the pole to the black dot. The pen's wheel (blue) is kept parallel to the radius, so the red pen climbs at slope f(x)/a: it draws the integral.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>A wheel that integrates</h2>
+      <p><b>Steering.</b> A sharp wheel can only roll the way it points. Point it along the radius, whose slope is f(x)/a, and as the carriage moves the pen climbs at that slope. A curve whose slope is f/a is the integral of f, divided by a.</p>
+      <p><b>Abdank-Abakanowicz.</b> The Polish engineer Bruno Abdank-Abakanowicz worked out the integraph in 1878, and Coradi of Zurich built it from the 1880s. Engineers used it to integrate load curves into shear and bending moment, and speed into distance, straight from the drawing.</p>
+      <p><b>Twice.</b> Run the pen's curve through the machine again and you get the second integral. The planimeters in the <a href="/planimeters/">Planimeter Bench</a> give only the final area; the integraph draws the whole running total.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>
