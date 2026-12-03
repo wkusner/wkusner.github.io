@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brocot's Gear Rule</title>
+<meta name="description" content="Approximate any number by fractions with the Stern–Brocot tree, and cut gear trains that turn at that ratio, as clockmakers did.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.span{stroke:var(--scale-edge);stroke-width:6;stroke-linecap:round;}
+.target{stroke:var(--hair);stroke-width:2;}
+.med{fill:var(--panel);stroke:var(--muted);stroke-width:1.5;}
+.med.best{fill:var(--accent);stroke:var(--accent);}
+.mlab{fill:var(--muted);font-family:var(--mono);}
+.mlab.best{fill:var(--ink);font-weight:600;}
+.dir{fill:var(--brass);font-family:var(--mono);font-weight:600;}
+.gear{stroke:#5A4520;stroke-width:1;}
+.gear.drv{fill:#D9B97F;}
+.gear.mid{fill:#C9A45F;}
+.gear.mid2{fill:#E7D2A3;}
+.gear.out{fill:#B98A55;}
+.spoke{stroke:#3E2A17;stroke-width:3;stroke-linecap:round;}
+.axle{fill:#3E2A17;}
+#gr-own,#tr-own{width:140px;}
+#gr-min,#gr-max{width:70px;}
+@media (max-width:600px){#tr-svg{min-width:520px;}}
+</style>
+<script src="gears.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Brocot's <span>Gear Rule</span></h1>
+    <p class="tag">A clock can only turn at ratios of whole numbers of teeth. To make a moon dial or a planetarium, a clockmaker needs fractions close to awkward numbers with tops and bottoms that factor into wheels he can cut. A Paris clockmaker found the way down a tree of fractions.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="tree">The tree of fractions</button>
+    <button type="button" data-t="gears">Cutting gears</button>
+  </nav>
+
+  <!-- TREE -->
+  <section id="p-tree" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="tr-svg" class="fig" viewBox="0 0 640 330" role="img" aria-label="Each row is the interval between two fractions, the mediant marked in it, and the target number as a red line"></svg></div>
+        <div id="tr-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Squeeze a number</h2>
+        <div class="row"><label class="small" for="tr-x">Number</label><select id="tr-x"><option value="pi">π</option><option value="sqrt2">√2</option><option value="phi">golden ratio</option><option value="e">e</option><option value="month">lunar month, 29.530589 days</option><option value="metonic">lunar months in a year, 12.36827</option><option value="own">your own</option></select></div>
+        <div id="tr-ownrow" class="row" hidden><label class="small" for="tr-own">x</label><input id="tr-own" type="number" step="any" value="1.7320508"></div>
+        <div class="ctl"><label for="tr-n">Steps</label><input id="tr-n" type="range" min="1" max="30" step="1" value="10"><output id="tr-no"></output></div>
+        <div class="row"><button type="button" id="tr-step" class="primary">One step more</button></div>
+        <p class="small">Start between the whole numbers either side. Each step adds tops and bottoms, a/b and c/d giving (a + c)/(b + d), which always lies between them; keep the half that holds the number (L or R). Each row is zoomed to its own interval. A filled dot is closer than every fraction before it.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Mediants</h2>
+      <p><b>The tree.</b> Starting from 0/1 and 1/0 and inserting mediants forever produces every positive fraction exactly once, in lowest terms. Moritz Stern described it in 1858 and Achille Brocot, a clockmaker, in 1861, for different reasons: Stern for number theory, Brocot for cutting wheels.</p>
+      <p><b>Best approximations.</b> Every fraction that comes closer to x than any fraction with a smaller bottom lies on the path down to x. The runs of L and R are the terms of the continued fraction: π is [3; 7, 15, 1, 292, ...], and the long run of 292 is why 355/113 is so good.</p>
+      <p><b>Hard numbers.</b> The golden ratio is all ones: its path zigzags L, R, L, R and every fraction is a ratio of Fibonacci numbers, closing in as slowly as any number can.</p>
+    </section>
+  </section>
+
+  <!-- GEARS -->
+  <section id="p-gears" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="gr-svg" class="fig" viewBox="0 0 620 300" role="img" aria-label="A gear train: the driver on the left, the last wheel on the right"></svg></div>
+        <div id="gr-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Find the wheels</h2>
+        <div class="row"><label class="small" for="gr-x">Ratio</label><select id="gr-x"><option value="month">lunar month, 29.530589 days</option><option value="metonic">lunar months in a year, 12.36827</option><option value="pi">π</option><option value="sqrt2">√2</option><option value="own">your own</option></select></div>
+        <div id="gr-ownrow" class="row" hidden><label class="small" for="gr-own">x</label><input id="gr-own" type="number" step="any" value="7.2"></div>
+        <div class="row"><label class="small" for="gr-st">Stages</label><select id="gr-st"><option value="1">one pair</option><option value="2" selected>two pairs</option></select><label class="small" for="gr-min">teeth from</label><input id="gr-min" type="number" min="4" value="10"><label class="small" for="gr-max">to</label><input id="gr-max" type="number" min="10" max="200" value="100"></div>
+        <div class="ctl"><label for="gr-turn">Turn the driver</label><input id="gr-turn" type="range" min="0" max="60" step="0.1" value="0"><output id="gr-tno"></output></div>
+        <p class="small">The ratio is turns of the driver for one turn of the last wheel. With two pairs, a drives b, c turns with b on the same axle and drives d, and the ratio is (b × d) / (a × c). The page tries every pair of tooth counts and keeps the closest.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Fractions you can cut</h2>
+      <p><b>The moon dial.</b> A moon-phase clock advances a disc of 59 teeth by one tooth a day and paints two moons on it, so a lunation takes 59/2 = 29.5 days. The real month is 29.530589 days, and the dial is a day wrong after about two and a half years. Better fractions need more wheels.</p>
+      <p><b>Primes get in the way.</b> The closest fractions often have a large prime on top or bottom, and no wheel can have 4,723 teeth. Brocot's method moves along the tree to a nearby fraction whose top and bottom split into factors small enough to cut, and checks how much accuracy that costs.</p>
+      <p><b>Antikythera.</b> The Greek mechanism found in a wreck off Antikythera, from the second or first century BC, used the Metonic cycle, 235 months in 19 years, which the tree finds for the months in a year, and a wheel of 223 teeth for the eclipse cycle: gear ratios as astronomy.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

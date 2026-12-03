@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nomograms and Lill's Method</title>
+<meta name="description" content="Calculating with a ruler laid across printed scales: parallel scales for multiplication, concurrent scales for resistors in parallel, and Lill's method for the roots of polynomials.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.iso{stroke:var(--hair);stroke-width:2;}
+.pt{stroke:var(--panel);stroke-width:2;}
+.pt.a{fill:var(--accent);}
+.pt.b{fill:var(--amber);}
+.pt.c{fill:var(--hair);}
+.hitz{fill:transparent;cursor:ns-resize;touch-action:none;}
+.hitl{stroke:transparent;stroke-width:34;cursor:pointer;touch-action:none;}
+.hitz:focus,.hitl:focus{outline:none;}
+.hitz:focus-visible{fill:var(--ma);opacity:.5;}
+.hitl:focus-visible{stroke:var(--ma);}
+.guide{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4;}
+.cpath{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;}
+.tpath{fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;}
+.tpath.hit{stroke:var(--good);stroke-width:3;}
+.clab{fill:var(--ink);font-family:var(--mono);font-weight:500;}
+#pa-a,#pa-b,#cc-r1,#cc-r2{width:80px;}
+#li-c{width:220px;font:14px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 8px;}
+#pa-svg,#cc-svg,#li-svg{max-width:640px;display:block;margin:0 auto;}
+</style>
+<script src="nomograms.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Nomograms <span>and Lill's Method</span></h1>
+    <p class="tag">A nomogram is a slide rule with nothing that slides: printed scales and a straight edge laid across them. Where the edge crosses the third scale is the answer. And a polynomial can be solved by drawing a path of right angles.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="parallel">Parallel scales</button>
+    <button type="button" data-t="concurrent">Concurrent scales</button>
+    <button type="button" data-t="lill">Lill's method</button>
+  </nav>
+
+  <!-- PARALLEL -->
+  <section id="p-parallel" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="pa-svg" class="fig" viewBox="0 0 600 410" role="group" aria-label="Three parallel logarithmic scales; a straight line joins a and b and crosses the middle scale at a times b"></svg></div>
+        <div id="pa-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Lay the edge</h2>
+        <div class="row"><label class="small" for="pa-a">a</label><input id="pa-a" type="number" min="1" max="100" step="any"><label class="small" for="pa-b">b</label><input id="pa-b" type="number" min="1" max="100" step="any"></div>
+        <p class="small">Drag up and down either outer scale, or Tab to it and use the arrow keys. The red line is the straight edge. To divide, lay the edge through the product on the middle scale and a on the left, and read b on the right.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Alignment charts</h2>
+      <p><b>Why it works.</b> Each scale is placed by logarithms. A straight line crosses the middle of three equally spaced parallels at the average of its heights on the outer two, and the average of log a and log b is half of log ab. So the middle scale is a log scale at half size.</p>
+      <p><b>D'Ocagne.</b> Maurice d'Ocagne named these charts nomograms and set out their theory in 1899. Any formula in three variables that can be written as a 3 × 3 determinant equal to zero can be drawn as an alignment chart, with scales that may be curved.</p>
+      <p><b>Everywhere.</b> Through the middle of the twentieth century engineers, gunners, navigators and doctors used nomograms printed in handbooks and on the backs of instruments: one chart, many answers, no batteries.</p>
+    </section>
+  </section>
+
+  <!-- CONCURRENT -->
+  <section id="p-concurrent" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="cc-svg" class="fig" viewBox="20 64 560 336" role="group" aria-label="Three scales from one point, sixty degrees apart; a line joins R1 and R2 and crosses the middle scale at R"></svg></div>
+        <div id="cc-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Two resistors in parallel</h2>
+        <div class="row"><label class="small" for="cc-r1">R1 (Ω)</label><input id="cc-r1" type="number" min="1" max="80"><label class="small" for="cc-r2">R2 (Ω)</label><input id="cc-r2" type="number" min="1" max="80"></div>
+        <p class="small">Drag along either outer scale, or Tab to it and use the arrow keys. All three scales are ordinary evenly spaced rulers.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Reciprocals on a ruler</h2>
+      <p><b>Sixty degrees.</b> With the two outer scales at 60° either side of the middle one, the line through R1 and R2 crosses the middle at R, where 1/R = 1/R1 + 1/R2. Each scale is a plain ruler; the angles do the arithmetic.</p>
+      <p><b>The proof.</b> The triangle from the centre to R1 and R2 splits into two triangles at R. Their areas, ½·R1·R·sin 60° and ½·R·R2·sin 60°, add to ½·R1·R2·sin 120°, and sin 60° = sin 120°. Divide by R1·R2·R and the formula falls out.</p>
+      <p><b>Many uses.</b> The same chart serves resistors in parallel, capacitors in series, springs in series, thin lenses in contact (1/f = 1/f1 + 1/f2) and the lens formula, and two workers sharing a job.</p>
+    </section>
+  </section>
+
+  <!-- LILL -->
+  <section id="p-lill" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="li-svg" class="fig" viewBox="0 0 560 380" role="img" aria-label="The coefficient path in black, turning left at each coefficient, and the trial path in amber"></svg></div>
+        <div id="li-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Aim the path</h2>
+        <div class="row"><label class="small" for="li-c">Coefficients, highest first</label><input id="li-c" type="text" spellcheck="false" autocomplete="off"></div>
+        <div id="li-status" class="status warn" aria-live="polite"></div>
+        <div class="ctl"><label for="li-th">Angle θ</label><input id="li-th" type="range" min="-89" max="89" step="0.1" value="-34"><output id="li-tho"></output></div>
+        <div id="li-roots" class="row"></div>
+        <p class="small">The black path walks each coefficient in turn, turning left 90° between them; a negative one walks backwards. The amber path leaves the start at angle θ, turns left at right angles each time it meets the line of the next segment, and lands on the end of the black path exactly when x = −tan θ is a root. It turns green when it lands.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Roots by right angles</h2>
+      <p><b>Lill, 1867.</b> The Austrian engineer Eduard Lill published this graphical way to find the real roots of any polynomial. It needs only a set square: draw the coefficient path once, then try angles for the trial path until it closes.</p>
+      <p><b>It is Horner's rule.</b> At each turn of the trial path, the distance along the coefficient path is the next partial value in Horner's evaluation, a<sub>n</sub>x + a<sub>n−1</sub>, then that times x plus a<sub>n−2</sub>, and so on. Landing on the end means the last value, p(x), is zero.</p>
+      <p><b>Folding.</b> Lill's paths turn up in paper folding: one fold can place two points on two lines at once, which solves any cubic through Lill's construction. That is how origami trisects angles and doubles the cube, which ruler and compass cannot.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>
