@@ -43,7 +43,7 @@ lawrence:
     - code: MATH 591 (DS)
       title: "Directed study: Electrical Random Walks"
       terms: [Fall 2025]
-      role: Directed study with one student, from Doyle and Snell, Random Walks and Electric Networks
+      role: Directed study, from Doyle and Snell, Random Walks and Electric Networks
       summary: >-
         Reading course on the link between random walks on graphs and electrical networks:
         harmonic functions and the Dirichlet problem, voltage, current and effective
@@ -52,7 +52,7 @@ lawrence:
     - code: MATH 591 (DS)
       title: "Directed study: Differential Topology"
       terms: [Winter 2025]
-      role: Directed study with one student, from Milnor, Topology from the Differentiable Viewpoint, and Guillemin and Pollack, Differential Topology
+      role: Directed study, from Milnor, Topology from the Differentiable Viewpoint, and Guillemin and Pollack, Differential Topology
       summary: >-
         Reading course on smooth manifolds studied through smooth maps: regular values and
         Sard's theorem, transversality, degree and intersection theory, and their
@@ -185,5 +185,5 @@ pittsburgh:
         and first-order logic, recursive relations and arithmetic, and the great limiting
         theorems of the twentieth century: Tarski's undefinability of truth, undecidability
         and Goedel's incompleteness theorems.
-    - {code: Math 1700, title: Topology, terms: [Spring 2011], role: Assistant}
-    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: Assistant}
+    - {code: Math 1700, title: Introduction to Topology, terms: [Spring 2011], role: 'Assistant, in a course taught by Bogdan Ion, from Armstrong, Basic Topology'}
+    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: 'Assistant, in a course taught by Jonathan Gartside'}
