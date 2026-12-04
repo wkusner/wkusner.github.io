@@ -1,5 +1,8 @@
 # Atlas categories. Order here is the order on /atlas/ and on the homepage.
 # key: matches the data file name (_data/atlas/<key>.csv) and claims' category.
+# To add to the atlas: add a block here (key, title, url, image, alt, blurb) and a page
+# under /atlas/. The card appears on /atlas/ automatically; the Projects menu entry
+# points at /atlas/ as a whole, so it never needs to change.
 - key: tammes
   title: Tammes and critical configurations
   url: /atlas/tammes/
