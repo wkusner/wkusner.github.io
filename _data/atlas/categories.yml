@@ -19,11 +19,11 @@
     How evenly a finite point set fills the sphere, measured against
     spherical caps.
 - key: annuli
-  title: Minimal annuli
+  title: Free boundary minimal surfaces
   url: /atlas/minimal-annuli/
   image: /assets/atlas/critical-catenoid.png
   alt: The critical catenoid inside the unit ball
   blurb: >-
-    Free boundary minimal annuli in the ball: the critical catenoid and its
-    covers, and the immersed annuli of the inner and outer bands and genus two,
+    Annuli and strips: free boundary minimal surfaces in the ball. The critical
+    catenoid and its covers, and the immersed annuli of the inner and outer bands and genus two,
     each with a 3D view.
