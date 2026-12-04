@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gates and Adders</title>
+<meta name="description" content="Switches that do logic, a ripple adder you can watch the carries cross, and a marble machine that counts in binary.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.wire{fill:none;stroke:var(--muted);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.wire.live{stroke:var(--amber);}
+.wire.carry{stroke-dasharray:6 4;}
+.wire.carry.live{stroke-dasharray:none;}
+.term{fill:var(--panel);stroke:var(--ink);stroke-width:2;}
+.blade{stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.blade.live{stroke:var(--amber);}
+.lamp{fill:var(--scale);stroke:var(--ink);stroke-width:2;}
+.lamp.on{fill:#F2C14E;stroke:var(--amber);filter:drop-shadow(0 0 8px #F2C14E);}
+.filament{fill:none;stroke:var(--ink);stroke-width:1.5;}
+.cell{stroke:var(--ink);stroke-width:2;}
+.cell.thick{stroke-width:5;}
+.coil{fill:var(--scale);stroke:var(--ink);stroke-width:1.5;}
+.coil.live{fill:var(--mb);stroke:var(--amber);}
+.fa{fill:var(--scale);stroke:var(--scale-edge);stroke-width:1.5;}
+.fa.busy{stroke:var(--amber);stroke-width:2.5;}
+.sbit{fill:var(--scale);stroke:var(--scale-edge);stroke-width:1.5;}
+.sbit.one{fill:var(--ma);stroke:var(--accent);}
+.bitlab{font-family:var(--mono);}
+.chute{fill:none;stroke:var(--scale-edge);stroke-width:8;stroke-linecap:round;}
+.chute.thin{stroke-width:3;}
+.slot{fill:var(--scale);stroke:var(--scale-edge);stroke-width:1.5;}
+.slot.hit{stroke:var(--amber);stroke-width:2.5;}
+.flip{stroke:var(--ink);stroke-width:5;stroke-linecap:round;}
+.marble{fill:var(--accent);}
+.bits{display:inline-flex;gap:4px;}
+button.bit{min-width:36px;font:600 16px var(--mono);padding:6px 0;}
+button.bit.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+table.truth{border-collapse:collapse;font:14px var(--mono);margin-top:4px;}
+table.truth th,table.truth td{padding:3px 14px;text-align:center;border-bottom:1px solid var(--line);}
+table.truth th{color:var(--muted);font-weight:500;}
+table.truth tr.now td{background:var(--ma);font-weight:600;}
+#mc-svg{max-width:440px;display:block;margin:0 auto;}
+@media (max-width:600px){#sw-svg,#ad-svg{min-width:540px;}}
+</style>
+<script src="gates.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Gates <span>and Adders</span></h1>
+    <p class="tag">Logic is something a switch can do. Put switches in series and in parallel and you have AND and OR; put full adders in a row and you can watch the carry run to the left; let marbles fall through toggles and they count in binary.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="switches">Switches</button>
+    <button type="button" data-t="adder">The ripple adder</button>
+    <button type="button" data-t="marbles">The marble counter</button>
+  </nav>
+
+  <!-- SWITCHES -->
+  <section id="p-switches" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="sw-svg" class="fig" viewBox="0 0 620 276" role="img" aria-label="A battery, switches or relay contacts, and a lamp"></svg></div>
+        <div id="sw-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Close the switches</h2>
+        <div class="row"><label class="small" for="sw-gate">Gate</label><select id="sw-gate"><option value="and">AND</option><option value="or">OR</option><option value="not">NOT</option><option value="xor">XOR</option><option value="nand">NAND</option></select></div>
+        <div class="row"><button type="button" id="sw-a" aria-pressed="false">Switch a</button><button type="button" id="sw-b" aria-pressed="false">Switch b</button></div>
+        <p id="sw-how" class="small"></p>
+        <table id="sw-table" class="truth" aria-label="Truth table; the current row is highlighted"></table>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Circuits are algebra</h2>
+      <p><b>Shannon, 1937.</b> In his master's thesis Claude Shannon showed that circuits of relays and switches obey Boole's algebra of logic: series is AND, parallel is OR, a contact that opens when its coil is energised is NOT. Simplifying a circuit became simplifying a formula, and the other way round.</p>
+      <p><b>The staircase.</b> Two-way switches at the top and bottom of a stair, wired through two travellers, give XOR: the lamp changes whenever either switch is flipped. Electricians wired this long before anyone called it a gate.</p>
+      <p><b>One gate is enough.</b> NAND alone makes every other gate: NOT a is a NAND a, AND is NAND followed by NOT, OR is NAND of the two NOTs. Relays gave way to valves and then transistors, but the algebra did not change.</p>
+    </section>
+  </section>
+
+  <!-- ADDER -->
+  <section id="p-adder" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="ad-svg" class="fig" viewBox="0 0 680 270" role="img" aria-label="Four full adders in a row; the carries pass from right to left"></svg></div>
+        <div id="ad-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Add two 4-bit numbers</h2>
+        <div class="row"><span class="small">a</span><span id="ad-A" class="bits" role="group" aria-label="Bits of a, largest first"></span><span id="ad-Av" class="small"></span></div>
+        <div class="row"><span class="small">b</span><span id="ad-B" class="bits" role="group" aria-label="Bits of b, largest first"></span><span id="ad-Bv" class="small"></span></div>
+        <div class="row"><button type="button" id="ad-run" class="primary">Run the adder</button></div>
+        <p class="small">Click a bit to flip it, then run the adder to watch the carries. Each full adder takes two gate delays to pass its carry on, so the last sum bit is not right until every adder to its right has finished. Try 15 + 1: the carry has to cross all four.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>The carry is the slow part</h2>
+      <p><b>A full adder.</b> It adds three bits, a, b and the carry in. The sum is a XOR b XOR carry; the carry out is 1 when at least two of the three are 1, which is (a AND b) OR ((a XOR b) AND carry). Five gates.</p>
+      <p><b>Ripple.</b> Chain n of them and the answer is right only after the carry has had time to travel the whole row: 2n gate delays here. A 64-bit ripple adder would wait 128. Real processors use carry-lookahead, which works out in advance where a carry will be born and where it will be passed on, and finishes in a time that grows like log n.</p>
+      <p><b>On paper too.</b> Column addition is the same machine, one decimal digit at a time, and the abacus shows the same ripple when a 9 turns over. Mechanical calculators had to solve it with gears: Pascal's machine let a falling weight push the carry on, and the Addiator, a pocket slide adder, makes you carry by hand by running the stylus round a hook.</p>
+    </section>
+  </section>
+
+  <!-- MARBLES -->
+  <section id="p-marbles" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="mc-svg" class="fig" viewBox="0 0 400 410" role="img" aria-label="A column of six toggles; a marble falling through them counts in binary"></svg></div>
+        <div id="mc-read" class="read" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Drop marbles</h2>
+        <div class="row"><button type="button" id="mc-drop" class="primary">Drop one</button><button type="button" id="mc-drop8">Drop eight</button><button type="button" id="mc-reset">Reset</button></div>
+        <p class="small">Each toggle tips left (0) or right (1). A marble tips the first toggle over. If the toggle goes from 0 to 1 it keeps the marble; if it goes from 1 to 0 it lets the marble roll on to the next. Read the toggles from the bottom up and they are the count in binary.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>A counter with no electricity</h2>
+      <p><b>The carry is a marble.</b> Flipping a 1 to a 0 and passing something on is exactly the carry in binary addition. Adding one to 0111 sends the marble through three toggles before the fourth catches it: 1000.</p>
+      <p><b>Marble machines.</b> Wooden binary counters of this kind are an old woodworker's project, and toys such as Digi-Comp II (1960s) and Turing Tumble (2017) build whole computers from falling balls and flip-flops: adders, counters, even multiplication.</p>
+      <p><b>Why binary.</b> A toggle has two stable states and needs no reading of how far it has turned. That is why switches, relays and transistors all count in base two: a decimal wheel needs ten positions held apart, a toggle only two.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

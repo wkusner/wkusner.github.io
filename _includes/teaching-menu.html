@@ -1,0 +1,9 @@
+{% comment %} Header "Teaching" drop-down. Driven by _data/teaching.yml. Behaviour in /assets/projects-menu.js (shared with Projects). {% endcomment %}
+<div class="nav-drop" data-nav-menu>
+  <button type="button" class="page-link nav-drop-button" aria-expanded="false" aria-controls="teaching-menu-list">Teaching <span aria-hidden="true" class="nav-drop-caret">&#9662;</span></button>
+  <ul class="nav-drop-menu" id="teaching-menu-list">
+    {% for p in site.data.teaching %}
+    <li><a href="{{ p.url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}{% if p.note %}<span class="nav-drop-note">{{ p.note }}</span>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</div>

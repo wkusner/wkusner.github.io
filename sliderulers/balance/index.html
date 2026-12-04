@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Balance</title>
+<meta name="description" content="Bachet's weights in binary and balanced ternary, the twelve-coin problem in three weighings, and the steelyard.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.base,.post{fill:var(--brass);stroke:var(--brass);stroke-width:6;}
+.beamb{stroke:var(--brass);stroke-width:7;stroke-linecap:round;}
+.fulcrum{fill:var(--ink);}
+.needle{stroke:var(--hair);stroke-width:2;}
+.cord{stroke:var(--muted);stroke-width:1.2;}
+.pan{fill:var(--scale);stroke:var(--scale-edge);stroke-width:1.5;}
+.object{fill:var(--accent);fill-opacity:.85;}
+.weight{fill:var(--ink);}
+.coinp{fill:var(--brass);}
+.wlab{fill:#fff;font:600 11px var(--mono);}
+.object+.wlab{font-size:14px;}
+.wbtn{font-family:var(--mono);}
+.wbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.coins{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.coin{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:50px;font-family:var(--mono);}
+.coin small{font:10px var(--sans);color:var(--muted);}
+.coin.left{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.coin.right{background:var(--brass);color:#fff;border-color:var(--brass);}
+.coin.left small,.coin.right small{color:inherit;}
+table.plan{border-collapse:collapse;font:13px var(--mono);}
+table.plan th,table.plan td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left;}
+#co-log{margin:0;padding-left:20px;font-size:14px;}
+@media (max-width:600px){.figbox svg.fig{min-width:540px;}}
+</style>
+<script src="balance.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>The <span>Balance</span></h1>
+    <p class="tag">The oldest computer that compares. Put weights on the pans until the needle stands straight, and the choice of weights turns out to be a choice of number system.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="bachet">Bachet's weights</button>
+    <button type="button" data-t="coins">Twelve coins</button>
+    <button type="button" data-t="steelyard">The steelyard</button>
+  </nav>
+
+  <!-- BACHET -->
+  <section id="p-bachet" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="ba-svg" class="fig" viewBox="0 0 720 330" role="img" aria-label="A beam balance: the object on the left pan, weights on either pan"></svg></div>
+        <div id="ba-status" class="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Weigh it</h2>
+        <div class="row"><label class="small" for="ba-set">Weights</label><select id="ba-set"><option value="ternary">1, 3, 9, 27 on either pan</option><option value="binary">1, 2, 4, 8, 16, 32 on the far pan</option></select></div>
+        <div class="row"><label class="small" for="ba-n">Object</label><input id="ba-n" type="number" min="1" value="23"><span class="small">from 1 to <span id="ba-max">40</span></span></div>
+        <p class="small">Press a weight to move it: off, then the far pan, then (with the ternary set) the pan with the object.</p>
+        <div id="ba-weights" class="row"></div>
+        <div class="row"><button type="button" id="ba-new">New object</button><button type="button" id="ba-show">Show the answer</button></div>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Two answers to one question</h2>
+      <p><b>The question.</b> Bachet (1612) asked for the fewest weights that weigh every whole number of pounds from 1 to 40. Fibonacci had posed a version of it in 1202.</p>
+      <p><b>One pan: binary.</b> If weights may only go opposite the object, each is in or out, and 1, 2, 4, 8, 16, 32 reach 63, every number once: that is writing n in base two.</p>
+      <p><b>Either pan: balanced ternary.</b> If a weight may also sit with the object, each is +1, 0 or −1 times itself, and 1, 3, 9, 27 reach 40 = (81 − 1)/2. That is writing n in base three with digits −1, 0, 1, a system with no separate sign and where rounding is truncating. The Soviet Setun computer (1958) worked in it.</p>
+      <p><b>The slide rule's cousin.</b> The balance adds by putting things on pans; subtracting is putting them on the other side. The ternary answer is the abacus's complement rule in a third form: 2 = 3 − 1.</p>
+    </section>
+  </section>
+
+  <!-- COINS -->
+  <section id="p-coins" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="co-svg" class="fig" viewBox="0 0 720 330" role="img" aria-label="A beam balance with coins on its pans"></svg></div>
+        <div id="co-status" class="status" aria-live="polite"></div>
+        <ol id="co-log"></ol>
+      </div>
+      <div class="card">
+        <h2>Find the false coin</h2>
+        <p class="small">One coin of twelve is false: heavier or lighter, you do not know which. Press a coin to move it: left pan, right pan, off.</p>
+        <div id="co-coins" class="coins"></div>
+        <div class="row"><button type="button" id="co-weigh" class="primary">Weigh</button><button type="button" id="co-clear">Take all off</button></div>
+        <div class="row"><label class="small" for="co-pick">It is coin</label><select id="co-pick"></select><label class="sr" for="co-hl">heavy or light</label><select id="co-hl"><option value="heavy">heavy</option><option value="light">light</option></select><button type="button" id="co-guess">Say so</button></div>
+        <div class="row"><button type="button" id="co-new">New coins</button><button type="button" id="co-showplan">Show a plan</button></div>
+        <div id="co-plan" hidden></div>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Counting outcomes</h2>
+      <p><b>Twenty-four cases, twenty-seven answers.</b> Twelve coins, each heavy or light, is 24 possibilities. Each weighing has three outcomes, so three weighings have 27: just enough room, and the reason three is possible at all. Thirteen coins would need 26 of the 27 and do not quite fit when you must also say heavy or light.</p>
+      <p><b>A plan that does not look back.</b> The plan here fixes all three weighings in advance. Each coin's places (left, right, off) form a word of three letters; no two coins have the same word or mirror words, and every weighing has four coins on each side. Freeman Dyson worked out this way of seeing it in 1946.</p>
+      <p><b>The ternary again.</b> The outcomes are a number in base three, read off the needle. The balance is an instrument that answers in balanced ternary whether you ask it to or not.</p>
+    </section>
+  </section>
+
+  <!-- STEELYARD -->
+  <section id="p-steelyard" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="sy-svg" class="fig" viewBox="0 0 720 260" role="img" aria-label="A steelyard: a load on the short arm, a poise sliding on the long graduated arm"></svg></div>
+        <div class="ctl"><label for="sy-x">Poise</label><input id="sy-x" type="range" min="0" max="20" step="0.5" value="2"><output id="sy-xo"></output></div>
+        <div id="sy-status" class="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Weigh with one weight</h2>
+        <p class="small">The load hangs one unit from the pivot. Slide the poise, which weighs 1, along the long arm until the beam is level, and read the load's weight off the arm.</p>
+        <div class="row"><button type="button" id="sy-new" class="primary">New load</button></div>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>Moments</h2>
+      <p><b>Archimedes' law.</b> A beam balances when weight times distance is the same on both sides: W · a = w · x. Fix the load's distance a and the poise's weight w, and the poise's distance x is proportional to the load, so the arm is graduated evenly.</p>
+      <p><b>A slide rule for one product.</b> The steelyard computes W = w x / a with a single moving part, as a slide rule does, but on an even scale, because here only one factor moves. Put the hook on a second, closer notch and the same arm reads a heavier range: that is a change of scale, like the folded scales of a slide rule.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

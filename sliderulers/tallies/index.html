@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tallies and Knots</title>
+<meta name="description" content="Tally marks, the Exchequer's split tally sticks, and the Inka quipu: counting and recording without writing numbers down.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F4E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../rules.css">
+<style>
+.mark{stroke:var(--ink);stroke-width:3;stroke-linecap:round;}
+.mark.thin{stroke-width:2;}
+.dot{fill:var(--ink);}
+.wood{fill:#D9B97F;stroke:#8A6A35;stroke-width:1.5;}
+.notch{fill:var(--bg);stroke:#8A6A35;stroke-width:1;}
+.slit{stroke:#5A3A1C;stroke-width:1.5;}
+.topcord{stroke:#8A6A35;stroke-width:6;stroke-linecap:round;}
+.cord{fill:none;stroke:#B8863B;stroke-width:3;}
+.sumcord{stroke:var(--accent);}
+.guide{stroke:var(--line);stroke-dasharray:3 5;}
+.knot{fill:#7A4E1D;}
+.turn{stroke:#E8C990;stroke-width:1;}
+.eight{fill:none;stroke:#7A4E1D;stroke-width:4;}
+.sumlab{fill:var(--accent);}
+#st-l,#st-s,#st-d{width:72px;}
+@media (max-width:600px){.figbox svg.fig{min-width:540px;}}
+</style>
+<script src="tallies.js" defer></script>
+<script src="/ga.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
+    <h1>Tallies <span>and Knots</span></h1>
+    <p class="tag">Before numbers were written they were cut, scratched and tied. A tally keeps one mark for each thing; a split stick keeps two parties honest; a knotted cord keeps a place-value number, zero included.</p>
+  </header>
+  <nav id="tabs" aria-label="Plates">
+    <button type="button" data-t="marks">Tally marks</button>
+    <button type="button" data-t="split">The split tally</button>
+    <button type="button" data-t="quipu">The quipu</button>
+  </nav>
+
+  <!-- MARKS -->
+  <section id="p-marks" class="panel">
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="tm-svg" class="fig" viewBox="0 0 680 360" role="img" aria-label="The same count in three tally styles"></svg></div>
+      </div>
+      <div class="card">
+        <h2>Count</h2>
+        <div class="ctl"><label for="tm-n">Things</label><input id="tm-n" type="range" min="0" max="120" step="1" value="37"><output id="tm-no"></output></div>
+        <div id="tm-read" class="read" aria-live="polite"></div>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>One mark per thing</h2>
+      <p><b>Unary.</b> A tally is the number system with one symbol: n is written with n marks. It needs no zero and no arithmetic, and adding is just making more marks, which is why it is still how votes and laps are counted.</p>
+      <p><b>Grouping.</b> The eye sees up to about four things at once without counting (subitizing), so every tally style groups: the English gate of five, the Chinese 正 of five strokes, which is a character as well as a count, and the forester's square of ten, four dots, four sides and two diagonals.</p>
+      <p><b>The oldest.</b> Notched bones such as the Lebombo bone (about 43,000 years old) and the Ishango bone (about 20,000) carry rows of marks that most read as tallies; whether they are anything more is argued.</p>
+    </section>
+  </section>
+
+  <!-- SPLIT -->
+  <section id="p-split" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="st-svg" class="fig" viewBox="0 0 700 150" role="img" aria-label="A hazel tally stick with notches, and its two halves when split"></svg></div>
+        <div id="st-read" aria-live="polite"></div>
+        <div id="st-status" class="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Cut a tally</h2>
+        <div class="row"><label class="small" for="st-l">£</label><input id="st-l" type="number" min="0" value="1243"><label class="small" for="st-s">s</label><input id="st-s" type="number" min="0" max="19" value="7"><label class="small" for="st-d">d</label><input id="st-d" type="number" min="0" max="11" value="4"></div>
+        <div class="row"><button type="button" id="st-cut" class="primary">Cut the notches</button><button type="button" id="st-split">Split it</button></div>
+        <div class="row"><button type="button" id="st-forge">Forge the stock</button><button type="button" id="st-join">Join the halves</button></div>
+        <p class="small">The notches are cut across the edge, so splitting the stick through them leaves the same notches on both halves. Widest to narrowest: £1,000 a palm's breadth, £100 a thumb's, £20 a little finger's, £1 a barleycorn's, a shilling a small cut, a penny a slit. 12 pence to the shilling, 20 shillings to the pound.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>A receipt that checks itself</h2>
+      <p><b>Stock and foil.</b> The English Exchequer recorded payments on hazel sticks from the twelfth century until 1826. The sum was notched across the stick, which was then split lengthways through the notches. The payer took the longer half, the stock (whence stockholder); the Exchequer kept the foil.</p>
+      <p><b>Why it worked.</b> The grain of a split stick is unique. To prove a payment, the halves were put together: the notches had to run straight across both. Adding a notch to one half is useless, because the other half has no notch to match: a check against fraud with no writing and no arithmetic.</p>
+      <p><b>The end.</b> When the old tallies were burnt in a stove at Westminster in 1834, the fire spread and destroyed most of the Palace of Westminster.</p>
+    </section>
+  </section>
+
+  <!-- QUIPU -->
+  <section id="p-quipu" class="panel" hidden>
+    <div class="inst">
+      <div class="stage">
+        <div class="figbox"><svg id="qu-svg" class="fig" viewBox="0 0 560 430" role="img" aria-label="A quipu: pendant cords hanging from a top cord, with knots at place levels"></svg></div>
+        <div id="qu-status" class="status" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2>Read a cord</h2>
+        <div class="row"><label class="small" for="qu-guess">The cord marked ? holds</label><input id="qu-guess" type="number" min="0"><button type="button" id="qu-check" class="primary">Check</button></div>
+        <div class="row"><button type="button" id="qu-new">New quipu</button><label class="small"><input type="checkbox" id="qu-sum" checked> show the sum cord</label></div>
+        <h2>Tie your own</h2>
+        <div class="row"><label class="small" for="qu-tie">Numbers</label><input id="qu-tie" type="text" value="1204, 371, 58, 2006" style="width:200px"><button type="button" id="qu-tiebtn">Tie them</button></div>
+        <p class="small">Single knots in clusters for thousands, hundreds and tens; at the bottom, a long knot of 2 to 9 turns for the units, a figure-eight for 1, nothing for 0.</p>
+      </div>
+    </div>
+    <section class="card note">
+      <h2>A place system in string</h2>
+      <p><b>Base ten, with a zero.</b> The Inka recorded numbers on khipu (quipu): cotton or camelid cords hanging from a top cord. The height of a knot gives its place; a place with no knots is a zero, read as an empty stretch of cord. Leland and Marcia Ascher's study of hundreds of surviving khipu (1981) set out this reading.</p>
+      <p><b>Units are special.</b> Because the bottom of a cord has no fixed end, the units use different knots, long knots whose turns count and the figure-eight for 1, so a reader knows where the number stops.</p>
+      <p><b>Checksums.</b> Many khipu have cords whose numbers are the sums of others, as with the sum cord here: a record that can be checked, as the split tally could. Not every khipu is numbers; some may be narrative, and that is still being worked out.</p>
+    </section>
+  </section>
+</div>
+</body>
+</html>

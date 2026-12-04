@@ -32,8 +32,8 @@ atlas_columns:
   - [source, "source"]
 atlas_tables: [main, strips, pending_annuli]
 pending_annuli:
-  caption: "Pending: results computed at level 0, not yet in a report or sealed (2 December 2026)"
-  note: "Shown before any write-up: they may change or be withdrawn, and none of them is cited from TR-2026-1. At the catenoid end, the shift −2 arctan(1/κ*)/μ = −1.2606 of the catenoid soliton splits into a θ-shift and a rotation; the extrapolated θ-shift, about −1.166, is not yet accounted for."
+  caption: "Pending: results not yet in a report or sealed, mostly computed at level 0 (2 and 3 December 2026)"
+  note: "Shown before any write-up: they may change or be withdrawn, and none of them is cited from TR-2026-1. At the catenoid end, the shift −2 arctan(1/κ*)/μ = −1.2606 of the catenoid soliton splits into a θ-shift and a rotation; the extrapolated θ-shift, about −1.166, is not yet accounted for. The rows added on 3 December are from internal reviews and are unrefereed; a status of report means argued in a note, not proved."
   columns:
     - [id, "id"]
     - [what, "what it is"]

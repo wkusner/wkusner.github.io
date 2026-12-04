@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.1 -1.1 2.2 2.2" width="400" height="400">
+<rect x="-1.1" y="-1.1" width="2.2" height="2.2" fill="#fff"/>
+<circle r="1" fill="#f3f3f3" stroke="#555" stroke-width="0.01"/>
+<circle cx="-0.1813" cy="-0.1243" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.2430" cy="0.4930" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.5576" cy="-0.2004" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.4366" cy="0.5976" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.0445" cy="-0.7446" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.7861" cy="-0.0769" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.8880" cy="0.2576" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.6324" cy="-0.7064" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.6493" cy="-0.6972" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.4366" cy="0.8602" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.2430" cy="0.9648" r="0.045" fill="#9aa7cf"/>
+<circle cx="-0.8880" cy="0.4535" r="0.045" fill="#9aa7cf"/>
+<circle cx="0.0314" cy="-0.9983" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.9628" cy="-0.2484" r="0.045" fill="#1b3a8a"/>
+<circle cx="-0.9628" cy="-0.2003" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.7861" cy="0.5257" r="0.045" fill="#1b3a8a"/>
+<circle cx="-0.4986" cy="-0.7459" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.4986" cy="-0.7119" r="0.045" fill="#1b3a8a"/>
+<circle cx="-0.5576" cy="0.6491" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.1813" cy="0.8353" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.6493" cy="-0.0139" r="0.045" fill="#1b3a8a"/>
+<circle cx="-0.6324" cy="-0.0047" r="0.045" fill="#1b3a8a"/>
+<circle cx="-0.0314" cy="-0.4595" r="0.045" fill="#1b3a8a"/>
+<circle cx="0.0445" cy="0.2958" r="0.045" fill="#1b3a8a"/>
+</svg>

@@ -44,6 +44,8 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,48px);letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1;}
 h1 span{color:var(--brass);}
 .tag{color:var(--muted);max-width:62ch;margin:0;text-wrap:balance;}
+.back{margin:0;font-size:14px;flex-basis:100%;order:-1;}
+.back a{color:var(--accent);}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;}
 @media (max-width:900px){.inst{grid-template-columns:1fr;}}
 .stage{display:flex;flex-direction:column;gap:10px;min-width:0;}
@@ -89,17 +91,18 @@ body{margin:0}
   <header>
     <h1>Stereonet <span>Slide Rule</span></h1>
     <p class="tag">The SO(3) slide rule: a Wulff net with a turning overlay. Turn the overlay to rotate about your line of sight, and slide points along the small circles to rotate about the north–south axis. Those two moves build every rotation.</p>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
   </header>
   <div class="inst">
     <div class="stage">
       <div class="row">
-        <div class="seg" role="group" aria-label="Drag mode"><button type="button" id="mTurn" class="on">Drag turns</button><button type="button" id="mSlide">Drag slides</button></div>
+        <div class="seg" role="group" aria-label="Drag mode"><button type="button" id="mTurn" class="on" aria-pressed="true">Drag turns</button><button type="button" id="mSlide" aria-pressed="false">Drag slides</button></div>
         <label class="small"><input type="checkbox" id="snap" checked> snap to 15°</label>
         <span style="flex:1"></span>
         <button type="button" id="undo">Undo</button>
         <button type="button" id="reset">Reset</button>
       </div>
-      <svg id="net" class="fig net" viewBox="-300 -300 600 600" aria-label="Wulff net"></svg>
+      <svg id="net" role="img" class="fig net" viewBox="-300 -300 600 600" aria-label="Wulff net; the Turn and Slide buttons below do the same moves"></svg>
       <div class="row">
         <span class="small">Turn</span><button type="button" data-t="-90">−90°</button><button type="button" data-t="-15">−15°</button><button type="button" data-t="15">+15°</button><button type="button" data-t="90">+90°</button>
         <span class="small" style="margin-left:10px">Slide</span><button type="button" data-s="-90">−90°</button><button type="button" data-s="-15">−15°</button><button type="button" data-s="15">+15°</button><button type="button" data-s="90">+90°</button>
@@ -109,14 +112,14 @@ body{margin:0}
       <div class="card">
         <h2>Show</h2>
         <div class="row">
-          <select id="shape"><option value="frame">Labelled frame</option><option value="cube">Cube</option><option value="tet">Tetrahedron</option><option value="oct">Octahedron</option></select>
+          <select id="shape" aria-label="Shape"><option value="frame">Labelled frame</option><option value="cube">Cube</option><option value="tet">Tetrahedron</option><option value="oct">Octahedron</option></select>
           <label class="small"><input type="checkbox" id="lower" checked> lower hemisphere</label>
         </div>
       </div>
       <div class="card">
         <h2>Challenge</h2>
         <div class="row"><button type="button" id="chal" class="primary">New target</button><button type="button" id="chalOff">Clear</button></div>
-        <div id="chalRead" class="small">Match a ghost frame using as few turns and slides as you can.</div>
+        <div id="chalRead" class="small" aria-live="polite">Match a ghost frame using as few turns and slides as you can.</div>
       </div>
       <div class="card">
         <h2>Total rotation</h2>
@@ -133,7 +136,7 @@ body{margin:0}
     <p><b>The net.</b> Meridians are great circles through N and S, spaced 10° apart by rotation about the N–S axis. Small circles are the paths points follow under that rotation. Along a meridian, small circles measure angle; along a small circle, meridians measure the rotation.</p>
     <p><b>Two moves.</b> <em>Turn</em> spins the overlay about the center, a rotation about the viewing axis z. <em>Slide</em> moves every point along its small circle, a rotation about the N–S axis y. A positive slide carries the center toward the east. Every rotation is turn · slide · turn: Euler angles.</p>
     <p><b>Why two moves are enough.</b> The Lie brackets of the two generators give the third direction: [L_z, L_y] = −L_x. That is the same reason parallel parking works.</p>
-    <p><b>The readout.</b> The panel shows the total rotation as a unit quaternion (defined up to sign), as an axis and angle, as a matrix, and as z–y–z Euler angles. The Lab Manual has the paper version of this device and its exercises.</p>
+    <p><b>The readout.</b> The panel shows the total rotation as a unit quaternion (defined up to sign), as an axis and angle, as a matrix, and as z–y–z Euler angles. A lab manual with the paper version of this device and its exercises is in draft.</p>
   </section>
 </div>
 <script>
@@ -232,8 +235,9 @@ function applyMove(kind,deg,animate=true){
   svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);})();
 document.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>applyMove("t",+b.dataset.t));
 document.querySelectorAll("button[data-s]").forEach(b=>b.onclick=()=>applyMove("s",+b.dataset.s));
-$("mTurn").onclick=()=>{mode="turn";$("mTurn").classList.add("on");$("mSlide").classList.remove("on");};
-$("mSlide").onclick=()=>{mode="slide";$("mSlide").classList.add("on");$("mTurn").classList.remove("on");};
+function setMode(m){mode=m;for(const [id,on] of [["mTurn",m==="turn"],["mSlide",m==="slide"]]){$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",on?"true":"false");}}
+$("mTurn").onclick=()=>setMode("turn");
+$("mSlide").onclick=()=>setMode("slide");
 $("undo").onclick=()=>{const h=hist.pop();if(!h)return;q=h.q;turnSum=h.turn;moves=h.moves;chalMoves=h.chal;render(q);readout();};
 $("reset").onclick=()=>{q=[1,0,0,0];turnSum=0;moves=[];hist=[];chalMoves=0;render(q);readout();};
 $("shape").onchange=()=>render(q); $("lower").onchange=()=>render(q);

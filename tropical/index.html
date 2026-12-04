@@ -44,10 +44,14 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,48px);letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1;}
 h1 span{color:var(--brass);}
 .tag{color:var(--muted);max-width:62ch;margin:0;text-wrap:balance;}
+.back{margin:0;font-size:14px;flex-basis:100%;order:-1;}
+.back a{color:var(--accent);}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;}
 @media (max-width:900px){.inst{grid-template-columns:1fr;}}
 .stage{display:flex;flex-direction:column;gap:10px;min-width:0;}
-svg.fig{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;}
+svg.fig{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;}
+.figbox{overflow-x:auto;}
+@media (max-width:600px){.figbox svg.fig{min-width:540px;}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;}
 .card h2{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--muted);}
 button{font:500 14px/1 var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;}
@@ -84,18 +88,19 @@ body{margin:0}
   <header>
     <h1>Tropical <span>Slide Rule</span></h1>
     <p class="tag">On a log scale, multiplication is sliding and stays exact. Addition is almost "take the larger one", and it gets exactly that as the base grows. Turn up the base and watch arithmetic become max-plus.</p>
+    <p class="back"><a href="/slide-rules/#collection">The slide-rule collection</a></p>
   </header>
   <div class="ctl" style="max-width:720px">
     <label for="base">Base b</label><input id="base" type="range" min="0.3" max="7" step="0.01" value="1"><output id="baseo"></output>
   </div>
   <div class="inst">
     <div class="stage">
-      <svg id="rule" class="fig plot" viewBox="0 0 720 200" aria-label="Log scale in base b"></svg>
+      <div class="figbox"><svg id="rule" role="img" class="fig plot" viewBox="0 0 720 200" aria-label="Log scale in base b"></svg></div>
       <div class="ctl" style="max-width:720px">
         <label for="u">x = bᵘ, u</label><input id="u" type="range" min="0" max="10" step="0.01" value="4"><output id="uo"></output>
         <label for="v">y = bᵛ, v</label><input id="v" type="range" min="0" max="10" step="0.01" value="5.2"><output id="vo"></output>
       </div>
-      <svg id="poly" class="fig plot" viewBox="0 0 720 330" aria-label="Tropical polynomial"></svg>
+      <div class="figbox"><svg id="poly" role="img" class="fig plot" viewBox="0 0 720 330" aria-label="Tropical polynomial"></svg></div>
       <div class="ctl" style="max-width:720px">
         <label for="c0">a₀</label><input id="c0" type="range" min="-4" max="8" step="0.1" value="4"><output id="c0o"></output>
         <label for="c1">a₁</label><input id="c1" type="range" min="-4" max="8" step="0.1" value="3"><output id="c1o"></output>
@@ -161,7 +166,7 @@ function drawPoly(){
   const corners=[];let prev=null;
   for(let k=0;k<=2000;k++){const x=xmin+(xmax-xmin)*k/2000;const terms=a.map((ai,i)=>ai+i*x);const im=terms.indexOf(Math.max(...terms));if(prev!==null&&im!==prev){corners.push(x);E("circle",{cx:sx(x),cy:sy(Math.max(...terms)),r:5,fill:"var(--ink)"},g);}prev=im;}
   T("black: max(aᵢ + i·x)   red: log_b Σ b^(aᵢ + i·x)",{x:X0+8,y:Y0-Hh+16,"font-size":12,fill:"var(--muted)","font-family":"IBM Plex Sans, sans-serif"},svg);
-  $("pread").innerHTML=`p(X) = ${a.map((ai,i)=>`b^${ai.toFixed(1)}·X${i?"^"+i:"⁰"}`).join(" + ")}<br>Tropical roots (corners), as log_b|X|: <b>${corners.map(c=>c.toFixed(2)).join(", ")||"none in view"}</b><br><span class="small">For large b the ordinary roots of p have sizes near b to these powers.</span>`;
+  $("pread").innerHTML=`p(X) = ${a.map((ai,i)=>`b^${ai.toFixed(1)}·X^${i}`).join(" + ")}<br>Tropical roots (corners), as log_b|X|: <b>${corners.map(c=>c.toFixed(2)).join(", ")||"none in view"}</b><br><span class="small">For large b the ordinary roots of p have sizes near b to these powers.</span>`;
 }
 function draw(){drawRule();drawPoly();}
 for(const id of ["base","u","v","c0","c1","c2","c3"])$(id).addEventListener("input",draw);

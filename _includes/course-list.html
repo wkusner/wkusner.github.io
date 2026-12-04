@@ -1,0 +1,18 @@
+{% comment %} Renders one institution from _data/courses.yml. Usage: {% include course-list.html key="lawrence" %} {% endcomment %}
+{% assign inst = site.data.courses[include.key] %}
+<p class="course-place">{{ inst.place }}</p>
+
+<ul class="course-appointments">
+  {% for a in inst.appointments %}
+  <li>{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}{% if a.dates != "" %}, {{ a.dates }}{% endif %}</li>
+  {% endfor %}
+</ul>
+
+<h2>Courses</h2>
+{% for c in inst.courses %}
+<section class="course">
+  <h3>{% if c.url %}<a href="{{ c.url }}">{{ c.code }}: {{ c.title }}</a>{% else %}{{ c.code }}: {{ c.title }}{% endif %}</h3>
+  <p class="course-terms">{{ c.terms | join: "; " }}{% if c.role %} &middot; {{ c.role }}{% endif %}</p>
+  {% if c.summary %}<p>{{ c.summary }}</p>{% endif %}
+</section>
+{% endfor %}

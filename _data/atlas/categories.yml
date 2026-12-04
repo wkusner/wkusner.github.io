@@ -1,5 +1,8 @@
 # Atlas categories. Order here is the order on /atlas/ and on the homepage.
 # key: matches the data file name (_data/atlas/<key>.csv) and claims' category.
+# To add to the atlas: add a block here (key, title, url, image, alt, blurb) and a page
+# under /atlas/. The card appears on /atlas/ automatically; the Projects menu entry
+# points at /atlas/ as a whole, so it never needs to change.
 - key: tammes
   title: Tammes and critical configurations
   url: /atlas/tammes/
@@ -27,12 +30,22 @@
     Thomson, Riesz and logarithmic energies of N points on the sphere: the
     minima checked against the published Thomson table, and the saddles of the
     energy landscape with their Morse indices for small N.
+
+- key: designs
+  title: Spherical designs
+  url: /atlas/spherical-designs/
+  image: /assets/atlas/spherical-design-24.svg
+  alt: Twenty-four points on the sphere forming a 7-design with octahedral symmetry
+  blurb: >-
+    Point sets on the sphere that average every low-degree polynomial exactly:
+    the largest strength found for N = 1 to 40 points, recomputed here and
+    checked, with the literature table beside it.
 - key: annuli
-  title: Minimal annuli
+  title: Free boundary minimal surfaces
   url: /atlas/minimal-annuli/
   image: /assets/atlas/critical-catenoid.png
   alt: The critical catenoid inside the unit ball
   blurb: >-
-    Free boundary minimal annuli in the ball: the critical catenoid and its
-    covers, and the immersed annuli of the inner and outer bands and genus two,
+    Annuli and strips: free boundary minimal surfaces in the ball. The critical
+    catenoid and its covers, and the immersed annuli of the inner and outer bands and genus two,
     each with a 3D view.
