@@ -115,10 +115,20 @@ vanderbilt:
       title: Probability and Statistical Inference I
       terms: [Fall 2017, Fall 2018]
       role: Instructor, and supervisor of the undergraduate teaching assistants (3 sections)
+      summary: >-
+        A first course in the language of statistics and probability, taught from De Veaux,
+        Velleman and Bock, Intro Stats (4th edition), chapters 1 to 14: displaying and
+        summarizing data, relationships between variables, gathering data, probability, and
+        the normal model, with weekly homework, quizzes in the Thursday recitations,
+        two in-class exams and a final.
     - code: MATH 1011
       title: Probability and Statistical Inference II
       terms: [Spring 2018]
       role: Instructor, and supervisor of the undergraduate teaching assistants (3 sections)
+      summary: >-
+        The continuation of MATH 1010, from the same text, Intro Stats, chapters 15 to 23
+        with supplementary chapters: statistical inference, with the same weekly homework,
+        recitation quizzes, two exams and a final.
     - code: Summer research
       title: Undergraduate summer research
       terms: [Summer 2019]
