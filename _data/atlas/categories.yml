@@ -21,6 +21,16 @@
   blurb: >-
     How evenly a finite point set fills the sphere, measured against
     spherical caps.
+- key: energies
+  title: Energies on the sphere
+  url: /atlas/energies/
+  image: /assets/atlas/tammes-12-icosahedron.png
+  alt: Twelve points at the vertices of an icosahedron, the minimum of every Riesz energy for N = 12
+  blurb: >-
+    Thomson, Riesz and logarithmic energies of N points on the sphere: the
+    minima checked against the published Thomson table, and the saddles of the
+    energy landscape with their Morse indices for small N.
+
 - key: designs
   title: Spherical designs
   url: /atlas/spherical-designs/
