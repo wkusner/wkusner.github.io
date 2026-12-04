@@ -1,0 +1,156 @@
+# Courses and teaching roles by institution, newest first. Used by _includes/course-list.html
+# and the pages in /teaching/. Sources: the Fall 2025 CV (course list and dates), and the
+# syllabi in the course files (summaries). A course with no `summary` has no syllabus or
+# description on file yet; add one here and it will appear on the page.
+#
+# course fields: code, title, terms (list), role (optional), summary (optional),
+#                url (optional link to course notes), note (optional)
+
+lawrence:
+  name: Lawrence University
+  place: Appleton, Wisconsin
+  appointments:
+    - {title: "Assistant Professor (Adjunct), Department of Mathematics", dates: "2025 to present"}
+    - {title: "Instructor, Department of Mathematics", dates: "2023 to 2025"}
+    - {title: "Director of the Quantitative Resource Center", dates: "2025 to present", url: /teaching/qrc/}
+  courses:
+    - code: MATH 103
+      title: Preparation for Calculus
+      terms: [Fall 2023, Spring 2024, Fall 2024, Winter 2025, Spring 2025, Fall 2025, Fall 2026]
+      summary: >-
+        An exploration of functions (polynomial, rational, exponential, logarithmic and
+        trigonometric) that prepares students for calculus at Lawrence. The course notes
+        include group activities such as one where each group writes exam problems on a
+        topic with a scoring key, then solves and marks another group's problems.
+    - code: MATH 102
+      title: Foundations in Mathematics
+      terms: [Winter 2024, Winter 2026, Winter 2027 (upcoming)]
+      summary: >-
+        A one-term preparatory course run as a seminar: short lectures, workshopped notes,
+        group work and student presentations. Topics are the real numbers, inequalities,
+        linear functions and equations, factoring, exponents and polynomials, rational and
+        radical expressions, and exponentials and logarithms. Weekly online learning modules
+        and readings carry the outside work, with three mini-exams, and the class also sets
+        aside time for study skills, educational philosophy and active learning.
+    - code: MATH 140
+      title: Calculus
+      terms: [Spring 2026, Spring 2027 (upcoming)]
+      summary: >-
+        Functions, limits, derivatives, the Mean Value Theorem, the definition and properties
+        of integrals and the Fundamental Theorem of Calculus, with applications to related
+        rates, curve sketching and optimization. (From the catalog description.)
+    - code: MATH 591 (DS)
+      title: Electric Random Walks
+      terms: [Fall 2025]
+    - code: MATH 591 (DS)
+      title: Differential Topology
+      terms: [Winter 2025]
+
+georgia:
+  name: University of Georgia
+  place: Athens, Georgia
+  appointments:
+    - {title: "Assistant Professor (non-tenure track), Department of Mathematics", dates: "2020 to 2022"}
+  courses:
+    - code: MATH 2250
+      title: Calculus I for Science and Engineering
+      terms: [Fall 2020 (2 sections), Fall 2021 (2 sections)]
+      summary: >-
+        Calculus built around the derivative as a way to understand how functions behave:
+        limits, derivatives and antiderivatives, both conceptually and computationally, with
+        applications to graphs, optimization and basic integration in science and engineering
+        problems. Taught from the free OpenStax Calculus text, with online homework and
+        quizzes and a lot of class discussion. In Fall 2020 it ran as a hybrid of Zoom and
+        optional in-person sessions.
+    - code: MATH 2260
+      title: Calculus II for Science and Engineering
+      terms: [Spring 2021]
+      summary: >-
+        A review of integral calculus, then geometric and physical applications of the
+        integral and a range of integration techniques, followed by sequences and series
+        (existence and evaluation of infinite sums), power and Taylor series that connect
+        back to differentiation and integration, and parametric curves and polar coordinates.
+        Taught from OpenStax Calculus Volume 2.
+
+vanderbilt:
+  name: Vanderbilt University
+  place: Nashville, Tennessee
+  appointments:
+    - {title: "Assistant Professor (non-tenure track), Department of Mathematics; Data Science Institute faculty affiliate", dates: "2017 to 2020"}
+    - {title: "Postdoctoral Associate, Center for Constructive Approximation", dates: "2017 to 2020"}
+  courses:
+    - code: MATH 2300
+      title: Multivariable Calculus
+      terms: [Fall 2018, Fall 2019 (2 sections), Spring 2020]
+      summary: >-
+        Extends single-variable calculus to higher dimensions. It starts with vectors, curves
+        and surfaces, moves on to multivariable differential and integral calculus, and ends
+        with generalizations of the Fundamental Theorem of Calculus. Taught from Stewart's
+        Calculus, with weekly homework (collaboration encouraged, write-ups individual),
+        three midterms and a final.
+    - code: MATH 3641 / 5641
+      title: Mathematical Statistics (undergraduate and graduate sections)
+      terms: [Spring 2018, Spring 2019]
+      summary: >-
+        Distribution theory, order statistics, point estimation and hypothesis testing,
+        normal univariate inference, Bayesian methods, sequential procedures, regression and
+        nonparametric methods (the catalog description). In Spring 2019 it was run as a
+        workshop and discussion seminar on top of the probability course: students chose,
+        produced and presented content, the main deliverable was a coherent set of course
+        notes, and the graduate section carried extra content and participation. The
+        primary text was DeGroot and Schervish, Probability and Statistics.
+    - code: MATH 1010
+      title: Probability and Statistical Inference I
+      terms: [Fall 2017, Fall 2018]
+      role: Instructor, and supervisor of the undergraduate teaching assistants (3 sections)
+    - code: MATH 1011
+      title: Probability and Statistical Inference II
+      terms: [Spring 2018]
+      role: Instructor, and supervisor of the undergraduate teaching assistants (3 sections)
+    - code: Summer research
+      title: Undergraduate summer research
+      terms: [Summer 2019]
+      role: Supervisor of 3 students
+
+graz:
+  name: Graz University of Technology
+  place: Graz, Austria
+  appointments:
+    - {title: "Lehrbeauftragter (contract lecturer), October 2014 to January 2015 and March to June 2016", dates: ""}
+    - {title: "FWF Postdoctoral Researcher, Institute of Analysis and Number Theory", dates: "2014 to 2017"}
+  courses:
+    - code: MAT.670
+      title: Packings, Lattices and Configurations (Master's)
+      terms: [Summer 2016]
+      url: /2016MAT670/
+      summary: >-
+        An introduction to tools and models for the theory of geometric configuration spaces
+        that underlie physical systems, from the point of view of discrete geometry: the
+        geometry and topology of configuration spaces, Morse theory, the geometry of lattices,
+        maximal density arrangements, random packings and statistical mechanics. Taught in
+        English, with a mid-term quiz of short definitions, short questions and sketches of
+        longer proofs. Hand-written lecture notes are on the course page.
+    - code: MAT.902
+      title: Höhere Analysis (Advanced Analysis)
+      terms: [Winter 2014]
+      role: Assistant
+    - code: Guest lecture
+      title: Introduction to packing problems
+      terms: [January 2015]
+
+pittsburgh:
+  name: University of Pittsburgh
+  place: Pittsburgh, Pennsylvania
+  appointments:
+    - {title: "Teaching Fellow, Department of Mathematics", dates: "September 2010 to December 2011"}
+    - {title: "Teaching Assistant, Department of Mathematics", dates: "September 2009 to August 2010"}
+  courses:
+    - {code: Math 0120, title: Business Calculus, terms: [Summer 2010], role: Instructor}
+    - {code: Math 0120, title: Business Calculus, terms: [Spring 2010 (3 sections)], role: Assistant}
+    - {code: Math 0240, title: Calculus III, terms: [Fall 2009 (3 sections)], role: Assistant}
+    - {code: Math 0220, title: Calculus I, terms: [Fall 2010 (2 sections), Fall 2011 (2 sections)], role: Assistant}
+    - {code: Math 0230, title: Calculus II, terms: [Fall 2010], role: Assistant}
+    - {code: Math 1250, title: Abstract Algebra II, terms: [Spring 2011], role: Assistant}
+    - {code: Math 1410, title: Foundations of Mathematics, terms: [Spring 2011], role: Assistant}
+    - {code: Math 1700, title: Topology, terms: [Spring 2011], role: Assistant}
+    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: Assistant}
