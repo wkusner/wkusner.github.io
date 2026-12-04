@@ -177,6 +177,8 @@ Auto-mount: any element with `data-walleye` and either a child
 
 ## Viewer page
 
+Since 2026-12-03 the gallery opens examples in `view.html`, the one viewer; the page below is kept as the library's demo, for embedding.
+
 `/walleye/viewer/?scene=examples/scenes/<id>.json&mode=parallel`. Shows the
 title, stage, toolbar (mode, Home, named views, Spin, guides), caption,
 credit, a "Set up your eyes" link, and Back to the gallery (returns focus to
