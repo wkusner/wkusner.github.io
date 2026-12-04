@@ -157,12 +157,33 @@ pittsburgh:
     - {title: "Teaching Fellow, Department of Mathematics", dates: "September 2010 to December 2011"}
     - {title: "Teaching Assistant, Department of Mathematics", dates: "September 2009 to August 2010"}
   courses:
-    - {code: Math 0120, title: Business Calculus, terms: [Summer 2010], role: Instructor}
+    - code: Math 0120
+      title: Business Calculus
+      terms: [Summer 2010]
+      role: Instructor (a 12-week summer term, with lectures and recitations)
+      summary: >-
+        Calculus for students in business, economics and the social sciences: limits,
+        differentiation, optimization, graph sketching, and indefinite and definite integrals
+        of functions involving powers, exponentials and logarithms, then partial derivatives
+        and Lagrange multipliers, with applications to business and economics throughout. No
+        trigonometric functions. Taught from Berresford and Rockett, Brief Applied Calculus,
+        with weekly homework and quizzes, three exams and a departmental final.
     - {code: Math 0120, title: Business Calculus, terms: [Spring 2010 (3 sections)], role: Assistant}
     - {code: Math 0240, title: Calculus III, terms: [Fall 2009 (3 sections)], role: Assistant}
     - {code: Math 0220, title: Calculus I, terms: [Fall 2010 (2 sections), Fall 2011 (2 sections)], role: Assistant}
     - {code: Math 0230, title: Calculus II, terms: [Fall 2010], role: Assistant}
     - {code: Math 1250, title: Abstract Algebra II, terms: [Spring 2011], role: Assistant}
-    - {code: Math 1410, title: Foundations of Mathematics, terms: [Spring 2011], role: Assistant}
+    - code: Math 1410
+      title: Foundations of Mathematics
+      terms: [Spring 2011]
+      role: Assistant, in a course taught by Thomas Hales
+      summary: >-
+        An introduction to the foundations of mathematics for juniors and seniors who have
+        written proofs before, taught from Machover, Set Theory, Logic and Their Limitations.
+        It covers induction and recursion, the axioms of set theory, ordinals and cardinals,
+        the axiom of choice and the construction of the number systems, then propositional
+        and first-order logic, recursive relations and arithmetic, and the great limiting
+        theorems of the twentieth century: Tarski's undefinability of truth, undecidability
+        and Goedel's incompleteness theorems.
     - {code: Math 1700, title: Topology, terms: [Spring 2011], role: Assistant}
     - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: Assistant}
