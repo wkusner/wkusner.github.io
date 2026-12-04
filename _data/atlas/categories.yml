@@ -18,6 +18,15 @@
   blurb: >-
     How evenly a finite point set fills the sphere, measured against
     spherical caps.
+- key: designs
+  title: Spherical designs
+  url: /atlas/spherical-designs/
+  image: /assets/atlas/spherical-design-24.svg
+  alt: Twenty-four points on the sphere forming a 7-design with octahedral symmetry
+  blurb: >-
+    Point sets on the sphere that average every low-degree polynomial exactly:
+    the largest strength found for N = 1 to 40 points, recomputed here and
+    checked, with the literature table beside it.
 - key: annuli
   title: Free boundary minimal surfaces
   url: /atlas/minimal-annuli/
