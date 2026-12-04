@@ -3,6 +3,7 @@
 # syllabi in the course files (summaries). A course with no `summary` has no syllabus or
 # description on file yet; add one here and it will appear on the page.
 #
+# Directed studies: the student is deliberately not named here (public site).
 # course fields: code, title, terms (list), role (optional), summary (optional),
 #                url (optional link to course notes), note (optional)
 
@@ -40,11 +41,22 @@ lawrence:
         of integrals and the Fundamental Theorem of Calculus, with applications to related
         rates, curve sketching and optimization. (From the catalog description.)
     - code: MATH 591 (DS)
-      title: Electric Random Walks
+      title: "Directed study: Electrical Random Walks"
       terms: [Fall 2025]
+      role: Directed study with one student, from Doyle and Snell, Random Walks and Electric Networks
+      summary: >-
+        Reading course on the link between random walks on graphs and electrical networks:
+        harmonic functions and the Dirichlet problem, voltage, current and effective
+        resistance, and how those quantities answer questions about random walks, such as
+        recurrence and transience.
     - code: MATH 591 (DS)
-      title: Differential Topology
+      title: "Directed study: Differential Topology"
       terms: [Winter 2025]
+      role: Directed study with one student, from Milnor, Topology from the Differentiable Viewpoint, and Guillemin and Pollack, Differential Topology
+      summary: >-
+        Reading course on smooth manifolds studied through smooth maps: regular values and
+        Sard's theorem, transversality, degree and intersection theory, and their
+        applications, such as the Brouwer fixed point theorem and the Poincaré–Hopf theorem.
 
 georgia:
   name: University of Georgia

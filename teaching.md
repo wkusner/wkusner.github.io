@@ -11,7 +11,7 @@ I teach mathematics, mostly the courses that carry students into and through cal
 
 ### Where I have taught
 
-* [Lawrence University]({{ site.baseurl }}/teaching/lawrence/), 2023 to present: preparation for calculus, foundations in mathematics, calculus, and MATH 591 (Differential Topology; Electric Random Walks).
+* [Lawrence University]({{ site.baseurl }}/teaching/lawrence/), 2023 to present: preparation for calculus, foundations in mathematics, calculus, and directed studies (MATH 591) in differential topology and in electrical networks and random walks.
 * [University of Georgia]({{ site.baseurl }}/teaching/georgia/), 2020 to 2021: Calculus I and II for science and engineering.
 * [Vanderbilt University]({{ site.baseurl }}/teaching/vanderbilt/), 2017 to 2020: probability and statistical inference, mathematical statistics, and multivariable calculus.
 * [Graz University of Technology]({{ site.baseurl }}/teaching/graz/), 2014 to 2016: a master's course on packings, lattices and configurations, and a course assistantship in advanced analysis.
