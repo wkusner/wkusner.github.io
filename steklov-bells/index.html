@@ -89,7 +89,9 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--li
       <div class="seg" role="group" aria-labelledby="tl" id="tuning">
         <button data-t="bell" aria-pressed="true" data-tip="A light membrane with all its mass on the rims. Its tones are the Steklov eigenvalues σ, with pitch ∝ √σ. This is the bell you could build.">Steklov bell</button>
         <button data-t="string" data-tip="The same eigenvalues with pitch ∝ σ: a string running along the boundary. For the disk this is a perfect harmonic series.">Steklov string</button>
+        <button data-t="plate" data-tip="A Chladni plate: a stiff, free plate in the shape of the flat model. It rings by bending (the biharmonic equation), with pitch ∝ ω. Sand on it draws the classical Chladni figures.">Chladni plate</button>
         <button data-t="drum" data-tip="The surface as an ordinary drumhead with a free edge: −Δu = λu, pitch ∝ √λ. Surfaces of infinite area have no drum.">Drum</button></div>
+      <label class="inl" id="beadsrow" hidden data-tip="Load the plate's rims with the surface's bead pattern, as heavy in all as the plate itself. A bare ring plate only knows its two radii; the beads carry the surface."><input type="checkbox" id="pbeads"> with the surface's rim beads</label>
       <p class="priv" id="tdesc" style="margin:0"></p></div>
     <div class="row"><span class="lab" id="pl">Play by</span><div class="seg" role="group" aria-labelledby="pl" id="playmode"><button data-p="strike" aria-pressed="true" data-tip="Click the surface to strike it there. Each tone sounds as strongly as its mode moves at that point.">Striking</button><button data-p="bow" aria-pressed="false" data-tip="Hold to bow, move to move the bow. Like a violin bow on a Chladni plate, it drives one tone steadily, so sand settles into that tone's figure.">Bowing (hold)</button><button data-p="touch" aria-pressed="false" data-tip="Click to rest a finger on the surface. Tones that move there are damped; only tones with a node at your finger survive. This is how Chladni picked out one figure.">Touch (damp a point)</button></div>
       <div class="seg" id="bowopts"><label class="inl" data-tip="Bowing locks onto one tone, as a real bow does: the tone you selected below, or else the one that moves most at the bow. Off: the bow drives all tones at once, and the sand smears."><input type="checkbox" id="block" checked> bow locks to one tone</label><label class="inl" data-tip="Snap the bow to the nearest point of the rim, where a plate is bowed."><input type="checkbox" id="bedge" checked> bow the edge</label><button id="bclear" data-tip="Lift the finger: no damped point.">Lift finger</button></div></div>
@@ -173,7 +175,9 @@ details summary{cursor:pointer;font-size:14px;min-height:32px}
 const $ = s => document.querySelector(s);
 const TUNE = {bell: {src: 'steklov', exp: 0.5, tau: 5.0, tp: 0.7, d: 'Pitch ∝ √σ: a light membrane with heavy rims. Long ring.'},
               string: {src: 'steklov', exp: 1.0, tau: 3.0, tp: 0.5, d: 'Pitch ∝ σ: a string along the boundary.'},
-              drum: {src: 'drum', exp: 0.5, tau: 1.4, tp: 0.9, d: 'Pitch ∝ √λ: membrane with a free edge. Short and dry.'}};
+              drum: {src: 'drum', exp: 0.5, tau: 1.4, tp: 0.9, d: 'Pitch ∝ √λ: membrane with a free edge. Short and dry.'},
+              plate: {src: 'plate', exp: 1, tau: 4.0, tp: 0.6, d: 'A stiff free plate cut to the flat model, as Chladni used: bending, not tension. Bow it and watch the sand.'},
+              plateB: {src: 'plateB', exp: 1, tau: 4.0, tp: 0.6, d: 'The same plate with the surface\'s beads on its rims (as heavy as the plate): the surface\'s fingerprint on a Chladni plate.'}};
 const NOTES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const nf = m => 440 * 2 ** ((m - 69) / 12), nn = m => NOTES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
 const S = {index: [], cache: {}, cur: null, tune: 'bell', base: 57, yaw: 0.5, pitch: 0.35, show: -1, last: null, strikes: [], lastAmp: null, live: null,
@@ -210,7 +214,7 @@ function prep(d) {
   // edges for nodal domains
   const E = new Set(); for (let t = 0; t < T.length; t += 3) for (let j = 0; j < 3; j++) { const a = T[t+j], b = T[t+(j+1)%3]; E.add(a < b ? a * n + b : b * n + a); }
   const edges = new Uint32Array(2 * E.size); let e = 0; E.forEach(x => { edges[e++] = Math.floor(x / n); edges[e++] = x % n; });
-  return {d, n, P, N: normals(P, (Tc.length && !Inv) ? Tc : T), Inv, NInv: Inv ? normals(Inv, T) : null, Fl, flatUp: up >= 0 ? 1 : -1, T, Tc, dens, edges,
+  return {d, n, plateM: modes('plate'), plateBM: modes('plateB'), P, N: normals(P, (Tc.length && !Inv) ? Tc : T), Inv, NInv: Inv ? normals(Inv, T) : null, Fl, flatUp: up >= 0 ? 1 : -1, T, Tc, dens, edges,
           steklovM: modes('steklov'), drumM: modes('drum')};
 }
 
@@ -330,7 +334,8 @@ async function choose(id) {
   $('#info').textContent = 'Loading…';
   if (!S.cache[id]) S.cache[id] = prep(await loadJSON('sounds/' + id + '.json.gz'));
   mute(); S.cur = S.cache[id]; S.show = -1; S.lastAmp = null; S.last = null; S.marks = []; S.damp = null; const c = S.cur;
-  if (!c.drumM && S.tune === 'drum') S.tune = 'bell';
+  if (!c.drumM && S.tune === 'drum') S.tune = 'bell'; if (!c.plateM && S.tune.startsWith('plate')) S.tune = 'bell';
+  document.querySelector('#tuning button[data-t=plate]').disabled = !c.plateM;
   document.querySelector('#tuning button[data-t=drum]').disabled = !c.drumM;
   $('#binv').hidden = !c.Inv; if (!c.Inv) { S.inv = false; $('#binv').setAttribute('aria-pressed', false); }
   if (gl) {
@@ -350,11 +355,15 @@ async function choose(id) {
   $('#info').innerHTML = esc(d.name + '. ' + bits.join(' ')) + ' ' + cite(d.id);
   setTune(S.tune, true); draw(); membrane(); circuit();
 }
-function setTune(t, quiet) { S.tune = t; document.querySelectorAll('#tuning button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); $('#tdesc').textContent = TUNE[t].d;
+function setTune(t, quiet) { if (t === 'plate' && $('#pbeads').checked) t = 'plateB'; S.tune = t; const plate = t.startsWith('plate');
+  document.querySelectorAll('#tuning button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t || (plate && b.dataset.t === 'plate'))); $('#tdesc').textContent = TUNE[t].d;
+  $('#beadsrow').hidden = !plate;
+  if (plate && S.s < 1 && S.cur) { if (still()) { S.s = 1; $('#sflat').value = 1; } else { morph = {t0: performance.now(), from: S.s, to: 1}; loop(); } }
   S.show = -1; if (S.cur) { regions(); modesUI(); nodalLines(); ladder(); draw(); } }
 document.querySelectorAll('#tuning button').forEach(b => b.onclick = () => setTune(b.dataset.t));
+$('#pbeads').onchange = () => setTune('plate');
 function modesUI() {
-  if (!S.cur) return; const {w, ratio} = spec(), stek = TUNE[S.tune].src === 'steklov', sym = stek ? 'σ' : 'λ', tr = S.cur.d.trap;
+  if (!S.cur) return; const {w, ratio} = spec(), stek = TUNE[S.tune].src === 'steklov', sym = stek ? 'σ' : S.tune.startsWith('plate') ? 'ω' : 'λ', tr = S.cur.d.trap;
   $('#modes').innerHTML = w.map((x, k) => { const t = stek && tr[k] > 0.7;
     return `<button data-k="${k}" class="${t ? 'tr' : ''}" aria-pressed="${k === S.show}" data-tip="Tone ${k + 1}: ${sym} = ${x.toFixed(4)}, ${ratio[k].toFixed(3)} × the lowest tone${t ? '; trapped by the soliton' : ''}. Click to hear it alone and see its shape; selected, it is the tone the bow plays.">${t ? '◆ ' : ''}${ratio[k].toFixed(3)}<small>${sym} ${x.toFixed(3)}</small></button>`; }).join('');
   document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { const k = +b.dataset.k; S.show = S.show === k ? -1 : k; modesUI(); nodalLines(); if (S.show >= 0) play(w.map((_, j) => j === k ? 1 : 0), 0, null); });
