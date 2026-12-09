@@ -81,7 +81,8 @@ const FOLIOS = [
   {slug:"vernier",     title:"The Vernier",           sub:"a tenth of a division, read by coincidence"},
   {slug:"planimeters", title:"The Planimeter Bench",  sub:"area by tracing"},
   {slug:"cross-ratio", title:"The Cross-Ratio Ruler", sub:"distance read off a picture"},
-  {slug:"so3-rule",    title:"The Rule of Turns",     sub:"a slide rule for rotations"}
+  {slug:"so3-rule",    title:"The Rule of Turns",     sub:"a slide rule for rotations"},
+  {slug:"steklov-bells", title:"The Steklov Bells",   sub:"free boundary minimal surfaces to strike, bow and build"}
 ];
 const ORD = ["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth","Tenth","Eleventh","Twelfth"];
 // fill <div class="runhead" data-folio="slug"></div>: the house, the folio's number with its neighbours, and the cabinet

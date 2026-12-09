@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Steklov Bells</title>
+<meta name="description" content="Free boundary minimal surfaces as instruments: strike, bow and build their Steklov bells.">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/folio/folio.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a bell founder's tuning bench, quiet and exact; a working instrument.
+   IDEA: the surface is the instrument; strike it, see it ring, flatten it to the bell you could build.
+   PICTURE: the live WebGL surface (bronze front, verdigris back), morphing to its flat conformal model with beaded rims.
+   COLOUR and TYPE: white / ink, bronze #a3602a lead, verdigris #2e8a7f support, strike red accent; Newsreader + Inter.
+   LAYOUT: instrument chips, strike view left, tuning panel right, notes below; stacked under 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101315);--ink:light-dark(#15181b,#e9ecee);--mute:light-dark(#5b6268,#a7b0b6);--line:light-dark(#e3e6e8,#2a3034);--bronze:light-dark(#a3602a,#d0884a);--patina:light-dark(#2e8a7f,#4fb3a6);--panel:light-dark(#f6f4f1,#171b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(32px,4vw,46px)}
+.priv{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chips b{font-size:13px;font-weight:500;color:var(--mute);margin-right:4px}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<style>.runhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font:14px "IM Fell English SC",Georgia,serif;letter-spacing:.08em;color:var(--mute);padding:14px max(4vw,16px) 0;max-width:1320px;margin:0 auto}.runhead a{color:inherit;text-decoration:none}.runhead a:hover{color:var(--bronze)}.runhead .folionav{display:flex;flex-wrap:wrap;gap:6px 18px}</style>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<div class="runhead" data-folio="steklov-bells"></div>
+<header class="band top">
+  <h1>The Steklov Bells</h1>
+  <p class="priv">Free boundary minimal surfaces as instruments. Finite-element spectra, good to about three digits (level 0); the disk's and the critical catenoid's are exact. The mathematics is on the <a href="/atlas/minimal-annuli/" style="color:var(--bronze)">Atlas card</a>.</p>
+</header>
+<nav class="band" style="padding-top:0;padding-bottom:0" aria-label="Instruments"><div id="chips"><span class="priv">Loading the instruments…</span></div></nav>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;aspect-ratio:1/1;max-height:78vh;background:radial-gradient(circle at 50% 45%,light-dark(#fbfaf8,#181c1f),var(--bg) 70%);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hint{position:absolute;left:14px;bottom:10px;right:14px;font-size:13px;color:var(--mute);pointer-events:none;margin:0}
+.vt{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.vt button{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);cursor:pointer;font-size:14px}
+.vt button[aria-pressed=true]{border-color:var(--bronze);color:var(--bronze);font-weight:600}
+.vt select,.vt .sl{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.vt .sl input{width:110px}
+.inl{display:inline-flex;align-items:center;gap:6px;font-size:14px}.inl input{font:inherit;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.panel{background:var(--panel);border-radius:14px;padding:18px;display:grid;gap:16px}
+.row{display:grid;gap:6px}.row>label,.lab{font-size:13px;color:var(--mute)}
+select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--bronze);box-shadow:inset 0 0 0 1px var(--bronze);color:var(--bronze);font-weight:600}
+.fig{position:relative;height:150px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.modes button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:13px;line-height:1.2;padding:4px}
+.modes button[aria-pressed=true]{background:var(--patina);color:#fff;border-color:var(--patina)}
+.modes small{display:block;color:var(--mute)}.modes button[aria-pressed=true] small{color:#e8f6f3}
+.modes .tr{border-color:var(--bronze)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}.lg small{color:var(--mute)}
+.keys{font-size:13px;color:var(--mute);margin:0}kbd{font:12px Inter,sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--bg)}
+.info{font-size:14px;margin:0}.info a{color:var(--bronze)}.seal{font-family:ui-monospace,Menlo,monospace;font-size:13px;white-space:nowrap}.info code{font-size:12px}
+@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.stage{max-height:none}}
+</style>
+<main class="band bench">
+  <div class="stage" id="stage"><canvas id="cv" aria-label="The surface. Click or tap to strike it; drag to turn it." tabindex="0"></canvas>
+    <div class="vt" role="group" aria-label="View">
+      <label class="sl">Flat <input id="sflat" type="range" min="0" max="1" step="0.01" value="0" aria-label="From the surface (0) to its flat conformal model (1)"></label>
+      <button id="binv" aria-pressed="false" hidden>Inverted</button>
+      <button id="bball" aria-pressed="true">Unit ball</button>
+      <select id="deco" aria-label="Decoration"><option value="none">No decoration</option><option value="nodal">Nodal domains</option><option value="sand">Sand (Chladni)</option><option value="map">Strike map</option><option value="grid">Conformal grid</option><option value="energy">Energy</option></select>
+      <button id="bmute" title="Space or Esc">Mute</button>
+    </div>
+    <p class="hint" id="hint">Click to strike · drag to turn · the colour is the surface ringing, slowed down.</p></div>
+  <section class="panel" aria-label="Tuning">
+    <p class="info" id="info"></p>
+    <div class="row"><span class="lab" id="tl">Instrument</span>
+      <div class="seg" role="group" aria-labelledby="tl" id="tuning">
+        <button data-t="bell" aria-pressed="true">Steklov bell</button>
+        <button data-t="string">Steklov string</button>
+        <button data-t="drum">Drum</button></div>
+      <p class="priv" id="tdesc" style="margin:0"></p></div>
+    <div class="row"><span class="lab" id="pl">Play by</span><div class="seg" role="group" aria-labelledby="pl" id="playmode"><button data-p="strike" aria-pressed="true">Striking</button><button data-p="bow" aria-pressed="false">Bowing (hold and move)</button></div></div>
+    <div class="row"><label for="base">Lowest tone</label><select id="base"></select></div>
+    <div class="row"><label for="bright">Brightness: how strongly the higher tones sound</label><input id="bright" type="range" min="0" max="1" step="0.01" value="0.4"></div>
+    <div class="row"><span class="lab">Two strikes at the last point</span><div class="seg"><label class="inl">second after <input id="dly" type="number" value="2.3" min="0" step="0.1" style="width:6.5em"> ms</label><button id="btwice">Strike twice</button></div><p class="priv" id="twicehint" style="margin:0"></p></div>
+    <div class="row"><span class="lab">Partials (pitch on a log scale, height = how loud at the last strike)</span><div class="fig"><svg id="ladder" role="img" aria-label="Partials of the current instrument"></svg></div></div>
+    <div class="row"><span class="lab">Modes (click to hear one alone, see its shape and its nodal lines)</span><div class="modes" id="modes"></div></div>
+    <div class="row"><div class="seg"><button id="bpan" aria-pressed="false">Pan: the pad's tone only</button></div>
+      <div class="legend" id="legend" hidden></div><p class="priv" id="nodalinfo" hidden style="margin:0"></p></div>
+    <p class="keys">Space or Esc mutes. Play at the last strike point: <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> are a major scale up from the lowest tone; <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> the sharps. Arrow keys turn the view.</p>
+  </section>
+</main>
+
+
+<style>
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;border-top:1px solid var(--line)}
+.build h2{font-size:28px;margin-bottom:4px}.build .sub{color:var(--mute);font-size:15px;margin:0 0 12px;max-width:62ch}
+.card{background:var(--panel);border-radius:14px;padding:18px;display:grid;gap:14px;align-content:start}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.inputs label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.inputs input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
+.facts div{display:grid}.facts dt{font-size:12px;color:var(--mute)}.facts dd{margin:0;font-size:20px;font-family:Newsreader,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan{position:relative;height:300px}.plan>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.t th{text-align:right;font-weight:500;color:var(--mute);font-size:12px;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.copy{justify-self:start;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:0}
+details summary{cursor:pointer;font-size:14px;min-height:32px}
+</style>
+<section class="band build" id="build" aria-label="Build it">
+  <div><h2>Build it: membrane bell</h2><p class="sub">A light tensioned membrane cut to the flat conformal model, with all the mass in beads on its rims. Pitch depends only on tension, total bead mass and the surface: f = √(τ·L·σ / M) / 2π, where L is the surface's boundary length in the unit ball.</p>
+  <div class="card">
+    <div class="inputs">
+      <label>Outer size, mm<input id="m_R" type="number" value="90" min="10" step="5"></label>
+      <label>Tension τ, N/m<input id="m_T" type="number" value="1000" min="10" step="50"></label>
+      <label>All beads, g<input id="m_M" type="number" value="20" min="0.1" step="1"></label>
+      <label>Membrane<select id="m_mat" style="font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></select></label>
+      <label>Thickness, µm<input id="m_h" type="number" value="50" min="0" step="5"></label>
+      <label>Beads per rim<input id="m_N" type="number" value="24" min="4" max="96" step="1"></label>
+    </div>
+    <dl class="facts" id="m_facts"></dl>
+    <div class="plan"><svg id="m_plan" role="img" aria-label="Top view of the membrane with its beads"></svg></div>
+    <div class="scroll"><table class="t" id="m_tones"></table></div>
+    <details><summary>Bead weights, bead by bead</summary><div class="scroll"><table class="t" id="m_beads"></table></div></details>
+    <button class="copy" id="m_copy">Copy bead list (CSV)</button>
+    <p class="note" id="m_note"></p>
+  </div></div>
+  <div><h2>Build it: circuit</h2><p class="sub">The same bell as a circuit. In conformal coordinates the flat model is a square lattice, so the membrane becomes a lattice of inductors (two values, around and across) and the rim beads become capacitors to ground: Kirchhoff's laws are then the discrete Steklov problem, ω² = σ / (L·C).</p>
+  <div class="card">
+    <div class="inputs">
+      <label>Nodes around<input id="c_N" type="number" value="16" min="6" max="40" step="1"></label>
+      <label>Inductor L, mH<input id="c_L" type="number" value="1000" min="0.1" step="10"></label>
+      <label>Coil resistance, Ω<input id="c_R" type="number" value="30" min="0" step="5"></label>
+      <label>Lowest tone, Hz<input id="c_f" type="number" value="220" min="20" step="10"></label>
+    </div>
+    <dl class="facts" id="c_facts"></dl>
+    <div class="plan"><svg id="c_plan" role="img" aria-label="The inductor lattice drawn on the flat model, capacitors as dots on the rims"></svg></div>
+    <div class="scroll"><table class="t" id="c_tones"></table></div>
+    <details><summary>Capacitors, node by node</summary><div class="scroll"><table class="t" id="c_caps"></table></div></details>
+    <button class="copy" id="c_copy">Copy SPICE netlist</button>
+    <p class="note" id="c_note"></p>
+  </div></div>
+</section>
+
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;border-top:1px solid var(--line)}.notes h2{font-size:22px;margin-bottom:6px}.notes p{margin:0;max-width:68ch;color:var(--mute);font-size:15px}</style>
+<section class="band notes">
+  <div><h2>Steklov bell and string</h2><p>Harmonic functions on the surface with ∂u/∂η = σu on the free boundary. A light membrane with all its mass on the rims rings this way, with pitch ∝ √σ: the bell. Pitch ∝ σ is the string along the boundary. For a free boundary minimal surface the coordinates have σ = 1.</p></div>
+  <div><h2>Flat (conformal)</h2><p>Harmonic functions do not see a conformal change, so the Steklov modes are the same functions on a flat annulus (a flat strip for the strips). The rim's thickness there is the bead mass per length a physical bell needs. In the flat view the surface moves up and down as it rings.</p></div>
+  <div><h2>Strips</h2><p>The strips are cut to a window; the cut ends are free. Modes marked ◆ keep most of their rim energy in the middle third, where the solitons sit: tones the soliton traps.</p></div>
+  <div><h2>Sources</h2><p>Surfaces from TR-2026-1v2 (personal communication). Genus-two closures and their Steklov counts are sealed as <span class="seal">[sealed S-2026-13]</span>, the outer band 11/10 as <span class="seal">[sealed S-2026-14]</span>, both 30 November 2026; their hashes are in the <a href="/communications/#sealed">ledger</a>. The spectra on this page are new computations (level 0).</p></div>
+  <div><h2>Drum and pads</h2><p>The drum is the curved membrane with a free edge, −Δu = λu, pitch ∝ √λ; its modes belong to the curved surface, also in the flat view. The strike map gives each point to the tone that is strongest there compared with elsewhere: its pad, as on a steel pan.</p></div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const TUNE = {bell: {src: 'steklov', exp: 0.5, tau: 5.0, tp: 0.7, d: 'Pitch ∝ √σ: a light membrane with heavy rims. Long ring.'},
+              string: {src: 'steklov', exp: 1.0, tau: 3.0, tp: 0.5, d: 'Pitch ∝ σ: a string along the boundary.'},
+              drum: {src: 'drum', exp: 0.5, tau: 1.4, tp: 0.9, d: 'Pitch ∝ √λ: membrane with a free edge. Short and dry.'}};
+const NOTES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const nf = m => 440 * 2 ** ((m - 69) / 12), nn = m => NOTES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+const S = {index: [], cache: {}, cur: null, tune: 'bell', base: 57, yaw: 0.5, pitch: 0.35, show: -1, last: null, strikes: [], lastAmp: null, live: null,
+           deco: 'none', pan: false, ball: true, inv: false, s: 0, notes: [], region: null, marks: [], bright: 0.4, mode: 'strike', nodalMode: 0, sand: null, rms: null};
+const sel = $('#base'); for (let m = 36; m <= 72; m++) sel.add(new Option(nn(m) + ' · ' + nf(m).toFixed(1) + ' Hz', m)); sel.value = S.base;
+sel.onchange = () => { S.base = +sel.value; ladder(); legend(); };
+
+/* ---------- data ---------- */
+async function loadJSON(url) {          // instrument files are stored gzipped; the browser unpacks them unless the server already did
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status);
+  const body = r.headers.get('content-encoding') !== 'gzip' && window.DecompressionStream ? r.body.pipeThrough(new DecompressionStream('gzip')) : r.body;
+  return JSON.parse(await new Response(body).text());
+}
+const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+function normals(P, T) {
+  const N = new Float32Array(P.length);
+  for (let t = 0; t < T.length; t += 3) { const a = 3*T[t], b = 3*T[t+1], c = 3*T[t+2];
+    const ux = P[b]-P[a], uy = P[b+1]-P[a+1], uz = P[b+2]-P[a+2], vx = P[c]-P[a], vy = P[c+1]-P[a+1], vz = P[c+2]-P[a+2];
+    const nx = uy*vz-uz*vy, ny = uz*vx-ux*vz, nz = ux*vy-uy*vx;
+    for (let j = 0; j < 3; j++) { const i = 3*T[t+j]; N[i] += nx; N[i+1] += ny; N[i+2] += nz; } }
+  return N;
+}
+function unq(s, n, sc) { const Q = b64(s, Int16Array), P = new Float32Array(3 * n), k = sc / 32767; for (let i = 0; i < 3 * n; i++) P[i] = Q[i] * k; return P; }
+function prep(d) {
+  const n = d.n, P = unq(d.pos, n, d.scale);
+  const Fq = b64(d.flat, Int16Array), Fl = new Float32Array(3 * n); for (let i = 0; i < n; i++) { Fl[3*i] = Fq[2*i] / 32767; Fl[3*i+1] = Fq[2*i+1] / 32767; }
+  const T = b64(d.tri, Uint32Array), TC = b64(d.triC, Uint32Array);
+  const Tc = new Uint32Array(3 * TC.length); TC.forEach((t, i) => { Tc[3*i] = T[3*t]; Tc[3*i+1] = T[3*t+1]; Tc[3*i+2] = T[3*t+2]; });
+  const Inv = d.inv ? unq(d.inv, n, d.invScale) : null;
+  let up = 0; for (let t = 0; t < T.length; t += 3) { const a = 3*T[t], b = 3*T[t+1], c = 3*T[t+2];
+    up += (Fl[b]-Fl[a]) * (Fl[c+1]-Fl[a+1]) - (Fl[b+1]-Fl[a+1]) * (Fl[c]-Fl[a]); }
+  const modes = src => { if (!d[src]) return null; const M = b64(d[src + 'Modes'], Int8Array); return d[src].map((_, j) => M.subarray(j * n, (j + 1) * n)); };
+  const dens = new Float32Array(n).fill(1); let o = 0; d.rims.forEach(r => r.forEach(v => { dens[v] = d.dens[o++]; }));
+  // edges for nodal domains
+  const E = new Set(); for (let t = 0; t < T.length; t += 3) for (let j = 0; j < 3; j++) { const a = T[t+j], b = T[t+(j+1)%3]; E.add(a < b ? a * n + b : b * n + a); }
+  const edges = new Uint32Array(2 * E.size); let e = 0; E.forEach(x => { edges[e++] = Math.floor(x / n); edges[e++] = x % n; });
+  return {d, n, P, N: normals(P, (Tc.length && !Inv) ? Tc : T), Inv, NInv: Inv ? normals(Inv, T) : null, Fl, flatUp: up >= 0 ? 1 : -1, T, Tc, dens, edges,
+          steklovM: modes('steklov'), drumM: modes('drum')};
+}
+
+/* ---------- GL ---------- */
+const cv = $('#cv'), gl = cv.getContext('webgl2', {antialias: true, alpha: true, premultipliedAlpha: false});
+const VS = `#version 300 es
+in vec3 p; in vec3 n; in float u; in vec3 col; in float nd; in vec3 q; in float rms; in vec3 wv;
+uniform mat3 R; uniform float F, D, s, up, ps; out vec3 vn; out float vu; out vec3 vc; out float vnd; out vec2 vq; out float vr; out vec3 vw;
+void main(){ vec3 x = mix(p, q + vec3(0.0, 0.0, 0.16*u), s); vec3 m = normalize(mix(n, vec3(0.0, 0.0, up*length(n)), s) + 1e-6);
+ vec3 y = R*x; vn = R*m; vu = u; vc = col; vnd = nd; vq = q.xy; vr = rms; vw = wv; float w = D - y.z; gl_Position = vec4(y.x*F, y.y*F, -y.z/3.0*w, w); gl_PointSize = ps; }`;
+const FS = `#version 300 es
+precision highp float; in vec3 vn; in float vu; in vec3 vc; in float vnd; in vec2 vq; in float vr; in vec3 vw;
+uniform int mode, deco, fam, nodal, clip; uniform float clipR; uniform vec3 C1, C2; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main(){
+ if (mode == 3) { vec2 c = gl_PointCoord - 0.5; float r = length(c); if (r > 0.5 || r < 0.30) discard; o = vec4(0.85, 0.12, 0.1, 1.0); return; }
+ if (clip == 1 && length(vw) < 1.0 / clipR) discard;               // cut where the surface leaves the view, measured in the inverted picture, so the edge is smooth
+ vec3 n = normalize(vn); vec3 c = C1;
+ if (mode == 2) { o = vec4(0.55,0.57,0.6, 0.02 + 0.28*pow(1.0-abs(n.z),3.0)); return; }
+ if (!gl_FrontFacing) { n = -n; if (mode == 0) c = C2; }
+ if (mode == 0) {
+  if (deco == 1) c = vc;                                                        // strike map
+  if (deco == 2) c = vnd > 0.0 ? vec3(0.86, 0.55, 0.26) : vec3(0.20, 0.50, 0.62); // nodal domains
+  if (deco == 5) { float e = clamp(vr, 0.0, 1.0); c = mix(vec3(0.12, 0.16, 0.30), vec3(1.0, 0.86, 0.35), pow(e, 0.6)); }
+  if (deco != 2 && deco != 5) { float a = clamp(vu, -1.0, 1.0); c = mix(c, a > 0.0 ? vec3(0.84,0.27,0.18) : vec3(0.16,0.36,0.78), abs(a)*0.85); }
+  if (deco == 3) { vec2 g = floor(vq * 900.0); float h = hash(g); float sand = clamp(vr, 0.0, 1.0); if (h < sand * 0.9) c = mix(c, vec3(0.93, 0.86, 0.66), 0.92); }
+  if (deco == 4) { vec2 t = fam == 1 ? vec2(atan(vq.y, vq.x) * 24.0 / 6.2831853, log(max(length(vq), 1e-6)) * 24.0 / 6.2831853) : vq * 12.0;
+   vec2 g = abs(fract(t) - 0.5) / fwidth(t); float l = min(g.x, g.y); c = mix(vec3(0.08), c, clamp(l - 0.5, 0.0, 1.0)); }
+  if (nodal == 1) { float w = fwidth(vnd); if (abs(vnd) < 1.8*w) c = vec3(0.05); }
+ }
+ vec3 L1 = normalize(vec3(-0.45,0.65,0.75)), L2 = normalize(vec3(0.7,-0.2,0.5));
+ float d1 = max(dot(n,L1),0.0), d2 = max(dot(n,L2),0.0), sp = pow(max(dot(n, normalize(L1+vec3(0,0,1))),0.0), 40.0);
+ o = vec4(c*(0.32 + 0.6*d1 + 0.2*d2 + 0.1*max(n.z,0.0)) + 0.2*sp, 1.0); }`;
+let prog, U = {}, G = null, sphere = null, uarr = null, tubeU = null, marker = null;
+if (!gl) $('#hint').textContent = 'This browser has no WebGL 2, so the surface cannot be drawn here; sound still works from the mode buttons.';
+else {
+  const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(x); return x; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  ['p','n','u','col','nd','q','rms','wv'].forEach((a, i) => gl.bindAttribLocation(prog, i, a)); gl.linkProgram(prog);
+  ['R','F','D','s','up','ps','mode','deco','fam','nodal','clip','clipR','C1','C2'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+}
+function vao(attrs, Ts) {          // attrs: [[location, Float32Array, size, dynamic]]; Ts: index arrays (first bound)
+  const v = gl.createVertexArray(); gl.bindVertexArray(v); const bufs = {};
+  attrs.forEach(([i, a, k, dyn]) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, gl.FLOAT, false, 0, 0); bufs[i] = b; });
+  const ibs = Ts.map(T => { const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, T, gl.STATIC_DRAW); return {ib, n: T.length}; });
+  gl.bindVertexArray(null); return {v, bufs, ibs, n: Ts[0].length};
+}
+const nrm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); }, cr = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+function rings(L, rad) {
+  const out = []; let u = null;
+  L.forEach((p, i) => { const a = L[Math.max(i-1,0)], b = L[Math.min(i+1,L.length-1)], t = nrm([b[0]-a[0], b[1]-a[1], b[2]-a[2]]);
+    u = nrm(cr(cr(t, u || (Math.abs(t[0]) < .9 ? [1,0,0] : [0,1,0])), t)); const v = cr(t, u), ring = [];
+    for (let k = 0; k < 8; k++) { const an = 2*Math.PI*k/8, c = Math.cos(an), s = Math.sin(an), d = [c*u[0]+s*v[0], c*u[1]+s*v[1], c*u[2]+s*v[2]], r = rad[i];
+      ring.push([p[0]+r*d[0], p[1]+r*d[1], p[2]+r*d[2]], d); }
+    out.push(ring); });
+  return out;
+}
+function rimTubes(c, P) {
+  const Pp = [], N = [], Q = [], T = [], src = [];
+  c.d.rims.forEach(r => {
+    const Lc = r.map(v => [P[3*v], P[3*v+1], P[3*v+2]]), Lf = r.map(v => [c.Fl[3*v], c.Fl[3*v+1], 0]);
+    const A = rings(Lc, r.map(() => 0.006)), B = rings(Lf, r.map(v => 0.004 + 0.006 * Math.min(3, c.dens[v])));
+    r.forEach((v, i) => { const base = Pp.length / 3;
+      for (let k = 0; k < 8; k++) { Pp.push(...A[i][2*k]); N.push(...A[i][2*k+1]); Q.push(...B[i][2*k]); src.push(v);
+        if (i) { const p0 = base-8+k, p1 = base-8+(k+1)%8, q0 = base+k, q1 = base+(k+1)%8; T.push(p0, q0, q1, p0, q1, p1); } } });
+  });
+  return {P: new Float32Array(Pp), N: new Float32Array(N), Q: new Float32Array(Q), T: new Uint32Array(T), src: new Uint32Array(src)};
+}
+function uv(n) { const P = [], T = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= 2*n; j++) { const th = Math.PI*i/n, ph = Math.PI*j/n; P.push(Math.sin(th)*Math.cos(ph), Math.cos(th), Math.sin(th)*Math.sin(ph)); if (i < n && j < 2*n) { const a = i*(2*n+1)+j, b = a+2*n+1; T.push(a, b, a+1, a+1, b, b+1); } } return [new Float32Array(P), new Uint32Array(T)]; }
+const rot = () => { const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  return [[cy, 0, sy], [sp*sy, cp, -sp*cy], [-cp*sy, sp, cp*cy]]; };
+const DIST = 4.6, FOC = 0.86 * DIST;
+const viewScale = () => S.inv && S.cur && S.cur.Inv ? 1 / Math.max(1, S.cur.d.invScale) : 1 / Math.max(1, S.cur ? S.cur.d.viewR || 1 : 1);
+function resize() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); }
+const DECO = {none: 0, map: 1, nodal: 2, sand: 3, grid: 4, energy: 5};
+function draw() {
+  if (!gl || !G) return;
+  gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); const R = rot(), k = 1 - S.s + S.s * 1, vs = viewScale() * (1 - S.s) + S.s;
+  gl.uniformMatrix3fv(U.R, false, new Float32Array([R[0][0],R[1][0],R[2][0],R[0][1],R[1][1],R[2][1],R[0][2],R[1][2],R[2][2]].map(x => x * vs)));
+  gl.uniform1f(U.F, FOC * Math.min(1, cv.height / cv.width)); gl.uniform1f(U.D, DIST); gl.uniform1f(U.s, S.s); gl.uniform1f(U.up, S.cur.flatUp); gl.uniform1f(U.ps, 1);
+  gl.uniform1i(U.deco, DECO[S.deco]); gl.uniform1i(U.fam, S.cur.d.kind === 'strip' ? 0 : 1); gl.uniform1i(U.nodal, S.deco === 'nodal' || S.show >= 0 ? 1 : 0);
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.uniform1i(U.mode, 0); gl.uniform3f(U.C1, .80, .50, .25); gl.uniform3f(U.C2, .22, .56, .52);
+  const smooth = !!S.cur.Inv && !S.inv && S.s <= 0.5;                         // out-of-ball surfaces: all triangles, cut in the shader
+  gl.uniform1i(U.clip, smooth ? 1 : 0); gl.uniform1f(U.clipR, S.cur.d.viewR || 1);
+  gl.bindVertexArray(G.mesh.v); const ib = G.mesh.ibs[(smooth || S.inv || S.s > 0.5 || !S.cur.Tc.length) ? 0 : 1];
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib.ib); gl.drawElements(gl.TRIANGLES, ib.n, gl.UNSIGNED_INT, 0);
+  gl.uniform1i(U.nodal, 0); gl.uniform1i(U.deco, 0); gl.uniform1i(U.clip, 0); gl.uniform1i(U.mode, 1); gl.uniform3f(U.C1, .35, .14, .08); gl.uniform3f(U.C2, .35, .14, .08);
+  gl.bindVertexArray(G.tube.v); gl.drawElements(gl.TRIANGLES, G.tube.n, gl.UNSIGNED_INT, 0);
+  if (S.marks.length) { gl.disable(gl.DEPTH_TEST); gl.uniform1i(U.mode, 3); gl.uniform1f(U.ps, 18 * Math.min(2, devicePixelRatio || 1));
+    gl.bindVertexArray(marker.v); gl.bindBuffer(gl.ARRAY_BUFFER, marker.bufs[0]);
+    const mp = new Float32Array(6), mq = new Float32Array(6), Pv = S.inv && S.cur.Inv ? S.cur.Inv : S.cur.P;
+    S.marks.slice(-2).forEach((v, i) => { for (let j = 0; j < 3; j++) { mp[3*i+j] = Pv[3*v+j]; mq[3*i+j] = j < 2 ? S.cur.Fl[3*v+j] : 0; } });
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, mp); gl.bindBuffer(gl.ARRAY_BUFFER, marker.bufs[5]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mq);
+    gl.drawArrays(gl.POINTS, 0, Math.min(2, S.marks.length)); gl.enable(gl.DEPTH_TEST); gl.uniform1f(U.ps, 1); }
+  if (S.ball && S.s < 0.5 && !S.inv) {
+    gl.uniform1f(U.s, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.uniform1i(U.mode, 2); gl.bindVertexArray(sphere.v); gl.drawElements(gl.TRIANGLES, sphere.n, gl.UNSIGNED_INT, 0); gl.depthMask(true); }
+  gl.bindVertexArray(null);
+}
+
+/* ---------- instruments ---------- */
+const spec = () => { const t = TUNE[S.tune], c = S.cur, w = c.d[t.src], M = c[t.src + 'M'];
+  return {t, w, M, ratio: w.map(x => (x / w[0]) ** t.exp)}; };
+function upload(i, a) { gl.bindBuffer(gl.ARRAY_BUFFER, G.mesh.bufs[i]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, a); }
+function geometry() {          // curved or inverted positions into the mesh and tube buffers
+  if (!gl || !G) return; const c = S.cur, P = S.inv && c.Inv ? c.Inv : c.P, N = S.inv && c.Inv ? c.NInv : c.N;
+  upload(0, P); upload(1, N);
+  const tb = rimTubes(c, P); gl.bindBuffer(gl.ARRAY_BUFFER, G.tube.bufs[0]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, tb.P);
+  gl.bindBuffer(gl.ARRAY_BUFFER, G.tube.bufs[1]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, tb.N);
+}
+async function choose(id) {
+  document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  $('#info').textContent = 'Loading…';
+  if (!S.cache[id]) S.cache[id] = prep(await loadJSON('sounds/' + id + '.json.gz'));
+  mute(); S.cur = S.cache[id]; S.show = -1; S.lastAmp = null; S.last = null; S.marks = []; const c = S.cur;
+  if (!c.drumM && S.tune === 'drum') S.tune = 'bell';
+  document.querySelector('#tuning button[data-t=drum]').disabled = !c.drumM;
+  $('#binv').hidden = !c.Inv; if (!c.Inv) { S.inv = false; $('#binv').setAttribute('aria-pressed', false); }
+  if (gl) {
+    uarr = new Float32Array(c.n); S.sand = new Float32Array(c.n).fill(0.35); S.rms = new Float32Array(c.n);
+    const mesh = vao([[0, new Float32Array(c.P), 3, true], [1, new Float32Array(c.N), 3, true], [2, uarr, 1, true], [3, new Float32Array(3 * c.n), 3, true], [4, new Float32Array(c.n), 1, true], [5, c.Fl, 3], [6, S.rms, 1, true], [7, c.Inv || new Float32Array(3 * c.n).fill(1), 3]], [c.T, c.Tc.length ? c.Tc : c.T]);
+    const tb = rimTubes(c, c.P); tubeU = {src: tb.src, a: new Float32Array(tb.src.length)};
+    const tube = vao([[0, tb.P, 3, true], [1, tb.N, 3, true], [2, tubeU.a, 1, true], [3, new Float32Array(3 * tb.src.length), 3], [4, new Float32Array(tb.src.length).fill(1), 1], [5, tb.Q, 3], [6, new Float32Array(tb.src.length), 1]], [tb.T]);
+    G = {mesh, tube}; geometry();
+  }
+  const d = c.d, bits = [{strip: 'Strip, cut to a window with free ends.', disk: 'The flat disk: the simplest free boundary minimal surface.', annulus: d.family === 'dual' ? 'Exterior dual: an annulus that passes through infinity; Inverted shows it whole.' : 'Annulus.'}[d.kind]];
+  if (d.flatRatio) bits.push(`Flat model: radius ratio ${d.flatRatio.toFixed(3)}.`); else if (d.kind === 'strip') bits.push('Flat model: a rectangle.');
+  if (d.exact) bits.push('Steklov values exact (closed form).');
+  else if (d.check != null) bits.push(`Check: coordinates as σ = 1 eigenfunctions, residual ${d.check.toExponential(1)}.`);
+  if (!d.inside) bits.push('It leaves the ball; the Steklov problem is solved on its flat model, which has no holes.');
+  if (!c.drumM) bits.push('No drum: its area is infinite.');
+  if (d.trap.some(x => x > 0.7)) bits.push('◆ marks tones the solitons trap.');
+  $('#info').innerHTML = esc(d.name + '. ' + bits.join(' ')) + ' ' + cite(d.id);
+  setTune(S.tune, true); draw(); membrane(); circuit();
+}
+function setTune(t, quiet) { S.tune = t; document.querySelectorAll('#tuning button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); $('#tdesc').textContent = TUNE[t].d;
+  S.show = -1; if (S.cur) { regions(); modesUI(); nodalLines(); ladder(); draw(); } }
+document.querySelectorAll('#tuning button').forEach(b => b.onclick = () => setTune(b.dataset.t));
+function modesUI() {
+  if (!S.cur) return; const {w, ratio} = spec(), stek = TUNE[S.tune].src === 'steklov', sym = stek ? 'σ' : 'λ', tr = S.cur.d.trap;
+  $('#modes').innerHTML = w.map((x, k) => { const t = stek && tr[k] > 0.7;
+    return `<button data-k="${k}" class="${t ? 'tr' : ''}" aria-pressed="${k === S.show}">${t ? '◆ ' : ''}${ratio[k].toFixed(3)}<small>${sym} ${x.toFixed(3)}</small></button>`; }).join('');
+  document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { const k = +b.dataset.k; S.show = S.show === k ? -1 : k; modesUI(); nodalLines(); if (S.show >= 0) play(w.map((_, j) => j === k ? 1 : 0), 0, null); });
+}
+function ladder() {
+  const s = $('#ladder'); if (!S.cur) return; const W = s.clientWidth, H = s.clientHeight, {ratio} = spec();
+  const oct = Math.max(1, Math.ceil(Math.log2(Math.max(...ratio)) + 0.25)), X = r => 8 + (W - 16) * Math.log2(r) / oct;
+  let g = '';
+  for (let o = 0; o <= oct; o++) { const x = X(2 ** o); g += `<line x1="${x}" x2="${x}" y1="0" y2="${H-18}" stroke="var(--line)"/><text x="${x}" y="${H-4}" font-size="12" fill="var(--mute)" text-anchor="middle">${nn(S.base + 12*o)}</text>`; }
+  const live = S.live || null;
+  ratio.forEach((r, k) => { const a = live ? live[k] : (S.lastAmp ? Math.abs(S.lastAmp[k]) : 0.6), h = 4 + (H - 28) * Math.min(1, a), x = X(r);
+    g += `<line x1="${x}" x2="${x}" y1="${H-18}" y2="${H-18-h}" stroke="${k === S.show ? 'var(--patina)' : 'var(--bronze)'}" stroke-width="3" stroke-linecap="round"/>`; });
+  s.innerHTML = g;
+}
+new ResizeObserver(() => { ladder(); resize(); draw(); }).observe($('#stage'));
+
+/* ---------- decorations: pads, nodal domains ---------- */
+const PAL = [[.85,.33,.19],[.18,.47,.72],[.93,.68,.17],[.27,.62,.38],[.58,.33,.66],[.11,.65,.68],[.84,.42,.6],[.5,.55,.18],[.43,.32,.25],[.95,.53,.33],[.36,.47,.86],[.62,.75,.46]];
+function regions() {
+  if (!S.cur) return; const {M, ratio} = spec(), n = S.cur.n, notes = [];
+  ratio.forEach((r, k) => { const last = notes[notes.length - 1]; if (last && Math.abs(r / last.r - 1) < 0.004) last.ks.push(k); else notes.push({r, ks: [k]}); });
+  const use = notes.slice(0, 12);
+  const rms = use.map(nt => { let e = 0; for (let v = 0; v < n; v++) for (const k of nt.ks) e += (M[k][v] / 127) ** 2; return Math.sqrt(e / n) || 1; });
+  const reg = new Uint8Array(n), col = new Float32Array(3 * n), count = new Array(use.length).fill(0);
+  for (let v = 0; v < n; v++) { let best = 0, bv = -1;
+    use.forEach((nt, i) => { let e = 0; for (const k of nt.ks) e += (M[k][v] / 127) ** 2; e = Math.sqrt(e) / rms[i]; if (e > bv) { bv = e; best = i; } });
+    reg[v] = best; count[best]++; const c = PAL[best % PAL.length]; col[3*v] = c[0]; col[3*v+1] = c[1]; col[3*v+2] = c[2]; }
+  S.notes = use.map((nt, i) => ({...nt, share: count[i] / n})); S.region = reg;
+  if (gl && G) upload(3, col);
+  legend();
+}
+function legend() {
+  const el = $('#legend'); if (S.deco !== 'map' || !S.notes.length) { el.hidden = true; return; } el.hidden = false;
+  el.innerHTML = S.notes.map((nt, i) => { const c = PAL[i % PAL.length].map(x => Math.round(x * 255)).join(','), semis = 12 * Math.log2(nt.r), m = Math.round(S.base + semis), cents = Math.round(100 * (S.base + semis - m));
+    return `<span class="lg"><i style="background:rgb(${c})"></i>${nn(m)}${cents ? (cents > 0 ? '+' : '') + cents + '¢' : ''}<small>${Math.round(100 * nt.share)}%</small></span>`; }).join('');
+}
+function countDomains(m) {       // connected sign components over mesh edges
+  const n = m.length, par = new Int32Array(n).map((_, i) => i), f = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  const E = S.cur.edges; for (let i = 0; i < E.length; i += 2) { const a = E[i], b = E[i+1]; if ((m[a] > 0) === (m[b] > 0)) { const ra = f(a), rb = f(b); if (ra !== rb) par[ra] = rb; } }
+  const roots = new Map(); for (let v = 0; v < n; v++) { const r = f(v); roots.set(r, (roots.get(r) || 0) + 1); }
+  return [...roots.values()].filter(x => x > n * 0.0005).length;
+}
+function nodalLines() {
+  if (!S.cur) return; const nd = new Float32Array(S.cur.n);
+  const k = S.show >= 0 ? S.show : (S.deco === 'nodal' ? S.nodalMode : -1), info = $('#nodalinfo');
+  if (k >= 0) { const m = spec().M[k]; for (let i = 0; i < nd.length; i++) nd[i] = m[i] / 127; }
+  if (S.deco === 'nodal' && k >= 0) { const nd_ = countDomains(nd); info.hidden = false;
+    info.textContent = `Tone ${k + 1}: ${nd_} nodal domains. Courant's bound for the ${k + 2}th eigenfunction (counting the constant first) is ${k + 2}; equal tones share a space, so their bound is the largest index among them.`; }
+  else info.hidden = true;
+  if (gl && G) { upload(4, nd); draw(); }
+}
+
+/* ---------- sound: modes as damped oscillators; strikes add, so timing matters ---------- */
+let AC = null, OUT = null, voices = [];
+function audio() { if (AC) return AC; AC = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = AC.createDynamicsCompressor(); OUT = AC.createGain(); OUT.gain.value = 0.5; OUT.connect(comp); comp.connect(AC.destination); return AC; }
+const weight = k => 1 / (1 + (0.9 - 0.85 * S.bright) * k);
+function amps(v) { const {M} = spec(); const a = M.map((m, k) => (m[v] / 127) * weight(k));
+  if (!S.pan || !S.region) return a;
+  const ks = S.notes[S.region[v]] ? S.notes[S.region[v]].ks : []; return a.map((x, k) => ks.includes(k) ? (Math.abs(x) > 0.02 ? x : 0.3) : 0); }
+function play(a, semis, v, delay = 0) {
+  let ac; try { ac = audio(); if (ac.state === 'suspended') ac.resume(); } catch (e) { $('#hint').textContent = 'Sound is blocked in this view.'; return; }
+  const {t, ratio, M} = spec(), f0 = nf(S.base + semis), at = ac.currentTime + 0.02 + delay / 1000, big = Math.max(...a.map(Math.abs)) || 1;
+  ratio.forEach((r, k) => { const f = f0 * r; if (!a[k] || f > 15000) return;
+    const o = ac.createOscillator(), g = ac.createGain(), tau = t.tau * (1 / r) ** t.tp, A = 0.25 * a[k] / big;
+    o.frequency.value = f; g.gain.setValueAtTime(A, at);                 // an impulse: sin(ω(t − t0)), signed by the mode's value at the strike point
+    g.gain.setTargetAtTime(0, at, tau); o.connect(g); g.connect(OUT); o.start(at); o.stop(at + 6 * tau); voices.push({o, g, end: at + 6 * tau}); });
+  voices = voices.filter(x => x.end > ac.currentTime);
+  S.lastAmp = a.map(x => x / big); if (v != null) { S.marks.push(v); if (S.marks.length > 2) S.marks.shift(); }
+  S.strikes.push({t0: performance.now() + delay, a: a.map(x => x / big), f: ratio.map(r => f0 * r), ratio: ratio.slice(), tau: ratio.map(r => t.tau * (1 / r) ** t.tp), M});
+  if (S.strikes.length > 8) S.strikes.shift(); ladder(); loop();
+}
+function mute() {
+  if (AC) { const now = AC.currentTime; voices.forEach(x => { try { x.g.gain.cancelScheduledValues(now); x.g.gain.setTargetAtTime(0, now, 0.015); x.o.stop(now + 0.1); } catch (e) {} }); voices = []; }
+  bowStop(true); S.strikes = []; S.live = null; if (uarr) { uarr.fill(0); if (G) { upload(2, uarr); draw(); } } ladder();
+}
+/* bowing: noise through a resonator for each mode, held while the pointer is down */
+let bow = null;
+function bowStart(v) {
+  let ac; try { ac = audio(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return; }
+  const {t, ratio, M} = spec(), f0 = nf(S.base), a = amps(v), big = Math.max(...a.map(Math.abs)) || 1;
+  const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; const env = ac.createGain(); env.gain.setValueAtTime(0, ac.currentTime); env.gain.linearRampToValueAtTime(1, ac.currentTime + 0.25); src.connect(env);
+  const filt = [];
+  ratio.forEach((r, k) => { const f = f0 * r; if (!a[k] || f > 15000) return; const tau = t.tau * (1 / r) ** t.tp;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = Math.min(400, Math.PI * f * tau);
+    const g = ac.createGain(); g.gain.value = 0.9 * Math.abs(a[k]) / big; env.connect(bp); bp.connect(g); g.connect(OUT); filt.push(g); });
+  src.start(); bow = {src, env, v, a: a.map(x => x / big), ratio: ratio.slice(), tau: ratio.map(r => t.tau * (1 / r) ** t.tp), M, t0: performance.now()};
+  S.marks.push(v); if (S.marks.length > 2) S.marks.shift(); loop();
+}
+function bowMove(v) { if (!bow || v < 0 || v === bow.v) return; const a = amps(v), big = Math.max(...a.map(Math.abs)) || 1; bow.a = a.map(x => x / big); bow.v = v; S.marks[S.marks.length - 1] = v; }
+function bowStop(hard) { if (!bow) return; const ac = AC, now = ac.currentTime;
+  bow.env.gain.cancelScheduledValues(now); bow.env.gain.setTargetAtTime(0, now, hard ? 0.01 : 0.08); bow.src.stop(now + (hard ? 0.1 : 0.6));
+  if (!hard) S.strikes.push({t0: performance.now(), a: bow.a, f: bow.ratio.map(r => nf(S.base) * r), ratio: bow.ratio, tau: bow.tau, M: bow.M, soft: true});
+  bow = null; }
+
+/* ---------- motion: ringing, sand, the flat slider ---------- */
+let raf = 0, morph = null;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop() { if (raf) return; let last = performance.now(); const step = () => {
+  raf = 0; if (!S.cur || !uarr) return; const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; let live = false;
+  if (morph) { const k = Math.min(1, (now - morph.t0) / 800); S.s = morph.from + (morph.to - morph.from) * (0.5 - 0.5 * Math.cos(Math.PI * k)); $('#sflat').value = S.s; if (k < 1) live = true; else morph = null; }
+  uarr.fill(0); const K = S.cur[spec().t.src + 'M'].length, amp = new Float64Array(K), rmsE = new Float64Array(K);
+  S.strikes = S.strikes.filter(s => (now - s.t0) / 1000 < 5 * Math.max(...s.tau));
+  // each mode: sum the strikes as phasors at the true pitch, so a second strike can add to or cancel the first
+  for (let k = 0; k < K; k++) { let re = 0, im = 0, env = 0, M = null, vr = 0;
+    for (const s of S.strikes) { const dt_ = (now - s.t0) / 1000; if (dt_ < 0 || !s.a[k]) continue; const e = Math.exp(-dt_ / s.tau[k]), ph = 2 * Math.PI * s.f[k] * s.t0 / 1000;
+      re += s.a[k] * e * Math.cos(ph); im -= s.a[k] * e * Math.sin(ph); M = s.M; vr = s.ratio[k]; }
+    const A = Math.hypot(re, im); amp[k] = A; rmsE[k] = A * A;
+    if (A > 2e-3 && M) { live = true; const ph = Math.atan2(im, re), x = A * Math.cos(2 * Math.PI * 0.9 * vr * now / 1000 + ph) * 2.2, m = M[k];
+      for (let i = 0; i < uarr.length; i++) uarr[i] += x * m[i] / 127; } }
+  if (bow) { live = true; const ramp = 1 - Math.exp(-(now - bow.t0) / 300);
+    bow.a.forEach((a, k) => { if (!a) return; const m = bow.M[k], x = a * ramp * 1.4 * Math.cos(2 * Math.PI * 0.9 * bow.ratio[k] * now / 1000 + 1.7 * k); amp[k] += Math.abs(a) * ramp; rmsE[k] += (a * ramp) ** 2;
+      for (let i = 0; i < uarr.length; i++) uarr[i] += x * m[i] / 127; }); }
+  if (S.show >= 0 && !S.strikes.length && !bow) { const m = spec().M[S.show], c = Math.cos(now / 400); for (let i = 0; i < uarr.length; i++) uarr[i] = 0.9 * c * m[i] / 127; rmsE[S.show] = 0.5; live = true; }
+  S.live = Array.from(amp).map(x => Math.min(1, x)); ladder();
+  // per-point loudness for sand and energy
+  if (S.deco === 'sand' || S.deco === 'energy') { const M = spec().M; let mx = 1e-9; S.rms.fill(0);
+    for (let k = 0; k < K; k++) if (rmsE[k] > 1e-6) { const m = M[k]; for (let i = 0; i < S.rms.length; i++) S.rms[i] += rmsE[k] * (m[i] / 127) ** 2; }
+    for (let i = 0; i < S.rms.length; i++) { S.rms[i] = Math.sqrt(S.rms[i]); if (S.rms[i] > mx) mx = S.rms[i]; }
+    if (S.deco === 'energy') for (let i = 0; i < S.rms.length; i++) S.rms[i] /= mx;
+    else { const ringing = mx > 1e-3; for (let i = 0; i < S.rms.length; i++) {             // sand is shaken off where it moves and settles where it is still
+      const target = ringing ? Math.exp(-(((S.rms[i] / mx) / 0.12) ** 2)) : S.sand[i]; S.sand[i] += (target - S.sand[i]) * Math.min(1, dt * 1.5); S.rms[i] = S.sand[i]; }
+      if (ringing) live = true; }
+    upload(6, S.rms); }
+  if (gl && G) { upload(2, uarr); for (let i = 0; i < tubeU.a.length; i++) tubeU.a[i] = uarr[tubeU.src[i]]; gl.bindBuffer(gl.ARRAY_BUFFER, G.tube.bufs[2]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, tubeU.a); }
+  draw();
+  if (live && !still()) raf = requestAnimationFrame(step); else { S.live = null; ladder(); } };
+  raf = requestAnimationFrame(step); }
+function toggle(id, key, after) { $(id).onclick = () => { S[key] = !S[key]; $(id).setAttribute('aria-pressed', S[key]); after(); }; }
+toggle('#bball', 'ball', draw);
+toggle('#bpan', 'pan', () => {});
+toggle('#binv', 'inv', () => { geometry(); draw(); });
+$('#bmute').onclick = mute;
+$('#sflat').addEventListener('input', e => { morph = null; S.s = +e.target.value; draw(); });
+$('#deco').onchange = e => { S.deco = e.target.value; if (S.deco === 'nodal' && S.nodalMode < 0) S.nodalMode = 0; if (S.deco === 'sand' && S.sand) S.sand.fill(0.35);
+  legend(); nodalLines(); if (S.deco === 'sand' || S.deco === 'energy') loop(); draw(); };
+$('#bright').addEventListener('input', e => { S.bright = +e.target.value; });
+document.querySelectorAll('#playmode button').forEach(b => b.onclick = () => { S.mode = b.dataset.p; document.querySelectorAll('#playmode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#hint').textContent = S.mode === 'bow' ? 'Hold to bow, move to move the bow · arrow keys turn the view.' : 'Click to strike · drag to turn · the colour is the surface ringing, slowed down.'; });
+$('#btwice').onclick = () => { if (!S.cur) return; const v = S.last ?? 0, a = amps(v), d = +$('#dly').value; play(a, 0, v, 0); play(a, 0, v, d);
+  const f1 = nf(S.base); $('#twicehint').textContent = `The lowest tone has period ${(1000 / f1).toFixed(2)} ms: a second strike after half of it (${(500 / f1).toFixed(2)} ms) cancels that tone, after a whole period it doubles it.`; };
+
+/* ---------- strike, bow and turn ---------- */
+function pick(x, y) {
+  const r = cv.getBoundingClientRect(), R = rot(), c = S.cur, F = FOC * Math.min(1, r.height / r.width), hw = r.width / 2, hh = r.height / 2, s = S.s, vs = viewScale() * (1 - s) + s;
+  const P = S.inv && c.Inv ? c.Inv : c.P, vis = (S.inv || s > 0.5 || !c.Tc.length) ? null : c.visible || (c.visible = (() => { const m = new Uint8Array(c.n); for (const t of c.Tc) m[t] = 1; return m; })());
+  let best = -1, bz = -1e9;
+  for (let i = 0; i < c.n; i++) { if (vis && !vis[i]) continue; const px = ((1-s)*P[3*i] + s*c.Fl[3*i]) * vs, py = ((1-s)*P[3*i+1] + s*c.Fl[3*i+1]) * vs, pz = (1-s)*P[3*i+2] * vs;
+    const qx = R[0][0]*px + R[0][1]*py + R[0][2]*pz, qy = R[1][0]*px + R[1][1]*py + R[1][2]*pz, qz = R[2][0]*px + R[2][1]*py + R[2][2]*pz, w = DIST - qz;
+    const sx = hw + qx * F / w * hw, sy = hh - qy * F / w * hh;
+    if ((sx - x) ** 2 + (sy - y) ** 2 < 64 && qz > bz) { bz = qz; best = i; } }
+  return best;
+}
+let drag = null;
+const at = e => { const r = cv.getBoundingClientRect(); return pick(e.clientX - r.left, e.clientY - r.top); };
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = {x: e.clientX, y: e.clientY, yaw: S.yaw, pitch: S.pitch, moved: false};
+  if (S.mode === 'bow' && S.cur) { const v = at(e); if (v >= 0) { S.last = v; bowStart(v); } } });
+cv.addEventListener('pointermove', e => { if (!drag) return; if (bow) { bowMove(at(e)); return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.hypot(dx, dy) > 4) drag.moved = true; if (!drag.moved) return;
+  S.yaw = drag.yaw + dx * 0.008; S.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + dy * 0.008)); draw(); });
+cv.addEventListener('pointerup', e => { if (bow) { bowStop(false); drag = null; return; }
+  if (drag && !drag.moved && S.cur) { const v = at(e); if (v >= 0) { S.last = v; S.show = -1; modesUI(); nodalLines(); play(amps(v), 0, v); } } drag = null; });
+const KEYS = {a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12};
+document.addEventListener('keydown', e => {
+  if (/SELECT|INPUT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey || !S.cur) return;
+  const turn = {ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1]}[e.key];
+  if (turn && document.activeElement === cv) { S.yaw += turn[0]; S.pitch = Math.max(-1.5, Math.min(1.5, S.pitch + turn[1])); draw(); e.preventDefault(); return; }
+  if (e.key === 'Escape' || e.key === ' ') { mute(); e.preventDefault(); return; }
+  const k = KEYS[e.key.toLowerCase()]; if (k === undefined || e.repeat) return;
+  play(amps(S.last ?? 0), k, S.last ?? 0);
+});
+
+/* ---------- sources ---------- */
+const LEDGER = '/communications/#sealed', TR = '/communications/#tr-2026-1';
+const SEALS = {
+  'S-2026-13': {date: '30 November 2026', sha: '858bd44b317c4da3f596b4d4a359a6bb1684448db4e70dc185a25b79d8725e06', what: 'genus two: closures, Steklov counts, branch extents'},
+  'S-2026-14': {date: '30 November 2026', sha: '9f3dcfc812ed8136ad8e43c0772216e416604bba47cc815fa70990b13e64ef40', what: 'outer band: closures at 16 rotation numbers and their Krawczyk tests'}};
+function cite(id) {
+  const seal = id.startsWith('g2-') ? 'S-2026-13' : id === 'outer-11-10' ? 'S-2026-14' : null;
+  const base = id === 'catenoid' ? 'Surface: Fraser–Schoen; spectrum in closed form here.' : 'Surface: TR-2026-1v2 in <a href="' + TR + '">personal communication</a>.';
+  if (!seal) return base;
+  const e = SEALS[seal];
+  return base + ` <span class="seal">[sealed ${seal}]</span> ${e.what}: sealed ${e.date}, SHA-256 <code title="${e.sha}">${e.sha.slice(0, 12)}…</code>, in the <a href="${LEDGER}">ledger</a>.`;
+}
+/* ---------- build it: shared ---------- */
+const fmt = (x, d = 3) => Number.isFinite(x) ? (Math.abs(x) >= 1000 ? x.toFixed(0) : Math.abs(x) >= 100 ? x.toFixed(1) : x.toPrecision(d)) : '–';
+const noteOf = f => { const m = 69 + 12 * Math.log2(f / 440), r = Math.round(m), c = Math.round(100 * (m - r)); return nn(r) + (c ? (c > 0 ? ' +' : ' ') + c + '¢' : ''); };
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const val = id => +$(id).value;
+// rims in the flat model: per rim, a list of {x, y, w} where w is the surface length of the segment ending there
+function flatRims(c) {
+  return c.d.rims.map(r => { const pts = r.map(v => ({x: c.Fl[3*v], y: c.Fl[3*v+1], d: c.dens[v]}));
+    const seg = []; for (let i = 1; i < pts.length; i++) { const a = pts[i-1], b = pts[i], fl = Math.hypot(b.x - a.x, b.y - a.y);
+      seg.push({x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: fl * (a.d + b.d) / 2}); }
+    const rad = pts.reduce((s, p) => s + Math.hypot(p.x, p.y), 0) / pts.length;
+    return {pts, seg, rad}; });
+}
+// split each rim into N bins (by angle for annuli, by position along the strip) and add up surface length per bin
+function binRims(c, N) {
+  const closed = c.d.kind !== 'strip';
+  return flatRims(c).map(R => { const bins = new Array(N).fill(0), xs = R.seg.map(s => s.x), lo = Math.min(...xs), hi = Math.max(...xs);
+    R.seg.forEach(s => { const k = closed ? Math.floor(((Math.atan2(s.y, s.x) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * N) : Math.min(N - 1, Math.floor((s.x - lo) / (hi - lo + 1e-12) * N));
+      bins[Math.min(N - 1, k)] += s.w; });
+    return {bins, rad: R.rad, R}; });
+}
+function interpShift(c, k, eps) { const E = c.d.memEps, T = c.d.memShift; if (!E) return 1;
+  if (eps >= E[E.length - 1]) return T[T.length - 1][k];
+  for (let i = 1; i < E.length; i++) if (eps <= E[i]) { const t = (eps - E[i-1]) / (E[i] - E[i-1]); return T[i-1][k] * (1 - t) + T[i][k] * t; }
+  return 1; }
+
+/* ---------- membrane bell ---------- */
+// density (kg/m³), a safe working stress (MPa, well under yield), loss factor η (internal damping; Q ≈ 1/η), typical thickness (µm)
+const MATS = [
+  {id: 'pet', name: 'Mylar (PET film)', rho: 1390, stress: 60, eta: 0.012, h: 50, T: 1000},
+  {id: 'kapton', name: 'Kapton (polyimide)', rho: 1420, stress: 70, eta: 0.01, h: 50, T: 1000},
+  {id: 'al', name: 'Aluminium foil', rho: 2700, stress: 40, eta: 0.002, h: 25, T: 500},
+  {id: 'vellum', name: 'Calfskin vellum', rho: 1100, stress: 25, eta: 0.03, h: 150, T: 1500},
+  {id: 'latex', name: 'Latex rubber', rho: 950, stress: 4, eta: 0.08, h: 250, T: 300},
+  {id: 'soap', name: 'Soap film', rho: 1000, stress: null, eta: null, h: 1, tension: 0.05}];
+$('#m_mat').innerHTML = MATS.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+$('#m_mat').onchange = () => { const m = MATS.find(x => x.id === $('#m_mat').value); $('#m_h').value = m.h; $('#m_T').value = m.tension || m.T; $('#m_T').disabled = !!m.tension; membrane(); };
+let beadCSV = '';
+function membrane() {
+  const c = S.cur; if (!c || !c.d.Lsurf) return; const d = c.d, closed = d.kind !== 'strip', disk = d.kind === 'disk';
+  const mat = MATS.find(x => x.id === $('#m_mat').value) || MATS[0];
+  const Ro = val('#m_R') / 1000, tau = mat.tension || val('#m_T'), M = val('#m_M') / 1000, h = val('#m_h') * 1e-6, N = Math.max(4, Math.round(val('#m_N')));
+  const memMass = mat.rho * h * d.flatArea * Ro * Ro, eps = memMass / M;
+  const bins = binRims(c, N), tot = bins.reduce((s, b) => s + b.bins.reduce((a, x) => a + x, 0), 0);
+  const beads = bins.map(b => b.bins.map(w => 1000 * M * w / tot));            // grams
+  const all = beads.flat().filter(x => x > 0), heavy = Math.max(...all), light = Math.min(...all);
+  const rimTot = beads.map(b => b.reduce((a, x) => a + x, 0));
+  const rimName = disk ? (() => 'rim') : closed ? (i => bins[i].rad < Math.max(...bins.map(b => b.rad)) - 1e-6 ? 'inner rim' : 'outer rim') : (i => i ? 'edge B' : 'edge A');
+  const f = d.steklov.map((sg, k) => Math.sqrt(tau * d.Lsurf * sg / M) / (2 * Math.PI) * interpShift(c, k, eps));
+  const f0 = Math.sqrt(tau * d.Lsurf * d.steklov[0] / M) / (2 * Math.PI);
+  const facts = [
+    disk ? ['Shape', 'a round drumhead'] : closed ? ['Outer / inner radius', (d.flatRatio).toFixed(3)] : ['Strip', 'a ribbon'],
+    disk ? ['Radius', (Ro * 1000).toFixed(0) + ' mm'] : closed ? ['Inner radius', (Ro * 1000 / d.flatRatio).toFixed(1) + ' mm'] : ['Ribbon', (2 * Ro * 1000).toFixed(0) + ' × ' + (Ro * 1000 * (Math.max(...d.rims.flat().map(v => c.Fl[3*v+1])) - Math.min(...d.rims.flat().map(v => c.Fl[3*v+1])))).toFixed(0) + ' mm'],
+    ['Heaviest / lightest bead', (heavy / light).toFixed(2)],
+    ['Rim totals', rimTot.map(x => x.toFixed(2) + ' g').join(' · ')],
+    ['Membrane / beads', (100 * eps).toFixed(1) + '%'],
+    ['Lowest tone', f[0].toFixed(1) + ' Hz · ' + noteOf(f[0])],
+    ['Membrane stress', mat.stress ? (tau / Math.max(h, 1e-9) / 1e6).toFixed(1) + ' MPa' + (tau / Math.max(h, 1e-9) / 1e6 > mat.stress ? ' (over the safe ' + mat.stress + ')' : ' (safe to ' + mat.stress + ')') : 'fixed by surface tension'],
+    ['Rings for, lowest tone (60 dB)', mat.eta ? (6.91 * 2 / (mat.eta * 2 * Math.PI * f[0])).toFixed(1) + ' s, from the film alone' : 'air damping only']];
+  $('#m_facts').innerHTML = facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#m_tones').innerHTML = '<thead><tr><th>Tone</th><th>σ</th><th>Ratio</th><th>Weightless membrane, Hz</th><th>With its mass, Hz</th><th>Note</th></tr></thead><tbody>' +
+    f.map((x, k) => { const pure = Math.sqrt(tau * d.Lsurf * d.steklov[k] / M) / (2 * Math.PI);
+      return `<tr><td>${k + 1}${d.trap[k] > 0.7 ? ' ◆' : ''}</td><td>${d.steklov[k].toFixed(4)}</td><td>${(x / f[0]).toFixed(3)}</td><td>${pure.toFixed(1)}</td><td>${x.toFixed(1)}</td><td>${noteOf(x)}</td></tr>`; }).join('') + '</tbody>';
+  // where each bead goes: angle and radius (annuli, disk) or distance along the ribbon (strips), in mm
+  const place = (i, j) => { if (closed) return [(360 * (j + 0.5) / N).toFixed(1) + '°', (bins[i].rad * Ro * 1000).toFixed(1)];
+    const xs = bins[i].R.seg.map(s => s.x), lo = Math.min(...xs), hi = Math.max(...xs); return [((lo + (hi - lo) * (j + 0.5) / N + 1) * Ro * 1000).toFixed(1), ''] };
+  const rows = []; bins.forEach((b, i) => b.bins.forEach((w, j) => rows.push([rimName(i), j + 1, ...place(i, j), 1000 * beads[i][j]])));
+  $('#m_beads').innerHTML = `<thead><tr><th>Rim</th><th>Bead</th><th>${closed ? 'Angle' : 'From the end, mm'}</th>${closed ? '<th>Radius, mm</th>' : ''}<th>Mass, mg</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>${closed ? `<td>${r[3]}</td>` : ''}<td>${r[4].toFixed(1)}</td></tr>`).join('') + '</tbody>';
+  beadCSV = 'rim,bead,' + (closed ? 'angle_deg,radius_mm' : 'position_mm') + ',mass_mg\n' + rows.map(r => [r[0], r[1], parseFloat(r[2]), ...(closed ? [r[3]] : []), r[4].toFixed(2)].join(',')).join('\n');
+  // plan view
+  const sv = $('#m_plan'), W = sv.clientWidth, H = sv.clientHeight, cx = W / 2, cy = H / 2, sc = Math.min(W, H) / 2 - 18;
+  let g = '';
+  if (closed) { bins.forEach(b => g += `<circle cx="${cx}" cy="${cy}" r="${b.rad * sc}" fill="none" stroke="var(--line)"/>`);
+    const ro = Math.max(...bins.map(b => b.rad)) * sc, ri = Math.min(...bins.map(b => b.rad)) * sc;
+    g = `<path d="M${cx - ro},${cy}a${ro},${ro} 0 1,0 ${2*ro},0a${ro},${ro} 0 1,0 ${-2*ro},0M${cx - ri},${cy}a${ri},${ri} 0 1,1 ${2*ri},0a${ri},${ri} 0 1,1 ${-2*ri},0" fill="color-mix(in srgb,var(--patina) 22%,transparent)" fill-rule="evenodd" stroke="var(--patina)"/>`; }
+  else { const xs = c.d.rims.flat().map(v => c.Fl[3*v]), ys = c.d.rims.flat().map(v => c.Fl[3*v+1]);
+    g = `<rect x="${cx + Math.min(...xs) * sc}" y="${cy - Math.max(...ys) * sc}" width="${(Math.max(...xs) - Math.min(...xs)) * sc}" height="${(Math.max(...ys) - Math.min(...ys)) * sc}" fill="color-mix(in srgb,var(--patina) 22%,transparent)" stroke="var(--patina)"/>`; }
+  const rmax = Math.sqrt(heavy);
+  bins.forEach((b, i) => b.bins.forEach((w, j) => { if (!w) return; let x, y;
+    if (closed) { const a = 2 * Math.PI * (j + 0.5) / N; x = cx + b.rad * sc * Math.cos(a); y = cy - b.rad * sc * Math.sin(a); }
+    else { const xs = b.R.seg.map(s => s.x), lo = Math.min(...xs), hi = Math.max(...xs), xx = lo + (hi - lo) * (j + 0.5) / N, near = b.R.seg.reduce((p, s) => Math.abs(s.x - xx) < Math.abs(p.x - xx) ? s : p);
+      x = cx + xx * sc; y = cy - near.y * sc; }
+    g += `<circle cx="${x}" cy="${y}" r="${2 + 7 * Math.sqrt(beads[i][j]) / rmax}" fill="var(--bronze)"><title>${rimName(i)} bead ${j + 1}: ${(1000 * beads[i][j]).toFixed(1)} mg</title></circle>`; }));
+  sv.innerHTML = g;
+  $('#m_note').textContent = `Bead mass follows how much the surface's rim is stretched in the flat model, so its pattern is fixed by the surface; only the total is yours. The material sets three things: the membrane's own mass (${(100 * eps).toFixed(1)}% of the beads here; the "with its mass" column interpolates a finite-element calculation of its inertia), how much tension it takes before it yields, and its internal damping, which sets how long it rings (rough figures, Q ≈ 1/η). Its stretchiness does not change the pitch: for small vibrations of a tensioned film only tension and mass count.${mat.id === 'soap' ? ' A soap film has its tension fixed at twice the surface tension, about 0.05 N/m, so the beads must be very light for an audible tone; and only a flat film is stable.' : ''} Threads that hold the beads add a small spring; keep them long.`;
+}
+$('#m_copy').onclick = () => { navigator.clipboard.writeText(beadCSV).then(() => { $('#m_copy').textContent = 'Copied'; setTimeout(() => $('#m_copy').textContent = 'Copy bead list (CSV)', 1200); }, () => { $('#m_copy').textContent = 'Copy refused here'; }); };
+['#m_R', '#m_T', '#m_M', '#m_h', '#m_N'].forEach(id => $(id).addEventListener('input', membrane));
+
+/* ---------- circuit ---------- */
+function jacobi(A, n) {               // eigenvalues of a symmetric n x n matrix (row-major Float64Array)
+  const a = Float64Array.from(A);
+  for (let sweep = 0; sweep < 60; sweep++) { let off = 0;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p*n+q] ** 2;
+    if (off < 1e-22) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { const apq = a[p*n+q]; if (Math.abs(apq) < 1e-30) continue;
+      const th = (a[q*n+q] - a[p*n+p]) / (2 * apq), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), cs = 1 / Math.sqrt(t * t + 1), sn = t * cs;
+      for (let k = 0; k < n; k++) { const akp = a[k*n+p], akq = a[k*n+q]; a[k*n+p] = cs * akp - sn * akq; a[k*n+q] = sn * akp + cs * akq; }
+      for (let k = 0; k < n; k++) { const apk = a[p*n+k], aqk = a[q*n+k]; a[p*n+k] = cs * apk - sn * aqk; a[q*n+k] = sn * apk + cs * aqk; } } }
+  const ev = []; for (let i = 0; i < n; i++) ev.push(a[i*n+i]); return ev.sort((x, y) => x - y);
+}
+function cholSolve(A, n, Bm, m) {     // solve A X = B (A SPD n x n, B n x m), dense
+  const Lw = Float64Array.from(A);
+  for (let j = 0; j < n; j++) { let s = Lw[j*n+j]; for (let k = 0; k < j; k++) s -= Lw[j*n+k] ** 2; Lw[j*n+j] = Math.sqrt(s);
+    for (let i = j + 1; i < n; i++) { let t = Lw[i*n+j]; for (let k = 0; k < j; k++) t -= Lw[i*n+k] * Lw[j*n+k]; Lw[i*n+j] = t / Lw[j*n+j]; } }
+  const X = Float64Array.from(Bm);
+  for (let c = 0; c < m; c++) { for (let i = 0; i < n; i++) { let t = X[i*m+c]; for (let k = 0; k < i; k++) t -= Lw[i*n+k] * X[k*m+c]; X[i*m+c] = t / Lw[i*n+i]; }
+    for (let i = n - 1; i >= 0; i--) { let t = X[i*m+c]; for (let k = i + 1; k < n; k++) t -= Lw[k*n+i] * X[k*m+c]; X[i*m+c] = t / Lw[i*n+i]; } }
+  return X;
+}
+let netlist = '';
+function circuit() {
+  const c = S.cur; if (!c || !c.d.Lsurf) return; const d = c.d, closed = d.kind === 'annulus';
+  if (d.kind === 'disk') { ['#c_facts', '#c_tones', '#c_caps', '#c_plan'].forEach(x => $(x).innerHTML = ''); netlist = '';
+    $('#c_note').textContent = 'A disk has no square-lattice model: its conformal coordinates run down to a point at the centre. Use a polar lattice, or take the critical catenoid, whose lattice is uniform.'; return; }
+  const Nth = Math.max(6, Math.round(val('#c_N'))), L0 = val('#c_L') / 1000, Rc = val('#c_R'), ftarget = val('#c_f');
+  // conformal aspect: across / around, in the same units
+  let aspect; if (closed) aspect = Math.log(d.flatRatio) / (2 * Math.PI);
+  else { const xs = d.rims.flat().map(v => c.Fl[3*v]), ys = d.rims.flat().map(v => c.Fl[3*v+1]); aspect = (Math.max(...ys) - Math.min(...ys)) / (Math.max(...xs) - Math.min(...xs)); }
+  const Nt = Math.max(2, Math.round(aspect * Nth) + 1), hth = 1 / Nth, ht = aspect / (Nt - 1);
+  const wa = ht / hth, wc = hth / ht, La = L0 / wa, Lc = L0 / wc;           // weight w = 1/L in units of 1/L0
+  const nodes = Nth * Nt, id = (i, j) => j * Nth + i, K = new Float64Array(nodes * nodes);
+  const edge = (a, b, w) => { K[a*nodes+a] += w; K[b*nodes+b] += w; K[a*nodes+b] -= w; K[b*nodes+a] -= w; };
+  const edges = [];
+  for (let j = 0; j < Nt; j++) for (let i = 0; i < Nth; i++) {
+    if (closed || i < Nth - 1) { const rim = j === 0 || j === Nt - 1, w = rim ? wa / 2 : wa;   // rim rows border one cell only: half conductance
+      edge(id(i, j), id((i + 1) % Nth, j), w); edges.push([id(i, j), id((i + 1) % Nth, j), rim ? 'r' : 'a']); }
+    if (j < Nt - 1) { const w = (!closed && (i === 0 || i === Nth - 1)) ? wc / 2 : wc; edge(id(i, j), id(i, j + 1), w); edges.push([id(i, j), id(i, j + 1), w < wc ? 'e' : 'c']); } }
+  // capacitors: rim j = 0 is the rim nearer the centre (annuli) / edge A; weights from the surface's rim length per bin
+  const bins = binRims(c, Nth), order = closed ? (bins[0].rad <= bins[1].rad ? [0, 1] : [1, 0]) : [0, 1];
+  const capw = new Float64Array(nodes); let tot = 0;
+  [0, Nt - 1].forEach((j, r) => bins[order[r]].bins.forEach((w, i) => { capw[id(i, j)] = w; tot += w; }));
+  for (let i = 0; i < nodes; i++) capw[i] /= tot / (2 * Nth);                // mean 1 on the rim nodes
+  const B = [], I = []; for (let v = 0; v < nodes; v++) (capw[v] > 0 ? B : I).push(v);
+  const nb = B.length, ni = I.length, sub = (rows, cols) => { const o = new Float64Array(rows.length * cols.length); rows.forEach((r, a) => cols.forEach((s, b) => o[a*cols.length+b] = K[r*nodes+s])); return o; };
+  let Sm = sub(B, B);
+  if (ni) { const X = cholSolve(sub(I, I), ni, sub(I, B), nb), KBI = sub(B, I);
+    for (let a = 0; a < nb; a++) for (let b = 0; b < nb; b++) { let t = 0; for (let k = 0; k < ni; k++) t += KBI[a*ni+k] * X[k*nb+b]; Sm[a*nb+b] -= t; } }
+  const Cs = B.map(v => capw[v]), A = new Float64Array(nb * nb);
+  for (let a = 0; a < nb; a++) for (let b = 0; b < nb; b++) A[a*nb+b] = Sm[a*nb+b] / Math.sqrt(Cs[a] * Cs[b]);
+  const lam = jacobi(A, nb).filter(x => x > 1e-9);                          // ω² L0 C0 = lam
+  const C0 = lam[0] / ((2 * Math.PI * ftarget) ** 2 * L0);
+  const fs = lam.slice(0, d.steklov.length).map(x => Math.sqrt(x / (L0 * C0)) / (2 * Math.PI));
+  const cont = d.steklov.map(sg => ftarget * Math.sqrt(sg / d.steklov[0]));
+  const Q = fs.map(f => 2 * Math.PI * f * Math.min(La, Lc) / Math.max(Rc, 1e-9));
+  const caps = B.map(v => C0 * capw[v]), cmax = Math.max(...caps), cmin = Math.min(...caps);
+  const facts = [['Lattice', `${Nth} × ${Nt} nodes`], ['Inductors', [['a', La], ['r', 2 * La], ['c', Lc], ['e', 2 * Lc]].map(([t, v]) => [edges.filter(e => e[2] === t).length, v]).filter(x => x[0]).map(([n, v]) => `${n} × ${fmt(v * 1000)} mH`).join(', ')],
+    ['Capacitors', `${nb}, ${fmt(cmin * 1e9)}–${fmt(cmax * 1e9)} nF`], ['Largest / smallest C', (cmax / cmin).toFixed(2)], ['Q of the lowest tone', '≈ ' + fmt(Q[0], 2)], ['Coil resistance', `${Rc} Ω each, ${(edges.length * Rc / 1000).toFixed(1)} kΩ in all`], ['Ring time (60 dB)', Rc > 0 ? (6.91 * 2 * Math.min(La, Lc) / Rc).toFixed(2) + ' s' : '∞']];
+  $('#c_facts').innerHTML = facts.map(([a, b]) => `<div><dt>${a}</dt><dd style="font-size:16px;white-space:normal">${b}</dd></div>`).join('');
+  const T60 = Rc > 0 ? 6.91 * 2 * Math.min(La, Lc) / Rc : Infinity;                 // a series-R coil lattice: every tone's amplitude decays as exp(−Rt/2L)
+  $('#c_tones').innerHTML = '<thead><tr><th>Tone</th><th>Lattice, Hz</th><th>Continuum, Hz</th><th>Off by</th><th>Ratio</th><th>Q ≈</th><th>Rings for (60 dB)</th></tr></thead><tbody>' +
+    fs.map((f, k) => `<tr><td>${k + 1}</td><td>${f.toFixed(1)}</td><td>${cont[k].toFixed(1)}</td><td>${(1200 * Math.log2(f / cont[k])).toFixed(0)}¢</td><td>${(f / fs[0]).toFixed(3)}</td><td>${fmt(Q[k], 2)}</td><td>${Number.isFinite(T60) ? T60.toFixed(2) + ' s' : '∞'}</td></tr>`).join('') + '</tbody>';
+  $('#c_caps').innerHTML = '<thead><tr><th>Node</th><th>' + (closed ? 'Inner rim' : 'Edge A') + ', nF</th><th>' + (closed ? 'Outer rim' : 'Edge B') + ', nF</th></tr></thead><tbody>' +
+    Array.from({length: Nth}, (_, i) => `<tr><td>${i + 1}</td><td>${(C0 * capw[id(i, 0)] * 1e9).toFixed(2)}</td><td>${(C0 * capw[id(i, Nt - 1)] * 1e9).toFixed(2)}</td></tr>`).join('') + '</tbody>';
+  // netlist
+  const nm = (v) => `n${v % Nth}_${Math.floor(v / Nth)}`; let k = 0;
+  const lines = [`* ${d.name}: Steklov bell as an LC lattice (${Nth} x ${Nt}), lowest tone ${ftarget} Hz`, '* inductors with series coil resistance; capacitors from rim nodes to ground',
+    ...edges.map(([a, b, t]) => { k++; const Lv = {a: La, r: 2 * La, c: Lc, e: 2 * Lc}[t]; return Rc > 0 ? `R${k} ${nm(a)} m${k} ${Rc}\nL${k} m${k} ${nm(b)} ${Lv.toExponential(4)}` : `L${k} ${nm(a)} ${nm(b)} ${Lv.toExponential(4)}`; }),
+    ...B.map((v, i) => `C${i + 1} ${nm(v)} 0 ${(C0 * capw[v]).toExponential(4)}`),
+    `* strike: a 100 microsecond current pulse into one rim node`, `Istrike 0 ${nm(B[0])} PULSE(0 10m 1m 1u 1u 100u 10)`,
+    `.tran 0 3 0 20u`, `* LTspice: write what the rim node does as a sound file`, `.wave "steklov-bell.wav" 16 44100 V(${nm(B[Math.floor(nb / 4)])})`, `.end`];
+  netlist = lines.join('\n');
+  // drawing on the flat model
+  const sv = $('#c_plan'), W = sv.clientWidth, H = sv.clientHeight, cx = W / 2, cy = H / 2, sc = Math.min(W, H) / 2 - 16;
+  const P = v => { const i = v % Nth, j = Math.floor(v / Nth);
+    if (closed) { const rin = 1 / d.flatRatio, r = rin * Math.exp(2 * Math.PI * aspect * j / (Nt - 1) * 1) ** 1, rr = rin * (d.flatRatio) ** (j / (Nt - 1)), a = 2 * Math.PI * (i + 0.5) / Nth; return [cx + rr * sc * Math.cos(a), cy - rr * sc * Math.sin(a)]; }
+    const w = 1, hgt = aspect; const s2 = 1 / Math.max(w, hgt); return [cx + ((i + 0.5) / Nth - 0.5) * 2 * sc * w * s2, cy - ((j / (Nt - 1)) - 0.5) * 2 * sc * hgt * s2]; };
+  let g = edges.map(([a, b, t]) => { const [x1, y1] = P(a), [x2, y2] = P(b); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t === 'a' || t === 'r' ? 'var(--patina)' : 'var(--mute)'}" stroke-width="1.2"/>`; }).join('');
+  g += B.map(v => { const [x, y] = P(v); return `<circle cx="${x}" cy="${y}" r="${2 + 5 * Math.sqrt(capw[v] / Math.max(...Cs))}" fill="var(--bronze)"><title>${(C0 * capw[v] * 1e9).toFixed(2)} nF</title></circle>`; }).join('');
+  sv.innerHTML = g;
+  const worst = Math.max(...fs.map((f, i) => Math.abs(1200 * Math.log2(f / cont[i]))));
+  $('#c_note').textContent = `Two inductor values make the lattice's shape match the surface's conformal shape exactly (the rim rows, which border one cell, take double inductance); the capacitors carry the rim pattern, as the beads do. With ${Nth} nodes around, the lattice tones are off the continuum by up to ${worst.toFixed(0)} cents over these ${fs.length}; more nodes bring them closer. Q is ωL/R for the coils, rough: at audio pitch, coils of ${val('#c_L')} mH with ${Rc} Ω ring for about Q/π cycles, so a ringing bell wants big low-resistance coils, op-amp gyrators, or a simulator. The netlist runs in LTspice, which writes the strike as a sound file; in ngspice drop the .wave line and plot V(rim).`;
+}
+$('#c_copy').onclick = () => { navigator.clipboard.writeText(netlist).then(() => { $('#c_copy').textContent = 'Copied'; setTimeout(() => $('#c_copy').textContent = 'Copy SPICE netlist', 1200); }, () => { $('#c_copy').textContent = 'Copy refused here'; }); };
+['#c_N', '#c_L', '#c_R', '#c_f'].forEach(id => $(id).addEventListener('input', circuit));
+new ResizeObserver(() => { membrane(); circuit(); }).observe($('#build'));
+
+/* ---------- load ---------- */
+fetch('sounds/index.json').then(r => r.json()).then(ix => {
+  S.index = ix; if (gl) { const [P, T] = uv(40); sphere = vao([[0, P, 3], [1, P, 3], [5, P, 3]], [T]);
+    marker = vao([[0, new Float32Array(6), 3, true], [1, new Float32Array([0,0,1,0,0,1]), 3], [5, new Float32Array(6), 3, true]], [new Uint32Array([0, 1])]); }
+  const groups = [['Disk and catenoid', x => x.id === 'disk' || x.id === 'catenoid'], ['Genus one', x => /^(fhm|outer)/.test(x.id)], ['Genus two', x => /^g2/.test(x.id)], ['Exterior duals', x => x.family === 'dual'], ['Strips', x => x.kind === 'strip']];
+  $('#chips').innerHTML = groups.map(([t, f]) => `<div class="chips"><b>${t}</b>${ix.filter(f).map(x => `<button class="chip" data-id="${esc(x.id)}" aria-pressed="false"></button>`).join('')}</div>`).join('');
+  document.querySelectorAll('.chip').forEach(b => { b.textContent = ix.find(x => x.id === b.dataset.id).name; b.onclick = () => choose(b.dataset.id); });
+  resize(); setTune('bell'); choose(ix.find(x => x.id === 'catenoid') ? 'catenoid' : ix[0].id);
+}).catch(err => { $('#chips').textContent = 'Could not load the instruments: ' + err; });
+}
+</script>
+</body></html>
