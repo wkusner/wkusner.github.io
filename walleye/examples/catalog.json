@@ -1,0 +1,385 @@
+{
+ "title": "walleye examples",
+ "items": [
+  {
+   "id": "wheatstone-frustum",
+   "title": "Frustum of a square pyramid (after Wheatstone, 1838)",
+   "short": "Frustum",
+   "group": "Historical",
+   "kind": "scene",
+   "src": "examples/scenes/wheatstone-frustum.json",
+   "note": "A square pyramid with its top cut off, drawn as an outline and set to be seen from above, as in Wheatstone's first stereoscope figures.",
+   "credit": "Reconstruction after the kind of outline figure Wheatstone published, not a tracing of the plate. Charles Wheatstone, \"Contributions to the physiology of vision. Part the first\", Philosophical Transactions of the Royal Society 128 (1838), 371-394."
+  },
+  {
+   "id": "wheatstone-cube",
+   "title": "A cube in outline (after Wheatstone, 1838)",
+   "short": "Outline cube",
+   "group": "Historical",
+   "kind": "scene",
+   "src": "examples/scenes/wheatstone-cube.json",
+   "note": "The simplest outline solid, a cube with all twelve edges drawn, of the kind used to show that a flat pair of drawings can give a solid.",
+   "credit": "Reconstruction after the kind of outline figure Wheatstone published, not a tracing of the plate. Charles Wheatstone, \"Contributions to the physiology of vision. Part the first\", Philosophical Transactions of the Royal Society 128 (1838), 371-394."
+  },
+  {
+   "id": "julesz-random-dot",
+   "title": "Random-dot field with a hidden square (after Julesz)",
+   "short": "Random-dot square",
+   "group": "Historical",
+   "kind": "scene",
+   "src": "examples/scenes/julesz-random-dot.json",
+   "note": "About 2,600 dots on two depth planes: seen from the front the square is invisible, and with both eyes it floats in front of the field.",
+   "credit": "After Bela Julesz, \"Binocular depth perception of computer-generated patterns\", Bell System Technical Journal 39 (1960), 1125-1162; Foundations of Cyclopean Perception (University of Chicago Press, 1971). Dots generated here with a fixed seed."
+  },
+  {
+   "id": "platonic-solids",
+   "title": "The five Platonic solids",
+   "short": "Five Platonic solids",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/platonic-solids.json",
+   "note": "Tetrahedron, cube, octahedron, dodecahedron and icosahedron, left to right, each drawn as its edges inside a unit sphere.",
+   "credit": "Classical (Euclid, Elements XIII). Vertex coordinates are the standard ones; every solid is checked for equal edge lengths and the Euler relation V-E+F=2."
+  },
+  {
+   "id": "cube-diagonals",
+   "title": "A cube with its four space diagonals",
+   "short": "Cube diagonals",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/cube-diagonals.json",
+   "note": "The four long diagonals of a cube all cross at its centre, and each is the square root of three times an edge.",
+   "credit": "Elementary geometry. Edge 2, diagonal 2 times the square root of 3, checked in the build script."
+  },
+  {
+   "id": "axes-unit-cube",
+   "title": "Coordinate axes and the unit cube",
+   "short": "Axes and cube",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/axes-unit-cube.json",
+   "note": "The x, y and z axes from the origin and the cube with corners at 0 and 1, to get used to which way is which in depth.",
+   "credit": "Elementary geometry. Right-handed axes with y up, the convention used throughout Walleye."
+  },
+  {
+   "id": "double-helix",
+   "title": "A double helix (schematic)",
+   "short": "Double helix",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/double-helix.json",
+   "note": "Two right-handed strands joined by rungs every 36 degrees, a drawing of the idea and not a model of real DNA.",
+   "credit": "Schematic made for this library. Ten rungs per turn and a right-handed twist follow the usual description of B-form DNA; groove widths and base geometry are not modelled."
+  },
+  {
+   "id": "cubic-lattices",
+   "title": "Simple, body-centred and face-centred cubic cells",
+   "short": "Cubic cells",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/cubic-lattices.json",
+   "note": "The three cubic unit cells side by side, with atoms as dots and nearest-neighbour contacts highlighted.",
+   "credit": "Standard crystallography (for example Ashcroft and Mermin, Solid State Physics, chapter 4). Atom counts 8, 9, 14 and contact counts checked in the build script."
+  },
+  {
+   "id": "right-hand-rule",
+   "title": "The right-hand rule",
+   "short": "Right-hand rule",
+   "group": "Educational",
+   "kind": "scene",
+   "src": "examples/scenes/right-hand-rule.json",
+   "note": "Curl the fingers of your right hand from the x axis (red-orange) toward y (the up axis) and the thumb points along z.",
+   "credit": "Elementary vector geometry: x cross y equals z. Checked in the build script."
+  },
+  {
+   "id": "catenoid",
+   "title": "The catenoid",
+   "short": "Catenoid",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/catenoid.json",
+   "note": "The surface of revolution of a catenary, a minimal surface with zero mean curvature, shaped like a soap film between two rings.",
+   "credit": "Euler (1744); the catenary x = cosh y turned about the y axis. Mean curvature checked numerically to be 0."
+  },
+  {
+   "id": "helicoid",
+   "title": "The helicoid",
+   "short": "Helicoid",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/helicoid.json",
+   "note": "A spiral ramp swept out by a horizontal line that turns as it climbs; it is also a minimal surface.",
+   "credit": "Euler (1774) and Meusnier (1776) showed it is minimal; the catenoid is its local isometric partner. Mean curvature checked numerically to be 0."
+  },
+  {
+   "id": "enneper",
+   "title": "Enneper's surface",
+   "short": "Enneper's surface",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/enneper.json",
+   "note": "A self-intersecting minimal surface given by simple cubic polynomials, shown for parameters from -1.3 to 1.3.",
+   "credit": "Alfred Enneper (1864). Parametrisation x = u - u^3/3 + uv^2, y = v - v^3/3 + vu^2, z = u^2 - v^2 with z drawn up. Mean curvature checked numerically to be 0."
+  },
+  {
+   "id": "torus",
+   "title": "A torus",
+   "short": "Torus",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/torus.json",
+   "note": "The doughnut: a circle of radius 0.4 carried once around an axis at distance 1.",
+   "credit": "Classical. Points checked against (sqrt(x^2+z^2) - R)^2 + y^2 = r^2."
+  },
+  {
+   "id": "trefoil-tube",
+   "title": "The trefoil knot as a tube",
+   "short": "Trefoil tube",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/trefoil-tube.json",
+   "note": "The simplest nontrivial knot, thickened into a tube so that over and under are easy to see.",
+   "credit": "Standard parametrisation x = sin t + 2 sin 2t, y = cos t - 2 cos 2t, z = -sin 3t (for example Rolfsen, Knots and Links, 1976). Tube radius checked against the knot's closest self-approach."
+  },
+  {
+   "id": "torus-knot-3-5",
+   "title": "The (3,5) torus knot",
+   "short": "(3,5) torus knot",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/torus-knot-3-5.json",
+   "note": "A closed curve that winds 3 times around the torus one way and 5 times the other, drawn over a faint torus.",
+   "credit": "Classical torus knots (Reidemeister, Knotentheorie, 1932). Points checked to lie on the torus and the curve to close."
+  },
+  {
+   "id": "hopf-fibration",
+   "title": "Hopf fibres, stereographically projected",
+   "short": "Hopf fibres",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/hopf-fibration.json",
+   "note": "Thirty circles in space, each one a fibre of the Hopf map from the 3-sphere to the 2-sphere, any two of which link once.",
+   "credit": "Heinz Hopf (1931). Fibres are orbits {e^{it}(z1,z2)} on the unit 3-sphere, projected from the point (0,0,0,1). Each projected fibre is checked to be a circle and the Hopf map to be constant along it."
+  },
+  {
+   "id": "clifford-torus",
+   "title": "The Clifford torus, projected",
+   "short": "Clifford torus",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/clifford-torus.json",
+   "note": "The flat torus sitting in the 3-sphere, stereographically projected to a round torus of revolution in ordinary space.",
+   "credit": "William Kingdon Clifford; the torus |z1| = |z2| = 1/sqrt(2) in the unit 3-sphere, projected from (0,0,0,1). Points checked to have unit 4D norm."
+  },
+  {
+   "id": "klein-bottle",
+   "title": "A Klein bottle (figure-eight immersion)",
+   "short": "Klein bottle",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/klein-bottle.json",
+   "note": "A one-sided closed surface that cannot sit in 3-space without crossing itself; this is the figure-eight form.",
+   "credit": "Felix Klein (1882); the figure-eight immersion is a standard parametrisation (see for example the Wikipedia entry, or Gray, Modern Differential Geometry of Curves and Surfaces). The identification (u+2pi, v) ~ (u, -v) checked numerically."
+  },
+  {
+   "id": "roman-surface",
+   "title": "Steiner's Roman surface",
+   "short": "Steiner's Roman surface",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/roman-surface.json",
+   "note": "The image of the unit sphere under (x, y, z) to (yz, zx, xy): a projective plane squeezed into space with three double lines.",
+   "credit": "Jakob Steiner (1844). Points checked against x^2y^2 + y^2z^2 + z^2x^2 = xyz and the identification of antipodal points."
+  },
+  {
+   "id": "tammes-12",
+   "title": "Twelve points on a sphere (the Tammes problem, N=12)",
+   "short": "Tammes, N = 12",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/tammes-12.json",
+   "note": "The icosahedron's vertices are the best way to place 12 points on a sphere so that the closest pair is as far apart as possible, about 63.43 degrees.",
+   "credit": "P. M. L. Tammes (1930); the case N=12 was settled by Fejes Toth (1943) and Schutte and van der Waerden (1951). Coordinates (0, +-1, +-phi) and cyclic, contact graph computed and checked 5-regular."
+  },
+  {
+   "id": "atlas-tammes-best-n15",
+   "title": "Tammes, N = 15",
+   "short": "N = 15",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n15.json",
+   "note": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n15/"
+  },
+  {
+   "id": "atlas-tammes-best-n16",
+   "title": "Tammes, N = 16",
+   "short": "N = 16",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n16.json",
+   "note": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n16/"
+  },
+  {
+   "id": "atlas-tammes-best-n17",
+   "title": "Tammes, N = 17",
+   "short": "N = 17",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n17.json",
+   "note": "Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n17/"
+  },
+  {
+   "id": "atlas-annuli-cover2",
+   "title": "Critical catenoid, 2-fold cover",
+   "short": "k = 2",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-annuli-cover2.json",
+   "note": "The critical catenoid; the 2-fold cover runs around it 2 times.",
+   "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover2/"
+  },
+  {
+   "id": "atlas-annuli-cover3",
+   "title": "Critical catenoid, 3-fold cover",
+   "short": "k = 3",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-annuli-cover3.json",
+   "note": "The critical catenoid; the 3-fold cover runs around it 3 times.",
+   "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover3/"
+  },
+  {
+   "id": "atlas-annuli-cover4",
+   "title": "Critical catenoid, 4-fold cover",
+   "short": "k = 4",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-annuli-cover4.json",
+   "note": "The critical catenoid; the 4-fold cover runs around it 4 times.",
+   "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/cover4/"
+  },
+  {
+   "id": "atlas-annuli-critical-catenoid",
+   "title": "The critical catenoid",
+   "short": "Critical catenoid",
+   "group": "Mathematics",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-annuli-critical-catenoid.json",
+   "note": "The two edges are drawn in red.",
+   "credit": "From the Atlas of critical configurations, /atlas/minimal-annuli/critical-catenoid/"
+  },
+  {
+   "id": "lorenz-attractor",
+   "title": "The Lorenz attractor",
+   "short": "Lorenz attractor",
+   "group": "Science",
+   "kind": "scene",
+   "src": "examples/scenes/lorenz-attractor.json",
+   "note": "One trajectory of the Lorenz system with sigma 10, rho 28, beta 8/3, wrapping around its two unstable fixed points.",
+   "credit": "Edward N. Lorenz, \"Deterministic nonperiodic flow\", Journal of the Atmospheric Sciences 20 (1963), 130-141. Integrated here by fourth-order Runge-Kutta, step 0.01, after discarding 20 time units."
+  },
+  {
+   "id": "methane",
+   "title": "Methane, CH4",
+   "short": "Methane",
+   "group": "Science",
+   "kind": "scene",
+   "src": "examples/scenes/methane.json",
+   "note": "One carbon at the centre bonded to four hydrogens at the corners of a tetrahedron, every H-C-H angle 109.47 degrees.",
+   "credit": "Tetrahedral geometry: the angle is arccos(-1/3). C-H bond length 1.087 angstrom (typical experimental value, NIST CCCBDB). Angles checked in the build script."
+  },
+  {
+   "id": "sodium-chloride",
+   "title": "The sodium chloride lattice",
+   "short": "Salt lattice",
+   "group": "Science",
+   "kind": "scene",
+   "src": "examples/scenes/sodium-chloride.json",
+   "note": "Table salt in the rock-salt structure: each ion has six neighbours of the opposite kind, shown for a 3 by 3 by 3 block.",
+   "credit": "Rock-salt (B1) structure, first determined by W. H. and W. L. Bragg (1913). Dots are sodium, crosses are chloride; geometry only, not to scale of the ionic radii. Counts and bonds checked in the build script."
+  },
+  {
+   "id": "dipole-field",
+   "title": "Field lines of a magnetic dipole",
+   "short": "Dipole field",
+   "group": "Science",
+   "kind": "scene",
+   "src": "examples/scenes/dipole-field.json",
+   "note": "Twenty-four field lines of a point dipole pointing up, on three nested shells, the same shape as a bar magnet far from its ends.",
+   "credit": "Point dipole field B = (3(m.r)r/r^2 - m)/r^3, whose lines are r = L sin^2(theta) (see Jackson, Classical Electrodynamics, section 5.6). Line tangents checked against B in the build script."
+  },
+  {
+   "id": "inner-solar-system",
+   "title": "Orbits of Mercury, Venus, Earth and Mars",
+   "short": "Inner planets",
+   "group": "Science",
+   "kind": "scene",
+   "src": "examples/scenes/inner-solar-system.json",
+   "note": "The four inner planets' orbits to scale in size, eccentricity and tilt, with each planet at its J2000 position and the Sun at the centre.",
+   "credit": "Semi-major axes, eccentricities, inclinations, nodes and mean longitudes are the J2000 mean elements from E. M. Standish, \"Keplerian Elements for Approximate Positions of the Major Planets\", JPL Solar System Dynamics, Table 1 (valid 1800-2050). Ecliptic plane is the floor."
+  },
+  {
+   "id": "random-walk-3d",
+   "title": "A random walk in three dimensions",
+   "short": "Random walk",
+   "group": "New",
+   "kind": "scene",
+   "src": "examples/scenes/random-walk-3d.json",
+   "note": "Twenty-five hundred unit steps in uniformly random directions, coloured in three stretches from start to finish.",
+   "credit": "Generated for this library with a fixed seed (Python random, seed 2026); step directions uniform on the sphere. Nothing here is a measurement."
+  },
+  {
+   "id": "fcc-packing-fragment",
+   "title": "A fragment of the face-centred cubic packing",
+   "short": "FCC packing",
+   "group": "New",
+   "kind": "scene",
+   "src": "examples/scenes/fcc-packing-fragment.json",
+   "note": "The sphere centres of the densest-known lattice packing within two radii of one sphere, joined where spheres touch.",
+   "credit": "The face-centred cubic packing (Kepler's conjecture, proved by T. Hales and collaborators, Forum of Mathematics, Pi, 2017). Centres generated here; the central point is checked to touch 12 others."
+  },
+  {
+   "id": "tesseract",
+   "title": "The tesseract (4D hypercube), seen from 4D",
+   "short": "Tesseract",
+   "group": "Seeds: other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/tesseract.json",
+   "note": "A cube inside a cube: the 16 vertices and 32 edges of the 4D hypercube, projected to 3D by perspective from a viewpoint on the fourth axis.",
+   "credit": "Classical (Hinton, 1880s; Coxeter, Regular Polytopes, 1948). Perspective from w = 3.2. Counts of 16 vertices and 32 edges checked. A seed: planned to grow into an animated 4D rotation."
+  },
+  {
+   "id": "24-cell",
+   "title": "The 24-cell, projected",
+   "short": "24-cell",
+   "group": "Seeds: other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/24-cell.json",
+   "note": "The 96 edges of the 24-cell, a regular 4D polytope with no 3D analogue, rotated a little in 4D and projected by perspective.",
+   "credit": "The 24-cell (Ludwig Schlafli, 1850s; see Coxeter, Regular Polytopes). Vertices are the permutations of (+-1, +-1, 0, 0); 24 vertices, 96 edges, every vertex of degree 8, checked. A seed."
+  },
+  {
+   "id": "rotation-4d-seed",
+   "title": "A tesseract at one angle of a 4D rotation",
+   "short": "4D rotation",
+   "group": "Seeds: other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/rotation-4d-seed.json",
+   "note": "The tesseract after turning in the xw, yw and zw planes, with edges coloured by their original axis; animating the rotation is planned.",
+   "credit": "Rotation angles 0.62, 0.41 and 0.27 radians in the xw, yw, zw planes, then perspective from w = 3.2. Edge lengths and radius are checked to be preserved. A seed: a single frame, not an animation."
+  },
+  {
+   "id": "poincare-ball-geodesics",
+   "title": "Geodesics in the Poincare ball",
+   "short": "Poincaré ball",
+   "group": "Seeds: other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/poincare-ball-geodesics.json",
+   "note": "A few straight lines of hyperbolic space drawn in the ball model: arcs of circles that meet the boundary sphere at right angles.",
+   "credit": "The Poincare ball model of hyperbolic 3-space (Henri Poincare, 1882). Geodesics are circular arcs orthogonal to the unit sphere; checked to stay inside, join their endpoints and be orthogonal. A seed: not a regular hyperbolic honeycomb."
+  }
+ ]
+}

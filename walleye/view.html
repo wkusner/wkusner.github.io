@@ -77,13 +77,14 @@ input[type=range]{width:100%;accent-color:#1f6f86;min-height:30px}
 .check{background:var(--wash);border-radius:6px;padding:10px 14px;margin:0 0 14px}
 @media (max-width:600px){.bar .where{flex-basis:100%;order:3}.form{grid-template-columns:minmax(0,1fr) 4.6em}.form label{grid-column:1/-1;margin-bottom:-8px}}
 </style>
+<script src="lib/walleye.js"></script><!-- reads the walleye scene format (examples/scenes/*.json) -->
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}</script>
 </head>
 <body>
 <header class="bar">
   <p class="name" id="cat-title">walleye</p>
   <p class="where" id="where" aria-live="polite"></p>
-  <nav aria-label="Pages"><a href="#setup" id="to-setup">Set-up</a></nav>
+  <nav aria-label="Pages"><a href="examples/" id="to-examples">Examples</a><a href="start.html">About</a><a href="#setup" id="to-setup">Set-up</a></nav>
 </header>
 
 <nav class="fam" id="fam" aria-label="Items" hidden></nav>
@@ -141,7 +142,9 @@ const store = (() => { try { const s = localStorage; s.setItem('_t', '1'); s.rem
 const DEF = { mode: 'parallel', pxmm: 96 / 25.4, ipd: 62, size: 300, gap: 16, depth: 4, fused: true, nudge: {} };
 const set = Object.assign({}, DEF, (() => { try { return JSON.parse(store?.getItem('walleye') || '{}'); } catch (e) { return {}; } })());
 const save = () => { try { store?.setItem('walleye', JSON.stringify(set)); } catch (e) {} };
-const CAT = new URLSearchParams(location.search).get('catalog') || 'catalog.json';
+const QS = new URLSearchParams(location.search), CAT = QS.get('catalog') || 'catalog.json';
+// ?scene=path/to/scene.json opens one scene file on its own (a path inside this site)
+const ONE = (p => p && !/^[a-z][a-z0-9+.-]*:|^\/\/|\.\.(\/|$)/i.test(p) ? p : null)(QS.get('scene'));
 
 const eyes = [0, 1].map(i => { const el = $('eye' + i); return { el, canvas: el.querySelector('canvas'), img: el.querySelector('img'), wait: el.querySelector('.wait'), menu: el.querySelector('.menu') }; });
 let items = [], cur = -1, S = 300, H = 300, setupOpen = false;
@@ -211,7 +214,7 @@ function surfaceMats(color) {
   ms.forEach(m => surfMats.add(m)); return ms;
 }
 const surfMats = new Set();
-function applyGlass() { surfMats.forEach(m => { m.transparent = !!set.glass; m.opacity = set.glass ? 0.42 : 1; m.depthWrite = !set.glass; m.needsUpdate = true; }); }
+function applyGlass() { surfMats.forEach(m => { const a = m.userData.alpha ?? 1; m.transparent = !!set.glass || a < 1; m.opacity = (set.glass ? 0.42 : 1) * a; m.depthWrite = !m.transparent; m.needsUpdate = true; }); }
 function toggleGlass() { set.glass = !set.glass; save(); applyGlass(); hud(); redraw(); }
 // spin: a slow turn about the vertical axis, off until asked for
 let spinning = false;
@@ -343,11 +346,51 @@ function showMarks() {
   if (marks) { if (want) holder.add(marks); else holder.remove(marks); }
 }
 function toggleOrient() { set.orient = !set.orient; save(); showMarks(); hud(); redraw(); }
+// a scene in the walleye scene format (reference/scene-format.md), built by lib/walleye.js and drawn here
+const TOKEN = { ink: '#26292d', accent: '#1c5d8a', up: '#9a3b17', low: '#1f5a96', surface: '#d9cfba', muted: '#6f767e',
+                plain: '#6b5a2e', faint: '#b7b2a6', 'axis-x': '#b3412a', 'axis-y': '#2f7d4a', 'axis-z': '#2a5fa8' };
+const probe = document.createElement('canvas').getContext('2d');
+function colorOf(c) { if (TOKEN[c]) return TOKEN[c]; probe.fillStyle = '#26292d'; probe.fillStyle = String(c); return probe.fillStyle; }
+const PX = 2.47 / 360;                                     // one pixel of a 360 px picture, in units of the unit ball
+async function sceneObj(it) {
+  if (!it.scene) { const r = await fetch(it.src); if (!r.ok) throw new Error(r.status); it.scene = await r.json(); }
+  const s = it.scene;
+  if (!it.title || it.title === it.id) it.title = s.title || it.id;
+  if (!it.note && s.caption) it.note = s.caption;
+  if (s.view && it.yaw == null) { it.yaw = (+s.view.yaw || 0) * Math.PI / 180; it.pitch = Math.max(-1.45, Math.min(1.45, (+s.view.pitch || 0) * Math.PI / 180)); }
+  if (s.pair && !(s.points || s.lines || s.mesh || s.surface || s.atlas)) throw new Error('photo pairs in scene files are not drawn here yet');
+  const B = Walleye._buildScene(s), V = B.V, rad = B.radius || 1, g = new THREE.Group(), P = i => [V[3 * i], V[3 * i + 1], V[3 * i + 2]];
+  const lines = new Map();                                  // segments by style
+  for (let k = 0; k < B.segs.length; k += 3) { const st = B.segs[k + 2]; if (!lines.has(st)) lines.set(st, []); lines.get(st).push(...P(B.segs[k]), ...P(B.segs[k + 1])); }
+  lines.forEach((pts, st) => { const S = B.styles[st]; g.add(segs(pts, lineMat(colorOf(S.color), S.width, S.alpha < 1 ? { transparent: true, opacity: S.alpha } : {}))); });
+  const faces = new Map();                                  // faces by style, as triangle fans
+  B.faces.forEach(f => { if (!faces.has(f.s)) faces.set(f.s, []); const a = faces.get(f.s); for (let k = 1; k + 1 < f.i.length; k++) a.push(f.i[0], f.i[k], f.i[k + 1]); });
+  if (faces.size) {
+    const pos = new THREE.BufferAttribute(new Float32Array(V), 3);
+    faces.forEach((idx, si) => {
+      const fs = B.faceStyles[si], geo = new THREE.BufferGeometry(); geo.setAttribute('position', pos); geo.setIndex(idx); geo.computeVertexNormals();
+      surfaceMats(colorOf(fs.color)).forEach(m => { m.userData.alpha = fs.alpha; g.add(new THREE.Mesh(geo, m)); });
+    });
+  }
+  const dots = new Map();                                   // points by colour, size and fill
+  B.pts.forEach(q => { const key = q.color + '|' + q.radius + '|' + q.hollow; if (!dots.has(key)) dots.set(key, []); dots.get(key).push(q); });
+  dots.forEach(list => {
+    const q0 = list[0], m = new THREE.MeshPhongMaterial({ color: colorOf(q0.color), shininess: 30, transparent: q0.hollow, opacity: q0.hollow ? 0.35 : 1 });
+    const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(q0.radius * PX * rad, 14, 10), m, list.length), M = new THREE.Matrix4();
+    list.forEach((q, k) => { M.makeTranslation(...P(q.i)); mesh.setMatrixAt(k, M); });
+    g.add(mesh);
+    list.forEach(q => { if (q.label == null) return; const sp = label(q.label, colorOf(q.color), 0.1 * rad, "400 64px 'STIX Two Text', Georgia, serif");
+      sp.position.set(...P(q.i)); sp.center.set(-0.12, -0.1); g.add(sp); });
+  });
+  const inner = new THREE.Group(), outer = new THREE.Group(); inner.add(g); inner.position.set(-B.center[0], -B.center[1], -B.center[2]);
+  outer.add(inner); outer.scale.setScalar(1 / rad);
+  return outer;
+}
 const objCache = new Map();
 async function objectFor(it) {
   if (objCache.has(it.id)) return objCache.get(it.id);
   const g = new THREE.Group();
-  g.add(it.kind === 'sphere' ? sphereObj() : it.kind === 'grid' ? await gridObj(it) : await meshObj(it));
+  g.add(it.kind === 'sphere' ? sphereObj() : it.kind === 'scene' ? await sceneObj(it) : it.kind === 'grid' ? await gridObj(it) : await meshObj(it));
   if (it.ball) g.add(ballObj());
   objCache.set(it.id, g); return g;
 }
@@ -390,6 +433,7 @@ async function go(i, push = true) {
   cur = (i + items.length) % items.length; const it = items[cur], my = ++token;
   if (push && location.hash.slice(1) !== it.id) history.replaceState(null, '', '#' + encodeURIComponent(it.id));
   $('where').textContent = `${it.group || ''}`;
+  $('to-examples').href = 'examples/' + (it.src && it.src.startsWith('examples/') ? '#' + encodeURIComponent(it.id) : '');
   hud(); if (menu.open) renderMenu();
   document.querySelectorAll('#fam button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.k === cur)));
   text(it); layout();
@@ -398,6 +442,7 @@ async function go(i, push = true) {
   eyes.forEach(E => { E.canvas.hidden = false; E.img.hidden = true; });
   try {
     const g = await objectFor(it); if (my !== token) return;
+    if (it.kind === 'scene') { text(it); hud(); }
     holder.clear(); holder.add(g); showMarks(); yaw = it.yaw ?? YAW0; pitch = it.pitch ?? PITCH0; applyGlass();
     eyes.forEach(E => { E.wait.hidden = true; }); draw();
   } catch (e) { eyes.forEach(E => { E.wait.textContent = 'Could not load ' + it.src; }); }
@@ -407,8 +452,9 @@ function text(it) {
   const k = it.kind === 'pair'
     ? 'Arrow keys move the right picture against the left (the stereo window): <kbd>←</kbd><kbd>→</kbd> push the scene back or bring it forward, <kbd>↑</kbd><kbd>↓</kbd> fix a vertical mismatch; <kbd>C</kbd> undoes it.'
     : 'Drag a picture, or use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>, to turn it; <kbd>C</kbd> returns it to centre.';
-  $('card').innerHTML = `<h1>${esc(it.title)}</h1><p class="group">${esc(it.group || '')}${it.kind === 'mesh' ? ' · ' + esc((it.original ? it.original.split('.').pop() : it.format).toUpperCase()) + ' model' : it.kind === 'pair' ? ' · photograph pair' : it.kind === 'sphere' ? ' · test object' : ' · computed surface'}</p>`
+  $('card').innerHTML = `<h1>${esc(it.title)}</h1><p class="group">${esc(it.group || '')}${it.kind === 'mesh' ? ' · ' + esc((it.original ? it.original.split('.').pop() : it.format).toUpperCase()) + ' model' : it.kind === 'pair' ? ' · photograph pair' : it.kind === 'sphere' ? ' · test object' : it.kind === 'scene' ? '' : ' · computed surface'}</p>`
     + (it.note ? `<p>${esc(it.note)}</p>` : '')
+    + (it.credit ? `<p class="group">${esc(it.credit)}</p>` : '')
     + (it.align ? `<p class="group">Aligned from ${it.align.matches} matched points: turned ${it.align.rot_deg.toFixed(2)}°, scaled ${it.align.scale.toFixed(3)}, vertical mismatch left ${it.align.v_residual_px.toFixed(2)} px; parallax ${it.align.parallax_pct[0].toFixed(1)}% to ${it.align.parallax_pct[1].toFixed(1)}% of the width.</p>` : '')
     + `<p class="keys">${k} <kbd>N</kbd> and <kbd>P</kbd> (or the wheel, or <kbd>Page Down</kbd> and <kbd>Page Up</kbd>) go to the next and previous item. <kbd>A</kbd> spins a surface or model, <kbd>T</kbd> makes it see-through, <kbd>O</kbd> marks its sides (front, rear, left, right, top, bottom). <kbd>G</kbd> (or <kbd>/</kbd>) opens the list inside the pictures: type to find, <kbd>↑</kbd><kbd>↓</kbd> and <kbd>Enter</kbd> to go, <kbd>Esc</kbd> to close. <kbd>M</kbd> changes parallel, cross-eyed and one picture; <kbd>+</kbd> and <kbd>−</kbd> resize; <kbd>F</kbd> turns the fused cursor off; <kbd>S</kbd> opens the set-up.</p>`;
   $('text').scrollTop = 0;
@@ -549,7 +595,7 @@ addEventListener('hashchange', () => { const i = items.findIndex(it => it.id ===
 /* ------------------------------------------------------------------ start */
 fusedClass();
 try {
-  const c = await (await fetch(CAT)).json(); items = c.items; if (c.title) { $('cat-title').textContent = c.title; document.title = c.title; }
+  const c = ONE ? { items: [{ id: ONE.split('/').pop().replace(/\.json$/, ''), title: '', group: 'Scene', kind: 'scene', src: ONE }] } : await (await fetch(CAT)).json(); items = c.items; if (c.title) { $('cat-title').textContent = c.title; document.title = c.title; }
   if (items.length <= 80) {
     const bar = $('fam'); let g = null, h = '';
     items.forEach((it, k) => { if (it.group !== g) { g = it.group; h += `<span>${esc((g || '').replace(/^Annuli: /, ''))}</span>`; } h += `<button type="button" data-k="${k}">${esc(it.short || (/^Rot /.test(it.title) ? it.title.slice(4) : /(\d+)-fold$/.test(it.title) ? 'k = ' + it.title.match(/(\d+)-fold$/)[1] : it.title))}</button>`; });

@@ -6,7 +6,8 @@ does not load anything from third-party hosts.
 | page | URL | what it is |
 |---|---|---|
 | Landing | `/walleye/` | What Walleye is, four ways in, and a short "how to look" with a live example. |
-| Viewer | `/walleye/viewer/` | Turn a scene and view it in mono, parallel, cross-eyed, anaglyph or wiggle. Takes `?scene=...&mode=...`. |
+| Viewer | `/walleye/view.html` | The one viewer: one item at a time with fused controls, parallel, cross-eyed or one picture. Opens every example; takes `?catalog=...` or `?scene=...`. |
+| Library demo | `/walleye/viewer/` | One embedded view from `lib/walleye.js`, in mono, parallel, cross-eyed, anaglyph or wiggle: how the library looks inside another page. |
 | Examples | `/walleye/examples/` | The gallery of examples, by category. |
 | Setup | `/walleye/setup/` | Four steps: screen size (bank card), parallel or cross-eyed, a practice pair, and saving the settings in the browser. |
 | How to | `/walleye/how-to/` | A guide to how depth works, free-viewing, photographing, aligning, rendering and drawing pairs, with a short history, a checklist and sources. |

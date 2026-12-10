@@ -1,0 +1,30 @@
+# One entry per item in the header "Teaching" drop-down (_includes/teaching-menu.html).
+# To add a page, add a block here; nothing else needs to change.
+# Keep the order as you want it shown. `note` is optional small text under the title.
+- title: Teaching overview
+  url: /teaching/
+  note: where I have taught, and where to find things
+- title: Lawrence University
+  url: /teaching/lawrence/
+  note: 2023 to present
+- title: University of Georgia
+  url: /teaching/georgia/
+  note: 2020 to 2021
+- title: Vanderbilt University
+  url: /teaching/vanderbilt/
+  note: 2017 to 2020
+- title: Graz University of Technology
+  url: /teaching/graz/
+  note: 2014 to 2016
+- title: University of Pittsburgh
+  url: /teaching/pittsburgh/
+  note: teaching fellow and assistant, 2009 to 2011
+- title: Certificate in College Teaching
+  url: /teaching/cict/
+  note: CiCT, Vanderbilt, and the STEM specialization
+- title: Quantitative Resource Center
+  url: /teaching/qrc/
+  note: Lawrence, 2025 to present
+- title: Mentoring, service and honors
+  url: /teaching/service/
+  note: teaching-related roles beyond courses

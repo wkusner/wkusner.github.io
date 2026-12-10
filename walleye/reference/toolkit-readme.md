@@ -15,7 +15,8 @@ The contract for every part is [docs/design.md](docs/design.md).
 | part | URL | file |
 |---|---|---|
 | Landing page | `/walleye/` | `index.html` |
-| Viewer | `/walleye/viewer/` | `viewer/index.html` |
+| Viewer | `/walleye/view.html` | `view.html` (the one viewer; `?catalog=` or `?scene=`) |
+| Library demo | `/walleye/viewer/` | `viewer/index.html` (one embedded view, for page authors) |
 | Examples | `/walleye/examples/` | `examples/index.html` |
 | Setup | `/walleye/setup/` | `setup/index.html` |
 | How to make stereo images | `/walleye/how-to/` | `how-to/index.html` |

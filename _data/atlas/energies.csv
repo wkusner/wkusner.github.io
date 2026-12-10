@@ -1,0 +1,32 @@
+N,energy,published,difference,symmetry,minima,saddles,status,source
+2,0.500000000,0.500000000,+0.0e+00,D∞h,1,none found,computed,Wikipedia
+3,1.732050808,1.732050808,-4.0e-10,D3h,1,none found,computed,Wikipedia
+4,3.674234614,3.674234614,+2.0e-10,Td,1,1:1,computed,Wikipedia
+5,6.474691495,6.474691495,-3.0e-10,D3h,1,"1:1, 2:1",computed,Wikipedia
+6,9.985281374,9.985281374,+2.0e-10,Oh,1,"1:1, 2:1, 3:1",computed,Wikipedia
+7,14.452977414,14.452977414,+2.0e-10,D5h,1,"1:1, 2:2, 3:2, 4:1",computed,Wikipedia
+8,19.675287861,19.675287861,+2.0e-10,D4d,1,"1:1, 2:2, 3:4, 4:2, 5:1",computed,Wikipedia
+9,25.759986531,25.759986531,+3.0e-10,D3h,1,"1:2, 2:2, 3:3, 4:4, 5:2",computed,Wikipedia
+10,32.716949460,32.716949460,+1.0e-10,D4d,1,"1:2, 2:4, 3:6, 4:2, 5:3, 6:2 (+1 degenerate)",computed,Wikipedia
+11,40.596450508,40.596450510,-1.8e-09,C2v,1,"1:1, 2:4, 3:4, 4:4, 5:3, 6:2 (+3 degenerate)",computed,Wikipedia
+12,49.165253058,49.165253058,-4.0e-10,Ih,1,"1:3, 2:3, 3:5, 4:8, 5:6, 6:7, 8:1",computed,Wikipedia
+13,58.853230612,58.853230612,-3.0e-10,C2v,1,"1:1, 2:4, 3:7, 4:8, 5:9, 6:5, 7:1, 8:2 (+2 degenerate)",computed,Wikipedia
+14,69.306363297,69.306363297,-4.0e-10,D6d,1,"1:1, 2:7, 3:8, 4:12, 5:10, 6:8, 7:6",computed,Wikipedia
+15,80.670244114,80.670244114,+3.0e-10,D3,1,not searched,computed,Wikipedia
+16,92.911655302,92.911655302,+5.0e-10,T,2,not searched,computed,Wikipedia
+17,106.050404829,106.050404829,-4.0e-10,D5h,1,not searched,computed,Wikipedia
+18,120.084467448,120.084467447,+5.0e-10,D4d,1,not searched,computed,Wikipedia
+19,135.089467557,135.089467557,-3.0e-10,C2v,1,not searched,computed,Wikipedia
+20,150.881568334,150.881568334,-2.0e-10,D3h,1,not searched,computed,Wikipedia
+21,167.641622399,167.641622399,+3.0e-10,C2v,1,not searched,computed,Wikipedia
+22,185.287536149,185.287536149,+3.0e-10,Td,2,not searched,computed,Wikipedia
+23,203.930190663,203.930190663,-1.0e-10,D3,1,not searched,computed,Wikipedia
+24,223.347074052,223.347074052,-2.0e-10,O,1,not searched,computed,Wikipedia
+25,243.812760299,243.812760299,-2.0e-10,Cs,1,not searched,computed,Wikipedia
+26,265.133326317,265.133326317,+4.0e-10,C2,1,not searched,computed,Wikipedia
+27,287.302615033,287.302615033,+0.0e+00,D5h,1,not searched,computed,Wikipedia
+28,310.491542358,310.491542358,+2.0e-10,T,1,not searched,computed,Wikipedia
+29,334.634439920,334.634439920,+4.0e-10,D3,1,not searched,computed,Wikipedia
+30,359.603945904,359.603945904,-2.0e-10,D2,1,not searched,computed,Wikipedia
+31,385.530838063,385.530838063,+3.0e-10,C3v,1,not searched,computed,Wikipedia
+32,412.261274651,412.261274651,-5.0e-10,Ih,2,not searched,computed,Wikipedia
