@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A family of annuli through G2 18/11 · Atlas</title>
+<meta name="description" content="Pending: a one-parameter family of closed free boundary minimal annuli of spectral genus two in the unit ball, through the annulus with rot 18/11. An adjustable stereo model. Computed, not proved.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
+<style>
+  .fam-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .fam-head h1 { margin-bottom: 0.25rem; }
+  .fam-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
+  .fam-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.75rem; align-items: center; gap: 0.5rem; }
+  .fam-controls .wy-field > .wy-group { grid-column: 1 / -1; }
+  .fam-controls label { font-weight: 600; }
+  .fam-controls input[type="range"] { min-width: 0; width: 100%; }
+  .fam-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+  .fam-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
+  .fam-math { font-family: var(--wy-mono); font-size: 0.86rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+  .fam-status { font-family: var(--wy-sans); font-size: 0.95rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#viewer">Skip to the viewer</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/atlas/">Atlas</a>
+  <nav class="wy-nav" aria-label="Atlas">
+    <a href="/atlas/minimal-annuli/">Minimal annuli</a>
+    <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>
+    <a href="/walleye/start.html">Walleye</a>
+    <a href="/walleye/setup/">Set up your eyes</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <p class="wy-crumb"><a href="/atlas/minimal-annuli/#table-pending-annuli">&larr; Minimal annuli, the Pending table</a></p>
+  <div class="fam-head">
+    <h1>A family of annuli through G2 18/11</h1>
+    <span class="wy-badge wy-badge--new">pending</span>
+  </div>
+  <p class="wy-lede">One spectral curve, a circle of surfaces. Move κ and the annulus changes shape while staying a closed free boundary minimal annulus in the unit ball, with the same rot 18/11, edge length and area.</p>
+  <p class="wy-note fam-status"><strong>Pending: computed on 16 December 2026, not proved.</strong> It is not in a report and not sealed, and it may change or be withdrawn. One implementation; no error bounds; no referee.</p>
+
+  <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
+
+  <div class="fam-controls" role="group" aria-label="The family">
+    <div class="wy-field">
+      <label for="kappa">κ</label>
+      <input type="range" id="kappa" min="0" max="0.5" step="0.005" value="0">
+      <output id="kappa-out" for="kappa">0.000</output>
+    </div>
+    <div class="wy-field">
+      <label for="periods">Periods</label>
+      <input type="range" id="periods" min="1" max="11" step="1" value="11">
+      <output id="periods-out" for="periods">11 of 11</output>
+    </div>
+    <div class="wy-field">
+      <label for="alpha">Opacity</label>
+      <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
+      <output id="alpha-out" for="alpha">1.00</output>
+    </div>
+    <div class="wy-field">
+      <div class="wy-group" role="group" aria-label="Jump along the family">
+        <button type="button" class="wy-btn" data-kappa="0">κ = 0</button>
+        <button type="button" class="wy-btn" data-kappa="0.25">κ = ¼</button>
+        <button type="button" class="wy-btn" data-kappa="0.5">κ = ½</button>
+        <button type="button" class="wy-btn" id="play" aria-pressed="false">Sweep κ</button>
+      </div>
+    </div>
+  </div>
+  <p class="fam-where" id="where" aria-live="polite">Loading the family…</p>
+
+  <h2>What you are looking at</h2>
+  <p>The surface sits inside the unit sphere and meets it at right angles along its two edges, drawn in red. Its axis is the z axis of the triad. One period of the surface is a turn by 18/11 of a full circle about that axis, so the whole annulus is 11 copies and winds 18 times. Lower <em>Periods</em> to see how one piece is laid down, or <em>Opacity</em> to see through the sheets.</p>
+  <p>At κ = 0 this is <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>, the genus-two annulus of TR-2026-1, Theorem 7. At κ = ½ it is a second annulus with the same symmetry. In between, the surface keeps the reflection in the plane z = 0, which exchanges the two edges, and the rotations of order 11, and loses the reflections in planes through the axis. κ and 1 − κ give the same surface, so the slider stops at ½.</p>
+  <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
+
+  <h2>The family</h2>
+  <p>It is the closed form of the genus-two annuli [TR-2026-1, row 13] with the constant W = (½, 0) replaced by W + r, r = (κ/2, 0). The curve, the strip and the normalisation are those of G2 18/11.</p>
+<pre class="fam-math">curve    y² = (λ − λ₁)(λ − λ₂)(λ − λ₃)(λ − λ₄)(λ − λ₅)
+         λ = 3.042582397194, 2.957502603781, 0.534818215835, −0.579128058164, −0.880810220246
+
+θ(z)   = Σ over n in ℤ² of exp(πi n·Bn + 2πi n·z),   B = i [[0.511614300147, 0.309662437035], [0.309662437035, 1.524786453952]]
+
+f₁(ζ)  = a e^{Ωζ}  θ(Uζ + W + r + A) / θ(Uζ + W + r)
+f₂(ζ)  = b e^{−Ωζ} θ(Uζ + W + r − A) / θ(Uζ + W + r)
+
+X      = 2 Re ∫ ¼ (f₂² − f₁², i(f₁² + f₂²), 2 f₁f₂) dζ        on the strip |t| ≤ S, ζ = t + iθ, 0 ≤ θ ≤ 11 P
+
+U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.184499949671 i, −½ + 0.360712754511 i)
+Ω = 1.315990138074     P = 3.906403117980     S = 0.775572848875
+|a|² = |b|² = 0.452216475019 for every κ, and a b · Wronskian(f₁/a, f₂/b) = 1</pre>
+  <p>Moving r along (1, 2) only slides the surface along itself, and r is defined modulo ℤ², so the family has one parameter, κ = 2r₁ − r₂ modulo 1.</p>
+
+  <h2>What was computed</h2>
+  <ul>
+    <li>At κ = 0, 0.04, 0.2 and 0.4, with 22 digits: both edges satisfy the free boundary equation to 10⁻¹⁹, and the sphere centres found at two points of each edge agree to 10⁻²¹.</li>
+    <li>At eleven values of κ from 0 to ½, in double precision: the same to 10⁻¹¹, and no pole of the potential on a grid of the closed strip.</li>
+    <li>The length of one period of an edge is 9.67270593128974313 at all four members of the first item, to 2·10⁻²². So the area is that of G2 18/11, 106.3997652442, for each of them.</li>
+    <li>On an edge the least value of the conformal factor D rises from 1.7992 at κ = 0 to 2.3293 at κ = ½ and the greatest from 14.58 to 26.87, so the members are not congruent.</li>
+  </ul>
+  <p>The picture uses 51 computed members, κ = 0, 0.01, …, 0.5, each translated so that the centre of the sphere is the origin, and interpolates between neighbours. On every mesh the two edges lie on the unit sphere to 10⁻¹⁴ and one period matches the turn by 18/11 to 10⁻¹⁴.</p>
+  <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
+</main>
+
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NTH = 72, NT = 11, SCALE = 32000, ROT = 2 * Math.PI * 18 / 11;   // mesh per period; one period = this turn about z
+  var fam = null, viewer = null, playing = 0, pending = false;
+  var el = function (id) { return document.getElementById(id); };
+  var kappaIn = el('kappa'), perIn = el('periods'), alphaIn = el('alpha'), where = el('where'), playBtn = el('play');
+
+  function decode(b64) {
+    var s = atob(b64), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return new Int16Array(u.buffer);
+  }
+  // one period at kappa: linear interpolation between the two nearest computed members
+  function member(kappa) {
+    var x = Math.min(Math.max(kappa, 0), 0.5) * (fam.length - 1) / 0.5, j = Math.min(Math.floor(x), fam.length - 2), w = x - j;
+    var A = fam[j], B = fam[j + 1], out = new Float64Array(A.length);
+    for (var i = 0; i < A.length; i++) out[i] = ((1 - w) * A[i] + w * B[i]) / SCALE;
+    return out;
+  }
+  function scene(kappa, periods, alpha) {
+    var P = member(kappa), rows = [], m, k, j;
+    function row(m, k) {
+      var c = Math.cos(m * ROT), s = Math.sin(m * ROT), r = [];
+      for (j = 0; j < NT; j++) { var o = 3 * (k * NT + j); r.push([c * P[o] - s * P[o + 1], s * P[o] + c * P[o + 1], P[o + 2]]); }
+      return r;
+    }
+    for (m = 0; m < periods; m++) for (k = 0; k < NTH; k++) rows.push(row(m, k));
+    rows.push(row(periods, 0));                                        // closes the last period (and the annulus at 11)
+    return {
+      version: 1, title: 'Genus-two family through the annulus 18/11',
+      alt: 'An immersed annulus inside the unit sphere, winding about an axis through the centre, with its two edges on the sphere; drag to rotate.',
+      view: { yaw: 30, pitch: 20, zoom: 1 },
+      views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1 }],
+      atlas: { sphere: true, surface: { type: 'grid', X: rows, alpha: alpha } }
+    };
+  }
+  function describe(kappa) {
+    if (kappa < 0.0025) return 'κ = 0: G2 18/11, with all its reflections.';
+    if (kappa > 0.4975) return 'κ = ½: the second annulus with all its reflections.';
+    return 'κ = ' + kappa.toFixed(3) + ': only the reflection in z = 0 and the rotations of order 11.';
+  }
+  function values() { return { kappa: +kappaIn.value, periods: Math.round(+perIn.value), alpha: +alphaIn.value }; }
+  function labels(v) {
+    el('kappa-out').textContent = v.kappa.toFixed(3);
+    el('periods-out').textContent = v.periods + ' of 11';
+    el('alpha-out').textContent = v.alpha.toFixed(2);
+    where.textContent = describe(v.kappa);
+  }
+  // swap the geometry in place: the view, the mode and the spin stay as they are
+  function redraw() {
+    pending = false;
+    if (!fam || !viewer || viewer.state !== 'ready') return;
+    var v = values(), sc = scene(v.kappa, v.periods, v.alpha);
+    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
+  }
+  function changed() {
+    labels(values());
+    if (!pending) { pending = true; requestAnimationFrame(redraw); }
+  }
+  [kappaIn, perIn, alphaIn].forEach(function (i) { i.addEventListener('input', changed); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kappa]'), function (b) {
+    b.addEventListener('click', function () { stop(); kappaIn.value = b.getAttribute('data-kappa'); changed(); });
+  });
+
+  function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = 'Sweep κ'; } }
+  function play() {
+    var t0 = performance.now(), k0 = +kappaIn.value, period = 24000;            // there and back in 24 s
+    var phase0 = Math.asin(Math.min(1, Math.max(-1, 4 * k0 - 1)));
+    playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = 'Stop';
+    (function tick(now) {
+      var ph = phase0 + 2 * Math.PI * (now - t0) / period;
+      kappaIn.value = (0.25 * (1 + Math.sin(ph))).toFixed(4);
+      changed();
+      playing = requestAnimationFrame(tick);
+    })(t0);
+  }
+  playBtn.addEventListener('click', function () { if (playing) stop(); else play(); });
+
+  fetch('family.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (recs) {
+    fam = recs.map(function (rec) { return decode(rec.q); });
+    if (fam.length < 2 || fam[0].length !== 3 * NTH * NT) throw new Error('unexpected mesh size');
+    var v = values();
+    viewer = Walleye.mount('#viewer', scene(v.kappa, v.periods, v.alpha), { caption: false });
+    labels(v);
+    viewer.ready.then(function () { redraw(); });
+  }).catch(function (err) {
+    where.textContent = 'The family data did not load (' + err.message + '). Reload the page to try again.';
+  });
+})();
+</script>
+</body>
+</html>
