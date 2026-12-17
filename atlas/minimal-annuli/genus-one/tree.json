@@ -1,0 +1,3708 @@
+{
+ "title": "Free boundary minimal annuli of spectral genus at most one",
+ "author": "W. Kusner",
+ "version": "Version of 16 December 2026",
+ "tree": "6013a638223d",
+ "nodes": [
+  {
+   "id": "ROOT",
+   "name": "Classification of spectral genus at most one",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Every free boundary minimal annulus in the unit ball (immersed and smooth up to the boundary) of spectral genus at most 1 is a cover of the critical catenoid, an inner-band (FHM) annulus or an outer-band annulus. More generally, every free boundary strip of spectral genus at most 1 (a band with an upper and a lower edge on one unit sphere, the surface in the closed ball; no period assumed) is the universal cover of the critical catenoid, a strip of the inner band, a strip of the outer band, or the soliton strip; the annuli are the finite covers of the critical catenoid and the strips of the two bands with rational rot. For annuli and strips periodic up to a rotation the spectral genus is finite (Theorem FIN); for other strips T constant or T'^2 = Q(T) is the hypothesis.",
+   "uses": [
+    {
+     "id": "N.ann",
+     "form": "a free boundary minimal annulus that is not planar is a band in normal form, periodic in theta, with an upper and a lower edge on the sphere; the pair is holomorphic on the closed band once T is constant or T'^2 = Q(T)"
+    },
+    {
+     "id": "N.fin",
+     "form": "spectral genus is defined and finite for periodic D: T solves a stationary KdV equation; (a) genus 0 iff T constant; (b) genus 1 iff T is not constant and T'^2 = Q(T) with a cubic Q = 2T^3 + a T^2 + ..., a real, both directions (the reality of the whole cubic is Q.real)"
+    },
+    {
+     "id": "Q.real",
+     "form": "T not constant with an edge: the cubic is real; no period and no condition on the roots"
+    },
+    {
+     "id": "E.real",
+     "form": "Q real: (H) holds on each edge of a strip, the edge being a whole line"
+    },
+    {
+     "id": "O4",
+     "form": "genus 0: the critical catenoid and its covers only (Theorem Z; Lemma Z1 is for every pair and one edge)"
+    },
+    {
+     "id": "O3",
+     "form": "at a strip K^2 = Q(T*) > 0, so a real cubic with three real roots is of pattern I (r3 < T* < r2) or pattern II (T* > r1), or lies on a wall"
+    },
+    {
+     "id": "I.C",
+     "form": "pattern I: the strips are one family, 1 < q < q_cat"
+    },
+    {
+     "id": "I.FHM",
+     "form": "naming only: the family of pattern I contains the FHM annuli"
+    },
+    {
+     "id": "II.C",
+     "form": "pattern II: the strips are the outer band, a in (a_inf, a*)"
+    },
+    {
+     "id": "O1",
+     "form": "a complex pair of roots: no strips (Corollary III)"
+    },
+    {
+     "id": "O2",
+     "form": "a multiple root, Q real: the only strip is the soliton strip (Theorem W1, Corollary W'); it has no theta-period, so no annulus"
+    },
+    {
+     "id": "ANN",
+     "form": "a strip of the two bands is periodic up to a rotation and closes to an annulus iff rot is rational"
+    },
+    {
+     "id": "I.strip",
+     "form": "definition of strip"
+    },
+    {
+     "id": "W.B0",
+     "form": "every Wronskian-1 pair with an edge is a Bloch pair, for every real cubic (the notion of strip of O1, O2, O3 is the wide one: any pair)"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "1a1cbff11899"
+  },
+  {
+   "id": "ANN",
+   "name": "Annuli are the strips with rational rot",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "If both edges lie on one sphere, one theta-period is the rotation by the angle 2 pi rot about the axis through the centre (in the convention of Lemma NF its sense is -2 s0 pi rot, s0 = -1 in pattern I and +1 in pattern II); the strip closes after q periods iff q rot is an integer. Every free boundary annulus with a cubic with three distinct real roots arises in this way from a strip with rational rot.",
+   "uses": [
+    {
+     "id": "N.floq",
+     "form": "both patterns: (a) P is the least period of T1(i theta); (c), (d) one period is the rotation by the angle 2 pi rot about the vertical axis through the centre of an edge"
+    },
+    {
+     "id": "W.B0",
+     "form": "the strip is that of a rescaled real Bloch pair"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a congruence"
+    },
+    {
+     "id": "E.real",
+     "form": "the potential is a translate of T1"
+    },
+    {
+     "id": "N.inv",
+     "form": "(b): a translation of zeta gives the same surface"
+    },
+    {
+     "id": "N.ann",
+     "form": "an annulus unrolls to a strip with X periodic in theta"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "0edb62eecb13"
+  },
+  {
+   "id": "N.nf",
+   "name": "Lemma NF (the normal form)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "U simply connected, T holomorphic on U, f1, f2 solutions of f'' = T f with f1 f2' - f1' f2 = 1, Phi = (f2^2 - f1^2, i(f1^2 + f2^2), 2 f1 f2)/2, X = Re int Phi d zeta, D = |f1|^2 + |f2|^2 = 2 e^omega. (a) X is a conformal minimal immersion with metric (D/2)^2 |d zeta|^2, unit normal nu = (2 Re f1 conj(f2), 2 Im f1 conj(f2), |f1|^2 - |f2|^2)/D = X_t x X_theta/|X_t x X_theta|, second fundamental form dt^2 - d theta^2, curvature -16/D^4. (b) omega_tt + omega_theta_theta = exp(-2 omega), that is D (D_tt + D_theta_theta) - D_t^2 - D_theta^2 = 4. (c) With e1 = X_t/|X_t|, e2 = X_theta/|X_theta|: d_theta e1 = omega_t e2, d_theta nu = exp(-omega) e2. (d) SU(2) acts on the pair by rotations of X; two Wronskian-1 pairs on U with the same D have the same T and differ by an element of SU(2), so D determines the surface up to a rotation and a translation. (e) D is real-analytic, and D, D_t on a segment of a line t = S determine D on U. (f) Every conformal minimal immersion of U whose second fundamental form, for the normal X_t x X_theta/|X_t x X_theta|, is dt^2 - d theta^2 arises from such a pair, unique up to sign.",
+   "uses": [],
+   "checks": "normal/verify_normal.py NF1-NF6 (exact)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "3fa46441f0e5"
+  },
+  {
+   "id": "N.inv",
+   "name": "Proposition INV (the potential; translations and the mirror)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) T = omega_zz + omega_z^2 = D_zz/D. (b) For complex c the pair f_j(. + c) on U - c has potential T(. + c), conformal factor D(. + c) and the same surface. (c) The pair (conj f2(-conj zeta), conj f1(-conj zeta)) has potential conj T(-conj zeta), conformal factor D(-t, theta) and surface diag(1, 1, -1) X(-conj zeta) up to a translation; it turns upper edges into lower edges. If f1, f2 are real on the real axis it is (f2(-zeta), f1(-zeta)). (d) If two pairs give surfaces that agree up to an isometry of R^3 and a conformal or anticonformal change of parameter, the change is w = eps zeta + c or eps conj(zeta) + c with eps^4 = 1; the lines t = const are kept iff eps = +-1, and then the potentials correspond: T~(w) = T(zeta), resp. conj T(zeta).",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "D = |f1|^2 + |f2|^2 with f_j'' = T f_j; second fundamental form and normal of a pair"
+    }
+   ],
+   "checks": "normal/verify_normal.py INV1, INV2 (exact)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "4ff8563adef8"
+  },
+  {
+   "id": "N.edge",
+   "name": "Lemma EDGE (the edge criterion; containment)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) The line t = S lies on a unit sphere which the surface meets orthogonally, with the part t < S inside near the line, iff D_t = D^2/2 on the line; the centre is X - e1, e1 = X_t/|X_t| (upper edge). With the part t > S inside: D_t = -D^2/2, centre X + e1 (lower edge). (b) Let a band t_l <= t <= t_u have an upper edge at t_u and a lower edge at t_l on one unit sphere with centre C. If D is bounded on the band (for instance periodic in theta), then |X - C| <= 1 on the band, with equality only on the two edges.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "frame equations d_theta e1 = omega_t e2; X is harmonic and |X_t| = |X_theta| = D/2"
+    },
+    {
+     "id": "CL.max",
+     "form": "maximum principle on rectangles, with the comparison function cos(k(t - t_m)) cosh(k theta)"
+    }
+   ],
+   "checks": "normal/verify_normal.py ED1 (computed: the catenoid edge)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "3f8584ff1c71"
+  },
+  {
+   "id": "N.bloch",
+   "name": "Lemma BL (the Bloch pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Let T be a non-constant solution of T'^2 = Q(T), Q(T) = 2T^3 - 2T* T^2 + ... (complex coefficients allowed), holomorphic on a simply connected U, and K a square root of Q(T*), K != 0. (a) There are solutions f1, f2 of f'' = T f on U with logarithmic derivatives (T' +- K)/(2(T - T*)), f1 f2 = Pi = -(T - T*)/K and Wronskian 1; f1 has simple zeros where T = T*, T' = K, and f2 where T = T*, T' = -K. (b) A pair of solutions with product Pi and Wronskian 1 has these logarithmic derivatives; so the pair is unique up to (c f1, f2/c), c in C*. (c) If Q is real, T is real on an interval of the real axis in U and K > 0, the pair can be taken real on the real axis, and is then unique up to (c f1, f2/c) with real c != 0; on the real axis X3' = Pi. (d) If moreover T is even, then f2(-zeta) = c0 f1(zeta) for a real constant c0 != 0, and after a real rescaling f1(-zeta) = +-f2(zeta) (the symmetric pair).",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "the pair is a Wronskian-1 pair of f'' = T f; X3 = Re int f1 f2"
+    }
+   ],
+   "checks": "normal/verify_normal.py BL1+, BL1-, BL2 (exact)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "0d3deeb5372b"
+  },
+  {
+   "id": "TR.D",
+   "name": "Closed form of D",
+   "kind": "proposition",
+   "status": "input",
+   "below_statement": false,
+   "statement": "For the Bloch pair, on every pole-free line: D = N + E/(T(t) - V(theta)), N = D(., 0), E = D_theta_theta(., 0), V_theta^2 = -Q(V), E' = -2 T' N, and E D_t = -T' D^2 + (E N' + T' N^2). (TR Prop. 11, proved there for the branch T(0) = r1, T'(0) = 0; for every real cubic and real branch see M.D.)",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "f_j real on the real axis, so D = sum f_j(t + i theta) f_j(t - i theta)"
+    },
+    {
+     "id": "CL.weier",
+     "form": "sigma-function form of the Bloch functions; DLMF 23.10.2, 23.10.3, 23.10.6"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "dc47d2a3eb5d"
+  },
+  {
+   "id": "TR.cor12",
+   "name": "Edge criterion for the Bloch pair",
+   "kind": "corollary",
+   "status": "input",
+   "below_statement": false,
+   "statement": "For the Bloch pair, at a real S with T'(S) != 0 that is not a pole, t = S is an edge with D_t = D^2/2 iff E(S) + 2 T'(S) = 0 and 2 N'(S) = N(S)^2.",
+   "uses": [
+    {
+     "id": "TR.D",
+     "form": "D_t = A D^2 + B with A = -T'/E, B = N' + T' N^2/E"
+    },
+    {
+     "id": "N.edge",
+     "form": "edge iff D_t = D^2/2"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "64c683df943e"
+  },
+  {
+   "id": "N.floq",
+   "name": "Lemma FL (Floquet multipliers; one period is a rotation)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Three distinct real roots, K > 0, T1 the non-constant solution with T1(0) = r1, (f1, f2) its real Bloch pair on the band |t| < omega_r. Then T1 has the period iP, P = 2 int_{r2}^{r1} dT/sqrt(-Q) the least period of T1(i theta), and f_{1,2}(zeta + iP) = exp(-+ i s0 pi rot) f_{1,2}(zeta), s0 = sign(T* - T) on t = 0 (+1 for T* > r1, -1 for r3 < T* < r2), rot the real integral of II.rotdef. For every pair (c f1, f2/c): D is P-periodic in theta, and X(zeta + iP) = R X(zeta) + v with R the rotation by -2 s0 pi rot about the third axis and v horizontal. If a line t = S is an edge with centre C, then R C + v = C: one period is the rotation R about the vertical axis through C. The potential T2 = T1(. + iP/2) with the translated pairs gives the same surfaces.",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "logarithmic derivatives (T' +- K)/(2(T - T*)) are iP-periodic; f1 f2 = Pi"
+    },
+    {
+     "id": "N.nf",
+     "form": "Phi_1 + i Phi_2 = -f1^2, Phi_1 - i Phi_2 = f2^2, Phi_3 = f1 f2"
+    },
+    {
+     "id": "N.edge",
+     "form": "the centre of an edge is X - e1 (X + e1)"
+    },
+    {
+     "id": "N.inv",
+     "form": "(b): a translation of zeta gives the same surface"
+    },
+    {
+     "id": "II.rotdef",
+     "form": "the definition of rot"
+    }
+   ],
+   "checks": "normal/verify_normal.py FL1, FL2 (computed: monodromy of the Hill equation against rot), FL1s, FL2s (computed: the multiplier of f1 with its sign)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "f83b0d8fcbe6"
+  },
+  {
+   "id": "TR.pole",
+   "name": "Pole lemma",
+   "kind": "lemma",
+   "status": "input",
+   "below_statement": false,
+   "statement": "Near a pole of T the surface is unbounded on every line.",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "Pi = -(T - T*)/K has a double pole"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "79afe0bb11d8"
+  },
+  {
+   "id": "N.ann",
+   "name": "Lemma ANN0 (a free boundary annulus is a periodic strip in normal form)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Let Sigma be a compact minimal annulus in R^3, immersed and smooth up to the boundary, not contained in a plane, whose two boundary curves lie on a unit sphere which Sigma meets orthogonally along them, Sigma inside the ball near the boundary. Then Sigma has no umbilic point, and its universal cover is a band t_l <= t <= t_u in normal form: a pair as in N.nf on the open band, smooth up to the two lines, with X(zeta + i P0) = X(zeta) for some P0 > 0, the pair periodic up to sign, D, omega and T periodic, an upper edge at t_u and a lower edge at t_l on that sphere. If T is constant or T'^2 = Q(T), then T and the pair are holomorphic on a neighbourhood of the closed band, which is then a strip in the sense of I.strip.",
+   "uses": [
+    {
+     "id": "CL.annulus",
+     "form": "the conformal type of a compact annulus; the map is smooth up to the boundary"
+    },
+    {
+     "id": "N.nf",
+     "form": "(f): a surface with second fundamental form dt^2 - d theta^2 comes from a pair"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a): the boundary lines are an upper and a lower edge; (b): D is periodic, so the band lies in the ball"
+    },
+    {
+     "id": "CL.max",
+     "form": "a harmonic function that vanishes on both boundary circles vanishes"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "8605d607fb5b"
+  },
+  {
+   "id": "N.int",
+   "name": "Theorem INT (the Lenard fields keep the edge condition)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Lenard gradients: the formal series g = sum_k g_k (-4 lambda)^-k, g_0 = 1/2, with g g''/2 - g'^2/4 - (u - lambda) g^2 = lambda/4 (' = d/d theta, u = -T on a line t = const); g_1 = T, g_2 = 3T^2 - T_zz, g_{k+1} = (-1)^k d_zeta^{2k} T + lower order, and d_zeta g_{k+1} = -(d_zeta^3 - 4T d_zeta - 2T_zeta) g_k. For h holomorphic, psi_h = Re(2 h omega_zeta - h_zeta) solves Delta psi + 2 exp(-2 omega) psi = 0. On an upper edge psi = psi_h with h = i g_k[T] satisfies psi_t = exp(omega) psi, for every k >= 0; on a lower edge psi_t = -exp(omega) psi. In the proof: on an upper edge D_lambda[g] = (lambda^2 - 1/4) conj(g).",
+   "uses": [
+    {
+     "id": "E.ring",
+     "form": "T = R0 - i phi' on an upper edge"
+    },
+    {
+     "id": "N.nf",
+     "form": "the Liouville equation; on an edge omega_t = +-exp(omega)"
+    },
+    {
+     "id": "N.inv",
+     "form": "(a) T = omega_zz + omega_z^2; (c) the mirror, for a lower edge"
+    }
+   ],
+   "checks": "normal/verify_finite.py I1, I2a-I2d, I3a, I3b, L1-L3, T3, T3ser (exact), T3neg (control)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "f86c05d65b3e"
+  },
+  {
+   "id": "N.fin",
+   "name": "Theorem FIN (finite type)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Let a band t_l <= t <= t_u carry a pair with an upper edge at t_u and a lower edge at t_l, and let D be periodic in theta (an annulus by N.ann; a strip periodic up to an isometry of R^3). Then the space J of periodic solutions of Delta psi + 2 exp(-2 omega) psi = 0 with psi_t = exp(omega) psi at t_u and psi_t = -exp(omega) psi at t_l has finite dimension, and there are k <= dim J and real c_0, ..., c_k, c_k != 0, with sum_j c_j g_{j+1}[T] constant on the band. The least such k is the spectral genus. k = 0 iff T is constant; if k = 1 then T_zz = 3T^2 + a T + b with a real, and T'^2 = Q(T) for a cubic Q = 2T^3 + a T^2 + 2b T + e.",
+   "uses": [
+    {
+     "id": "N.int",
+     "form": "the fields psi_h, h = i g_k[T], lie in J; the recursion d_zeta g_{k+1} = -(d_zeta^3 - 4T d_zeta - 2T_zeta) g_k"
+    },
+    {
+     "id": "CL.robin",
+     "form": "dim J is finite"
+    },
+    {
+     "id": "N.nf",
+     "form": "omega_tt + omega_theta_theta = exp(-2 omega)"
+    },
+    {
+     "id": "N.inv",
+     "form": "T = omega_zz + omega_z^2 is periodic when D is"
+    }
+   ],
+   "checks": "normal/verify_finite.py K1 (exact)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "acb62c2d2b3f"
+  },
+  {
+   "id": "TR.real",
+   "name": "The spectral curve is real",
+   "kind": "proposition",
+   "status": "input",
+   "below_statement": false,
+   "statement": "In the setting of TR §2 (an annulus, or a strip periodic in theta up to a rotation): if T is elliptic and Q has simple roots then Q is real; in general the roots of odd multiplicity are invariant under conjugation.",
+   "uses": [
+    {
+     "id": "N.int",
+     "form": "the Darboux identity D_lambda[g] = (lambda^2 - 1/4) conj(g) from the proof"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "f22ede4d87f1"
+  },
+  {
+   "id": "N.sol",
+   "name": "Proposition SOL (the strip on the wall r2 = r3: the ball and the ends)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Let the band |t| <= S of T = rho + gamma/cos^2(kappa zeta), S < pi/(2 kappa), with a pair (c f1, f2/c), f_{1,2} = sqrt(2/K) (mu -+ kappa tan kappa zeta) exp(-+ mu zeta), mu^2 = rho, have its two edges on one unit sphere with centre C (by W.W1 this happens for one band only). Then the surface is a complete immersed free boundary strip in the ball; D is bounded and not periodic in theta; and as theta -> +-infinity it converges, with error O(exp(-2 kappa |theta|)) uniformly on the band, to the catenoid band of potential rho turned by -+2 arctan(kappa/mu) about the vertical axis through C. That catenoid band is a free boundary band in the same ball, so by Theorem Z it is the universal cover of the critical catenoid. This is the soliton strip of TR-2026-1, Theorem 16.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "Weierstrass data; SU(2) acts by rotations; diag(e^{-i phi}, e^{i phi}) is the rotation by -2 phi about the third axis"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a) edges, also in the limit; (b) containment for bounded D"
+    },
+    {
+     "id": "N.bloch",
+     "form": "the explicit pair is the Bloch pair of the wall potential"
+    },
+    {
+     "id": "Z.band",
+     "form": "a catenoid band with both edges on one unit sphere is the critical catenoid"
+    }
+   ],
+   "checks": "normal/verify_normal.py SOL1-SOL4 (exact), SOL5 (computed)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "6dfc28c0e31b"
+  },
+  {
+   "id": "TR.far",
+   "name": "The far end of the inner band (Theorem A)",
+   "kind": "theorem",
+   "status": "input",
+   "below_statement": false,
+   "statement": "There are eps0 > 0 and real-analytic p, q, S^ on (-eps0, eps0), p(0) = q(0) = 1, such that for 0 < eps = 1/r1 < eps0 the cubic with roots r1, -r1 + q, -r1 - p is in the inner band and carries a symmetric strip, and these are the only zeros near (1, 1, pi/4). Along it rot - 1/2 = (log(16 r1) - 1)/(4 pi r1) + O(r1^-2 log r1) (Lemma 20).",
+   "uses": [
+    {
+     "id": "N.edge",
+     "form": "edge criterion and containment"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "79a47c78b152"
+  },
+  {
+   "id": "TR.cat",
+   "name": "The catenoid end of the inner band",
+   "kind": "theorem",
+   "status": "input",
+   "below_statement": false,
+   "statement": "The branch of strips bifurcating from the critical catenoid at the zero -nu^2 of the dispersion function lies in the inner band (r3 < T* < r2), ends at r1 = r2, and along it rot -> 1/nu = 0.6661992838872372... at the catenoid; local uniqueness near the catenoid. (Its identification with the curve of [FHM23, Thm 7.4] is proved given the dictionary; not used here.)",
+   "uses": [
+    {
+     "id": "N.edge",
+     "form": "edge criterion and containment"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "357ad060212b"
+  },
+  {
+   "id": "I.dict",
+   "name": "Proposition DICT (the annuli of [FHM23] in the normal form)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Data of [FHM23]: phi_F'^2 = -(phi_F - x1)(phi_F - x2)(phi_F - x3), x1 < x2 < 0 < x3, x1 x2 x3 = 1, g'/g = 1/phi_F. (a) f1^2 = phi_F/g, f2^2 = phi_F g is a holomorphic Wronskian-1 pair of f'' = T f with T = delta_F/4 - phi_F/2, delta_F = x1 + x2 + x3, and their surface is a mirror image of the surface of this pair in the normal form. (b) T'^2 = Q(T) with roots r_j = delta_F/4 - x_j/2: T* = delta_F/4, x_j = 2(T* - r_j), K = 1/2, pattern I (r3 < T* < r2), T = T1, and the pair is diag(i, -i) applied to a rescaled real Bloch pair (a half-turn about the third axis). (c) Their period Per is rot. (d) Under a homothety by lambda: T -> T/lambda in the coordinate sqrt(lambda) zeta, K -> lambda^(-3/2) K, rot unchanged; so for a strip of pattern I, x_j = 2 (T* - r_j)/lambda with lambda = (4K^2)^(1/3). (e) A surface Sigma_tau of [FHM23, Prop. 7.1] whose two boundary curves lie on one sphere of radius R, met orthogonally, is after the homothety by 1/R a strip of pattern I with q = R x3/2, congruent to one with a rescaled real Bloch pair.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "the Weierstrass data of a pair; a homothety in the normal form"
+    },
+    {
+     "id": "N.bloch",
+     "form": "the logarithmic derivatives (T' +- K)/(2(T - T*))"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a) a line on a unit sphere met orthogonally is an edge; (b) D bounded puts the band in the ball"
+    },
+    {
+     "id": "N.floq",
+     "form": "D is periodic in theta for a rescaled Bloch pair"
+    },
+    {
+     "id": "I.strip",
+     "form": "definition"
+    },
+    {
+     "id": "II.rotdef",
+     "form": "the definition of rot"
+    }
+   ],
+   "checks": "normal/verify_normal.py FH1-FH3 (exact), FH4 (computed: Per = rot)",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "202262a21064"
+  },
+  {
+   "id": "CL.max",
+   "name": "Maximum principle",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": true,
+   "statement": "A subharmonic function on a bounded plane domain, continuous on the closure, is at most its maximum on the boundary; if it attains its maximum inside, it is constant.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "28a4c37983e0"
+  },
+  {
+   "id": "CL.annulus",
+   "name": "Conformal type of an annulus",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": true,
+   "statement": "A compact annulus with a Riemannian metric, smooth up to the boundary, is conformally equivalent to {1 <= |w| <= w0} for one w0 > 1, by a map that is smooth up to the boundary.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "02b6df4008f7"
+  },
+  {
+   "id": "CL.robin",
+   "name": "Robin problems on a compact surface",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": true,
+   "statement": "On a compact surface with boundary the solutions of Delta psi + q psi = 0 with d psi/dn = a psi on the boundary (q, a smooth) form a finite-dimensional space.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "7ca6f25596fe"
+  },
+  {
+   "id": "CL.weier",
+   "name": "Weierstrass functions",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": true,
+   "statement": "sigma, zeta, wp for a real lattice: addition formula wp'(v)/(wp(z) - wp(v)) = zeta(z - v) - zeta(z + v) + 2 zeta(v); quasi-periodicity of sigma; -eta/omega and -eta'/omega' are the means of wp over a period 2 omega, 2 omega', along a line free of poles.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "69bb58296ab7"
+  },
+  {
+   "id": "CL.legendre",
+   "name": "Legendre's relation",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": false,
+   "statement": "eta omega' - eta' omega = i pi/2.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "cb0869507f9b"
+  },
+  {
+   "id": "CL.abel",
+   "name": "Abel's theorem on a cubic",
+   "kind": "fact",
+   "status": "classical",
+   "below_statement": true,
+   "statement": "On w^2 = 2u(u + alpha)(u + beta) the zeros of a function with a pole of order 4 at infinity sum to 0 modulo periods; differential form for a moving family.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "3c023ab60838"
+  },
+  {
+   "id": "E.real",
+   "name": "Lemma 0' (real line)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "If Q is real, the non-constant solutions of T'^2 = Q(T) are the translates of one solution that is real on the real axis (2 wp + T*/3; rho + c/cos^2(kappa zeta), kappa^2 = c/2; rho + 2/zeta^2; the list itself holds for complex parameters). So if T is holomorphic near a line t = S, as on the closed band of a strip (T = g''/g, the g_j without common zero), the line has a point where T and T' are real.",
+   "uses": [
+    {
+     "id": "CL.weier",
+     "form": "wp with real invariants is real on the real axis; the degenerate solutions are r + c/cos^2(kappa zeta), r + 2/zeta^2"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "aff8f935d325"
+  },
+  {
+   "id": "E.ring",
+   "name": "Lemma 0 (edge ring)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On an upper edge, with phi = exp(omega) along the edge: T(S + i theta) = R0 - i phi', R0 = (phi^2 + phi^-2 - 2 l'' - l'^2)/4, l = log phi. On a lower edge: T(S + i theta) = R0 + i phi' with the same R0.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "omega_tt + omega_theta_theta = exp(-2 omega)"
+    },
+    {
+     "id": "N.inv",
+     "form": "T = omega_zz + omega_z^2 for D of any Wronskian-1 pair"
+    },
+    {
+     "id": "N.edge",
+     "form": "upper edge: omega_t = exp(omega)"
+    }
+   ],
+   "checks": "verify_edge_ring.py R1",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "bb073284b7ca"
+  },
+  {
+   "id": "E.L1",
+   "name": "Lemma 1' (edge relations for every pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Under (H) (T not constant, T'^2 = Q(T), Q real, T and T' real at a point zeta_1 of the edge), with tau, W, N the values of T, T', D there, at an upper edge: (E1) N^4 - 16 tau N^2 + 16 W N + 16 = 0 and (E2) W N^2 - 2 T'' N + 4 (tau - T*) W = 0; and W != 0. At a lower edge the same with W replaced by -W. No Bloch pair, no K.",
+   "uses": [
+    {
+     "id": "E.ring",
+     "form": "Taylor coefficients of T(S + i theta) = R0 - i phi' at theta_0, orders 0 to 3"
+    }
+   ],
+   "checks": "verify_edge_ring.py R2, R3",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "6fa3dc2f5384"
+  },
+  {
+   "id": "L2",
+   "name": "Lemma 2",
+   "kind": "identity",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Modulo W^2 = Q(tau): e_2(phi) - 4T* = (3/(2W)) (E2) and prod(phi) - 1 = (-(E1) + (2N^2/W)(E2))/16, for phi_inf = N/2, phi_j = N/2 - W/(tau - r_j).",
+   "uses": [],
+   "checks": "verify_edge_uniformization.py B1, B2; verify_edge_ring.py R4a, R4b",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "6626e919b9d9"
+  },
+  {
+   "id": "L3",
+   "name": "Lemma 3",
+   "kind": "identity",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Modulo W^2 = Q(tau): theta_i - theta_j = -2(r_i - r_j) for theta_j = phi_inf phi_j + phi_k phi_l; tau - r_j = (phi_inf - phi_k)(phi_inf - phi_l)/2, W = prod(phi_inf - phi_j)/2.",
+   "uses": [],
+   "checks": "verify_edge_uniformization.py B3; verify_edge_ring.py R4c, R4d",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "4ecb8eeb7911"
+  },
+  {
+   "id": "E.Ua",
+   "name": "Theorem U (a') (for every pair)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Under (H), at an upper edge of every Wronskian-1 pair: phi_inf phi_1 phi_2 phi_3 = 1 and 2(T* - r_j) = u_j + 1/u_j, u_j = phi_inf phi_j, u_1 u_2 u_3 = phi_inf^2 > 0; at a lower edge the same with W replaced by -W in the phi_j. Includes edges with T = T*.",
+   "uses": [
+    {
+     "id": "E.L1",
+     "form": "(E1), (E2) with W != 0, for real (tau, W, N), N > 0"
+    },
+    {
+     "id": "L2",
+     "form": "as stated (algebra modulo W^2 = Q(tau))"
+    },
+    {
+     "id": "L3",
+     "form": "theta_j + 2 r_j independent of j"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "42348687f82e"
+  },
+  {
+   "id": "E.K",
+   "name": "Corollary K (K^2 > 0 at an edge)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Under (H), an edge (upper or lower) forces K^2 = Q(T*) > 0. Three real roots, simple or not: every |T* - r_j| >= 1, an even number of the T* - r_j negative, K^2 >= 2. One real root and a conjugate pair: T* - r_1 >= 1.",
+   "uses": [
+    {
+     "id": "E.Ua",
+     "form": "u_j real (or u_2, u_3 conjugate) with product phi_inf^2 > 0; theta_j = u_j + 1/u_j"
+    }
+   ],
+   "checks": "verify_edge_ring.py R5; spot_edge_system.py (computed)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "aadb3644a5cc"
+  },
+  {
+   "id": "E.Z",
+   "name": "Corollary Z' (no edge through a real critical point)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Under (H), T'(zeta_1) != 0 at an edge, for every pair. Contains Lemma Z0 and Lemma Z0-II.",
+   "uses": [
+    {
+     "id": "E.L1",
+     "form": "W = 0 in (E2) gives T'' = 0, a multiple root, T constant"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "b71e837c62ea"
+  },
+  {
+   "id": "I.setting",
+   "name": "Setting of case I and II (real Bloch pair, N, M)",
+   "kind": "definition",
+   "status": "definition",
+   "below_statement": true,
+   "statement": "Q real, T real on the real axis, K = sqrt(Q(T*)) > 0, Bloch pair real on the real axis, general pair (c f1, f2/c), N = f1^2 + f2^2, M = f1^2 - f2^2 on the real axis.",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "as stated, K^2 > 0"
+    },
+    {
+     "id": "E.K",
+     "form": "K^2 > 0 at every strip, so the assumption K > 0 loses nothing"
+    },
+    {
+     "id": "E.real",
+     "form": "T real on the real axis after a translation in theta"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "dfe0829b5317"
+  },
+  {
+   "id": "I.ident",
+   "name": "Identities (I1)-(I4)",
+   "kind": "identity",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(I1) N^2 - M^2 = 4(T - T*)^2/K^2; (I2) (T - T*)N' = T'N + KM and the same with N, M exchanged; (I3) N'^2 - 2NN'' + 4TN^2 = -4; (I4).",
+   "uses": [
+    {
+     "id": "I.setting",
+     "form": "logarithmic derivatives of the real Bloch pair, Wronskian 1"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "528fcb50a51f"
+  },
+  {
+   "id": "I.L1",
+   "name": "Lemma 1 (edge relations, Bloch pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "At an edge of a Bloch pair with T'(S) != 0 and T(S) != T*: (E1), (E2).",
+   "uses": [
+    {
+     "id": "I.ident",
+     "form": "(I3), (I4)"
+    },
+    {
+     "id": "TR.cor12",
+     "form": "edge => E + 2T' = 0 and 2N' = N^2, at any real S with T'(S) != 0, not a pole"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "44ae221519fc"
+  },
+  {
+   "id": "I.Ua",
+   "name": "Theorem U (a)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "At an edge of a Bloch pair with T'(S) != 0: prod(phi) = 1 and 2(T* - r_j) = u_j + 1/u_j, u_j = phi_inf phi_j.",
+   "uses": [
+    {
+     "id": "I.L1",
+     "form": "(E1), (E2)"
+    },
+    {
+     "id": "L2",
+     "form": "as stated"
+    },
+    {
+     "id": "L3",
+     "form": "theta_j + 2 r_j independent of j"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "18fb416b99ac"
+  },
+  {
+   "id": "I.Ub",
+   "name": "Theorem U (b)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For u in (C*)^3 and phi_inf a square root of u1 u2 u3 the data (T*, r_j, N, tau, W) satisfy W^2 = Q(tau), (E1), (E2); K^2 = theta_1 theta_2 theta_3 / 4; tau - T* = phi_inf(phi_inf - phi_1 - phi_2 - phi_3)/2; formula for KM; (I1).",
+   "uses": [
+    {
+     "id": "L2",
+     "form": "product 1 and second symmetric function 4T* give (E1), (E2), modulo W^2 = Q(tau)"
+    }
+   ],
+   "checks": "verify_edge_uniformization.py A0-A10",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "a52b7e50dbd9"
+  },
+  {
+   "id": "I.Uc",
+   "name": "Theorem U (c) (every solution of the edge system is an edge)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Q real (roots simple or not), K^2 > 0, T real on the real axis and holomorphic on the line t = S. Let tau = T(S), W = T'(S) != 0 and N > 0 be real and solve (E1), (E2). If tau != T*: the Bloch pair (c f1, f2/c) with (c f1(S))^2 = (N + M)/2, (f2(S)/c)^2 = (N - M)/2, K M = (tau - T*) N^2/2 - W N, has an upper edge on t = S with D(S, 0) = N. If tau = T*: W = +-K, one of f1, f2 vanishes at S, and the pair with c^2 = f2(S)^2/N (W = K), resp. c^2 = N/f1(S)^2 (W = -K), has that edge. Lower edge (W = T'(S), and (tau, -W, N) solve (E1), (E2)): the same with K M = -(tau - T*) N^2/2 - W N if tau != T*, and with c^2 = f2(S)^2/N (W = K), resp. c^2 = N/f1(S)^2 (W = -K) if tau = T*; this is the upper-edge statement for the mirror pair (f2(-t), f1(-t)) of T(-t).",
+   "uses": [
+    {
+     "id": "I.ident",
+     "form": "(I1), (I2), (I3) for the real Bloch pair of any real cubic with K^2 > 0"
+    },
+    {
+     "id": "M.D",
+     "form": "E D_t = -T' D^2 + E N' + T' N^2 on a neighbourhood of a pole-free line, for every real cubic: with E = -2W and 2N' = N^2 it reads D_t = D^2/2"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): the mirror, for the lower edge"
+    },
+    {
+     "id": "I.setting",
+     "form": "tau = T*: logarithmic derivatives of the Bloch pair, l'Hopital"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a): D_t = +-D^2/2 on the line is an upper (lower) edge"
+    }
+   ],
+   "checks": null,
+   "read_by": "5 blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "87347b37cd42"
+  },
+  {
+   "id": "I.quartic",
+   "name": "Remark (the edge quartic)",
+   "kind": "remark",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "On an edge phi = D/2 satisfies phi_theta^2 = -prod(phi - phi_i); D(S, P/2) = 2 phi_3; the cubic of the potential is the resolvent cubic of the edge quartic.",
+   "uses": [
+    {
+     "id": "TR.D",
+     "form": "D = N + E/(T - V), V_theta^2 = -Q(V), on the edge line"
+    },
+    {
+     "id": "I.Ua",
+     "form": "E = -2T' at an edge, phi_j = N/2 - W/(tau - r_j)"
+    }
+   ],
+   "checks": "verify_edge_ring.py R6 (consistency with E.ring)",
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "b64ea2f6ef4e"
+  },
+  {
+   "id": "I.C1",
+   "name": "C1 (necessary condition)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Assume (H): T not constant, T'^2 = Q(T), and the edge line carries a point where T, T' are real. A real edge forces |T* - r_j| >= 1 for every real root; pattern I: p >= 1, q >= 1; pattern II: all T* - r_j >= 1.",
+   "uses": [
+    {
+     "id": "E.Ua",
+     "form": "u_j real, theta_j = u_j + 1/u_j"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "95335a6e0a84"
+  },
+  {
+   "id": "I.C2",
+   "name": "C2 (no edges for p < 1 or q < 1)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Pattern I with p < 1 or q < 1 contains no strip with a non-constant potential.",
+   "uses": [
+    {
+     "id": "I.C1",
+     "form": "pattern I: p >= 1 and q >= 1"
+    },
+    {
+     "id": "E.real",
+     "form": "the edge line of a strip carries a point where T and T' are real"
+    },
+    {
+     "id": "I.strip",
+     "form": "definition"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "bf3bc6c9fcc4"
+  },
+  {
+   "id": "I.chart",
+   "name": "The chart of pattern I",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "delta = cosh 2A, p = cosh 2B, q = cosh 2C; x = T(S) - r1 = 2 e^{B+C} cosh(A+C) sinh(A+B), T'(S), N = 2 e^{A+B+C}, c1, c2 elementary, c1^2 + c2^2 = kappa^2; the signs of (A, B, C) are the choices u_j <-> 1/u_j.",
+   "uses": [
+    {
+     "id": "I.Ub",
+     "form": "u = (-e^{2A}, -e^{2B}, e^{2C}), phi_inf = e^{A+B+C} for N > 0"
+    },
+    {
+     "id": "E.Ua",
+     "form": "every real solution has real u_j with u_j + 1/u_j = theta_j"
+    },
+    {
+     "id": "L3",
+     "form": "tau - r_j and W in terms of the four numbers"
+    },
+    {
+     "id": "I.C1",
+     "form": "delta, p, q >= 1, so the chart covers every cubic with an edge"
+    }
+   ],
+   "checks": "verify_edge_uniformization.py C1-C9",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "0d6003b7f222"
+  },
+  {
+   "id": "I.C3",
+   "name": "C3 (candidates)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For p, q >= 1 the upper edges of rescaled real Bloch pairs of T1 on (-omega_r, omega_r) are the four sign choices (A, +-B, +-C), A > B >= 0, C >= 0, at points S in (0, omega_r); the pair is determined by the point and the sign choice. The points coincide in pairs on p = 1 and on q = 1, and S_{+-} = S_{-+} = omega_r/2 where x(A, B, -C) = x(A, -B, C). No upper edge has S <= 0; the sign choices with -A have r3 < tau < r2 (the second real point of the same lines).",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "x > 0 iff A + B > 0; then T'(S) > 0"
+    },
+    {
+     "id": "E.Ua",
+     "form": "every edge is a sign choice of the chart"
+    },
+    {
+     "id": "I.Uc",
+     "form": "every sign choice with N > 0 is an edge"
+    },
+    {
+     "id": "E.Z",
+     "form": "W != 0 at an edge"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): lower edges are the mirror images"
+    },
+    {
+     "id": "N.bloch",
+     "form": "(b): the mirror of a rescaled real Bloch pair is one"
+    },
+    {
+     "id": "I.Ub",
+     "form": "the data of each sign choice solve the edge system"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I2): the scale of the pair is fixed by the edge data"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "4a375394bdb4"
+  },
+  {
+   "id": "I.C4",
+   "name": "C4 (the edge octic)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "x^4 E4(x + alpha beta / x) is the product over the eight sign choices; H8 is its multiple.",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "x(+-A, +-B, +-C)"
+    }
+   ],
+   "checks": "verify_edge_uniformization.py D1, D2",
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "d1fcee3fd10d"
+  },
+  {
+   "id": "I.master",
+   "name": "Master functions of pattern I",
+   "kind": "definition",
+   "status": "definition",
+   "below_statement": true,
+   "statement": "On {A > |B|}: M = asinh(c2/c1) - kappa I_{-1}, Phi = (c1 - I_1)/kappa; real-analytic; (m, F) of the candidate (e, e') is (M, Phi)(A, eB, e'C).",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "x, c1 > 0, c2 as functions of (A, B, C)"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "5ca6c7f88e3b"
+  },
+  {
+   "id": "I.C5",
+   "name": "C5, C6 (special points, positions)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "2 (T(S), T'(S)) = P_- - P_+ in the group law; S = (omega_r +- a_+ +- b_-)/2.",
+   "uses": [
+    {
+     "id": "I.Ub",
+     "form": "T* +- 1 - r_j = (u_j +- 1)^2/(+-2 u_j)"
+    },
+    {
+     "id": "I.chart",
+     "form": "continuity on {A > |B|}, value at B = C = 0"
+    }
+   ],
+   "checks": "verify_edge_uniformization.py E0, E1",
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "916d7137dd01"
+  },
+  {
+   "id": "I.C7",
+   "name": "C7 (involution)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For k = (B, C), k' = (-B, -C): x x' = alpha beta, S + S' = omega_r, m_k + m_k' = -J_omega < 0, F_k + F_k' = c_F.",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "x x' = alpha beta; c1 + c1' = T'(S)/x; tanh((s + s')/2)"
+    },
+    {
+     "id": "I.master",
+     "form": "definition of m, F through J, I"
+    }
+   ],
+   "checks": "verify_edge_uniformization.py C9; verify_gradient.py G10",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "8d797e5d8292"
+  },
+  {
+   "id": "I.C8",
+   "name": "C8 (normal form of m and F)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "m_k = -J_omega/2 + (sigma_k - Lambda(S_k))/2 with sigma_k = -2 atanh(kappa e^{-A} sinh(B - C)/(pq)); |Lambda| < J_omega on (0, omega_r), Lambda odd about omega_r/2 and increasing.",
+   "uses": [
+    {
+     "id": "I.C7",
+     "form": "m + m' = -J_omega and S + S' = omega_r"
+    },
+    {
+     "id": "I.chart",
+     "form": "c1, c2 and K^2 = 2 delta p q in the chart"
+    },
+    {
+     "id": "I.master",
+     "form": "definition of m through s and J"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "8aec7a9be42c"
+  },
+  {
+   "id": "I.V",
+   "name": "Theorem V",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(i) no strip is an involution pair; (ii) m_{+-} < 0; (iii) m_{++} + m_{+-} < 0; (iv) m_{--} + m_{+-} < 0. Five of the ten pair types do not occur.",
+   "uses": [
+    {
+     "id": "I.C7",
+     "form": "m_k + m_k' = -J_omega < 0; x x' = alpha beta and S + S' = omega_r, for S_{++} >= omega_r/2"
+    },
+    {
+     "id": "I.C8",
+     "form": "the normal form with c = kappa e^{-A}/(pq) > 0; -Lambda < J_omega"
+    },
+    {
+     "id": "I.chart",
+     "form": "the formula for x (increasing in B and in C)"
+    },
+    {
+     "id": "I.P",
+     "form": "(a): a strip is a pair of candidates with m_k + m_j = 0"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; one non-blind AI referee",
+   "proof_card": true,
+   "version": "925d6c6ca523"
+  },
+  {
+   "id": "I.G",
+   "name": "Theorem G (gradient of the master functions)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On {A > |B|}: dM/dA = -kappa X_A/(delta alpha beta), dM/dB = kappa X_B/(p alpha (p+q)), dM/dC = -kappa X_C/(q beta (p+q)), dPhi/dxi_j = Lambda_j dM/dxi_j, Lambda_j = 1/e_j - (1/2) sum 1/e_i. Two steps of the proof are stated for every cubic with distinct real roots: (R) the derivatives of I_1, I_-1 in the roots; (Ch) the chain rule for M = m_0 - K I_-1, Phi = (c1 - I_1)/K.",
+   "uses": [
+    {
+     "id": "I.master",
+     "form": "M, Phi as integrals with a fixed upper limit in z = T - T*"
+    },
+    {
+     "id": "I.chart",
+     "form": "the six chart identities G3"
+    }
+   ],
+   "checks": "verify_gradient.py G1-G4; check_gradient_mp.py (30 digits)",
+   "read_by": "two blind AI referees; one non-blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "6374d1a2f988"
+  },
+  {
+   "id": "I.B",
+   "name": "Lemma B (signs)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On {A > |B|}: X_A < 0, X_B < 0; for C <= 0: X_C < 0.",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "Y_j, W/(x + beta), 2x^2/W as elementary functions"
+    },
+    {
+     "id": "I.G",
+     "form": "the definitions of E_j, Y_j, X_j (no statement of the theorem is used)"
+    }
+   ],
+   "checks": "verify_gradient.py G5.1-G5.5",
+   "read_by": "three blind AI referees; one non-blind AI referee",
+   "proof_card": true,
+   "version": "f80f2616357d"
+  },
+  {
+   "id": "I.CG",
+   "name": "Corollary G",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(i) M_A > 0, M_B < 0, Phi_B < 0; (ii) d(M, Phi)/d(A, B) = (1/p - 1/delta) M_A M_B < 0; (iii) for C <= 0: M_C > 0, Phi_C < 0; for q <= p: Phi_A > 0; (iv) along {M = Phi = 0}: X_A dA/delta^2 = X_B dB/p^2 = -X_C dC/q^2.",
+   "uses": [
+    {
+     "id": "I.G",
+     "form": "the three formulas and Lambda_j"
+    },
+    {
+     "id": "I.B",
+     "form": "X_A < 0, X_B < 0 on the whole domain; X_C < 0 for C <= 0"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; one non-blind AI referee",
+   "proof_card": true,
+   "version": "df0588c3421f"
+  },
+  {
+   "id": "I.L",
+   "name": "Lemma L (limits)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) M -> -infinity at the upper face and the corner; (b) continuous extension to the lower face with M_0, Phi_0 (jointly continuous in (A, B, C)), S_0 decreasing in A; (c) limits M_inf, Phi_inf as A -> infinity, locally uniformly; (d) the catenoid equation: at a zero of M_0 the sign of Phi_0 is the sign of C_cat - C. (a), (b) locally uniformly in C.",
+   "uses": [
+    {
+     "id": "I.master",
+     "form": "the integrals S, I_1, I_{-1}; asinh(c2/c1) bounded because c1 > 0 on the closure"
+    },
+    {
+     "id": "I.chart",
+     "form": "x/alpha = e^{B+C} cosh(A+C)/sinh(A-B)"
+    }
+   ],
+   "checks": "verify_gradient.py G5.6, G6.1-G6.5",
+   "read_by": "three blind AI referees; one non-blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "27a405b9b8a3"
+  },
+  {
+   "id": "I.Z",
+   "name": "Proposition Z",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Lemma on zero curves: for F in C^1 on {A > |B|} with F_A > 0, F_B < 0, F -> -infinity at the upper face and the corner and pointwise limits at A -> infinity, {F = 0} is at most one increasing curve defined for all large A, with its limit read off from the signs of the limit function. For every C, {M = 0} in {A > |B|} is one increasing curve B = beta_C(A), a_C < A < infinity, from a zero of M_0 on the lower face, with beta_C -> C; along it Phi decreases from Phi_0(a_C, C) to -tanh 2C.",
+   "uses": [
+    {
+     "id": "I.CG",
+     "form": "(i) on the whole domain"
+    },
+    {
+     "id": "I.L",
+     "form": "(a) at the upper face and corner; (b) at the lower face; (c) for fixed (B, C)"
+    },
+    {
+     "id": "I.G",
+     "form": "dPhi/dA along the curve = (Lambda_A - Lambda_B) M_A"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; one non-blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "16b8c6b3c6fa"
+  },
+  {
+   "id": "I.S",
+   "name": "Theorem S (symmetric strips of pattern I)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Symmetric strips are the zeros of (M, Phi) on {A > |B|} (Lemma P (b)). (i) at most one zero for each C; (ii) one iff 0 < C < C_cat; (iii) on the family B < 0, A and B decrease in C; A -> infinity, B -> 0 as C -> 0, and (A, B) -> (A_cat, -A_cat) on the lower face as C -> C_cat; (iv) X_C < 0 on the family, so d(M, Phi)/d(B, C) > 0 there.",
+   "uses": [
+    {
+     "id": "I.Z",
+     "form": "as stated, for every real C"
+    },
+    {
+     "id": "I.L",
+     "form": "(d) sign of Phi_0 at the lower end; (a) uniformly in C, (b) with S_0 decreasing in A, (c) locally uniformly, for the ends of the family"
+    },
+    {
+     "id": "I.G",
+     "form": "M_C from X_C; Lambda_C - Lambda_B < 0"
+    },
+    {
+     "id": "I.chart",
+     "form": "c1 < 2 cosh A cosh(B + C) < Y_C for C > 0"
+    },
+    {
+     "id": "I.P",
+     "form": "(b): a zero of (M, Phi) is a symmetric strip"
+    },
+    {
+     "id": "I.CG",
+     "form": "(ii) for the implicit function theorem; (iv) for dA/dC, dB/dC"
+    },
+    {
+     "id": "I.B",
+     "form": "X_A < 0, X_B < 0"
+    }
+   ],
+   "checks": "verify_gradient.py G5.7, G5.8",
+   "read_by": "three blind AI referees; one non-blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "35434ee5d4c3"
+  },
+  {
+   "id": "I.M1",
+   "name": "Theorem M1",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For c > 0, Phi^s > 0 on {M^s = 0} (sums over +-c): no strip of type {--, -+} nor {++, +-}.",
+   "uses": [
+    {
+     "id": "I.G",
+     "form": "Lambda_j is even in C, so d_j Phi^s = Lambda_j d_j M^s for j = A, B"
+    },
+    {
+     "id": "I.B",
+     "form": "X_A < 0, X_B < 0 at both points"
+    },
+    {
+     "id": "I.L",
+     "form": "(a) for M^s at the upper face and corner; (c) at A -> infinity"
+    },
+    {
+     "id": "I.Z",
+     "form": "the lemma on zero curves, applied to F = M^s"
+    },
+    {
+     "id": "I.P",
+     "form": "(a): the strip conditions for a pair with the same signed B are M^s = Phi^s = 0"
+    }
+   ],
+   "checks": "verify_gradient.py G7.7",
+   "read_by": "three blind AI referees; one non-blind AI referee; later changes read by the author only",
+   "proof_card": true,
+   "version": "ed01c8ed592c"
+  },
+  {
+   "id": "I.M2",
+   "name": "Theorem M2",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For 0 < b < A there is no (A, b, C) with M^sigma = Phi^sigma = 0 (sums over +-b): no strip of type {++, -+} nor {+-, --}.",
+   "uses": [
+    {
+     "id": "I.G",
+     "form": "Lambda_A is even in B; dPhi^sigma/dA = Lambda_A dM^sigma/dA"
+    },
+    {
+     "id": "I.B",
+     "form": "X_A < 0 at both points, so dM^sigma/dA > 0"
+    },
+    {
+     "id": "I.L",
+     "form": "(c): the limits at A -> infinity for fixed (+-b, C)"
+    },
+    {
+     "id": "I.P",
+     "form": "(a): the strip conditions for a pair with the same signed C and B = +-b are M^sigma = Phi^sigma = 0"
+    }
+   ],
+   "checks": "verify_gradient.py G7.1-G7.4",
+   "read_by": "three blind AI referees; one non-blind AI referee",
+   "proof_card": true,
+   "version": "056e257b2256"
+  },
+  {
+   "id": "I.strip",
+   "name": "Definition of a strip; real potentials",
+   "kind": "definition",
+   "status": "definition",
+   "below_statement": true,
+   "statement": "A strip: a band t_l <= t <= t_u, theta real, with a pair of solutions of f'' = T f of Wronskian 1, holomorphic on the closed band (so T is holomorphic there), an upper edge at t_u and a lower edge at t_l on one unit sphere, the surface in the closed ball. No period is assumed. A strip of a real potential in the narrow sense has a rescaled Bloch pair (c f1, f2/c); by W.B0 every strip is congruent to one of these. Real potentials of a real cubic with simple roots: real translates of T1 (T1(0) = r1) and of T2 = T1(. + iP/2).",
+   "uses": [
+    {
+     "id": "N.edge",
+     "form": "(a) edge conditions D_t = +-D^2/2; (b) for a band with bounded D the ball condition follows from the two edges"
+    },
+    {
+     "id": "I.setting",
+     "form": "Bloch pair, K > 0"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "56f97f1fa155"
+  },
+  {
+   "id": "I.Z0",
+   "name": "Lemma Z0 (no edge where T' = 0)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Pattern I, alpha beta != 0: the line t = 0 is an edge of no Bloch pair of T1.",
+   "uses": [
+    {
+     "id": "TR.D",
+     "form": "D = N + E y on the line t = 0, y = 1/(r1 - V) over an interval"
+    },
+    {
+     "id": "I.setting",
+     "form": "the pair at t = 0: Pi(0) = -delta/K, logarithmic derivatives +-K/(2 delta)"
+    }
+   ],
+   "checks": "verify_gradient.py G9",
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "21cc0be23304"
+  },
+  {
+   "id": "I.H",
+   "name": "Lemma H (the other real branch)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Translation by iP/2 maps the edge (A, B, C) of T1 to the edge (-A, -B, C) of T2 on the same line; a strip of T2 is a strip of T1 with the same surface.",
+   "uses": [
+    {
+     "id": "I.chart",
+     "form": "T, T' of the candidates; T - r2 < 0 < T - r3 for A < 0"
+    },
+    {
+     "id": "I.quartic",
+     "form": "D1(S, P/2) = 2 phi_3"
+    },
+    {
+     "id": "N.floq",
+     "form": "N2: the shifted potential gives the same surface"
+    }
+   ],
+   "checks": "verify_gradient.py G8.1-G8.4",
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "7aab3bc89e33"
+  },
+  {
+   "id": "I.P",
+   "name": "Lemma P (the pair reduction)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) a strip of T1 is, after translation, t_u = S_k, t_l = -S_j for candidates k, j, with m_k + m_j = 0 and F_k + F_j = 0 (when p = 1 or q = 1 the candidates coincide in pairs and are counted as sign choices); (b) if M = Phi = 0 at a candidate k, the band |t| <= S_k with the symmetric pair is a strip in the unit ball.",
+   "uses": [
+    {
+     "id": "E.real",
+     "form": "T is holomorphic on the closed band of a strip, so the band contains no pole"
+    },
+    {
+     "id": "E.Z",
+     "form": "every edge has T'(S) != 0 at its real point"
+    },
+    {
+     "id": "E.Ua",
+     "form": "an edge is one of the eight sign choices of the chart (on T1 in pattern I, T >= r1 > T*, so T(S) != T*)"
+    },
+    {
+     "id": "I.chart",
+     "form": "on all of |A| > |B| (p = 1 or q = 1 included): x = T(S) - r1 > 0 iff A + B > 0 iff A > 0, and then T'(S) > 0; so the sign choices with A < 0 do not lie on T1"
+    },
+    {
+     "id": "I.C3",
+     "form": "the four candidates have 0 < S < omega_r; none with t < 0"
+    },
+    {
+     "id": "N.bloch",
+     "form": "(b) the mirror pair is again a rescaled Bloch pair; (c) X_3' = Pi; (d) the symmetric pair, D(-t, theta) = D(t, theta)"
+    },
+    {
+     "id": "N.floq",
+     "form": "(b): D is periodic in theta, so N.edge (b) applies"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): the mirror turns the lower edge into an upper edge"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I2) with N' = N^2/2: K M = (tau - T*) N^2/2 - W N, so tanh s = M/N at an edge is fixed by the edge data"
+    },
+    {
+     "id": "I.Uc",
+     "form": "(b): the candidate is an edge of the Bloch pair with s(S_k) given by the edge data"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a) centre X -+ e1; (b) a band with both edges on one unit sphere and bounded D lies in the ball"
+    },
+    {
+     "id": "I.master",
+     "form": "s - J constant on the band; third coordinate of the centre = F"
+    },
+    {
+     "id": "I.strip",
+     "form": "definition"
+    }
+   ],
+   "checks": null,
+   "read_by": "4 blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "c3e852083d28"
+  },
+  {
+   "id": "I.B0",
+   "name": "Lemma B0 (Bloch pairs suffice)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Pattern I, T = T1: if a line t = S is an edge for D of any Wronskian-1 basis, then D = c^2|f1|^2 + c^-2|f2|^2 for the Bloch pair, and the surface is congruent to that of (c f1, f2/c).",
+   "uses": [
+    {
+     "id": "I.setting",
+     "form": "f_j real on the real axis and meromorphic; real multipliers m^{+-2} = exp(+-2 J_omega) over 2 omega_r, with J_omega = kappa int_0^{omega_r} dt/(T - T*) > 0 because T >= r1 > T* on T1"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a rotation and a translation"
+    }
+   ],
+   "checks": null,
+   "read_by": "the author only",
+   "proof_card": false,
+   "version": "1d93d7d627e9"
+  },
+  {
+   "id": "I.C",
+   "name": "Theorem C (classification, pattern I)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Three distinct real roots, r3 < T* < r2, T not constant: the strips are exactly the symmetric strips of Theorem S. A cubic carries one iff 1 < q < q_cat = 1.0858114904... and (delta, p) = (delta(q), p(q)), the values on the family of Theorem S; it is unique up to a translation and a congruence, and symmetric under t -> -t. Along the family delta decreases from infinity to delta_cat, p increases from 1 to delta_cat.",
+   "uses": [
+    {
+     "id": "I.strip",
+     "form": "definition"
+    },
+    {
+     "id": "W.B0",
+     "form": "a strip has an upper edge, so D is that of a rescaled Bloch pair"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a rotation and a translation"
+    },
+    {
+     "id": "E.real",
+     "form": "every non-constant solution is a translate of T1 by a complex constant"
+    },
+    {
+     "id": "N.inv",
+     "form": "(b): a translation of zeta is a reparametrisation of the same band, so it suffices to treat T1"
+    },
+    {
+     "id": "I.C2",
+     "form": "p < 1 or q < 1: no strip"
+    },
+    {
+     "id": "I.P",
+     "form": "(a) strip => pair of candidates with the two equations; (b) symmetric zero => strip"
+    },
+    {
+     "id": "I.S",
+     "form": "(i), (ii) existence and uniqueness of -+; (iii) B < 0 excludes ++, and the monotonicity and the two ends give the last sentence; (ii) with C <= 0 excludes +-, --"
+    },
+    {
+     "id": "I.V",
+     "form": "(i) involution pairs; (iii), (iv) pairs with +-"
+    },
+    {
+     "id": "I.M1",
+     "form": "type {--, -+}"
+    },
+    {
+     "id": "I.M2",
+     "form": "type {++, -+}"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; one non-blind AI referee",
+   "proof_card": true,
+   "version": "735be39c08ba"
+  },
+  {
+   "id": "I.FHM",
+   "name": "The family of pattern I contains the FHM annuli",
+   "kind": "remark",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "The free boundary annuli of [FHM23, Theorem 1.1] are, after a homothety, strips of pattern I, so by Theorem C they are among the members of the inner band with rational rot: Sigma_tau with roots x1 < x2 < 0 < x3 and edge sphere of radius R is the member with q = R x3/2.",
+   "uses": [
+    {
+     "id": "I.C",
+     "form": "every strip of pattern I is in the family"
+    },
+    {
+     "id": "I.dict",
+     "form": "(e): the annuli of [FHM23] are strips of pattern I with q = R x3/2; (c), (d): rot is their period"
+    },
+    {
+     "id": "ANN",
+     "form": "a strip with rational rot closes to an annulus"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "6bbccb994c96"
+  },
+  {
+   "id": "I.N",
+   "name": "Lemma N (the catenoid end of the inner band)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Let sigma* tanh sigma* = 1 and F(z) = ((z + 1) sigma*^2 - 2) sin(sqrt(z) sigma*)/(sqrt(z) sigma*) + 2 cos(sqrt(z) sigma*). F has exactly one zero on z < 0; write it -nu^2, nu > 0. At the end of the inner band (Theorem S (iii): delta -> delta_cat, p -> delta_cat, q -> q_cat) one has delta_cat/q_cat = nu^2 - 1. Numerically nu = 1.5010523490..., 1/nu = 0.6661992838...",
+   "uses": [
+    {
+     "id": "I.S",
+     "form": "(iii): as C -> C_cat, (A, B) -> (A_cat, -A_cat) with M0 = Phi0 = 0 there"
+    },
+    {
+     "id": "I.L",
+     "form": "(b): M0, Phi0 and S0 in closed form on the lower face; (d): e^{2 C_cat} = sinh sigma*"
+    }
+   ],
+   "checks": "verify_catenoid_end.py N1-N4 (exact), C1-C2 (40 digits)",
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "86993fc03dff"
+  },
+  {
+   "id": "I.R",
+   "name": "Theorem R-I (rot along the inner band)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Along the inner band rot is a continuous function of C in (0, C_cat), with rot -> 1/2 as C -> 0 and rot -> 1/nu = 0.6661992838... as C -> C_cat. Hence every value in (1/2, 1/nu) is the rot of at least one strip of the inner band, and every rational m/n in (1/2, 1/nu) gives a closed immersed free boundary annulus. On the whole family rot <= sqrt(q/(p + q)) < 0.7216. (Whether rot takes values in (0, 1/2] or [1/nu, 0.7216), or each value once, is not proved: TR's computed branch, 649 points, has rot decreasing.)",
+   "uses": [
+    {
+     "id": "I.C",
+     "form": "the strips of the inner band are the symmetric strips of Theorem S, one for each q in (1, q_cat)"
+    },
+    {
+     "id": "I.S",
+     "form": "(iii): the family is a C^1 curve C -> (A(C), B(C)); as C -> 0, A -> infinity and B -> 0; as C -> C_cat, (A, B) -> (A_cat, -A_cat)"
+    },
+    {
+     "id": "II.rotdef",
+     "form": "rot as the real integral (K/pi) int_{r2}^{r1} dT/(|T - T*| sqrt(-Q))"
+    },
+    {
+     "id": "I.N",
+     "form": "delta_cat/q_cat = nu^2 - 1"
+    },
+    {
+     "id": "N.floq",
+     "form": "one period acts as the rotation by 2 pi rot"
+    },
+    {
+     "id": "ANN",
+     "form": "rot = m/n closes the band after n periods"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": true,
+   "version": "5c477d5e4ce9"
+  },
+  {
+   "id": "I.K12",
+   "name": "K1, K2 outside the proved regions",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "below_statement": false,
+   "statement": "(K1) F_{++} < 0 and (K2) F_{++} + F_{-+} < 0 on the whole domain. Proved on {B >= |C|} and on {0 <= C <= b}; open elsewhere; not needed (K3 is Corollary G, K4 holds on the zero set by Theorem S (iv), K5 is Theorem M1).",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "0c9e2046b29b"
+  },
+  {
+   "id": "II.chart",
+   "name": "The chart of pattern II",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "T* - r_j = d_j = cosh 2 xi_j, xi = (a, b, c), |a| < b < c; x = T(S) - r1 = 2 e^{b+c} sinh(a+c) sinh(a+b), W, N = 2 e^{a+b+c}, c1, c2 elementary, c1^2 + c2^2 = K^2, K M = N c2. Changing the signs of xi_k, xi_l (k, l != j) keeps the cubic and gives (tau - r_j)(tau' - r_j) = rho_j = prod_{k != j}(r_j - r_k), W' = -rho_j W/(tau - r_j)^2: the translation by a half-period. At an upper edge of a rescaled real Bloch pair at a real S with tau != T*: c^2 f1(S)^2 - f2(S)^2/c^2 = N c2/K, so tanh s(S) = c2/K and sech s(S) = |c1|/K for s = log(c^2 |f1/f2|).",
+   "uses": [
+    {
+     "id": "I.Ub",
+     "form": "all u_j = e^{2 xi_j} > 0, phi_i > 0; (i), (iii), (iv)"
+    },
+    {
+     "id": "I.C1",
+     "form": "pattern II: all theta_j >= 2"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I2) at the edge: K M(S) = (tau - T*) N'(S) - W N"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a): D_t = D^2/2 on an upper edge, so N'(S) = N^2/2"
+    }
+   ],
+   "checks": "case2/verify_case2.py H1-H8",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "d5221ce9d40d"
+  },
+  {
+   "id": "II.E",
+   "name": "Lemma E (the eight edges)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Pattern II: the solutions of the edge system are the eight sign choices; b, c > 0: S_+- in (0, omega_r) on T1; b, c < 0: S_+- - omega_r; b, c of opposite signs: the four edges of T2.",
+   "uses": [
+    {
+     "id": "E.Ua",
+     "form": "u_j real with u_j + 1/u_j = 2 d_j > 0, phi_inf = N/2 > 0, phi_inf^2 = u1 u2 u3; also where T(S) = T*"
+    },
+    {
+     "id": "L3",
+     "form": "tau - r_j and W in terms of the four numbers"
+    },
+    {
+     "id": "I.Ub",
+     "form": "each of the eight sign choices solves the edge system"
+    },
+    {
+     "id": "I.Uc",
+     "form": "each solution is an upper edge of a rescaled Bloch pair"
+    },
+    {
+     "id": "II.chart",
+     "form": "x, x + alpha, x + beta and W as products of sinh; x x' = alpha beta"
+    },
+    {
+     "id": "II.I",
+     "form": "(a): T1(t - omega_r) - r1 = alpha beta/(T1(t) - r1)"
+    }
+   ],
+   "checks": "case2/verify_case2b.py J1.1",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "a2dd02e87473"
+  },
+  {
+   "id": "II.Tstar",
+   "name": "Edges with T(S) = T*",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) An upper edge of a rescaled Bloch pair of T1 at a real S with T(S) = T* is at S = t*, with W = K, N = 2T''(S)/W (which is (E2) at T = T*), chart data c1 = 0, c2 = -K, and c^2 = f2(t*)^2/N. (b) M is real-analytic across c1 = 0. (c) For a rescaled pair, s - K J is a constant m = log c^2 on (-omega_r, omega_r) (symmetric normalisation); if the pair has an upper edge at a real S in (0, omega_r), m = M at the chart point of the edge, also when c1 = 0.",
+   "uses": [
+    {
+     "id": "E.L1",
+     "form": "(E2), at tau = T*"
+    },
+    {
+     "id": "E.Ua",
+     "form": "Theorem U (a') includes the points with tau = T*"
+    },
+    {
+     "id": "I.Uc",
+     "form": "(b): the pair at an edge with tau = T*"
+    },
+    {
+     "id": "II.chart",
+     "form": "c1 = 2(tau - T*)/N, c2 = KM/N; at an edge: tanh s(S) = c2/K and f2(S)^2/c^2 = N(1 - c2/K)/2"
+    },
+    {
+     "id": "II.master",
+     "form": "the definition of M"
+    },
+    {
+     "id": "N.bloch",
+     "form": "s' = K/(T - T*); the zeros of f1, f2 at +-t*; (d) the symmetric pair"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "964f039b37ab"
+  },
+  {
+   "id": "II.master",
+   "name": "Master functions of pattern II",
+   "kind": "definition",
+   "status": "definition",
+   "below_statement": true,
+   "statement": "M = atanh(c2/K) - K PV int_0^x du/((u - d1) w), Phi = (c1 - int_0^x (u - d1) du/w)/K; real-analytic on {|a| < min(b, c)}, also across c1 = 0; symmetric in (b, c).",
+   "uses": [
+    {
+     "id": "II.chart",
+     "form": "x, c1, c2"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "e5ee8a02ea50"
+  },
+  {
+   "id": "II.G",
+   "name": "Theorem G-II",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On {|a| < b < c}: dM/da = -K X_a/(d1 alpha beta), dM/db = K X_b/(d2 alpha (beta - alpha)), dM/dc = -K X_c/(d3 beta (beta - alpha)), dPhi/dxi_j = Lambda_j dM/dxi_j; Lambda_a < Lambda_b < Lambda_c.",
+   "uses": [
+    {
+     "id": "I.G",
+     "form": "the two steps (R) and (Ch) of its statement, for the roots (-d1, -d2, -d3) (applied on {x < d1}, where no principal value occurs)"
+    },
+    {
+     "id": "II.master",
+     "form": "both sides real-analytic on the connected domain"
+    },
+    {
+     "id": "II.Tstar",
+     "form": "(b): M is analytic across c1 = 0"
+    },
+    {
+     "id": "II.chart",
+     "form": "the chart identities G3 of case2/verify_case2.py; c1^2 + c2^2 = K^2"
+    }
+   ],
+   "checks": "case2/verify_case2.py G3, G4; case2/check_grad2_mp.py (25 digits)",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "ec427689c389"
+  },
+  {
+   "id": "II.B",
+   "name": "Lemma B-II (signs)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On {|a| < b < c}: X_a < 0, X_b < 0, X_c > 0; so M_a > 0, M_b < 0, M_c < 0, Phi_b < 0, Phi_c < 0; on the diagonal M_b = M_c < 0 strictly.",
+   "uses": [
+    {
+     "id": "II.chart",
+     "form": "elementary bounds for E_a, E_b, E_c"
+    },
+    {
+     "id": "II.G",
+     "form": "the formulas, for the signs of the derivatives"
+    },
+    {
+     "id": "II.Tstar",
+     "form": "(b), its argument on the diagonal: M is analytic across c1 = 0 there too"
+    }
+   ],
+   "checks": "case2/verify_case2.py G5",
+   "read_by": "three blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "2a0ebb1e521a"
+  },
+  {
+   "id": "II.cor4",
+   "name": "Corollary (the minors; the family is a curve)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "All three 2x2 minors of d(M, Phi)/d(a, b, c) are non-zero; the zero set of (M, Phi) is locally an analytic graph over a with tangent signs (+, +, -).",
+   "uses": [
+    {
+     "id": "II.G",
+     "form": "dPhi/dxi_j = Lambda_j dM/dxi_j; Lambda_a < Lambda_b < Lambda_c"
+    },
+    {
+     "id": "II.B",
+     "form": "signs of M_a, M_b, M_c"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "a7dc21c00d82"
+  },
+  {
+   "id": "II.5d",
+   "name": "Limit 5(d), c -> infinity",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For fixed (a, b): M -> M_inf(a, b) = 2 atanh sqrt(d1/d2) - atanh(cosh(a - b)/sqrt(d1 d2)), Phi -> Phi_inf(a, b) = -(cosh(a + b) - 1)/sqrt(d1 d2) < 0, pointwise.",
+   "uses": [
+    {
+     "id": "II.master",
+     "form": "definition, with the principal value"
+    },
+    {
+     "id": "II.chart",
+     "form": "asymptotics of x, c1, c2, K"
+    },
+    {
+     "id": "II.B",
+     "form": "M_c < 0, Phi_c < 0, for the inequalities (*)"
+    }
+   ],
+   "checks": "case2/verify_case2.py F1",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "8ab6cb58bfd3"
+  },
+  {
+   "id": "II.5abe",
+   "name": "Limits 5(a), (b), (e) (faces and corner)",
+   "kind": "remark",
+   "status": "computed",
+   "below_statement": false,
+   "statement": "Upper face M -> +infinity; lower face values M_0, Phi_0; corner value -log sinh 2|a|. In outline only; not used anywhere.",
+   "uses": [
+    {
+     "id": "II.master",
+     "form": "definition"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "9537e722278b"
+  },
+  {
+   "id": "II.diag",
+   "name": "The diagonal end (closed form on b = c)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On b = c = v: M_d = sqrt(2 d1) S_d - asinh(e^{-2a}), Phi_d = (S_d - e^a)/sqrt(2 d1); if M_d = 0 the sign of Phi_d is the sign of a* - a, a* = -C_cat.",
+   "uses": [
+    {
+     "id": "II.master",
+     "form": "restriction to the diagonal (regular there)"
+    },
+    {
+     "id": "II.chart",
+     "form": "c1, c2, x on the diagonal"
+    },
+    {
+     "id": "II.B",
+     "form": "M_b = M_c < 0 on the diagonal, so M_d(a, .) is strictly decreasing"
+    }
+   ],
+   "checks": "case2/verify_case2_sym.py S4a-c (exact)",
+   "read_by": "three blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "74476b03e5e3"
+  },
+  {
+   "id": "II.Minf",
+   "name": "Properties of M_inf(a, .)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "M_inf(a, .) is analytic and strictly decreasing, negative for large b; its limit at b = |a| is +infinity for a >= 0 and -log sinh 2|a| for a < 0.",
+   "uses": [
+    {
+     "id": "II.5d",
+     "form": "M_inf is a pointwise limit of M(a, ., c)"
+    },
+    {
+     "id": "II.B",
+     "form": "M_b < 0"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "346b108f8a31"
+  },
+  {
+   "id": "II.S",
+   "name": "Theorem S-II (symmetric strips of pattern II)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "M = Phi = 0 in {|a| < b < c} has exactly one solution for each a in (a_inf, a*), none for other a; cosh 2a* = 2T_cc, cosh 2a_inf = sqrt 2.",
+   "uses": [
+    {
+     "id": "II.B",
+     "form": "signs on the whole domain; strictness on the diagonal"
+    },
+    {
+     "id": "II.cor4",
+     "form": "dPhi/db along Z_a = (1/d3 - 1/d2) M_b > 0"
+    },
+    {
+     "id": "II.diag",
+     "form": "sign of Phi at the diagonal end of Z_a"
+    },
+    {
+     "id": "II.5d",
+     "form": "pointwise, through M > M_inf and Phi > Phi_inf on the whole domain"
+    },
+    {
+     "id": "II.Minf",
+     "form": "exactly one zero b_inf(a) for a_inf < a < 0; negative for a <= a_inf"
+    },
+    {
+     "id": "II.P",
+     "form": "(b): the zeros are symmetric strips (Remark 1)"
+    }
+   ],
+   "checks": null,
+   "read_by": "4 blind AI referees",
+   "proof_card": true,
+   "version": "21776c9ef10d"
+  },
+  {
+   "id": "II.71",
+   "name": "Inequality (7.1)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For P, Q > 1, R = sqrt(P^2 + Q^2 - 1): atanh(P/R) + atanh(Q/R) - 2 atanh(R/(PQ)) < R(P + Q - 2)/(PQ).",
+   "uses": [],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "8b2638298911"
+  },
+  {
+   "id": "II.I",
+   "name": "Lemma I (involution)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "u' = alpha beta/u: (a) t(u') = omega_r - t(u); (b) I_1(x) + I_1(x') = w(x)/x + G_0 - d1 omega_r; (c) K(J(x) + J(x')) - J_omega = log|(d1 w - Kx)/(d1 w + Kx)|.",
+   "uses": [
+    {
+     "id": "II.chart",
+     "form": "notation: alpha, beta, d1, K = w(d1)"
+    }
+   ],
+   "checks": "case2/verify_case2b.py J1, J4.3",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "786515a6e971"
+  },
+  {
+   "id": "II.inv",
+   "name": "Corollary (involution identities)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "M^low = -M - J_omega and Phi^low = -Phi + c_F, c_F = (d1 omega_r - G_0)/K.",
+   "uses": [
+    {
+     "id": "II.I",
+     "form": "(b), (c) at x = x(S)"
+    },
+    {
+     "id": "II.chart",
+     "form": "the constants c1', c2' of the translated candidate (a, -b, -c)"
+    },
+    {
+     "id": "II.master",
+     "form": "definition of M, Phi at upper and lower edges"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I2) at the lower edge: K M = -(tau - T*) N^2/2 - W N, W the chart value"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a): D_t = -D^2/2 on a lower edge; its centre is X + e1"
+    },
+    {
+     "id": "N.nf",
+     "form": "(a): |X_t| = D/2, for the third coordinate of the centre"
+    },
+    {
+     "id": "N.bloch",
+     "form": "(c) X_3' = Pi"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): the mirror, which takes the upper edge at S - omega_r to the lower edge at omega_r - S"
+    },
+    {
+     "id": "II.Tstar",
+     "form": "(b): M is continuous through c1 = 0"
+    },
+    {
+     "id": "II.E",
+     "form": "the edge at S - omega_r has the chart point (a, -b, -c)"
+    }
+   ],
+   "checks": "case2/verify_case2b.py J1.2, J1.3",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "a4fe9c182c03"
+  },
+  {
+   "id": "II.J",
+   "name": "Lemma J (J_omega < 0 < c_F)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "J_omega = -omega_r int_0^{t*} (T - mean_2 T) dt < 0 and c_F = omega_r (T* - mean_2 T)/K > 0, mean_2 over the bounded oval. With T1 = 2 wp(z) + T*/3, z = t - omega_r, omega = omega_r, v = omega_r - t*: J_omega = -2 h(v), h(v) = omega zeta(v) - eta v, and mean_2 T = T*/3 - 2 eta/omega.",
+   "uses": [
+    {
+     "id": "CL.weier",
+     "form": "addition formula; sigma(omega + v) = -exp(2 eta v) sigma(v - omega); -eta/omega is the mean of wp over the bounded oval"
+    },
+    {
+     "id": "II.I",
+     "form": "definitions of J_omega, G_0, t, omega_r"
+    },
+    {
+     "id": "II.inv",
+     "form": "definition of c_F"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "e83e8f3adba3"
+  },
+  {
+   "id": "II.B0",
+   "name": "Lemma B0-II",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Pattern II: the multipliers are exp(+-2 J_omega) != 1, so Lemma B0 holds as stated.",
+   "uses": [
+    {
+     "id": "II.J",
+     "form": "J_omega != 0"
+    },
+    {
+     "id": "I.B0",
+     "form": "its proof, with J_omega the principal value over the real period"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": false,
+   "version": "5a8b976a9a89"
+  },
+  {
+   "id": "II.A",
+   "name": "Lemma A (the two candidates and the points T = T* +- 1)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For 0 < a < b < c: (i) S_+ + S_- + t_+ = 2 omega_r, S_+ - S_- = t_-; (ii) M_+ + M_- = -J_omega - A_+, M_+ - M_- = B_-; (iii) K(Phi_+ + Phi_-) = 2K c_F - U_+, K(Phi_+ - Phi_-) = -V_-. At a = 0 by continuity.",
+   "uses": [
+    {
+     "id": "CL.abel",
+     "form": "for g = w - u(p + qu): zeros sum to 0 mod 2 omega_r (rectangular lattice, real points); differential form along a path of parabolas"
+    },
+    {
+     "id": "II.I",
+     "form": "(a) for the limiting line; (b), (c) at x = d1 + 1 for the constants"
+    },
+    {
+     "id": "II.inv",
+     "form": "definition of c_F (J_omega, G_0 are defined in Lemma I)"
+    },
+    {
+     "id": "II.E",
+     "form": "S_+- in (0, omega_r), S_- <= S_+, W_+- > 0"
+    },
+    {
+     "id": "II.chart",
+     "form": "the two parabolas through the candidates (checks J2.2, J2.3, J3.2, J3.3), w_+-"
+    },
+    {
+     "id": "II.master",
+     "form": "atanh(c2/K) and c1 at +-a (checks J2.4, J2.5, J3.4, J3.5)"
+    }
+   ],
+   "checks": "case2/verify_case2b.py J2, J3, J4",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "7f7c28a827cf"
+  },
+  {
+   "id": "II.T2",
+   "name": "Theorem T2 (no strip of type 2)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For 0 <= a < b < c: 2M_- + J_omega < 0; M_+ + M_- + J_omega < 0; (2Phi_+ - c_F) - (d1/(2 d2 d3))(2M_+ + J_omega) < 0.",
+   "uses": [
+    {
+     "id": "II.A",
+     "form": "(ii), (iii), for a >= 0"
+    },
+    {
+     "id": "II.I",
+     "form": "the identity d(w/x)/dx = (x - alpha beta/x)/w (check J4.3)"
+    },
+    {
+     "id": "II.P",
+     "form": "(a): the strip conditions of type 2"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "82f6a913cadd"
+  },
+  {
+   "id": "II.T1",
+   "name": "Theorem T1 (no strip of type 1 with two different edges)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For 0 < a < b < c: lambda-bar (M_+ + M_-) - (Phi_+ + Phi_-) > 0, lambda-bar = (1/d1 + 1/d2)/2.",
+   "uses": [
+    {
+     "id": "II.G",
+     "form": "Lambda_c is even in a; d_c Phi = Lambda_c d_c M"
+    },
+    {
+     "id": "II.B",
+     "form": "M_c < 0 at +-a; 0 < Lambda_c < lambda-bar"
+    },
+    {
+     "id": "II.5d",
+     "form": "pointwise at (+-a, b)"
+    },
+    {
+     "id": "II.71",
+     "form": "with P = cosh(a + b), Q = cosh(b - a)"
+    },
+    {
+     "id": "II.P",
+     "form": "(a): the strip conditions of type 1 {+, -}"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "fab549857132"
+  },
+  {
+   "id": "II.Z0",
+   "name": "Lemma Z0-II",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Pattern II: the line t = 0 is an edge of no Bloch pair of T1; every edge of T1 in (-omega_r, omega_r) is one of the four of Lemma E.",
+   "uses": [
+    {
+     "id": "E.Z",
+     "form": "no edge through a real critical point of T, for every pair"
+    },
+    {
+     "id": "II.E",
+     "form": "the four edges with T > r1"
+    }
+   ],
+   "checks": "case2/verify_case2.py Z0",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "bf3f6fa0c9c6"
+  },
+  {
+   "id": "II.wdata",
+   "name": "Normal form statements written out",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "(a) Weierstrass data (g1^2 - g2^2, i(g1^2 + g2^2), 2 g1 g2)/2 up to congruence, X3' = Pi; (b) d_theta(X - e1) = (e^omega - omega_t) X_theta/|X_theta|, zero iff D_t = D^2/2; (c) near a pole X3 = Re(2/(Kz)) + O(1) is unbounded.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "the normal form itself"
+    }
+   ],
+   "checks": null,
+   "read_by": "the author only",
+   "proof_card": false,
+   "version": "6245c91df41b"
+  },
+  {
+   "id": "II.H",
+   "name": "Lemma H-II",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "A strip with potential T2 = T1(. + iP/2), or with any non-constant solution of T'^2 = Q(T), is a strip with potential T1, with the same surface and the same band up to a translation.",
+   "uses": [
+    {
+     "id": "E.real",
+     "form": "every non-constant solution is a translate of T1 by a complex constant"
+    },
+    {
+     "id": "N.inv",
+     "form": "(b): a translation of zeta gives the same surface"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "5df8cad9b518"
+  },
+  {
+   "id": "II.rotdef",
+   "name": "Definition of rot",
+   "kind": "definition",
+   "status": "definition",
+   "below_statement": true,
+   "statement": "rot = (K/pi) int_{r2}^{r1} dT/(|T - T*| sqrt(-Q)) = (1/(2 pi)) int_0^P K d theta/|T* - T1(i theta)|, K > 0: a real number, not only a rotation mod 1. (T - T* has one sign on [r2, r1]: positive in pattern I, negative in pattern II.)",
+   "uses": [],
+   "checks": null,
+   "read_by": "one blind AI referee",
+   "proof_card": false,
+   "version": "b68637c3c08e"
+  },
+  {
+   "id": "II.cont",
+   "name": "Lemma C-II (containment)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "A band in (-omega_r, omega_r) with a rescaled real Bloch pair of T1 and both edges on one unit sphere with centre C has |X - C| <= 1, equality only on the edges; X(zeta + iP) - C = R (X(zeta) - C) with R a rotation about the third axis.",
+   "uses": [
+    {
+     "id": "N.floq",
+     "form": "(c) D is P-periodic and one period is R X + v with R about the third axis, for every pair (c f1, f2/c); (d) R C + v = C at an edge"
+    },
+    {
+     "id": "N.edge",
+     "form": "(b): a band with both edges on one unit sphere and bounded D lies in the ball"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "e0fe7662dbf0"
+  },
+  {
+   "id": "II.P",
+   "name": "Lemma P-II (strip => pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "(a) a strip of T1 is of type 1 (band [-S_j, S_k]: M_k + M_j = 0, Phi_k + Phi_j = 0) or type 2 (band [omega_r - S_j, S_k]: M_k + M_j = -J_omega, Phi_k + Phi_j = c_F), up to the mirror; (b) if M = Phi = 0 at the candidate -a the band |t| <= S_- with the symmetric pair is a strip.",
+   "uses": [
+    {
+     "id": "E.Z",
+     "form": "the upper edge is at a real point with T' != 0"
+    },
+    {
+     "id": "II.E",
+     "form": "upper edge S_k or S_k - omega_r"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): the mirror, for the lower edge"
+    },
+    {
+     "id": "N.bloch",
+     "form": "(b) the mirror of a rescaled Bloch pair is one; (c) X_3' = Pi; (d) the symmetric pair"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a) the centre X -+ e1"
+    },
+    {
+     "id": "N.nf",
+     "form": "(a): |X_t| = D/2, for the third coordinate of the centre"
+    },
+    {
+     "id": "II.inv",
+     "form": "the invariants at a lower edge omega_r - S_j"
+    },
+    {
+     "id": "II.Tstar",
+     "form": "(c): s - K J is a constant m, and m = M_k at an upper edge S_k, also where c1 = 0"
+    },
+    {
+     "id": "II.master",
+     "form": "definition of M, Phi"
+    },
+    {
+     "id": "II.cont",
+     "form": "(b): the band lies in the ball"
+    },
+    {
+     "id": "I.Uc",
+     "form": "the pair with an upper edge at a chart point, and its scale"
+    },
+    {
+     "id": "I.strip",
+     "form": "definition"
+    }
+   ],
+   "checks": null,
+   "read_by": "4 blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "8877d4f197cb"
+  },
+  {
+   "id": "II.C",
+   "name": "Theorem C-II (classification, pattern II)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Three distinct real roots, T* > r1, T not constant: the strips are the symmetric strips of Theorem S-II. A cubic carries one iff (b, c) = (b(a), c(a)) for some a in (a_inf, a*): one cubic for each value of T* - r1 = cosh 2a in (2T_cc, sqrt 2); the strip is the band |t| <= S_- with the symmetric pair (type 1 {-,-}), unique up to a translation and a congruence; none inside (0, omega_r), none with two different edges.",
+   "uses": [
+    {
+     "id": "I.strip",
+     "form": "definition"
+    },
+    {
+     "id": "W.B0",
+     "form": "a strip has an upper edge, so D is that of a rescaled Bloch pair"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a rotation and a translation"
+    },
+    {
+     "id": "II.H",
+     "form": "it suffices to treat T1"
+    },
+    {
+     "id": "II.P",
+     "form": "(a) the six pair types with their equations; (b) symmetric zero => strip"
+    },
+    {
+     "id": "II.S",
+     "form": "type 1 {-,-}: exactly the family; type 1 {+,+}: none since a > 0 > a*"
+    },
+    {
+     "id": "II.T1",
+     "form": "type 1 {+,-}"
+    },
+    {
+     "id": "II.T2",
+     "form": "the three systems of type 2"
+    },
+    {
+     "id": "E.real",
+     "form": "T1 has the period 2 omega_r and poles on the lines t = (2n + 1) omega_r"
+    },
+    {
+     "id": "I.C1",
+     "form": "every d_j >= 1, so the chart applies"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "5e6440e58d1a"
+  },
+  {
+   "id": "II.F",
+   "name": "Lemma F (lower-face limit of M)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For fixed 0 < b < c: lim_{a -> -b} M = M_0(b, c); hence M > M_0 on the whole domain. M_0(b, .) is non-increasing with limit -log sinh 2b; M_0(|a_inf|, c) > 0 for finite c.",
+   "uses": [
+    {
+     "id": "II.master",
+     "form": "definition; no principal value near the lower face"
+    },
+    {
+     "id": "II.chart",
+     "form": "x, alpha, c2, K near the face a = -b"
+    },
+    {
+     "id": "II.B",
+     "form": "M_a > 0; M_c < 0 (M_0 is a limit of decreasing functions)"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "69c337722f28"
+  },
+  {
+   "id": "II.ends",
+   "name": "Proposition (ends of the family)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "The family is one analytic curve a -> (b(a), c(a)), a in (a_inf, a*), b increasing, c decreasing; as a -> a*: b, c -> v* = 1.1866063... (soliton point on b = c); as a -> a_inf: c -> infinity, b -> |a_inf|.",
+   "uses": [
+    {
+     "id": "II.S",
+     "form": "uniqueness for each a; no zero at a = a* or a = a_inf"
+    },
+    {
+     "id": "II.cor4",
+     "form": "locally an analytic graph over a with b' > 0 > c'"
+    },
+    {
+     "id": "II.B",
+     "form": "M_b < 0 and M_a > 0, in the last chain of inequalities"
+    },
+    {
+     "id": "II.diag",
+     "form": "Phi_d != 0 where M_d = 0, a != a*; uniqueness of the zero of M_d(a*, .)"
+    },
+    {
+     "id": "II.F",
+     "form": "M > M_0, and M_0(|a_inf|, c) > 0"
+    },
+    {
+     "id": "II.Minf",
+     "form": "M_inf(a_inf, b) < 0 for b > |a_inf|"
+    },
+    {
+     "id": "II.5d",
+     "form": "pointwise at (a_1, b_lim)"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "452b0afff935"
+  },
+  {
+   "id": "II.R",
+   "name": "Lemma R (rot of a cubic of pattern II)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For every cubic of pattern II: rot = 1 + (P|J_omega|/(2 pi) - t*)/omega_r; and rot = (2/(pi i))(omega' zeta(v) - eta' v) with omega' = iP/2, eta' = zeta(omega'), v = omega_r - t*.",
+   "uses": [
+    {
+     "id": "II.rotdef",
+     "form": "second expression"
+    },
+    {
+     "id": "II.J",
+     "form": "the Weierstrass form of its statement: J_omega = -2 h(v), h(v) = omega zeta(v) - eta v"
+    },
+    {
+     "id": "CL.weier",
+     "form": "the addition formula for K/(T - T*); quasi-periodicity of sigma over 2 omega'"
+    },
+    {
+     "id": "CL.legendre",
+     "form": "as stated"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "069d50e5088a"
+  },
+  {
+   "id": "II.Rp",
+   "name": "Lemma R' (rot > 1 on all of pattern II)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "rot = 1 + (P/(2 pi)) int_0^{t*} (T - mean_i T) dt > 1, mean_i over the imaginary period, r2 < mean_i T < r1; mean_i T - mean_2 T = 2 pi/(omega_r P).",
+   "uses": [
+    {
+     "id": "II.R",
+     "form": "second formula: rot = rho(v) = (2/(pi i))(omega' zeta(v) - eta' v)"
+    },
+    {
+     "id": "II.J",
+     "form": "definition of mean_2 T; mean_2 T = T*/3 - 2 eta/omega"
+    },
+    {
+     "id": "CL.legendre",
+     "form": "rho(omega) = 1; and the last identity"
+    },
+    {
+     "id": "CL.weier",
+     "form": "-eta'/omega' is the mean of wp over a vertical period"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "21ebea2c45a4"
+  },
+  {
+   "id": "II.PR",
+   "name": "Proposition R, steps (2), (3)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For cubics of pattern II with alpha -> 0, beta -> infinity, d1 bounded and bounded away from 0 (as at the far end of the outer band): sqrt(2 beta) t* = L + O(1) + O(L/beta), L = log(1/alpha). For every cubic of pattern II: 1 <= P sqrt(2 beta)/(2 pi) <= sqrt(beta/(beta - alpha)). (The Proposition itself is contained in Theorem R0.)",
+   "uses": [
+    {
+     "id": "II.I",
+     "form": "notation: u = T1 - r1, w, alpha, beta, t* = int_0^{d1} du/w"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "9a38077178d2"
+  },
+  {
+   "id": "II.R0",
+   "name": "Theorem R0 (rot along the outer band)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "Along the outer band rot > 1; at the far end rot - 1 = (d1/(2 beta))(1 + o(1)) = sqrt 2 e^{-2c}(1 + o(1)); at the soliton end rot -> infinity. The infimum of rot on the band is 1 and is not attained; every real number greater than one is the rot of at least one strip of the outer band, and for a rational m/n > 1 such a strip closes to an immersed free boundary annulus.",
+   "uses": [
+    {
+     "id": "II.C",
+     "form": "the outer band is the family of Theorem S-II"
+    },
+    {
+     "id": "II.Rp",
+     "form": "as stated"
+    },
+    {
+     "id": "II.ends",
+     "form": "both ends; the family is one analytic curve"
+    },
+    {
+     "id": "II.chart",
+     "form": "d_j = cosh 2 xi_j, so alpha = cosh 2b - cosh 2a, beta = cosh 2c - cosh 2a; cosh 2 a_inf = sqrt 2, cosh 2 a* = 2 T_cc"
+    },
+    {
+     "id": "II.PR",
+     "form": "steps (2), (3); d1 -> sqrt 2 at the far end"
+    },
+    {
+     "id": "ANN",
+     "form": "rot = m/n closes the band after n periods"
+    },
+    {
+     "id": "II.rotdef",
+     "form": "first expression, with T = r1 - alpha sin^2 psi: continuous in (d1, alpha, beta)"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "3f355608cff5"
+  },
+  {
+   "id": "II.mono",
+   "name": "rot is monotone along the outer band",
+   "kind": "conjecture",
+   "status": "conjecture",
+   "below_statement": false,
+   "statement": "rot is strictly monotone along the outer band (Computed: 62 points, and the referee's 31); then each rational p/q > 1 occurs exactly once.",
+   "uses": [
+    {
+     "id": "II.R0",
+     "form": "the range (1, infinity)"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "fa5bb2b1e9d7"
+  },
+  {
+   "id": "II.R0run",
+   "name": "R0 tube (interval arithmetic)",
+   "kind": "computation",
+   "status": "computed",
+   "below_statement": false,
+   "statement": "Interval-arithmetic tube from the soliton point for d = (r2 - r3)^2 in [0, 640], 121685 cells, 0 failures; rot >= 1.0307522402 there. Independent of the proof.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "e1c2d792ae5e"
+  },
+  {
+   "id": "III.pot",
+   "name": "The potential of case III",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "One real root: the lattice is rhombic; T1 (T1(0) = r1) has poles at (2j+1) omega_r + ikP and at 2j omega_r + i(k + 1/2)P; every band of a strip lies, after a period and the mirror, in (0, omega_r), where T' > 0 on the real axis; T(omega_r + iP/2 - zeta) = T(zeta).",
+   "uses": [
+    {
+     "id": "CL.weier",
+     "form": "a solution of T'^2 = Q(T) with a double pole at 0 is unique"
+    },
+    {
+     "id": "E.real",
+     "form": "every non-constant solution is a translate of T1; a translation in theta is a reparametrisation"
+    },
+    {
+     "id": "M.V",
+     "form": "T1(i theta) is real and decreases from r1 to -infinity at theta = P/2"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "47c73b3284bc"
+  },
+  {
+   "id": "III.E",
+   "name": "Lemma III-E (the four edges)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "The solutions of the edge system with N > 0 are (eps a, eps' beta, eps' conj beta); W has the sign of eps'; upper edges in (0, omega_r): S_+-; lower edges: omega_r - S_+-.",
+   "uses": [
+    {
+     "id": "E.Ua",
+     "form": "u_1 > 0 real, u_3 = conj(u_2), u_j + 1/u_j = 2 d_j, phi_inf > 0"
+    },
+    {
+     "id": "E.K",
+     "form": "d_1 >= 1, K^2 > 0"
+    },
+    {
+     "id": "I.Ub",
+     "form": "each sign choice solves the edge system"
+    },
+    {
+     "id": "L3",
+     "form": "tau - r_1 = |phi_inf - phi_2|^2/2, W = (phi_inf - phi_1)|phi_inf - phi_2|^2/2"
+    },
+    {
+     "id": "II.I",
+     "form": "(a): u -> s2/u is t -> omega_r - t (an identity in alpha, beta)"
+    },
+    {
+     "id": "III.pot",
+     "form": "T is increasing on (0, omega_r)"
+    },
+    {
+     "id": "I.Uc",
+     "form": "each solution is an edge of its Bloch pair"
+    }
+   ],
+   "checks": "case3/verify_case3.py Y1-Y3",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "2c3ca1503a12"
+  },
+  {
+   "id": "III.P",
+   "name": "Lemma III-P (strip => pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "A strip with upper edge S_k and lower edge omega_r - S_j satisfies M_k + M_j = -J_omega, Phi_k + Phi_j = c_F; there are no other strips.",
+   "uses": [
+    {
+     "id": "W.B0",
+     "form": "the pair is a Bloch pair"
+    },
+    {
+     "id": "III.pot",
+     "form": "the band lies in (0, omega_r)"
+    },
+    {
+     "id": "III.E",
+     "form": "the two upper and the two lower edges in (0, omega_r)"
+    },
+    {
+     "id": "II.P",
+     "form": "the local arguments of (a): the invariant s across T = T*, the centre"
+    },
+    {
+     "id": "II.inv",
+     "form": "M^low = -M - J_omega, Phi^low = -Phi + c_F, as identities valid for (alpha, conj alpha)"
+    },
+    {
+     "id": "II.master",
+     "form": "the formulas for M, Phi at the candidates (+-a, beta, conj beta)"
+    },
+    {
+     "id": "II.Tstar",
+     "form": "an edge with c1 = 0, by continuity"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "62ce6210ec5d"
+  },
+  {
+   "id": "III.A",
+   "name": "Lemma III-A (Lemma A continued)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For every cubic of case III with a > 0, Lemma A (ii), (iii) hold, with A_+ > 0 and B_- > 0 real.",
+   "uses": [
+    {
+     "id": "II.A",
+     "form": "(ii), (iii) on 0 < a < b < c"
+    },
+    {
+     "id": "II.chart",
+     "form": "x, c1, c2 are entire and symmetric in (b, c)"
+    },
+    {
+     "id": "II.master",
+     "form": "M, Phi real-analytic, also across c1 = 0"
+    },
+    {
+     "id": "II.I",
+     "form": "J_omega, G0, c_F as functions of (d1, s1, s2)"
+    }
+   ],
+   "checks": "case3/verify_case3.py N1 (computed, 10^-28)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "f34407b0f85c"
+  },
+  {
+   "id": "III.T1",
+   "name": "Theorem III-1 (one pair type; two equations)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "In case III the pair types {-,-} and {+,-} do not occur. A strip has upper edge S_+ and lower edge omega_r - S_+, G1 = B_- - A_+ = 0 and G2 = (K c_F - U_+ - V_-)/K = 0, and D(omega_r - t, P/2 - theta) = D(t, theta).",
+   "uses": [
+    {
+     "id": "III.P",
+     "form": "the three systems"
+    },
+    {
+     "id": "III.A",
+     "form": "2M_- + J_omega = -A_+ - B_- < 0, M_+ + M_- + J_omega = -A_+ < 0; G1, G2 in terms of the cubic"
+    },
+    {
+     "id": "W.B0",
+     "form": "(a): D is determined by the edge, so D o sigma = D"
+    },
+    {
+     "id": "III.pot",
+     "form": "the half-turn sigma"
+    },
+    {
+     "id": "III.E",
+     "form": "x_+ != x_- for a > 0: N at S_+ is forced"
+    },
+    {
+     "id": "E.Ua",
+     "form": "for the pair of D o sigma"
+    }
+   ],
+   "checks": null,
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "c399b54af6a4"
+  },
+  {
+   "id": "III.dual",
+   "name": "Proposition III-2 (duality of the two equations)",
+   "kind": "proposition",
+   "status": "computed",
+   "below_statement": false,
+   "statement": "dG2 = sum Lambda_j d_jG1 d xi_j; at fixed d1, G2 is strictly monotone along the regular arcs of {G1 = 0}. Proof to be written (from (11.1) of Theorem G).",
+   "uses": [],
+   "checks": "case3/verify_case3.py N3 (10^-20)",
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "123d4f435067"
+  },
+  {
+   "id": "III.conj",
+   "name": "Proposition III-4 (the two equations have no common solution; formerly Conjecture III-3)",
+   "kind": "proposition",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "On {G1 = 0}, d1 > 1, Im d2 > 0: G2 = -K int a^2 dt over the band [omega_r - S_+, S_+], negative. So G1 = G2 = 0 has no solution.",
+   "uses": [
+    {
+     "id": "III.T1",
+     "form": "G1 = 2M_+ + J_omega, G2 = 2 Phi_+ - c_F"
+    },
+    {
+     "id": "I.Uc",
+     "form": "each candidate is an edge of the Bloch pair with its constant"
+    },
+    {
+     "id": "II.inv",
+     "form": "M^low = -M - J_omega, Phi^low = -Phi + c_F for (alpha, conj alpha)"
+    },
+    {
+     "id": "II.master",
+     "form": "M is the constant of the pair, Phi the third coordinate of the centre"
+    },
+    {
+     "id": "III.pot",
+     "form": "no real critical point of T in (0, omega_r)"
+    },
+    {
+     "id": "M.M",
+     "form": "c' = -K a^2 between the two edges"
+    }
+   ],
+   "checks": "computed agreement to 10^-13, and at ten further points by blind referees",
+   "read_by": "the author only (the argument is an AI referee's)",
+   "proof_card": false,
+   "version": "7688370f06c8"
+  },
+  {
+   "id": "M.S",
+   "name": "Lemma S (the sphere of a line)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "If the line t = t0 lies on a sphere with centre C, then C = X + a e1 + b nu with constants a, b and lambda^2 + a lambda_t + b = 0 on the line (lambda = D/2), and conversely; an upper (lower) edge is a = -1 (+1), b = 0. If T is not constant a line lies on at most one sphere, and a spherical line is not planar.",
+   "uses": [
+    {
+     "id": "N.nf",
+     "form": "metric D^2/4, second fundamental form dt^2 - d theta^2, frame equations; the Cauchy problem of the Liouville equation on a line t = const"
+    },
+    {
+     "id": "N.inv",
+     "form": "T = omega_zz + omega_z^2"
+    },
+    {
+     "id": "N.edge",
+     "form": "edge iff D_t = +-D^2/2, centre X -+ e1"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "311557484c4a"
+  },
+  {
+   "id": "M.D",
+   "name": "Lemma D (the closed form of D, for every real cubic)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Real Bloch pair (c f1, f2/c), Q real, K != 0, on a pole-free band (or a connected neighbourhood of a pole-free line; the identity is read as (D - N)(T - V) = E where V is finite and continued across the poles of V after division by V): E = D_theta_theta(t, 0), E' = -2T'N, E (T - T*) = N'T' - N Q'(T)/2, and for all theta D = N + E/(T(t) - V(theta)) with V_theta^2 = -Q(V), V ~ -2/theta^2; hence E D_t = -T' D^2 + (E N' + T' N^2).",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "f_j real on the real axis, f_j'/f_j = (T' +- K)/(2(T - T*)), so D is even in theta and D(t, 0) = N"
+    },
+    {
+     "id": "N.nf",
+     "form": "(b) the Liouville equation D (D_tt + D_theta_theta) - D_t^2 - D_theta^2 = 4; (e), last sentence: real-analytic positive solutions with the same Cauchy data on a segment of theta = 0 agree near it"
+    },
+    {
+     "id": "E.real",
+     "form": "the solution T_0 with a double pole at 0: meromorphic, even, real coefficients; T is a translate of it"
+    },
+    {
+     "id": "CL.weier",
+     "form": "T_0(a) = T_0(b) only for a = +-b modulo periods (also in the degenerate cases)"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I3), the Wronskian identity, in step (i)"
+    }
+   ],
+   "checks": "centre/verify_centre.py Z9, Z9b, Z10, Z10c (exact); centre/verify_centre_sym.py S1, S3, S4 (exact, other parametrisation); normal/verify_normal.py UC1 (exact: (I1) for the data of I.Uc)",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "c80cf356a8a0"
+  },
+  {
+   "id": "M.M",
+   "name": "Lemma M (the centre moves with speed K a^2)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Real Bloch pair (c f1, f2/c), K != 0, T not constant, on a real interval without poles and zeros of T': the line t lies on the sphere with a = E/(2T'), b = -(N'E + T'N^2)/(4T'); its centre C satisfies C' = -K a^2 e3 (so the centres lie on a vertical axis, at height c with c' = -K a^2), and a is not identically 0. At a real critical point of T, E != 0: the line is planar.",
+   "uses": [
+    {
+     "id": "N.bloch",
+     "form": "f_j real on the real axis, f_j'/f_j = (T' +- K)/(2(T - T*)), Pi = -(T - T*)/K, X3 = Re int Pi"
+    },
+    {
+     "id": "M.S",
+     "form": "(a): the centre X + a e1 + b nu and the condition on lambda; (b): a line on a sphere is not planar; the frame equations for the planar line"
+    },
+    {
+     "id": "M.D",
+     "form": "E D_t = -T' D^2 + (E N' + T' N^2) for all theta; E' = -2T'N"
+    },
+    {
+     "id": "N.inv",
+     "form": "T = omega_zz + omega_z^2, so Im T = -lambda_t_theta/(2 lambda)"
+    }
+   ],
+   "checks": "centre/verify_centre.py Z0-Z8 (exact); N1-N7 (computed, from scratch); a blind referee: 480 lines in all root patterns",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "0e5c46e7ba2a"
+  },
+  {
+   "id": "M.P",
+   "name": "Theorem P (a critical line between two concentric lines)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Real Bloch pair, K != 0, T not constant, on a pole-free band: if the lines t = S1 < S2 lie on spheres with the same centre, then T'(t0) = 0 for some real t0 in [S1, S2].",
+   "uses": [
+    {
+     "id": "M.M",
+     "form": "c strictly monotone on an interval without critical points of T"
+    },
+    {
+     "id": "M.S",
+     "form": "(b): the sphere of a line is unique, so the sphere of an edge is that of Lemma M"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "96e90ed22ab1"
+  },
+  {
+   "id": "M.V",
+   "name": "Lemma V (one real root: a pole on the line through a real critical point)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Q real with a simple real root r1 and a non-real pair, T non-constant and real on the real axis, T'^2 = Q(T), T'(t0) = 0 at a real t0: then g(theta) = T(t0 + i theta) is real, decreases from r1 and reaches -infinity at theta* = int_{-inf}^{r1} dx/sqrt(-Q(x)) < infinity.",
+   "uses": [
+    {
+     "id": "E.real",
+     "form": "T is meromorphic, so the blow-up is a pole"
+    }
+   ],
+   "checks": "centre/verify_centre.py N8, N9 (computed)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "95ebd2b54821"
+  },
+  {
+   "id": "III.none",
+   "name": "Corollary III (no strip in case III)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Q real with one real root and a non-real pair: no free boundary strip. For a real Bloch pair with K != 0 of such a potential, no pole-free band carries two lines on concentric spheres.",
+   "uses": [
+    {
+     "id": "M.P",
+     "form": "as stated"
+    },
+    {
+     "id": "M.V",
+     "form": "the line through a real critical point of T carries a pole"
+    },
+    {
+     "id": "W.B0",
+     "form": "the upper edge of a strip: D is that of a rescaled real Bloch pair"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a congruence"
+    },
+    {
+     "id": "E.K",
+     "form": "K^2 > 0: the Bloch pair is real"
+    },
+    {
+     "id": "E.real",
+     "form": "T is real on the real axis after a translation in theta, and holomorphic on the closed band of a strip: the pole of Lemma V cannot lie in it"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "da2f1a2da986"
+  },
+  {
+   "id": "M.W",
+   "name": "Corollary W' (no strip on r1 = r2 > r3 nor for a triple root)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Q real with r1 = r2 > r3, or with a triple root: there is no free boundary strip with a non-constant potential. After a translation in theta the potential is rho + gamma/sinh^2(k(t - t_p)) or rho + 2/(t - t_p)^2 on the real axis, and T' != 0 there off the pole.",
+   "uses": [
+    {
+     "id": "M.P",
+     "form": "as stated"
+    },
+    {
+     "id": "W.B0",
+     "form": "the upper edge of a strip: D is that of a rescaled real Bloch pair"
+    },
+    {
+     "id": "N.nf",
+     "form": "(d): the same D gives the same surface up to a congruence"
+    },
+    {
+     "id": "E.K",
+     "form": "K^2 > 0, T* not a root"
+    },
+    {
+     "id": "M.D",
+     "form": "holds for these potentials as it stands"
+    },
+    {
+     "id": "E.real",
+     "form": "Q real: T is one of the two potentials after a translation; T is holomorphic on the closed band of a strip, so the band lies on one side of the pole"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "b653568f3e8e"
+  },
+  {
+   "id": "W.B0",
+   "name": "Lemma B0' (an edge determines the pair)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For a real cubic (walls and a complex pair included): if t = S is an upper edge for D of any Wronskian-1 basis, then D is determined by T, S and N = D(S, 0), and D = c^2|f1|^2 + c^-2|f2|^2 for the real Bloch pair with c fixed by the edge data. For a lower edge the same holds through the mirror (the scale as in Theorem U (c), lower edge). A second proof of Lemma B0 and Lemma B0-II, without multipliers.",
+   "uses": [
+    {
+     "id": "E.ring",
+     "form": "phi' = -Im T(S + i theta) on the edge, so phi is determined by N"
+    },
+    {
+     "id": "N.nf",
+     "form": "(e): D is determined by its Cauchy data on the line; (d): the same D gives the same surface up to a congruence"
+    },
+    {
+     "id": "E.real",
+     "form": "hypothesis (H); theta_0 = 0 after a translation"
+    },
+    {
+     "id": "E.Ua",
+     "form": "(tau, W, N) solves the edge system (through E.L1), also where tau = T*"
+    },
+    {
+     "id": "E.K",
+     "form": "K^2 > 0, so the real Bloch pair exists"
+    },
+    {
+     "id": "I.Uc",
+     "form": "as stated, both cases: the Bloch pair with the scale fixed by the edge data has an upper edge at t = S with the same N"
+    },
+    {
+     "id": "E.L1",
+     "form": "(E1), (E2) at an edge, W != 0"
+    },
+    {
+     "id": "N.bloch",
+     "form": "the real Bloch pair and its logarithmic derivatives"
+    },
+    {
+     "id": "N.inv",
+     "form": "(c): the mirror, for a lower edge"
+    }
+   ],
+   "checks": null,
+   "read_by": "4 blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "fde4eee250d2"
+  },
+  {
+   "id": "W.W0",
+   "name": "Lemma W0 (degenerate cubics of annuli)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "Let a surface in normal form have an upper edge, with D and T periodic in theta (an annulus, or a strip periodic up to a rotation), and T a non-constant solution of T'^2 = Q(T) where Q has a multiple root (no reality assumed). Then Q is real with r1 = r2 > r3 and, after a translation in theta, T = r1 + gamma/sinh^2(k(zeta - t_p)), gamma = 2k^2. The potentials of r2 = r3 and of a triple root have no theta-period.",
+   "uses": [
+    {
+     "id": "E.real",
+     "form": "the non-constant solutions for a multiple root: rho + c/cos^2(kappa(zeta - zeta_0)), rho + 2/(zeta - zeta_0)^2, with complex parameters"
+    },
+    {
+     "id": "E.ring",
+     "form": "Im T(S + i theta) = -phi' with phi periodic, so the mean of Im T over a period on the edge is 0"
+    }
+   ],
+   "checks": "walls/verify_walls.py X5",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "c86f20c815ac"
+  },
+  {
+   "id": "W.W2",
+   "name": "Theorem W2 (no strip on r1 = r2 > r3)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For T = rho + gamma/sinh^2(k(t - t_p)) there is no free boundary strip. (I) T* < rho: every upper edge has T' > 0 and every lower edge T' < 0, but T' has one sign on a band. (II) T* > rho: one candidate band, and its invariant G equals -A_+ < 0.",
+   "uses": [
+    {
+     "id": "E.K",
+     "form": "K^2 > 0, |T* - rho| >= 1, T* - r3 >= 1"
+    },
+    {
+     "id": "E.Ua",
+     "form": "at every edge of every pair; phi_1 = phi_2 gives u_1 = u_2"
+    },
+    {
+     "id": "L3",
+     "form": "tau - r_1 = (phi_inf - phi_2)(phi_inf - phi_3)/2, W = prod(phi_inf - phi_j)/2"
+    },
+    {
+     "id": "W.B0",
+     "form": "(II): the pair is a Bloch pair"
+    },
+    {
+     "id": "II.P",
+     "form": "(II): the part of the proof of (a) on the invariant s: s - K PV int dt/(T - T*) is constant across T = T*; tanh s = c2/K at an upper edge; the mirror changes the sign of s"
+    },
+    {
+     "id": "II.inv",
+     "form": "(II): for 0 < a < b < c, G = M_+ - M^low_- = M_+ + M_- + J_omega"
+    },
+    {
+     "id": "II.A",
+     "form": "(II): (ii) M_+ + M_- = -J_omega - A_+ for 0 < a < b < c; then continuity of G and A_+ up to a = b"
+    },
+    {
+     "id": "II.chart",
+     "form": "(II): x, c2 as functions of (a, b, c), continuous on the closure"
+    },
+    {
+     "id": "E.Z",
+     "form": "W != 0 at an edge (A > 0, a > 0)"
+    }
+   ],
+   "checks": "walls/verify_walls.py X1-X3; N1 (computed)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "e45774ddd793"
+  },
+  {
+   "id": "W.W3",
+   "name": "Theorem W3 (no strip for a real triple root)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": false,
+   "statement": "For T = rho + 2/(t - t_p)^2, rho real, there is no free boundary strip: one candidate band, with G(a, a, a) = -A_+ < 0.",
+   "uses": [
+    {
+     "id": "W.W2",
+     "form": "the argument of its part (II), with c = a and w = sqrt(2) u^(3/2)"
+    },
+    {
+     "id": "E.K",
+     "form": "2 rho = cosh 2a >= 1"
+    },
+    {
+     "id": "E.Ua",
+     "form": "all u_j equal"
+    },
+    {
+     "id": "L3",
+     "form": "tau - rho and W from the phi_j"
+    },
+    {
+     "id": "W.B0",
+     "form": "the pair is a Bloch pair"
+    },
+    {
+     "id": "II.P",
+     "form": "the invariant s"
+    },
+    {
+     "id": "II.inv",
+     "form": "G = M_+ + M_- + J_omega"
+    },
+    {
+     "id": "II.A",
+     "form": "(ii), then continuity to a = b = c"
+    },
+    {
+     "id": "II.chart",
+     "form": "x, c2 continuous on the closure"
+    },
+    {
+     "id": "E.Z",
+     "form": "a > 0"
+    }
+   ],
+   "checks": "walls/verify_walls.py X4; N1 (computed)",
+   "read_by": "one blind AI referee; later changes read by the author only",
+   "proof_card": false,
+   "version": "d714ce478b75"
+  },
+  {
+   "id": "W.W1",
+   "name": "Theorem W1 (the soliton strip is the only strip on r2 = r3)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For T = rho + gamma/cos^2(kappa(t - t_0)), Q real (r2 = r3 = rho < r1): a free boundary strip exists only for rho = T_cc and one value of gamma (2 rho + gamma = cosh 2v*, v* = 1.1866063773...); it is the band |t - t_0| <= exp(-C_cat) = sigma*/(2 mu_cc) with the symmetric pair, and it lies in the ball: the soliton strip. If an upper edge at t_e and a lower edge at t_l belong to one pair and lie on one sphere, then 2 mu (t_e - t_l) = sigma_eps + sigma_eps' and t_e - t_l = e^{eps a} + e^{eps' a}, sinh sigma_eps = e^{-2 eps a}, 2 rho = cosh 2a; these are the two conditions of Theorem Z for the catenoid with potential rho. No annulus (no theta-period).",
+   "uses": [
+    {
+     "id": "E.real",
+     "form": "the potential after a translation; T is holomorphic on the closed band of a strip"
+    },
+    {
+     "id": "E.K",
+     "form": "K^2 > 0 gives T* - r_1 = 2 rho >= 1"
+    },
+    {
+     "id": "E.Ua",
+     "form": "phi_2 = phi_3 gives u_2 = u_3: four upper edges in (-omega_r, omega_r), signs (eps, eta)"
+    },
+    {
+     "id": "L3",
+     "form": "tau - r_1 = (phi_inf - phi_2)^2/2, W = (phi_inf - phi_1)(phi_inf - phi_2)^2/2"
+    },
+    {
+     "id": "E.Z",
+     "form": "W != 0 at an edge: no edge at t = 0"
+    },
+    {
+     "id": "W.B0",
+     "form": "the pair of a strip is a rescaled real Bloch pair"
+    },
+    {
+     "id": "I.ident",
+     "form": "(I2): (T - T*) N' = T' N + K M, so the edge data fix c^2 f1^2 and f2^2/c^2 at the edge"
+    },
+    {
+     "id": "N.nf",
+     "form": "Weierstrass data: d_t X_3 = f1 f2 and |X_t| = N/2 on the real axis; the centre of the sphere of an upper (lower) edge is X - e1 (X + e1) by N.edge (a)"
+    },
+    {
+     "id": "Z.band",
+     "form": "Lemma Z2: for the roots s of 4 rho sinh s = cosh^2 s, h(s_i) + h(s_j) = 0 only if s_i = s_j = sigma*"
+    },
+    {
+     "id": "I.Ub",
+     "form": "step 10, converse: for u = (e^{-2a}, e^{2v}, e^{2v}) the data of the candidate (-, +) solve (E1), (E2); no distinctness of the roots is needed"
+    },
+    {
+     "id": "I.Uc",
+     "form": "step 10, converse: data solving (E1), (E2) give the symmetric pair an upper edge at exp(-C_cat)"
+    },
+    {
+     "id": "N.bloch",
+     "form": "(b): the explicit pair has product Pi and Wronskian 1, so it is the Bloch pair of W.B0"
+    },
+    {
+     "id": "N.inv",
+     "form": "(b) a translation of zeta keeps the band and the surface; (c) the mirror gives the lower edges"
+    },
+    {
+     "id": "N.edge",
+     "form": "(b): D is bounded on the band (tan kappa zeta is), so the band lies in the ball"
+    }
+   ],
+   "checks": "walls/verify_w1.py W1.1-W1.10 (exact), N1-N4 (computed, 30 digits, from the explicit pair); walls/verify_walls.py N2 (computed, first proof)",
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "d5e7bf8a1c84"
+  },
+  {
+   "id": "W.cor",
+   "name": "Corollary W (annuli have simple roots)",
+   "kind": "corollary",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "A free boundary minimal annulus (or a strip periodic up to a rotation) with non-constant potential and T'^2 = Q(T) has a cubic with simple roots.",
+   "uses": [
+    {
+     "id": "N.ann",
+     "form": "an annulus unrolls to a strip with periodic D and T"
+    },
+    {
+     "id": "W.W0",
+     "form": "a multiple root forces r1 = r2 > r3 and the hyperbolic potential, with Q real"
+    },
+    {
+     "id": "M.W",
+     "form": "no strip with that potential"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "2dda1355ae0a"
+  },
+  {
+   "id": "O1",
+   "name": "A complex pair of roots (case III)",
+   "kind": "open",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "One real root r1 and r2 = conj(r3): no strips.",
+   "uses": [
+    {
+     "id": "III.none",
+     "form": "no strip in case III"
+    }
+   ],
+   "checks": null,
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "484fedc37a5a"
+  },
+  {
+   "id": "O2",
+   "name": "The walls",
+   "kind": "open",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "r2 = r3 (soliton wall); r1 = r2; a triple root; T* equal to a root. For annuli: none of these occurs. For strips with real Q: exactly the soliton strip.",
+   "uses": [
+    {
+     "id": "E.K",
+     "form": "T* is not a root; |T* - r_j| >= 1 for real roots, also with multiple roots"
+    },
+    {
+     "id": "W.cor",
+     "form": "annuli: simple roots"
+    },
+    {
+     "id": "W.W1",
+     "form": "strips on r2 = r3, Q real: the soliton strip only"
+    },
+    {
+     "id": "M.W",
+     "form": "strips on r1 = r2 > r3 and on a real triple root: none"
+    },
+    {
+     "id": "N.sol",
+     "form": "the strip of W1 is complete, with ends asymptotic to the cover of the critical catenoid: the soliton strip of TR Thm 16"
+    },
+    {
+     "id": "E.real",
+     "form": "(H) on the edge line of a strip"
+    },
+    {
+     "id": "N.ann",
+     "form": "the conformal factor of an annulus is periodic"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "e1eb994ab810"
+  },
+  {
+   "id": "O3",
+   "name": "K^2 = Q(T*) < 0",
+   "kind": "open",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "For a real cubic and a strip with non-constant potential: K^2 = Q(T*) > 0. So T* > r1 or r3 < T* < r2 for real roots, and T* > r1 for one real root with a non-real pair; the other positions of T* (K^2 <= 0) carry no strip.",
+   "uses": [
+    {
+     "id": "E.K",
+     "form": "an edge forces K^2 > 0"
+    },
+    {
+     "id": "E.real",
+     "form": "Q real: every edge line of a strip has a point where T, T' are real, that is (H)"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees; later changes read by the author only",
+   "proof_card": true,
+   "version": "e4ebb34613e9"
+  },
+  {
+   "id": "O4",
+   "name": "Spectral genus zero",
+   "kind": "open",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "T constant: the only free boundary strip is the universal cover of the critical catenoid; the annuli are its finite covers.",
+   "uses": [
+    {
+     "id": "Z.band",
+     "form": "the strips of the catenoid"
+    },
+    {
+     "id": "Z.cat",
+     "form": "a pair with constant potential and an edge is the catenoid pair"
+    },
+    {
+     "id": "N.ann",
+     "form": "an annulus unrolls to a strip with a period"
+    }
+   ],
+   "checks": null,
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "5d85ca8e4636"
+  },
+  {
+   "id": "Z.cat",
+   "name": "Lemma Z1 (T constant with an edge is a catenoid)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "If T is constant and a line t = S is an edge of the surface of some Wronskian-1 pair, then T = mu^2 > 0 is real and D = cosh(2 mu (t - t0))/mu: the catenoid, with the pair exp(-+mu zeta)/sqrt(2 mu), X3 = t/(2 mu).",
+   "uses": [
+    {
+     "id": "E.ring",
+     "form": "phi' = -Im T on an upper edge (+Im T on a lower edge), phi = D/2 > 0 on the whole line"
+    },
+    {
+     "id": "N.nf",
+     "form": "the Liouville equation and its Cauchy problem on a line t = const; D determines the surface; X_zeta = (f2^2 - f1^2, i(f1^2 + f2^2), 2 f1 f2)/4"
+    },
+    {
+     "id": "N.inv",
+     "form": "T = omega_zz + omega_z^2; (b): a translation of zeta"
+    },
+    {
+     "id": "N.edge",
+     "form": "edge iff omega_t = +-exp(omega)"
+    }
+   ],
+   "checks": "genus0/verify_genus0.py G1, G2 (exact)",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "8edde68e0daa"
+  },
+  {
+   "id": "Z.band",
+   "name": "Theorem Z (the strips of the catenoid)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "With s = 2 mu t: the upper edges are the roots s1 <= s2 > 0 of 4 mu^2 sinh s = cosh^2 s (sinh s1 sinh s2 = 1), the lower edges -s1, -s2; the centres are at heights +-h(s)/(4 mu^2), h(s) = s - coth s; a band [-s_i, s_j] is a strip iff h(s_i) + h(s_j) = 0, which holds only for i = j, s_i = sigma* = coth sigma*. So mu^2 = T_cc and the strip is [-sigma*, sigma*]. The annuli with constant T are its quotients, the finite covers of the critical catenoid.",
+   "uses": [
+    {
+     "id": "Z.cat",
+     "form": "the catenoid pair, lambda = cosh(s)/(2 mu), X3 = s/(4 mu^2)"
+    },
+    {
+     "id": "N.edge",
+     "form": "(a) edge iff D_t = +-D^2/2, centre X -+ e1; (b) D is bounded, so the band lies in the ball"
+    },
+    {
+     "id": "N.ann",
+     "form": "an annulus unrolls to a strip with a period; with T constant it is a quotient of the catenoid band"
+    }
+   ],
+   "checks": "genus0/verify_genus0.py G3-G5 (exact), G6-G9 (computed)",
+   "read_by": "two blind AI referees",
+   "proof_card": true,
+   "version": "791ca3405433"
+  },
+  {
+   "id": "O5",
+   "name": "The report TR-2026-1 is unrefereed",
+   "kind": "open",
+   "status": "open",
+   "below_statement": false,
+   "statement": "The statements of Step 1 are those of the report TR-2026-1, which is public and unrefereed. Their proofs are written out again in the proof cards of Step 1 and were read there by blind AI referees; the report itself has had no reader outside its author.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "8668d2ea7485"
+  },
+  {
+   "id": "O6",
+   "name": "Texts read by the author only",
+   "kind": "open",
+   "status": "open",
+   "below_statement": false,
+   "statement": "Every proved node below the statement has a proof card (16 Dec). Read by the author only: the corrections made after the blind readings of the cards, as said in the status paragraph of each Step. Without proof cards: side nodes that the classification does not use.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "9fc55933c689"
+  },
+  {
+   "id": "O7",
+   "name": "No human reader; the literature round is incomplete",
+   "kind": "open",
+   "status": "open",
+   "below_statement": false,
+   "statement": "No human has read the tree. A literature round (15 Dec) placed the relation of Theorem Q among the Darboux transformations of finite-gap potentials [EK82, GH00] and the formula of Lemma R' beside the classical quasi-momentum of the Lame equation, without a comparison symbol by symbol. Lemma A was not found; the resolvent cubic of the edge quartic was not searched. Any of these may be in the literature.",
+   "uses": [],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "ef9152bab58e"
+  },
+  {
+   "id": "O8",
+   "name": "Which rot occur",
+   "kind": "open",
+   "status": "open",
+   "below_statement": false,
+   "statement": "Outer band: (1, infinity) is covered (II.R0), exactly once is II.mono. Inner band: every value in (1/2, 1/nu) is covered (I.R; the expectation of [FHM23, §7.3]); rot < 0.7216 on the whole band (I.R); whether rot takes values in (0, 1/2] or [1/nu, 0.7216), or each value once, is open (TR's computed branch, 649 points, has rot decreasing).",
+   "uses": [
+    {
+     "id": "II.R0",
+     "form": "the range on the outer band"
+    },
+    {
+     "id": "I.R",
+     "form": "the range on the inner band"
+    },
+    {
+     "id": "II.mono",
+     "form": "exactly once on the outer band"
+    },
+    {
+     "id": "I.C",
+     "form": "the family of pattern I"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "29bd69334bfe"
+  },
+  {
+   "id": "O9",
+   "name": "Embeddedness",
+   "kind": "open",
+   "status": "open",
+   "below_statement": false,
+   "statement": "Embeddedness of any of these annuli. Nothing is claimed.",
+   "uses": [
+    {
+     "id": "II.R0",
+     "form": "the closed outer-band annuli"
+    },
+    {
+     "id": "I.C",
+     "form": "the family of pattern I"
+    }
+   ],
+   "checks": null,
+   "read_by": "not applicable",
+   "proof_card": false,
+   "version": "ef4cc9acaf91"
+  },
+  {
+   "id": "Q.darboux",
+   "name": "Lemma Q1 (the edge as a double Darboux transformation)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "On an upper edge, with phi = exp(omega), u = -T, ' = d/d theta, H = -d^2 + u: w+ = phi'/(2 phi) + i phi/2 + i/(2 phi) and w- = phi'/(2 phi) + i phi/2 - i/(2 phi) satisfy w+-' + w+-^2 = u -+ 1/2; phi = i/(w+ - w-); with w_h = w- - phi'/phi and u1 = u - 2 w+': w_h' + w_h^2 = u1 + 1/2 and u1 - 2 w_h' = conj(u) = u - 2 i phi'. Identities in the differential ring of phi.",
+   "uses": [
+    {
+     "id": "E.ring",
+     "form": "T = R0 - i phi' on an upper edge, R0 = (phi^2 + phi^-2 - 2 l'' - l'^2)/4"
+    }
+   ],
+   "checks": "realq/verify_realq.py A1-A5 (exact), A1c (control)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "9da1c0c73f76"
+  },
+  {
+   "id": "Q.inter",
+   "name": "Lemma Q2 (the intertwining operator)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "A = (d - w_h)(d - w+) and A# = (d + w+)(d + w_h) satisfy conj(H) A = A H, H A# = A# conj(H), A# A = (H - 1/2)(H + 1/2), A A# = (conj(H) - 1/2)(conj(H) + 1/2); A is monic of order 2.",
+   "uses": [
+    {
+     "id": "Q.darboux",
+     "form": "(a) and (c): the three factorisations of H - 1/2, H1 -+ 1/2 and conj(H) + 1/2"
+    }
+   ],
+   "checks": "realq/verify_realq.py A6-A11 (exact), A7c (control)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "d7a93aa93525"
+  },
+  {
+   "id": "Q.cent",
+   "name": "Lemma Q3 (the commuting operator and the centraliser)",
+   "kind": "lemma",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "u real-analytic and not constant on an interval, u'^2 = 2u^3 - c u^2 + 2 d u - e: (a) P = d^3 - (3/2) u d - (3/4) u' + (c/4) d commutes with H = -d^2 + u and P^2 = -R(H), R(x) = x^3 - (c/2) x^2 + (c^2/16 + d/4) x + (e - c d)/16 = (1/8) prod (2x + r_i + r_j), roots (r_k - T*)/2; R is real iff c, d, e are; (b) every operator commuting with H is a(H) + b(H) P, uniquely.",
+   "uses": [],
+   "checks": "realq/verify_realq.py B1-B4 (exact), B1c (control)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "268baf8e3f11"
+  },
+  {
+   "id": "Q.real",
+   "name": "Theorem Q (one edge makes the cubic real)",
+   "kind": "theorem",
+   "status": "proved",
+   "below_statement": true,
+   "statement": "T not constant, T'^2 = Q(T), Q = 2T^3 + c T^2 + 2 d T + e with complex c, d, e. If a segment of a line t = S is an upper or a lower edge, then c, d, e are real. Proof: P~ = A P A# commutes with conj(H) and P~^2 = -(conj(H)^2 - 1/4)^2 R(conj(H)); so b^2 conj(R) = (x^2 - 1/4)^2 R with a polynomial b, and the non-real roots of R pair off with equal multiplicities because +-1/2 are real.",
+   "uses": [
+    {
+     "id": "Q.inter",
+     "form": "the four relations; A monic of order 2"
+    },
+    {
+     "id": "Q.cent",
+     "form": "(a) for u and for conj(u); (b) for conj(u)"
+    },
+    {
+     "id": "E.ring",
+     "form": "Lemma 0 at a lower edge: T = R0 + i phi_theta, so conj(u) has the upper-edge form; exchanging u and conj(u) gives b^2 R = (x^2 - 1/4)^2 conj(R)"
+    }
+   ],
+   "checks": "realq/verify_realq.py C1, C2 (exact, the constant case); realq/check_q_endtoend.py (exact, on two genus-one edges: P~ = (Hb^2 - 1/4) Pb, with a failing control); realq/jet_rank.py (computed, 50 digits: near the edges of the Atlas annuli 3/5 and 2 the edge conditions have rank 5 in 9 unknowns and Im(c, d, e) = 0 on the kernel)",
+   "read_by": "three blind AI referees",
+   "proof_card": true,
+   "version": "8b24ec34e015"
+  }
+ ]
+}

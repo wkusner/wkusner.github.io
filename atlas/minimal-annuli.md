@@ -55,3 +55,5 @@ strips:
     - [how, "how known"]
     - [source, "source"]
 ---
+
+The annuli of spectral genus at most one are classified in a proof tree, with a proof card for every step: [Free boundary minimal annuli of spectral genus at most one](/atlas/minimal-annuli/genus-one/).
