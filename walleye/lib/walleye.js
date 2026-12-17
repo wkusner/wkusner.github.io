@@ -33,7 +33,7 @@
   var DEG = Math.PI / 180, TAU = 2 * Math.PI;
   var START = { yaw: 30, pitch: 20, zoom: 1 };
   var NAMED = { front: { yaw: 0, pitch: 0 }, top: { yaw: 0, pitch: 85 }, side: { yaw: 90, pitch: 0 } };
-  var ZOOM_MIN = 0.5, ZOOM_MAX = 4, PITCH_MAX = 85;
+  var ZOOM_MIN = 0.5, ZOOM_MAX = 12, PITCH_MAX = 85, PAN_MAX = 8;
   var WIGGLE_MS = 167;          // about six frames a second
   var HOME_MS = 450;
 
@@ -576,10 +576,10 @@
     wiggleStill: 'Wiggle is still because your system asks for less motion. Press the eye button, W, or tap the view to switch eyes.'
   };
   var KEYS = [
-    ['Drag, or arrow keys', 'turn (Shift + arrow: bigger steps)'], ['+ and -, pinch, Ctrl + scroll', 'zoom'],
+    ['Drag, or arrow keys', 'turn (Shift + arrow: bigger steps)'], ['Shift + drag, or Alt + arrow', 'move the picture'], ['+ and -, pinch, Ctrl + scroll', 'zoom (towards the pointer)'],
     ['0', 'home: the starting view'], ['1, 2, 3', 'front, top, side'], ['M', 'next viewing mode'],
     ['S', 'swap parallel and cross-eyed'], ['Space', 'spin on or off'], ['G', 'guides on or off'],
-    ['W', 'other eye (wiggle without motion)'], ['?', 'this list'], ['Esc', 'close this list, stop spinning']
+    ['F', 'full screen on or off'], ['W', 'other eye (wiggle without motion)'], ['?', 'this list'], ['Esc', 'close this list, stop spinning']
   ];
 
   /* ---------- 7. the viewer ---------- */
@@ -620,7 +620,7 @@
 
     var after = stage;
     function put(node) { root.insertBefore(node, after.nextSibling); after = node; }
-    if (this.opts.controls) { this.buildToolbar(); put(this.toolbar); this.buildKeys(); put(this.keysPanel); }
+    if (this.opts.controls) { this.buildToolbar(); put(this.toolbar); this.buildFit(); put(this.fitPanel); this.buildKeys(); put(this.keysPanel); }
     if (this.opts.coach) { this.coach = this.mk('p', 'wy-coach'); put(this.coach); }
     this.status = this.mk('p', 'wy-status', { id: 'wy-status-' + this.id, 'aria-hidden': 'true' }); put(this.status);
     stage.setAttribute('aria-describedby', this.status.id);
@@ -683,8 +683,70 @@
     var go = group('More');
     this.spinBtn = btn(go, 'Spin', 'Turn slowly (Space)', function () { self.setSpin(!self.spinning); }, { 'aria-pressed': 'false', 'data-action': 'spin' });
     this.guidesBtn = btn(go, 'Guides', 'Axes, floor ring and sphere (G)', function () { self.setGuides(!self.guides); }, { 'aria-pressed': 'true', 'data-action': 'guides' });
+    this.fitBtn = btn(go, 'Fit', 'Fit the stereo views to your eyes and screen', function () { self.toggleFit(); }, { 'aria-expanded': 'false', 'aria-controls': 'wy-fit-' + this.id, 'data-action': 'fit' });
+    var fsOk = this.root.requestFullscreen || this.root.webkitRequestFullscreen;
+    if (fsOk) this.fsBtn = btn(go, 'Full screen', 'Fill the screen with the viewer (F)', function () { self.toggleFull(); }, { 'aria-pressed': 'false', 'data-action': 'full' });
     this.keysBtn = btn(go, 'Keys', 'Keyboard and touch (?)', function () { self.toggleKeys(); }, { 'aria-expanded': 'false', 'aria-controls': 'wy-keys-' + this.id, 'data-action': 'keys' });
     this.toolbar = bar;
+  };
+
+  var FIT = [
+    ['baseline', 'Depth', 0, 3, 0.05, function (v) { return (+v).toFixed(2); }, 'how strongly the two views differ'],
+    ['eyeMm', 'Eye distance', 45, 80, 1, function (v) { return v + ' mm'; }, 'between your pupils; parallel viewing never asks your eyes to diverge'],
+    ['separationMm', 'Parallel gap', 30, 80, 1, function (v) { return v + ' mm'; }, 'the largest distance between the centres of the two views'],
+    ['crossMaxMm', 'Cross-eyed width', 0, 300, 5, function (v) { return +v ? v + ' mm' : 'as wide as possible'; }, 'the largest width of each view; 0 lets it fill half the stage']
+  ];
+  P.buildFit = function () {
+    var self = this, id = 'wy-fit-' + this.id;
+    var panel = this.mk('div', 'wy-fit', { id: id, hidden: '', role: 'region', 'aria-labelledby': id + '-title' });
+    var title = make('p', 'wy-keys-title', { id: id + '-title', tabindex: '-1' }, 'Fit the stereo views to your eyes');
+    panel.appendChild(title);
+    this.fitRows = {};
+    FIT.forEach(function (f) {
+      var row = make('div', 'wy-fit-row'), lab = make('label', null, { 'for': id + '-' + f[0] }, f[1]);
+      var inp = make('input', null, { type: 'range', id: id + '-' + f[0], min: f[2], max: f[3], step: f[4], 'aria-describedby': id + '-' + f[0] + '-d' });
+      var out = make('output', null, { 'for': id + '-' + f[0] });
+      var d = make('span', 'wy-fit-note', { id: id + '-' + f[0] + '-d' }, f[6]);
+      inp.addEventListener('input', function () { var o = {}; o[f[0]] = +inp.value; self.fitSet(o); });
+      row.appendChild(lab); row.appendChild(inp); row.appendChild(out); row.appendChild(d); panel.appendChild(row);
+      self.fitRows[f[0]] = [inp, out, f[5]];
+    });
+    var acts = make('p', 'wy-fit-acts');
+    var reset = make('button', 'wy-btn', { type: 'button' }, 'Reset to the defaults');
+    reset.addEventListener('click', function () { self.fitSet({ baseline: DEFAULTS.baseline, eyeMm: DEFAULTS.eyeMm, separationMm: DEFAULTS.separationMm, crossMaxMm: DEFAULTS.crossMaxMm }); });
+    var close = make('button', 'wy-btn', { type: 'button' }, 'Close');
+    close.addEventListener('click', function () { self.toggleFit(false); });
+    acts.appendChild(reset); acts.appendChild(close);
+    if (this.opts.setupHref) { acts.appendChild(doc.createTextNode(' ')); acts.appendChild(make('a', null, { href: this.opts.setupHref }, 'Calibrate the screen size')); }
+    panel.appendChild(acts);
+    this.fitPanel = panel; this.fitTitle = title; this.syncFit();
+  };
+  P.syncFit = function () {
+    if (!this.fitRows) return;
+    var s = this.S(), r = this.fitRows;
+    FIT.forEach(function (f) { var x = r[f[0]]; x[0].value = s[f[0]]; x[1].textContent = x[2](s[f[0]]); });
+  };
+  P.fitSet = function (patch) {
+    if (this.opts.settings) { cleanSettings(patch, this.opts.settings); this.refresh(); }
+    else saveSettings(patch);
+    this.syncFit();
+  };
+  P.toggleFit = function (open) {
+    if (!this.fitPanel) return;
+    var isOpen = !this.fitPanel.hidden;
+    open = open == null ? !isOpen : !!open;
+    if (open === isOpen) return;
+    this.fitPanel.hidden = !open;
+    if (this.fitBtn) this.fitBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { this.syncFit(); this.fitTitle.focus({ preventScroll: true }); this.fitPanel.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }
+    else if (this.fitBtn) this.fitBtn.focus({ preventScroll: true });
+  };
+  P.isFull = function () { return (doc.fullscreenElement || doc.webkitFullscreenElement) === this.root; };
+  P.toggleFull = function () {
+    var r = this.root;
+    if (this.isFull()) { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); return; }
+    var go = r.requestFullscreen || r.webkitRequestFullscreen;
+    if (go) { var q = go.call(r); if (q && q.catch) q.catch(function () {}); }
   };
 
   P.buildKeys = function () {
@@ -726,6 +788,7 @@
     this.eyeBtn.hidden = !manual || this.state !== 'ready';
     this.eyeBtn.textContent = this.eye < 0 ? 'Left eye' : 'Right eye';
     this.eyeBtn.setAttribute('aria-label', 'Showing the ' + (this.eye < 0 ? 'left' : 'right') + ' eye view; switch eyes');
+    if (this.fsBtn) { var fu = this.isFull(); this.fsBtn.setAttribute('aria-pressed', fu ? 'true' : 'false'); this.fsBtn.textContent = fu ? 'Leave full screen' : 'Full screen'; }
     this.root.setAttribute('data-mode', this.mode);
   };
 
@@ -782,6 +845,7 @@
       this._io.observe(st);
     }
     this.on(doc, 'visibilitychange', function () { self.updateTimers(); });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { self.on(doc, t, function () { self.markControls(); if (self.resize()) self.draw(); }); });
     this._off.push(onMedia(media('(prefers-reduced-motion: reduce)'), function () { self.updateTimers(); self.markControls(); self.setCoach(); self.draw(); }));
   };
 
@@ -793,7 +857,7 @@
     this.stopAnim();
     if (this.spinning) this.setSpin(false);
     var ids = Object.keys(this.ptrs);
-    if (ids.length === 1) this.drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false };
+    if (ids.length === 1) this.drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false, pan: !!e.shiftKey };
     else if (ids.length === 2) {
       var a = this.ptrs[ids[0]], b = this.ptrs[ids[1]];
       this.pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, zoom: this.view.zoom }; this.drag = null;
@@ -817,6 +881,7 @@
     if (!d.moved) return;
     var S = this.lastS || 300;
     if (this.pair) { this.pan[0] += dx / S; this.pan[1] += dy / S; this.changed('drag'); return; }
+    if (d.pan) { this.panBy(dx / S, dy / S); return; }
     var k = clamp(220 / S, 0.25, 1.2);
     this.view.yaw = wrap180(this.view.yaw - dx * k);
     this.view.pitch = clamp(this.view.pitch + dy * k, -PITCH_MAX, PITCH_MAX);
@@ -837,10 +902,28 @@
     if (!e.ctrlKey && doc.activeElement !== this.stage) { this.hint('To zoom with the wheel, click the view first or hold Ctrl.'); return; }
     e.preventDefault();
     var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
-    this.setZoom(this.view.zoom * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), 'wheel');
+    var z0 = this.view.zoom;
+    this.setZoom(z0 * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)), 'wheel');
+    var k = this.view.zoom / z0;
+    if (k !== 1 && isFinite(k)) {                                                 // keep the point under the pointer still
+      var L = this.layout(), r = this.stage.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top, pn = L.panes[0];
+      L.panes.forEach(function (p) { if (ox >= p.x && ox <= p.x + p.w) pn = p; });
+      var px = (ox - pn.x - pn.w / 2) / L.S - this.pan[0], py = (oy - pn.y - pn.h / 2) / L.S - this.pan[1];
+      this.pan[0] = clamp(this.pan[0] + px * (1 - k), -PAN_MAX, PAN_MAX); this.pan[1] = clamp(this.pan[1] + py * (1 - k), -PAN_MAX, PAN_MAX);
+      this.requestDraw();
+    }
   };
 
+  P.panBy = function (dx, dy) {
+    this.pan[0] = clamp(this.pan[0] + dx, -PAN_MAX, PAN_MAX); this.pan[1] = clamp(this.pan[1] + dy, -PAN_MAX, PAN_MAX);
+    this.changed('pan');
+  };
   P.onKey = function (e) {
+    if (e.altKey && !e.metaKey && !e.ctrlKey && /^Arrow/.test(e.key) && this.state === 'ready' && e.target && /^(DIV|CANVAS)$/.test(e.target.tagName)) {
+      var q = e.shiftKey ? 0.25 : 0.08;
+      this.stopAnim(); this.panBy(e.key === 'ArrowLeft' ? -q : e.key === 'ArrowRight' ? q : 0, e.key === 'ArrowUp' ? -q : e.key === 'ArrowDown' ? q : 0);
+      e.preventDefault(); return;
+    }
     if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
     var t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
@@ -864,10 +947,12 @@
       case 'm': case 'M': this.cycleMode(e.shiftKey ? -1 : 1); break;
       case ' ': if (onControl || pair) done = false; else this.setSpin(!this.spinning); break;
       case 'g': case 'G': if (pair) done = false; else this.setGuides(!this.guides); break;
+      case 'f': case 'F': if (this.fsBtn) this.toggleFull(); else done = false; break;
       case 'w': case 'W': if (this.mode === 'wiggle' && reducedMotion()) this.flipEye(); else done = false; break;
       case '?': this.toggleKeys(); break;
       case 'Escape':
         if (this.keysPanel && !this.keysPanel.hidden) this.toggleKeys(false);
+        else if (this.fitPanel && !this.fitPanel.hidden) this.toggleFit(false);
         else if (this.spinning) this.setSpin(false);
         else done = false;
         break;
@@ -1146,7 +1231,7 @@
     return true;
   };
 
-  P.refresh = function () { this._pal = null; this._css = null; if (this.resize()) this.draw(); };
+  P.refresh = function () { this._pal = null; this._css = null; this.syncFit(); if (this.resize()) this.draw(); };
 
   P.requestDraw = function () {
     var self = this;
@@ -1363,7 +1448,7 @@
 
   P.drawEye3D = function (ctx, pane, eye, cam, order, nS, nF, fi, gray) {
     var g = this.geo, X = this._X, Y = this._Y, Z = this._Z, segs = g.segs, styles = this.strokeStyles(gray);
-    var f = cam.f, hb = cam.b / 2, cx = pane.x + pane.w / 2, cy = pane.y + pane.h / 2;
+    var f = cam.f, hb = cam.b / 2, cx = pane.x + pane.w / 2 + this.pan[0] * (this.lastS || 300), cy = pane.y + pane.h / 2 + this.pan[1] * (this.lastS || 300);
     var ex = eye * hb, shift = eye * f * hb / cam.D;     // off-axis: eye offset plus a horizontal image shift
     var zN = cam.zNear, span = (cam.zFar - cam.zNear) || 1;
     var bg = this.rgb('bg', gray), ink = this.rgb('ink', gray), pal = this.palette();

@@ -19,6 +19,8 @@
   .fam-controls label { font-weight: 600; }
   .fam-controls input[type="range"] { min-width: 0; width: 100%; }
   .fam-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+  .fam-controls select { width: 100%; }
+  .fam-bar { display: inline-block; width: 9rem; height: 0.7em; border-radius: 0.2em; vertical-align: -0.05em; margin: 0 0.3em; }
   .fam-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
   .fam-math { font-family: var(--wy-mono); font-size: 0.86rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
   .fam-status { font-family: var(--wy-sans); font-size: 0.95rem; }
@@ -65,6 +67,31 @@
       <output id="alpha-out" for="alpha">1.00</output>
     </div>
     <div class="wy-field">
+      <label for="detail">Detail</label>
+      <input type="range" id="detail" min="1" max="3" step="1" value="2">
+      <output id="detail-out" for="detail">fine</output>
+    </div>
+    <div class="wy-field">
+      <label for="colour">Colour</label>
+      <select id="colour">
+        <option value="plain" selected>Plain</option>
+        <option value="period">By period</option>
+        <option value="height">By height</option>
+        <option value="dist">By distance</option>
+        <option value="sides">Two sides</option>
+      </select>
+      <span></span>
+    </div>
+    <div class="wy-field">
+      <label for="pal">Palette</label>
+      <select id="pal">
+        <option value="ember">Ember</option>
+        <option value="viridis">Viridis</option>
+        <option value="spectrum">Spectrum</option>
+      </select>
+      <span></span>
+    </div>
+    <div class="wy-field">
       <div class="wy-group" role="group" aria-label="Jump along the family">
         <button type="button" class="wy-btn" data-kappa="0">κ = 0</button>
         <button type="button" class="wy-btn" data-kappa="0.25">κ = ¼</button>
@@ -82,6 +109,7 @@
     </div>
   </div>
   <p class="fam-where" id="where" aria-live="polite">Loading the family…</p>
+  <p class="fam-where fam-legend" id="legend"></p>
 
   <h2>What you are looking at</h2>
   <p>The surface sits inside the unit sphere and meets it at right angles along its two edges, drawn in red. Its axis is the z axis of the triad. One period of the surface is a turn by 18/11 of a full circle about that axis, so the whole annulus is 11 copies and winds 18 times. Lower <em>Periods</em> to see how one piece is laid down, or <em>Opacity</em> to see through the sheets.</p>
@@ -119,7 +147,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     <li>Inversion, 17 December 2026, at 26 values of κ: each period comes close to the centre twice, at the same distance, 0.031868 at κ = 0 falling to 0.007759 at κ = ½; next to each near pass the surface crosses its axis, at heights ±0.036515 falling to ±0.007899.</li>
     <li>The integral of H² over the inverted annulus, computed directly on meshes of one period at κ = 0, ¼ and ½, is 4 × area to 0.7% or better, and the error falls by four when the mesh is doubled.</li>
   </ul>
-  <p>The picture uses 51 computed members, κ = 0, 0.01, …, 0.5, each translated so that the centre of the sphere is the origin, and interpolates between neighbours. On every mesh the two edges lie on the unit sphere to 10⁻¹⁴ and one period matches the turn by 18/11 to 10⁻¹⁴.</p>
+  <p>The picture uses 26 computed members, κ = 0, 0.02, …, 0.5, each on a mesh of 216 by 37 points for one period and translated so that the centre of the sphere is the origin; between them it interpolates by cubics through the four nearest members (predicting each computed member this way from its neighbours at twice the spacing is off by at most 0.0032 of the sphere's radius, so about 0.0002 at this spacing). On every mesh the two edges lie on the unit sphere to 10⁻¹⁴ and one period matches the turn by 18/11 to 10⁻¹⁴.</p>
   <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
 </main>
 
@@ -127,21 +155,24 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
 <script>
 (function () {
   'use strict';
-  var NTH = 72, NT = 11, SCALE = 32000, ROT = 2 * Math.PI * 18 / 11;   // mesh per period; one period = this turn about z
+  var NTH = 216, NT = 37, SCALE = 32000, ROT = 2 * Math.PI * 18 / 11;   // the stored mesh per period; one period = this turn about z
+  var STRIDE = [0, 4, 2, 1];                                              // Detail 1, 2, 3: every 4th, 2nd or every row and column of the stored mesh
   var fam = null, viewer = null, playing = 0, pending = false;
   var el = function (id) { return document.getElementById(id); };
-  var kappaIn = el('kappa'), perIn = el('periods'), alphaIn = el('alpha'), where = el('where'), playBtn = el('play');
+  var kappaIn = el('kappa'), perIn = el('periods'), alphaIn = el('alpha'), detailIn = el('detail'), colourIn = el('colour'), palIn = el('pal'), where = el('where'), playBtn = el('play');
 
   function decode(b64) {
     var s = atob(b64), u = new Uint8Array(s.length);
     for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
     return new Int16Array(u.buffer);
   }
-  // one period at kappa: linear interpolation between the two nearest computed members
+  // one period at kappa: cubic interpolation (Lagrange, four nearest computed members, one-sided at the ends)
   function member(kappa) {
-    var x = Math.min(Math.max(kappa, 0), 0.5) * (fam.length - 1) / 0.5, j = Math.min(Math.floor(x), fam.length - 2), w = x - j;
-    var A = fam[j], B = fam[j + 1], out = new Float64Array(A.length);
-    for (var i = 0; i < A.length; i++) out[i] = ((1 - w) * A[i] + w * B[i]) / SCALE;
+    var n = fam.length, x = Math.min(Math.max(kappa, 0), 0.5) * (n - 1) / 0.5, j = Math.min(Math.floor(x), n - 2), t = x - j;
+    var a = Math.min(Math.max(j - 1, 0), n - 4), idx = [a, a + 1, a + 2, a + 3], w = [0, 0, 0, 0], i, m, out = new Float64Array(fam[0].length);
+    for (i = 0; i < 4; i++) { w[i] = 1; for (m = 0; m < 4; m++) if (m !== i) w[i] *= (j - a + t - m) / (i - m); }
+    var A = fam[idx[0]], B = fam[idx[1]], C = fam[idx[2]], D = fam[idx[3]];
+    for (i = 0; i < out.length; i++) out[i] = (w[0] * A[i] + w[1] * B[i] + w[2] * C[i] + w[3] * D[i]) / SCALE;
     return out;
   }
   var show = 0, CLIP = 3, CLIP2 = 5, far = null;
@@ -160,6 +191,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     var ring = [], a;
     for (a = 0; a <= 48; a++) ring.push([Math.cos(a * Math.PI / 24), Math.sin(a * Math.PI / 24), 0]);
     return {
+      _rpp: far.rows,
       version: 1, title: 'Genus-two family: the whole inversion, κ = ' + M.k.toFixed(2),
       alt: 'The image of the annulus under inversion in the unit sphere, drawn whole: each period carries two large, nearly round bubbles, one for each pass of the annulus near the centre. The unit sphere is the small circle at the centre; drag to rotate.',
       view: { yaw: 30, pitch: 70, zoom: 1 },
@@ -171,7 +203,8 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   }
   // show 1: the annulus and its image under inversion in the unit sphere (cut off at radius CLIP)
   // show 2: both after the inversion centred at the north pole, which sends the sphere to the plane z = 1/2
-  function scene(kappa, periods, alpha) {
+  function scene(kappa, periods, alpha) { return colourise(sceneRaw(kappa, periods, alpha), alpha); }
+  function sceneRaw(kappa, periods, alpha) {
     if (show === 3 && far) return farScene(kappa, periods, alpha);
     var sc = baseScene(kappa, periods, alpha), rows = sc.atlas.surface.X;
     if (show === 1) {
@@ -209,21 +242,97 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     return sc;
   }
   function baseScene(kappa, periods, alpha) {
-    var P = member(kappa), rows = [], m, k, j;
+    var P = member(kappa), rows = [], m, k, j, st = STRIDE[Math.round(+detailIn.value)] || 2, rpp = 0;
     function row(m, k) {
       var c = Math.cos(m * ROT), s = Math.sin(m * ROT), r = [];
-      for (j = 0; j < NT; j++) { var o = 3 * (k * NT + j); r.push([c * P[o] - s * P[o + 1], s * P[o] + c * P[o + 1], P[o + 2]]); }
+      for (j = 0; j < NT; j += st) { var o = 3 * (k * NT + j); r.push([c * P[o] - s * P[o + 1], s * P[o] + c * P[o + 1], P[o + 2]]); }
       return r;
     }
-    for (m = 0; m < periods; m++) for (k = 0; k < NTH; k++) rows.push(row(m, k));
+    for (k = 0; k < NTH; k += st) rpp++;
+    for (m = 0; m < periods; m++) for (k = 0; k < NTH; k += st) rows.push(row(m, k));
     rows.push(row(periods, 0));                                        // closes the last period (and the annulus at 11)
     return {
+      _rpp: rpp,
       version: 1, title: 'Genus-two family through the annulus 18/11',
       alt: 'An immersed annulus inside the unit sphere, winding about an axis through the centre, with its two edges on the sphere; drag to rotate.',
       view: { yaw: 30, pitch: 20, zoom: 1 },
       views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1 }],
       atlas: { sphere: true, surface: { type: 'grid', X: rows, alpha: alpha } }
     };
+  }
+
+  // ---- colour: the viewer takes one colour for a mesh, so the faces are put in groups, one mesh for each colour
+  var PAL = {
+    ember:    ['#a3321a', '#e0782a', '#e8b84a', '#5fa8c4', '#2d6fb0', '#1b3a75'],
+    viridis:  ['#440154', '#3b528b', '#21908d', '#5dc863', '#fde725'],
+    spectrum: ['#7b2fa6', '#2f5fd0', '#1aa3b8', '#37b24d', '#e0b81a', '#e8590c', '#c92a2a']
+  };
+  function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function ramp(name, t) {
+    var st = PAL[name], x = Math.min(0.999999, Math.max(0, t)) * (st.length - 1), i = Math.floor(x), f = x - i, a = hex(st[i]), b = hex(st[i + 1]), o = '#';
+    for (var k = 0; k < 3; k++) { var h = Math.round(a[k] + (b[k] - a[k]) * f).toString(16); o += (h.length < 2 ? '0' : '') + h; }
+    return o;
+  }
+  // grids: lists of rows of points (or null); rows rpp to a period. Returns the meshes, or null for plain colour.
+  function gridMeshes(grids, rpp, cm, pal, alpha) {
+    var verts = [], faces = [], vals = [], base = { grid: true, alpha: alpha };
+    grids.forEach(function (X) {
+      var nr = X.length, nc = X[0].length, o0 = verts.length, i, j;
+      for (i = 0; i < nr; i++) for (j = 0; j < nc; j++) verts.push(X[i][j]);
+      for (i = 0; i + 1 < nr; i++) for (j = 0; j + 1 < nc; j++) {
+        var a = o0 + i * nc + j, b = a + nc, c = b + 1, d = a + 1;
+        if (!verts[a] || !verts[b] || !verts[c] || !verts[d]) continue;
+        faces.push([a, b, c, d]);
+        if (cm === 'period') vals.push(Math.min(10, Math.floor(i / rpp)));
+        else {
+          var x = (verts[a][0] + verts[b][0] + verts[c][0] + verts[d][0]) / 4, y = (verts[a][1] + verts[b][1] + verts[c][1] + verts[d][1]) / 4, z = (verts[a][2] + verts[b][2] + verts[c][2] + verts[d][2]) / 4;
+          vals.push(cm === 'height' ? z : Math.sqrt(x * x + y * y + z * z));
+        }
+      }
+    });
+    if (cm === 'sides') return [Object.assign({ vertices: verts, faces: faces, color: 'accent', back: 'up' }, base)];
+    var nbin, bin;
+    if (cm === 'period') { nbin = 11; bin = vals; }
+    else {                                              // equal numbers of faces in every colour
+      var order = vals.map(function (x, i) { return i; }).sort(function (i, j) { return vals[i] - vals[j]; });
+      nbin = 32; bin = new Array(vals.length);
+      order.forEach(function (i, r) { bin[i] = Math.min(nbin - 1, Math.floor(nbin * r / order.length)); });
+    }
+    var groups = [], out = [], k;
+    for (k = 0; k < nbin; k++) groups.push([]);
+    faces.forEach(function (f, i) { groups[bin[i]].push(f); });
+    groups.forEach(function (fs, b) {
+      if (!fs.length) return;
+      var map = {}, vs = [];
+      var nf = fs.map(function (f) { return f.map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(verts[i]); } return map[i]; }); });
+      out.push(Object.assign({ vertices: vs, faces: nf, color: ramp(pal, cm === 'period' ? b / 10 : (b + 0.5) / nbin) }, base));
+    });
+    return out;
+  }
+  function colourise(sc, alpha) {
+    var cm = colourIn.value, pal = palIn.value;
+    if (cm === 'plain') return sc;
+    var grids = [], edgeRows = null;
+    if (sc.atlas && sc.atlas.surface) { grids.push(sc.atlas.surface.X); edgeRows = sc.atlas.surface.X; sc.atlas = { sphere: !!sc.atlas.sphere }; }
+    if (sc.surface) { sc.surface.forEach(function (g) { if (g.type === 'grid') grids.push(g.X); }); delete sc.surface; }
+    if (!grids.length) return sc;
+    sc.mesh = gridMeshes(grids, sc._rpp, cm, pal, alpha);
+    if (edgeRows && show !== 3) {                          // the two edges, as before drawn in red
+      var e0 = edgeRows.map(function (r) { return r[0]; }), e1 = edgeRows.map(function (r) { return r[r.length - 1]; });
+      sc.lines = (sc.lines || []).concat([{ pts: e0, color: 'up', width: 2 }, { pts: e1, color: 'up', width: 2 }]);
+    }
+    return sc;
+  }
+  function legend(v) {
+    var L = el('legend'), cm = colourIn.value, pal = palIn.value, h = '', st = [], i;
+    if (cm === 'plain') { L.textContent = ''; return; }
+    if (cm === 'sides') { L.textContent = 'Two colours: the two sides of the annulus.'; return; }
+    for (i = 0; i <= 8; i++) st.push(ramp(pal, i / 8));
+    var bar = '<span class="fam-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span>';
+    if (cm === 'period') h = 'Colour: the period, in order along the annulus. first ' + bar + ' last';
+    else if (cm === 'height') h = 'Colour: height along the axis, equal numbers of faces in each colour. low ' + bar + ' high';
+    else h = 'Colour: distance from the centre of the sphere, equal numbers of faces in each colour. near ' + bar + ' far';
+    L.innerHTML = h;
   }
   function describe(kappa) {
     if (kappa < 0.0025) return 'κ = 0: G2 18/11, with all its reflections.';
@@ -235,6 +344,9 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     el('kappa-out').textContent = v.kappa.toFixed(3);
     el('periods-out').textContent = v.periods + ' of 11';
     el('alpha-out').textContent = v.alpha.toFixed(2);
+    el('detail-out').textContent = ['', 'normal', 'fine', 'finest'][Math.round(+detailIn.value)];
+    palIn.disabled = colourIn.value === 'plain' || colourIn.value === 'sides';
+    legend(v);
     var w = describe(v.kappa);
     if (show === 3 && far) {
       var M = far.members[Math.min(far.members.length - 1, Math.max(0, Math.round(v.kappa / 0.05)))];
@@ -253,7 +365,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     labels(values());
     if (!pending) { pending = true; requestAnimationFrame(redraw); }
   }
-  [kappaIn, perIn, alphaIn].forEach(function (i) { i.addEventListener('input', changed); });
+  [kappaIn, perIn, alphaIn, detailIn, colourIn, palIn].forEach(function (i) { i.addEventListener('input', changed); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (b) {
     b.addEventListener('click', function () {
       show = +b.getAttribute('data-show');
@@ -285,6 +397,12 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   }).then(function (recs) {
     fam = recs.map(function (rec) { return decode(rec.q); });
     if (fam.length < 2 || fam[0].length !== 3 * NTH * NT) throw new Error('unexpected mesh size');
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var t = kv.split('=');
+      if (t[0] === 'color' && ['plain', 'sides', 'period', 'height', 'dist'].indexOf(t[1]) >= 0) colourIn.value = t[1];
+      if (t[0] === 'pal' && PAL[t[1]]) palIn.value = t[1];
+      if (t[0] === 'detail' && +t[1] >= 1 && +t[1] <= 3) detailIn.value = Math.round(+t[1]);
+    });
     var v = values();
     viewer = Walleye.mount('#viewer', scene(v.kappa, v.periods, v.alpha), { caption: false });
     labels(v);

@@ -32,6 +32,10 @@
   .pe-legend { margin-top: 0.1rem; }
   .pe-sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 0.15em; margin: 0 0.15em 0 0.4em; vertical-align: -0.05em; }
   .pe-bar { display: inline-block; width: 9rem; height: 0.7em; border-radius: 0.2em; vertical-align: -0.05em; margin: 0 0.3em; }
+  .pe-fs:fullscreen { background: var(--wy-bg, #f6f5f1); display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem 1rem; overflow: auto; box-sizing: border-box; }
+  .pe-fs:fullscreen #viewer { flex: 1 1 auto; min-height: 55vh; display: flex; flex-direction: column; margin: 0; }
+  .pe-fs:fullscreen .wy-stage { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; }
+  .pe-fs:fullscreen .pe-controls { margin-top: 0; }
   .pe-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pe-refs { font-family: var(--wy-sans); font-size: 0.92rem; }
 </style>
@@ -57,6 +61,7 @@
   <p class="wy-lede">A complete minimal surface whose ends are all flat is a sum of planes. Seven one-sided examples: Kusner's flowers with three and five ends, and surfaces with six, eight, ten and twelve ends found here.</p>
   <p class="wy-note pe-status"><strong>Pending: the surfaces with six, eight, ten and twelve ends were found on 17 December 2026.</strong> They are not in a report and not sealed, and they may change or be withdrawn. They are computed: one with six ends and one each with eight, ten and twelve to 40 digits, the others in double precision. No error bounds; no referee; no person has read the working notes. Whether a minimal projective plane with an even number of embedded planar ends exists is stated as unknown in <a href="#ref-HKM24">[HKM24]</a>; one web search found no later record, and the reviewing databases were not searched. The flowers with three and five ends are Kusner's <a href="#ref-Kus87">[Kus87]</a>, recomputed here as a check.</p>
 
+  <div id="fs" class="pe-fs">
   <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
 
   <div class="pe-controls" role="group" aria-label="The surfaces">
@@ -112,14 +117,16 @@
     </div>
     <div class="wy-field pe-wide">
       <div class="wy-group" role="group" aria-label="What to show">
-        <button type="button" class="wy-btn" data-mode="inv" aria-pressed="true">Inverted: a closed surface</button>
-        <button type="button" class="wy-btn" data-mode="min" aria-pressed="false">The minimal surface in a ball</button>
-        <button type="button" class="wy-btn" data-mode="ends" aria-pressed="false">The ends as lines</button>
+        <button type="button" class="wy-btn" data-pemode="inv" aria-pressed="true">Inverted: a closed surface</button>
+        <button type="button" class="wy-btn" data-pemode="min" aria-pressed="false">The minimal surface in a ball</button>
+        <button type="button" class="wy-btn" data-pemode="ends" aria-pressed="false">The ends as lines</button>
+        <button type="button" class="wy-btn" id="fs-btn" aria-pressed="false">Full screen, with these controls</button>
       </div>
     </div>
   </div>
   <p class="pe-where" id="where" aria-live="polite">Loading the surfaces…</p>
   <p class="pe-where pe-legend" id="legend"></p>
+  </div>
 
   <h2>What you are looking at</h2>
   <p><em>The minimal surface in a ball</em> shows the part of the surface inside a ball about one of its points; <em>Ball</em> sets the radius. Far out the surface is n flat sheets, one for each end, and each sheet leaves the ball almost as a plane. The lengths are in units of the median distance of the surface from that point.</p>
@@ -193,53 +200,70 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
   // A cell is split in four while an edge is longer than tol, or its middle is far from the mean of its corners, or (o.cut) it crosses the edge of the ball.
   // A vertex that a finer neighbour has made on an edge is added to the polygon of the coarser cell, so the mesh has no gaps.
   function adaptive(f, o) {
-    var S = 1 << o.depth, NB = o.nb * S, tol = o.tol, res = null;
+    var S = 1 << o.depth, NB = o.nb * S, tol = o.tol, res = null, pass = 0, lg = {}, d;
+    for (d = 0; d <= o.depth; d++) lg[1 << d] = d;
     function dist(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
-    for (var pass = 0; pass < 8 && !res; pass++) {
-      var verts = [], cache = {}, leaves = [], over = false;
-      var key = function (I, J) { return o.pole && I === 0 ? '0' : I + ',' + (J % NB); };
-      var vert = function (I, J) {
-        var k = key(I, J), hit = cache[k];
-        if (hit !== undefined) return hit;
-        verts.push(f(I / (o.pa * S), (J % NB) / NB)); return (cache[k] = verts.length - 1);
-      };
+    var verts = [], stamp = [], cache = new Map(), mids = new Map();   // kept from pass to pass: a vertex does not depend on the tolerance; the stamp says which pass last used it
+    function key(I, J) { return o.pole && I === 0 ? 0 : I * NB + (J % NB); }
+    function vert(I, J) {
+      var k = key(I, J), hit = cache.get(k);
+      if (hit !== undefined) { stamp[hit] = pass; return hit; }
+      verts.push(f(I / (o.pa * S), (J % NB) / NB)); stamp.push(pass); cache.set(k, verts.length - 1); return verts.length - 1;
+    }
+    (function () {                                       // start from the tolerance at which the face cap would be reached, if that is coarser
+      var area = 0, i, j;
+      for (i = 0; i < o.na; i++) for (j = 0; j < o.nb; j++) {
+        var A = verts[vert(i * S, j * S)], B = verts[vert((i + 1) * S, j * S)], C = verts[vert((i + 1) * S, (j + 1) * S)], D = verts[vert(i * S, (j + 1) * S)];
+        if (o.cut && !(A.inside || C.inside)) continue;
+        var u = [C.p[0] - A.p[0], C.p[1] - A.p[1], C.p[2] - A.p[2]], w = [D.p[0] - B.p[0], D.p[1] - B.p[1], D.p[2] - B.p[2]];
+        area += 0.5 * Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]);
+      }
+      tol = Math.max(tol, Math.sqrt(0.45 * area / o.cap));
+    })();
+    for (pass = 1; pass < 15 && !res; pass++) {
+      var leaves = [];
       var cell = function (I, J, s) {
-        var c = [vert(I, J), vert(I + s, J), vert(I + s, J + s), vert(I, J + s)], P = c.map(function (i) { return verts[i]; }), k, m = 0, nin = 0;
+        var c = [vert(I, J), vert(I + s, J), vert(I + s, J + s), vert(I, J + s)], P = [verts[c[0]], verts[c[1]], verts[c[2]], verts[c[3]]], k, m = 0, nin = 0;
         for (k = 0; k < 4; k++) { m = Math.max(m, dist(P[k].p, P[(k + 1) % 4].p)); if (P[k].inside) nin++; }
         if (o.cut && nin === 0) return;
-        if (s > 1 && leaves.length < 1.5 * o.cap) {
+        if (s > 1 && leaves.length < 4.5 * o.cap) {
           var need = m > tol;
           if (!need && o.cut && nin < 4 && m > 0.4 * tol) need = true;
           if (!need) {
-            var q = f((I + s / 2) / (o.pa * S), ((J + s / 2) % NB) / NB).p, mean = [0, 0, 0];
-            for (k = 0; k < 4; k++) for (var d = 0; d < 3; d++) mean[d] += P[k].p[d] / 4;
+            var mk = (I * 1e8) + J * 8 + lg[s], mq = mids.get(mk);
+            if (!mq) { mq = f((I + s / 2) / (o.pa * S), ((J + s / 2) % NB) / NB); mids.set(mk, mq); }
+            var q = mq.p, mean = [0, 0, 0];
+            for (k = 0; k < 4; k++) for (var e = 0; e < 3; e++) mean[e] += P[k].p[e] / 4;
             need = dist(q, mean) > 0.35 * tol;
           }
           if (need) { var h = s / 2; cell(I, J, h); cell(I + h, J, h); cell(I + h, J + h, h); cell(I, J + h, h); return; }
         }
-        leaves.push([I, J, s]);
+        leaves.push(I, J, s);
       };
       for (var i = 0; i < o.na; i++) for (var j = 0; j < o.nb; j++) cell(i * S, j * S, S);
-      if (leaves.length > o.cap) { tol *= 1.25; continue; }
-      var faces = [];
-      leaves.forEach(function (L) {
-        var I = L[0], J = L[1], s = L[2], poly = [], u, h;
-        var add = function (a, b) { h = cache[key(a, b)]; if (h !== undefined && poly[poly.length - 1] !== h) poly.push(h); };
-        for (u = 0; u < s; u++) add(I + u, J);
-        for (u = 0; u < s; u++) add(I + s, J + u);
-        for (u = 0; u < s; u++) add(I + s - u, J + s);
-        for (u = 0; u < s; u++) add(I, J + s - u);
+      if (leaves.length / 3 > o.cap) { tol *= Math.max(1.12, Math.min(1.5, Math.sqrt(leaves.length / 3 / o.cap))); continue; }
+      // a vertex that a finer neighbour has put on an edge is added to the polygon of the coarser cell
+      var faces = [], used = new Map(), vs = [], n, L;
+      for (n = 0; n < leaves.length; n += 3) {
+        var I0 = leaves[n], J0 = leaves[n + 1], s0 = leaves[n + 2], poly = [], u, hh, kk;
+        var add = function (a, b) { kk = key(a, b); hh = cache.get(kk); if (hh !== undefined && stamp[hh] === pass && poly[poly.length - 1] !== hh) poly.push(hh); };
+        for (u = 0; u < s0; u++) add(I0 + u, J0);
+        for (u = 0; u < s0; u++) add(I0 + s0, J0 + u);
+        for (u = 0; u < s0; u++) add(I0 + s0 - u, J0 + s0);
+        for (u = 0; u < s0; u++) add(I0, J0 + s0 - u);
         if (poly.length > 1 && poly[0] === poly[poly.length - 1]) poly.pop();
-        if (poly.length >= 3) faces.push(poly);
-      });
-      res = { verts: verts, faces: faces, tol: tol };
+        if (poly.length < 3) continue;
+        for (L = 0; L < poly.length; L++) { var g = used.get(poly[L]); if (g === undefined) { g = vs.length; vs.push(verts[poly[L]]); used.set(poly[L], g); } poly[L] = g; }
+        faces.push(poly);
+      }
+      res = { verts: vs, faces: faces, tol: tol };
     }
     return res;
   }
   var DETAIL = [null,
-    { cap: 20000, inv: 0.05, ball: 0.07, depth: 4 },
-    { cap: 60000, inv: 0.03, ball: 0.04, depth: 5 },
-    { cap: 150000, inv: 0.018, ball: 0.022, depth: 6 }];
+    { cap: 25000, inv: 0.04, ball: 0.06, depth: 5 },      // the tolerance is aimed low; the cap on faces decides how fine the mesh really is
+    { cap: 70000, inv: 0.02, ball: 0.03, depth: 6 },
+    { cap: 160000, inv: 0.008, ball: 0.012, depth: 7 }];
   // the minimal surface in a ball (radius 1 after scaling); a vertex outside the ball is pulled back to its sphere
   function ballMesh(s, v) {
     var det = DETAIL[v.detail], R = v.ball;
@@ -428,13 +452,24 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     i.addEventListener('change', function () { quick = false; changed(); });
   });
   whichIn.addEventListener('input', function () { centreIn.value = S[Math.round(+whichIn.value)].h0; changed(); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pemode]'), function (b) {
     b.addEventListener('click', function () {
-      mode = b.getAttribute('data-mode');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      mode = b.getAttribute('data-pemode');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pemode]'), function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
       changed();
     });
   });
+  // full screen for the viewer with its controls: the library has no full-screen mode of its own, and follows the size of its box
+  (function () {
+    var box = el('fs'), btn = el('fs-btn');
+    var ask = box.requestFullscreen || box.webkitRequestFullscreen, leave = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!ask || !leave) { btn.hidden = true; return; }
+    btn.addEventListener('click', function () {
+      if (document.fullscreenElement || document.webkitFullscreenElement) leave.call(document); else ask.call(box);
+    });
+    function sync() { var on = !!(document.fullscreenElement || document.webkitFullscreenElement); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'Leave full screen' : 'Full screen, with these controls'; }
+    document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+  })();
   function table() {
     var tb = document.querySelector('#table tbody');
     S.forEach(function (s, k) {
@@ -463,7 +498,7 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
       if (key === 's' && +val >= 0 && +val < S.length) { whichIn.value = Math.round(+val); centreIn.value = S[Math.round(+val)].h0; }
       if (key === 'mode' && (val === 'inv' || val === 'min' || val === 'ends')) {
         mode = val;
-        Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-mode') === val ? 'true' : 'false'); });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-pemode]'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-pemode') === val ? 'true' : 'false'); });
       }
     });
     (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
