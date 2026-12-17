@@ -620,7 +620,7 @@
 
     var after = stage;
     function put(node) { root.insertBefore(node, after.nextSibling); after = node; }
-    if (this.opts.controls) { this.buildToolbar(); put(this.toolbar); this.buildFit(); put(this.fitPanel); this.buildKeys(); put(this.keysPanel); }
+    if (this.opts.controls) { this.buildToolbar(); put(this.toolbar); this.buildFit(); stage.appendChild(this.fitPanel); this.buildKeys(); put(this.keysPanel); }
     if (this.opts.coach) { this.coach = this.mk('p', 'wy-coach'); put(this.coach); }
     this.status = this.mk('p', 'wy-status', { id: 'wy-status-' + this.id, 'aria-hidden': 'true' }); put(this.status);
     stage.setAttribute('aria-describedby', this.status.id);
@@ -694,7 +694,7 @@
     ['baseline', 'Depth', 0, 3, 0.05, function (v) { return (+v).toFixed(2); }, 'how strongly the two views differ'],
     ['eyeMm', 'Eye distance', 45, 80, 1, function (v) { return v + ' mm'; }, 'between your pupils; parallel viewing never asks your eyes to diverge'],
     ['separationMm', 'Parallel gap', 30, 80, 1, function (v) { return v + ' mm'; }, 'the largest distance between the centres of the two views'],
-    ['crossMaxMm', 'Cross-eyed width', 0, 300, 5, function (v) { return +v ? v + ' mm' : 'as wide as possible'; }, 'the largest width of each view; 0 lets it fill half the stage']
+    ['crossMaxMm', 'Cross-eyed width', 0, 300, 5, function (v) { return +v ? v + ' mm' : 'widest'; }, 'the largest width of each view; 0 lets it fill half the stage']
   ];
   P.buildFit = function () {
     var self = this, id = 'wy-fit-' + this.id;
@@ -708,9 +708,20 @@
       var out = make('output', null, { 'for': id + '-' + f[0] });
       var d = make('span', 'wy-fit-note', { id: id + '-' + f[0] + '-d' }, f[6]);
       inp.addEventListener('input', function () { var o = {}; o[f[0]] = +inp.value; self.fitSet(o); });
-      row.appendChild(lab); row.appendChild(inp); row.appendChild(out); row.appendChild(d); panel.appendChild(row);
+      row.appendChild(lab); row.appendChild(out); row.appendChild(inp); row.appendChild(d); row.title = f[6]; panel.appendChild(row);
       self.fitRows[f[0]] = [inp, out, f[5]];
     });
+    var zr = make('div', 'wy-fit-row'), zl = make('label', null, { 'for': id + '-zoom' }, 'Picture size');
+    var zi = make('input', null, { type: 'range', id: id + '-zoom', min: -1, max: 3.6, step: 0.02 }), zo = make('output', null, { 'for': id + '-zoom' });
+    zi.addEventListener('input', function () { self.setZoom(Math.pow(2, +zi.value), 'fit'); zo.textContent = self.view.zoom.toFixed(2) + '×'; });
+    zr.appendChild(zl); zr.appendChild(zo); zr.appendChild(zi); zr.title = 'zoom; Shift + drag moves the picture, the wheel zooms toward the pointer';
+    zr.appendChild(make('span', 'wy-fit-note', null, 'zoom; Shift + drag moves the picture, the wheel zooms toward the pointer'));
+    panel.appendChild(zr); this.fitZoom = [zi, zo];
+    var fr = make('label', 'wy-fit-frames'), fc = make('input', null, { type: 'checkbox', checked: '' });
+    fc.addEventListener('change', function () { self.frames = fc.checked; self.draw(); });
+    fr.appendChild(fc); fr.appendChild(doc.createTextNode(' Frames and dots')); fr.title = 'the frames and dots around the two views help the eyes fuse';
+    panel.appendChild(fr);
+    ['wheel', 'pointerdown'].forEach(function (t) { panel.addEventListener(t, function (e) { e.stopPropagation(); }); });
     var acts = make('p', 'wy-fit-acts');
     var reset = make('button', 'wy-btn', { type: 'button' }, 'Reset to the defaults');
     reset.addEventListener('click', function () { self.fitSet({ baseline: DEFAULTS.baseline, eyeMm: DEFAULTS.eyeMm, separationMm: DEFAULTS.separationMm, crossMaxMm: DEFAULTS.crossMaxMm }); });
@@ -721,10 +732,16 @@
     panel.appendChild(acts);
     this.fitPanel = panel; this.fitTitle = title; this.syncFit();
   };
+  P.placeFit = function () {
+    var f = this.fitPanel; if (!f || f.hidden) return;
+    var L = this.layout(), margin = L.stereo ? L.panes[0].x : 0;
+    f.style.width = margin >= 150 ? Math.floor(margin - 14) + 'px' : '';
+  };
   P.syncFit = function () {
     if (!this.fitRows) return;
     var s = this.S(), r = this.fitRows;
     FIT.forEach(function (f) { var x = r[f[0]]; x[0].value = s[f[0]]; x[1].textContent = x[2](s[f[0]]); });
+    if (this.fitZoom && this.view) { this.fitZoom[0].value = Math.log(this.view.zoom) / Math.LN2; this.fitZoom[1].textContent = this.view.zoom.toFixed(2) + '×'; }
   };
   P.fitSet = function (patch) {
     if (this.opts.settings) { cleanSettings(patch, this.opts.settings); this.refresh(); }
@@ -738,7 +755,7 @@
     if (open === isOpen) return;
     this.fitPanel.hidden = !open;
     if (this.fitBtn) this.fitBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) { this.syncFit(); this.fitTitle.focus({ preventScroll: true }); this.fitPanel.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }
+    if (open) { this.syncFit(); this.placeFit(); this.fitTitle.focus({ preventScroll: true }); }
     else if (this.fitBtn) this.fitBtn.focus({ preventScroll: true });
   };
   P.isFull = function () { return (doc.fullscreenElement || doc.webkitFullscreenElement) === this.root; };
@@ -967,6 +984,7 @@
 
   P.changed = function (reason, quiet) {
     this.requestDraw();
+    if (this.fitPanel && !this.fitPanel.hidden) { if (reason !== 'fit') this.syncFit(); this.placeFit(); }
     if (!quiet) this.announce();
     var detail = { viewer: this, mode: this.mode, view: this.getView(), reason: reason };
     emit(this.root, 'walleye:change', detail);
@@ -1231,7 +1249,7 @@
     return true;
   };
 
-  P.refresh = function () { this._pal = null; this._css = null; this.syncFit(); if (this.resize()) this.draw(); };
+  P.refresh = function () { this._pal = null; this._css = null; this.syncFit(); this.placeFit(); if (this.resize()) this.draw(); };
 
   P.requestDraw = function () {
     var self = this;
@@ -1296,7 +1314,7 @@
     this.lastS = L.S;
     if (this.state === 'ready' && (this.geo || (this.pair && this.pair.L))) {
       if (this.pair) this.drawPairFrame(ctx, L); else this.draw3D(ctx, L);
-      if (L.stereo) this.drawFusionAids(ctx, L);
+      if (L.stereo && this.frames !== false) this.drawFusionAids(ctx, L);
     } else this.drawMessage(ctx, this.message || '');
     this.updateStatus();
   };
