@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minimal Möbius bands with an edge of constant curvature · Atlas</title>
-<meta name="description" content="Pending: ten closed minimal Möbius bands of spectral genus one. Each has a single edge, a closed curve of constant curvature that is an asymptotic line of the band. A stereo model with a twist selector. Computed, not proved.">
+<meta name="description" content="Pending: ten closed minimal Möbius bands of spectral genus one. Each has a single edge, a closed curve of constant curvature that is an asymptotic line of the band. A stereo model with a twist selector and an inversion switch. Existence has an unrefereed proof; the edge is computed.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/walleye/lib/walleye.css">
@@ -14,6 +14,7 @@
   .mb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
   .mb-head h1 { margin-bottom: 0.25rem; }
   .mb-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
+  .mb-controls .wy-field > .wy-group { grid-column: 1 / -1; }
   .mb-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.75rem; align-items: center; gap: 0.5rem; }
   .mb-controls label { font-weight: 600; }
   .mb-controls input[type="range"] { min-width: 0; width: 100%; }
@@ -50,7 +51,7 @@
     <span class="wy-badge wy-badge--new">pending</span>
   </div>
   <p class="wy-lede">Ten one-sided minimal bands. Each has a single edge: a closed curve of constant curvature whose curvature vector lies in the band. For four of them no self-crossing was found; the edge of the first is then a trefoil knot.</p>
-  <p class="wy-note mb-status"><strong>Pending: computed on 16 and 17 December 2026, not proved.</strong> It is not in a report and not sealed, and it may change or be withdrawn. Two separate programs agree, the second a blind recomputation from the differential equation. No error bounds; no person has refereed it.</p>
+  <p class="wy-note mb-status"><strong>Pending: found on 16 and 17 December 2026.</strong> It is not in a report and not sealed, and it may change or be withdrawn. That the complete bands exist, one for each twist, has a written proof, unrefereed; the edge and the embeddedness are computed, by two separate programs that agree. No error bounds; no person has refereed it.</p>
 
   <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
 
@@ -70,6 +71,12 @@
       <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
       <output id="alpha-out" for="alpha">1.00</output>
     </div>
+    <div class="wy-field">
+      <div class="wy-group" role="group" aria-label="What to show">
+        <button type="button" class="wy-btn" data-inv="0" aria-pressed="true">The band</button>
+        <button type="button" class="wy-btn" data-inv="1" aria-pressed="false">Inverted at its centre</button>
+      </div>
+    </div>
   </div>
   <p class="mb-where" id="where" aria-live="polite">Loading the bands…</p>
 
@@ -78,6 +85,13 @@
   <p>The core of the band, the middle line of the strip, winds (m − q)/2 times about the axis. For the four twists with m = q + 2 it winds once, no self-crossing was found, and the band has q half twists; its edge is then the torus knot T(2, q), a trefoil for 5/3. The other six bands cross themselves near the axis.</p>
   <p>The edge is an asymptotic line of the band: its curvature vector lies in the tangent plane and points into the band, as for a flat disc in its circle, and it has the same length at every point. This is the condition for the area to be stationary among nearby surfaces with the same boundary length.</p>
   <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
+
+  <h2>Where the bands live</h2>
+  <p>On a torus. The potential has a pole on each of the lines t = ±½, and the strip between them, over one period, is exactly the torus ℂ/⟨1 + ir, 1 − ir⟩ cut along the closed curve through the pole. The glide is a reflection of the q-fold cover of that torus, and the curve it fixes is the cut. So the complete band is this torus with the cut removed, modulo the glide; the band drawn here, |t| ≤ S, is the part of it inside the one line of constant curvature.</p>
+  <p>The height above the plane of the straight segments is a function on the torus: a constant times the imaginary part of the doubly periodic zeta function, the potential of a lattice of dipoles. The surface itself does not close up on the torus. Across the pole line the height continues with the same formula and the Gauss map is multiplied by a constant (22.3 for 5/3), so the next layer is a deformation of this one, not a copy. Each pole is an embedded planar end. Each straight segment continues to a whole line from one end to the next, and all q lines pass through one point of the axis, the centre of the band. So the complete surface passes through its centre, once along each line, and the plane of every end contains the centre. For 5/3 this happens in the second layer, beyond the pole line: on its mesh the band drawn here lies between distances 0.095 and 0.451 from the centre.</p>
+
+  <h2>Inversion</h2>
+  <p><em>Inverted at its centre</em> shows the image of the band under inversion in a sphere about that centre, rescaled to fill the frame. It is a Willmore band: it keeps the symmetries, the straight segments and the knot type of the edge, but its edge no longer has constant curvature. The energy ∫(H² − K) is the same for the band and for every inversion of it. By the Gauss–Bonnet theorem it equals curvature × length of the edge, which is 2π times the column L²/(4πA): 17.70 for 5/3. For the complete surface, inversion at the centre sends the sheets through the centre to infinity.</p>
 
   <h2>Why this edge</h2>
   <p>There is no free boundary minimal Möbius band in the unit ball <a href="#ref-TC24">[TC24]</a>: on the annulus that covers the band twice, an edge that is a curvature line and one-sidedness ask opposite things of the Hopf differential. One-sidedness makes the lines of the strip asymptotic lines. An asymptotic edge of constant geodesic curvature is what the conjugate of a free boundary surface has along its edge <a href="#ref-BHR26">[BHR26, Claim 2.3]</a>. With the opposite sign of the curvature it is the condition on a free thread; here the sign is that of a disc in its circle. The bands have one smooth closed edge of this kind.</p>
@@ -90,7 +104,8 @@ pair       f″ = T f,   f₁ = s g₊,   f₂ = s c g₋,   Wronskian i
            v = π(ζ + ½)/2,   v_a = πa/2,   θ₁ with nome exp(iπ(1 + i r)/2)
 surface    Y = 2 Re ∫ ¼ (f₂² − f₁², i(f₁² + f₂²), 2 f₁f₂) dζ        on |t| ≤ S,   0 ≤ θ ≤ qP
 glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the glide</pre>
-  <p>Three conditions fix r, a and S for each twist. Over one period the pair picks up the phases e<sup>±iπm/q</sup> with m and q odd, so the strip closes after q periods and half-way round the two sides are exchanged. That phase is stationary in a, so a period carries no translation along the axis. On each line t = const other than the core, the function D = |f₁|² + |f₂|² satisfies D<sub>t</sub> = αD² + β with constants α, β (computed), and the edge is the line where β = 0.</p>
+  <p>Three conditions fix r, a and S for each twist. Over one period the pair picks up the phases e<sup>±iπm/q</sup> with m and q odd, so the strip closes after q periods and half-way round the two sides are exchanged. That phase is stationary in a, so a period carries no translation along the axis. On each line t = const other than the core, the function D = |f₁|² + |f₂|² satisfies D<sub>t</sub> = αD² + β with constants α, β, and the edge is the line where β = 0.</p>
+  <p>Proved in the working notes, unrefereed: the stationary phase decreases strictly from −π to −2π as r runs from 0 to r<sub>max</sub> = 1.4095231627, so for every pair of odd coprime m, q with 1 &lt; m/q &lt; 2 there is exactly one r, and one complete band; a single half twist does not occur. Also: D = β̃(t) + 2γ(t) Re ζ(ζ + ½) on each line, with ζ(·) the Weierstrass zeta function, which gives α = −1/γ and β in closed form, γ being a solution of the same Lamé equation on the real axis. Computed: for each of the ten twists β vanishes on exactly one line of the strip.</p>
   <div class="mb-scroll">
   <table class="mb-table" id="table">
     <caption class="mb-sr">The ten computed bands</caption>
@@ -105,11 +120,12 @@ glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the
     <li>r and v_a to 28 digits for each twist. For 5/3, at 30 digits: the pair solves the equation, the potential has the glide symmetry and the glide exchanges the two sides, each to 10⁻²⁸; the strip closes after three periods and the glide carries no translation, to 10⁻³⁰.</li>
     <li>In double precision, for all ten, each to 10⁻⁹ or better (for 5/3, to 10⁻¹³): the strip closes after q periods; the two halves of the strip agree on a grid; on the edge the curvature vector is tangent to the band, has constant length and points along the inward conormal; length = 2 · curvature · area.</li>
     <li>Controls: with a shifted off its value the period keeps a translation along the axis; at 0.8 S the geodesic curvature is not constant.</li>
-    <li>For each twist there is one lattice, and exactly one line with β = 0 in the strip. A single half-twist does not occur: m/q lies strictly between 1 and 2.</li>
+    <li>For each of the ten twists, exactly one line with β = 0 in the strip, and positive curvature there.</li>
+    <li>The statements proved above, checked at 25 digits: the derivative of the stationary phase in r, its limit as r → 0, r<sub>max</sub>, the closed forms of α and β on five lines (to 10⁻²³), and the height as a function on the torus.</li>
     <li>Self-crossings, tested on the meshes of the model (every edge of a triangle against every triangle not touching it): none for 5/3, 7/5, 9/7 and 11/9; the other six cross themselves.</li>
     <li>A blind recomputation by a second program, which integrates f″ = Tf numerically and does not use the closed form: r and v_a of all ten bands agree to 5·10⁻¹³, S to 4·10⁻¹³, the edge curvature to 4·10⁻¹¹, length and area to 3·10⁻¹⁰; for 5/3 the closing and the glide hold to 10⁻³⁹ at 40 digits. Its own crossing test, on other meshes: none for 5/3 on up to 240 000 triangles, none for 7/5, 9/7, 11/9; for the other six, transversal double points found by Newton iteration. The linking number of core and edge is 3, −5, 7, −9 for the four embedded bands.</li>
   </ul>
-  <p>Not done: a proof (existence of the lattice for each twist, the relation D<sub>t</sub> = αD² + β and the single edge line are computed); error bounds; a proof of embeddedness, which a mesh test is not; twists beyond these ten. Of [TC24] and [BHR26], the abstracts and the statements cited were read, through a tool's account of the text.</p>
+  <p>Not done: a referee for the proofs; a proof that β has exactly one zero in the strip, and that the curvature there is positive; error bounds; a proof of embeddedness, which a mesh test is not; twists beyond these ten. Of [TC24] and [BHR26], the abstracts and the statements cited were read, through a tool's account of the text.</p>
 
   <h2>References</h2>
   <ol class="mb-refs">
@@ -123,7 +139,7 @@ glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the
 <script>
 (function () {
   'use strict';
-  var SCALE = 32000, bands = null, viewer = null, pending = false;
+  var SCALE = 32000, bands = null, viewer = null, pending = false, inv = 0;
   var el = function (id) { return document.getElementById(id); };
   var twistIn = el('twist'), partIn = el('part'), alphaIn = el('alpha'), where = el('where');
 
@@ -139,8 +155,17 @@ glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the
       for (j = 0; j < b.cols; j++) { o = 3 * (i * b.cols + j); r.push([b.X[o] / SCALE, b.X[o + 1] / SCALE, b.X[o + 2] / SCALE]); }
       rows.push(r);
     }
+    if (inv) {                                   // inversion at the centre (the origin of the mesh), rescaled to radius 1
+      var far = 0;
+      rows = rows.map(function (r) { return r.map(function (p) {
+        var n2 = p[0] * p[0] + p[1] * p[1] + p[2] * p[2], q = [p[0] / n2, p[1] / n2, p[2] / n2];
+        far = Math.max(far, 1 / Math.sqrt(n2));
+        return q;
+      }); });
+      rows = rows.map(function (r) { return r.map(function (q) { return [q[0] / far, q[1] / far, q[2] / far]; }); });
+    }
     return {
-      version: 1, title: 'Minimal Möbius band, twist ' + b.m + '/' + b.q,
+      version: 1, title: (inv ? 'Inversion of the minimal Möbius band, twist ' : 'Minimal Möbius band, twist ') + b.m + '/' + b.q,
       alt: 'A one-sided minimal band with ' + b.q + ' leaves about an axis and a single edge; drag to rotate.',
       view: { yaw: 15, pitch: 15, zoom: 1.2 },
       views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1.2 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1.2 }],
@@ -153,7 +178,7 @@ glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the
     el('twist-out').textContent = b.m + '/' + b.q;
     el('part-out').textContent = v.part + ' of 6';
     el('alpha-out').textContent = v.alpha.toFixed(2);
-    where.textContent = 'Twist ' + b.m + '/' + b.q + ': ' + b.q + ' leaves; r = ' + b.r.toFixed(6) + ', S = ' + b.S.toFixed(6) + (v.part === 6 ? '. The whole band.' : '. A piece of the band; its two red edges are parts of one curve.');
+    where.textContent = 'Twist ' + b.m + '/' + b.q + ': ' + b.q + ' leaves; r = ' + b.r.toFixed(6) + ', S = ' + b.S.toFixed(6) + (inv ? '. Inverted at its centre' : '') + (v.part === 6 ? '. The whole band.' : '. A piece of the band; its two red edges are parts of one curve.');
     Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr, i) {
       if (i === v.k) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
     });
@@ -166,6 +191,13 @@ glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the
   }
   function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
   [twistIn, partIn, alphaIn].forEach(function (i) { i.addEventListener('input', changed); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-inv]'), function (b) {
+    b.addEventListener('click', function () {
+      inv = +b.getAttribute('data-inv');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-inv]'), function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      changed();
+    });
+  });
 
   function table() {
     var tb = document.querySelector('#table tbody');
