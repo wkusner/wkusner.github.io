@@ -153,6 +153,12 @@
 - key: Li20
   text: "M. M.-C. Li, Free boundary minimal surfaces in the unit ball: recent advances and open questions, in *Proceedings of the International Consortium of Chinese Mathematicians 2017*, International Press, 2020, 401–436."
   arxiv: "1907.05053"
+- key: TC24
+  text: "C. A. Toro Cardona, Non-existence of free boundary minimal Möbius bands in the unit three-ball (2024)."
+  arxiv: "2404.11101"
+- key: BHR26
+  text: "R. Boutillier, L. Hauswirth, M. Rodríguez, Tensile minimal surfaces and thread boundary problems (2026)."
+  arxiv: "2609.36717"
 - key: CG26
   text: "O. Chodosh, M. Gianocca, Free boundary minimal surfaces of genus zero (2026)."
   arxiv: "2609.13054"

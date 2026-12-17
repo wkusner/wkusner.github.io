@@ -30,9 +30,10 @@ atlas_columns:
   - [embedded, "embedded"]
   - [status, "status"]
   - [source, "source"]
+refs: [TC24, BHR26]
 atlas_tables: [main, strips, pending_annuli]
 pending_annuli:
-  caption: "Pending: results not yet in a report or sealed, mostly computed at level 0 (2, 3 and 16 December 2026)"
+  caption: "Pending: results not yet in a report or sealed, mostly computed at level 0 (2, 3, 16 and 17 December 2026)"
   note: "Shown before any write-up: they may change or be withdrawn, and none of them is cited from TR-2026-1. At the catenoid end, the shift −2 arctan(1/κ*)/μ = −1.2606 of the catenoid soliton splits into a θ-shift and a rotation; the extrapolated θ-shift, about −1.166, is not yet accounted for. The rows added on 3 December are from internal reviews and are unrefereed; a status of report means argued in a note, not proved."
   columns:
     - [id, "id"]
@@ -59,3 +60,5 @@ strips:
 The annuli of spectral genus at most one are classified in a proof tree, with a proof card for every step: [Free boundary minimal annuli of spectral genus at most one](/atlas/minimal-annuli/genus-one/).
 
 Pending, computed and not proved: the genus-two annulus G2 18/11 lies in a one-parameter family of closed free boundary minimal annuli with the same rot and area. [An adjustable model of the family](/atlas/minimal-annuli/genus-two-family/).
+
+Pending, computed and not proved: closed minimal Möbius bands of spectral genus one whose single edge is a curve of constant curvature and an asymptotic line. They are not free boundary: there is no free boundary minimal Möbius band in the ball [[TC24]](#ref-TC24). [A model of ten bands](/atlas/minimal-annuli/moebius-bands/).

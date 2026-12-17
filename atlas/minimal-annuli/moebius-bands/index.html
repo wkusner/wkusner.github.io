@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal Möbius bands with an edge of constant curvature · Atlas</title>
+<meta name="description" content="Pending: ten closed minimal Möbius bands of spectral genus one. Each has a single edge, a closed curve of constant curvature that is an asymptotic line of the band. A stereo model with a twist selector. Computed, not proved.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
+<style>
+  .mb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .mb-head h1 { margin-bottom: 0.25rem; }
+  .mb-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
+  .mb-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.75rem; align-items: center; gap: 0.5rem; }
+  .mb-controls label { font-weight: 600; }
+  .mb-controls input[type="range"] { min-width: 0; width: 100%; }
+  .mb-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+  .mb-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
+  .mb-math { font-family: var(--wy-mono); font-size: 0.86rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+  .mb-status { font-family: var(--wy-sans); font-size: 0.95rem; }
+  .mb-table { border-collapse: collapse; font-family: var(--wy-sans); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .mb-table th, .mb-table td { padding: 0.3rem 0.7rem 0.3rem 0; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--wy-line); }
+  .mb-table th:first-child, .mb-table td:first-child { text-align: left; }
+  .mb-table tr[aria-current="true"] td { font-weight: 700; }
+  .mb-table button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+  .mb-scroll { overflow-x: auto; }
+  .mb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mb-refs { font-family: var(--wy-sans); font-size: 0.92rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#viewer">Skip to the viewer</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/atlas/">Atlas</a>
+  <nav class="wy-nav" aria-label="Atlas">
+    <a href="/atlas/minimal-annuli/">Minimal annuli</a>
+    <a href="/walleye/start.html">Walleye</a>
+    <a href="/walleye/setup/">Set up your eyes</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <p class="wy-crumb"><a href="/atlas/minimal-annuli/#table-pending-annuli">&larr; Minimal annuli, the Pending table</a></p>
+  <div class="mb-head">
+    <h1>Minimal Möbius bands with an edge of constant curvature</h1>
+    <span class="wy-badge wy-badge--new">pending</span>
+  </div>
+  <p class="wy-lede">Ten one-sided minimal bands. Each has a single edge: a closed curve of constant curvature whose curvature vector lies in the band. For four of them no self-crossing was found; the edge of the first is then a trefoil knot.</p>
+  <p class="wy-note mb-status"><strong>Pending: computed on 16 and 17 December 2026, not proved.</strong> It is not in a report and not sealed, and it may change or be withdrawn. Two separate programs agree, the second a blind recomputation from the differential equation. No error bounds; no person has refereed it.</p>
+
+  <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
+
+  <div class="mb-controls" role="group" aria-label="The bands">
+    <div class="wy-field">
+      <label for="twist">Twist</label>
+      <input type="range" id="twist" min="0" max="9" step="1" value="0">
+      <output id="twist-out" for="twist">5/3</output>
+    </div>
+    <div class="wy-field">
+      <label for="part">Part</label>
+      <input type="range" id="part" min="1" max="6" step="1" value="6">
+      <output id="part-out" for="part">6 of 6</output>
+    </div>
+    <div class="wy-field">
+      <label for="alpha">Opacity</label>
+      <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
+      <output id="alpha-out" for="alpha">1.00</output>
+    </div>
+  </div>
+  <p class="mb-where" id="where" aria-live="polite">Loading the bands…</p>
+
+  <h2>What you are looking at</h2>
+  <p>A minimal surface with one side and one edge, drawn in red. For the twist m/q the band is a ring about its axis with q leaves. One period of the strip turns the band by m/q of a full circle about the axis, so a turn by 1/q maps the band to itself. It also contains q straight segments from edge to edge, which meet the axis at right angles; a half-turn about any of them maps the band to itself. Lower <em>Part</em> to see how it is laid down, or <em>Opacity</em> to see through the leaves. Each band is drawn at its own scale, to fill the frame.</p>
+  <p>The core of the band, the middle line of the strip, winds (m − q)/2 times about the axis. For the four twists with m = q + 2 it winds once, no self-crossing was found, and the band has q half twists; its edge is then the torus knot T(2, q), a trefoil for 5/3. The other six bands cross themselves near the axis.</p>
+  <p>The edge is an asymptotic line of the band: its curvature vector lies in the tangent plane and points into the band, as for a flat disc in its circle, and it has the same length at every point. This is the condition for the area to be stationary among nearby surfaces with the same boundary length.</p>
+  <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
+
+  <h2>Why this edge</h2>
+  <p>There is no free boundary minimal Möbius band in the unit ball <a href="#ref-TC24">[TC24]</a>: on the annulus that covers the band twice, an edge that is a curvature line and one-sidedness ask opposite things of the Hopf differential. One-sidedness makes the lines of the strip asymptotic lines. An asymptotic edge of constant geodesic curvature is what the conjugate of a free boundary surface has along its edge <a href="#ref-BHR26">[BHR26, Claim 2.3]</a>. With the opposite sign of the curvature it is the condition on a free thread; here the sign is that of a disc in its circle. The bands have one smooth closed edge of this kind.</p>
+
+  <h2>The bands</h2>
+<pre class="mb-math" id="data">lattice    ⟨1 + i r, 1 − i r⟩
+potential  T(ζ) = 2℘(ζ + ½) + ℘(a),   ζ = t + iθ,   period P = 2r in θ
+pair       f″ = T f,   f₁ = s g₊,   f₂ = s c g₋,   Wronskian i
+           g±(ζ) = θ₁(v ± v_a)/θ₁(v) · exp(∓ v θ₁′(v_a)/θ₁(v_a))
+           v = π(ζ + ½)/2,   v_a = πa/2,   θ₁ with nome exp(iπ(1 + i r)/2)
+surface    Y = 2 Re ∫ ¼ (f₂² − f₁², i(f₁² + f₂²), 2 f₁f₂) dζ        on |t| ≤ S,   0 ≤ θ ≤ qP
+glide      (t, θ) ↦ (−t, θ + qP/2)        the band is the strip modulo the glide</pre>
+  <p>Three conditions fix r, a and S for each twist. Over one period the pair picks up the phases e<sup>±iπm/q</sup> with m and q odd, so the strip closes after q periods and half-way round the two sides are exchanged. That phase is stationary in a, so a period carries no translation along the axis. On each line t = const other than the core, the function D = |f₁|² + |f₂|² satisfies D<sub>t</sub> = αD² + β with constants α, β (computed), and the edge is the line where β = 0.</p>
+  <div class="mb-scroll">
+  <table class="mb-table" id="table">
+    <caption class="mb-sr">The ten computed bands</caption>
+    <thead><tr><th scope="col">m/q</th><th scope="col">r</th><th scope="col">v_a</th><th scope="col">S</th><th scope="col">curvature</th><th scope="col">length L</th><th scope="col">area A</th><th scope="col">L²/(4πA)</th><th scope="col">core winds</th><th scope="col">embedded</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p>Curvature (of the edge), length and area are for the pair with Wronskian i. L²/(4πA) does not depend on scale; it is 1 for a flat disc, and equals the total curvature of the edge over 2π. “Embedded” reports a mesh test: yes means that no self-crossing was found.</p>
+
+  <h2>What was computed</h2>
+  <ul>
+    <li>r and v_a to 28 digits for each twist. For 5/3, at 30 digits: the pair solves the equation, the potential has the glide symmetry and the glide exchanges the two sides, each to 10⁻²⁸; the strip closes after three periods and the glide carries no translation, to 10⁻³⁰.</li>
+    <li>In double precision, for all ten, each to 10⁻⁹ or better (for 5/3, to 10⁻¹³): the strip closes after q periods; the two halves of the strip agree on a grid; on the edge the curvature vector is tangent to the band, has constant length and points along the inward conormal; length = 2 · curvature · area.</li>
+    <li>Controls: with a shifted off its value the period keeps a translation along the axis; at 0.8 S the geodesic curvature is not constant.</li>
+    <li>For each twist there is one lattice, and exactly one line with β = 0 in the strip. A single half-twist does not occur: m/q lies strictly between 1 and 2.</li>
+    <li>Self-crossings, tested on the meshes of the model (every edge of a triangle against every triangle not touching it): none for 5/3, 7/5, 9/7 and 11/9; the other six cross themselves.</li>
+    <li>A blind recomputation by a second program, which integrates f″ = Tf numerically and does not use the closed form: r and v_a of all ten bands agree to 5·10⁻¹³, S to 4·10⁻¹³, the edge curvature to 4·10⁻¹¹, length and area to 3·10⁻¹⁰; for 5/3 the closing and the glide hold to 10⁻³⁹ at 40 digits. Its own crossing test, on other meshes: none for 5/3 on up to 240 000 triangles, none for 7/5, 9/7, 11/9; for the other six, transversal double points found by Newton iteration. The linking number of core and edge is 3, −5, 7, −9 for the four embedded bands.</li>
+  </ul>
+  <p>Not done: a proof (existence of the lattice for each twist, the relation D<sub>t</sub> = αD² + β and the single edge line are computed); error bounds; a proof of embeddedness, which a mesh test is not; twists beyond these ten. Of [TC24] and [BHR26], the abstracts and the statements cited were read, through a tool's account of the text.</p>
+
+  <h2>References</h2>
+  <ol class="mb-refs">
+    <li id="ref-TC24">[TC24] C. A. Toro Cardona, Non-existence of free boundary minimal Möbius bands in the unit three-ball (2024). <a href="https://arxiv.org/abs/2404.11101">arXiv:2404.11101</a></li>
+    <li id="ref-BHR26">[BHR26] R. Boutillier, L. Hauswirth, M. Rodríguez, Tensile minimal surfaces and thread boundary problems (2026). <a href="https://arxiv.org/abs/2609.36717">arXiv:2609.36717</a></li>
+  </ol>
+  <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
+</main>
+
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SCALE = 32000, bands = null, viewer = null, pending = false;
+  var el = function (id) { return document.getElementById(id); };
+  var twistIn = el('twist'), partIn = el('part'), alphaIn = el('alpha'), where = el('where');
+
+  function decode(b64) {
+    var s = atob(b64), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return new Int16Array(u.buffer);
+  }
+  function scene(k, part, alpha) {
+    var b = bands[k], n = Math.round((b.rows - 1) * part / 6) + 1, rows = [], i, j, o;
+    for (i = 0; i < n; i++) {
+      var r = [];
+      for (j = 0; j < b.cols; j++) { o = 3 * (i * b.cols + j); r.push([b.X[o] / SCALE, b.X[o + 1] / SCALE, b.X[o + 2] / SCALE]); }
+      rows.push(r);
+    }
+    return {
+      version: 1, title: 'Minimal Möbius band, twist ' + b.m + '/' + b.q,
+      alt: 'A one-sided minimal band with ' + b.q + ' leaves about an axis and a single edge; drag to rotate.',
+      view: { yaw: 15, pitch: 15, zoom: 1.2 },
+      views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1.2 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1.2 }],
+      atlas: { sphere: false, surface: { type: 'grid', X: rows, alpha: alpha } }
+    };
+  }
+  function values() { return { k: Math.round(+twistIn.value), part: Math.round(+partIn.value), alpha: +alphaIn.value }; }
+  function labels(v) {
+    var b = bands[v.k];
+    el('twist-out').textContent = b.m + '/' + b.q;
+    el('part-out').textContent = v.part + ' of 6';
+    el('alpha-out').textContent = v.alpha.toFixed(2);
+    where.textContent = 'Twist ' + b.m + '/' + b.q + ': ' + b.q + ' leaves; r = ' + b.r.toFixed(6) + ', S = ' + b.S.toFixed(6) + (v.part === 6 ? '. The whole band.' : '. A piece of the band; its two red edges are parts of one curve.');
+    Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr, i) {
+      if (i === v.k) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
+    });
+  }
+  function redraw() {
+    pending = false;
+    if (!bands || !viewer || viewer.state !== 'ready') return;
+    var v = values(), sc = scene(v.k, v.part, v.alpha);
+    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
+  }
+  function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
+  [twistIn, partIn, alphaIn].forEach(function (i) { i.addEventListener('input', changed); });
+
+  function table() {
+    var tb = document.querySelector('#table tbody');
+    bands.forEach(function (b, k) {
+      var tr = document.createElement('tr'), th = document.createElement('td'), btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = b.m + '/' + b.q;
+      btn.setAttribute('aria-label', 'Show the band with twist ' + b.m + '/' + b.q);
+      btn.addEventListener('click', function () { twistIn.value = k; changed(); el('viewer').scrollIntoView({ block: 'nearest' }); });
+      th.appendChild(btn); tr.appendChild(th);
+      [b.r.toFixed(9), b.va.toFixed(9), b.S.toFixed(9), b.kg.toFixed(6), b.length.toFixed(5), b.area.toFixed(5), b.ratio.toFixed(4), String((b.m - b.q) / 2), b.crossings ? 'no' : 'yes'].forEach(function (s) {
+        var td = document.createElement('td'); td.textContent = s; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  fetch('bands.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (recs) {
+    bands = recs.map(function (b) { b.X = decode(b.mesh); return b; });
+    if (bands.length !== 10 || bands.some(function (b) { return b.X.length !== 3 * b.rows * b.cols; })) throw new Error('unexpected mesh size');
+    table();
+    var v = values();
+    viewer = Walleye.mount('#viewer', scene(v.k, v.part, v.alpha), { caption: false });
+    labels(v);
+    viewer.ready.then(function () { redraw(); });
+  }).catch(function (err) {
+    where.textContent = 'The bands did not load (' + err.message + '). Reload the page to try again.';
+  });
+})();
+</script>
+</body>
+</html>
