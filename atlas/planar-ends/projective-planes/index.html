@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal projective planes with planar ends · Atlas</title>
+<meta name="description" content="Minimal projective planes with embedded planar ends, as sums of planes: Kusner's flowers with three and five ends, and pending examples with six, eight, ten and twelve ends, computed on 17 December 2026. A stereo model of each surface, of its inversion, and of its ends as lines through a point.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
+<style>
+  .pe-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .pe-head h1 { margin-bottom: 0.25rem; }
+  .pe-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
+  .pe-controls .wy-field > .wy-group { grid-column: 1 / -1; }
+  .pe-controls .pe-wide { grid-column: 1 / -1; }
+  .pe-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 6.5rem; align-items: center; gap: 0.5rem; }
+  .pe-controls label { font-weight: 600; }
+  .pe-controls input[type="range"] { min-width: 0; width: 100%; }
+  .pe-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+  .pe-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
+  .pe-math { font-family: var(--wy-mono); font-size: 0.86rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; }
+  .pe-status { font-family: var(--wy-sans); font-size: 0.95rem; }
+  .pe-table { border-collapse: collapse; font-family: var(--wy-sans); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .pe-table th, .pe-table td { padding: 0.3rem 0.9rem 0.3rem 0; text-align: left; border-bottom: 1px solid var(--wy-line); }
+  .pe-table tr[aria-current="true"] td { font-weight: 700; }
+  .pe-table button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+  .pe-scroll { overflow-x: auto; }
+  .pe-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pe-refs { font-family: var(--wy-sans); font-size: 0.92rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#viewer">Skip to the viewer</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/atlas/">Atlas</a>
+  <nav class="wy-nav" aria-label="Atlas">
+    <a href="/atlas/planar-ends/">Planar ends</a>
+    <a href="/walleye/start.html">Walleye</a>
+    <a href="/walleye/setup/">Set up your eyes</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <p class="wy-crumb"><a href="/atlas/planar-ends/">&larr; Minimal surfaces with planar ends</a></p>
+  <div class="pe-head">
+    <h1>Minimal projective planes with planar ends</h1>
+    <span class="wy-badge wy-badge--new">pending</span>
+  </div>
+  <p class="wy-lede">A complete minimal surface whose ends are all flat is a sum of planes. Seven one-sided examples: Kusner's flowers with three and five ends, and surfaces with six, eight, ten and twelve ends found here.</p>
+  <p class="wy-note pe-status"><strong>Pending: the surfaces with six, eight, ten and twelve ends were found on 17 December 2026.</strong> They are not in a report and not sealed, and they may change or be withdrawn. They are computed: one with six ends and one each with eight, ten and twelve to 40 digits, the others in double precision. No error bounds; no referee; no person has read the working notes. Whether a minimal projective plane with an even number of embedded planar ends exists is stated as unknown in <a href="#ref-HKM24">[HKM24]</a>; one web search found no later record, and the reviewing databases were not searched. The flowers with three and five ends are Kusner's <a href="#ref-Kus87">[Kus87]</a>, recomputed here as a check.</p>
+
+  <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
+
+  <div class="pe-controls" role="group" aria-label="The surfaces">
+    <div class="wy-field">
+      <label for="which">Surface</label>
+      <input type="range" id="which" min="0" max="6" step="1" value="2">
+      <output id="which-out" for="which">6 ends</output>
+    </div>
+    <div class="wy-field">
+      <label for="part">Part</label>
+      <input type="range" id="part" min="1" max="8" step="1" value="8">
+      <output id="part-out" for="part">8 of 8</output>
+    </div>
+    <div class="wy-field">
+      <label for="centre">Centre</label>
+      <input type="range" id="centre" min="-3" max="3" step="0.05" value="1.5">
+      <output id="centre-out" for="centre">1.50</output>
+    </div>
+    <div class="wy-field">
+      <label for="ball">Ball</label>
+      <input type="range" id="ball" min="1.5" max="8" step="0.25" value="3">
+      <output id="ball-out" for="ball">3.00</output>
+    </div>
+    <div class="wy-field">
+      <label for="alpha">Opacity</label>
+      <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
+      <output id="alpha-out" for="alpha">1.00</output>
+    </div>
+    <div class="wy-field pe-wide">
+      <div class="wy-group" role="group" aria-label="What to show">
+        <button type="button" class="wy-btn" data-mode="inv" aria-pressed="true">Inverted: a closed surface</button>
+        <button type="button" class="wy-btn" data-mode="min" aria-pressed="false">The minimal surface in a ball</button>
+        <button type="button" class="wy-btn" data-mode="ends" aria-pressed="false">The ends as lines</button>
+      </div>
+    </div>
+  </div>
+  <p class="pe-where" id="where" aria-live="polite">Loading the surfaces…</p>
+
+  <h2>What you are looking at</h2>
+  <p><em>The minimal surface in a ball</em> shows the part of the surface inside a ball about one of its points; <em>Ball</em> sets the radius. Far out the surface is n flat sheets, one for each end, and each sheet leaves the ball almost as a plane. The lengths are in units of the median distance of the surface from that point.</p>
+  <p><em>Inverted</em> shows the image of the whole surface under inversion in a sphere, rescaled to fill the frame. Each flat sheet closes up to a smooth disc through the centre of the inversion <a href="#ref-Bry84">[Bry84]</a>, so the image is a closed one-sided surface with n sheets through one point. It is a critical point of the bending energy ∫H², with energy 4πn. <em>Centre</em> moves the centre of the inversion along a line, the axis where there is one; the picture changes, the energy does not. For three ends this is a Boy surface.</p>
+  <p><em>The ends as lines</em> shows where the ends sit on the sphere that parametrises the surface. Opposite points of that sphere are the same point of the surface, so each end is a line through the centre. For six ends the six diagonals of an icosahedron are drawn thin, for comparison.</p>
+  <p>Lower <em>Part</em> to see how the surface is laid down, starting from one point, or <em>Opacity</em> to see through the sheets. The viewer draws faces back to front, without a depth buffer; where sheets cross, a face can be drawn in the wrong order. In the ball the cut edge is the edge of the mesh, not a curve of the surface.</p>
+
+  <h2>A sum of planes</h2>
+<pre class="pe-math">surface    X(z) = Re Σ_k V_k / (z − p_k)           z on the sphere,   X(−1/z̄) = X(z)
+ends       p_1, …, p_2n: n points and their antipodes
+planes     V_k = −i (c_k² − d_k²,  i(c_k² + d_k²),  2 c_k d_k)        a null vector for each end
+condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l) = 0   for every k</pre>
+  <p>Each term Re V/(z − p) is a plane, covered once by the sphere with the point p removed. The sum of n planes is a surface; it is a minimal surface exactly when the condition holds, which says that at each end the other ends contribute nothing to first order. This is the description of planar ends by spinors with simple poles <a href="#ref-KS96">[KS96]</a>, <a href="#ref-Bry84">[Bry84]</a>. The condition is linear in (c, d). For most choices of the ends it has no solution; the surfaces are the choices of n lines for which it has one.</p>
+  <p>Computed here, and not proved: there is a real function R of n lines through a point that vanishes exactly at those choices. For two and for four lines R was positive on every set tried, with least value 3 for two lines, at right angles, and least value 12 for four, approached only as two lines come together. For six lines R is negative near the six diagonals of the icosahedron, where it takes its least value −176, and positive on more than 99% of random sets; the surfaces with six ends are the sets of six lines on the boundary between the two. For eight, ten and twelve lines R is negative on under 1% of random sets.</p>
+
+  <h2>The surfaces</h2>
+  <div class="pe-scroll">
+  <table class="pe-table" id="table">
+    <caption class="pe-sr">The seven surfaces of the model</caption>
+    <thead><tr><th scope="col">surface</th><th scope="col">ends</th><th scope="col">energy of the inversion</th><th scope="col">symmetry</th><th scope="col">status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p>A minimal projective plane has no half-turn symmetry: the half-turn would fix a circle of the surface, which would have to lie in the axis. So its rotations have odd order. Proved in the working notes, read by no one else. Computed here: for an even number of petals the ends of Kusner's flower are not symmetric under z ↦ −1/z̄, so that surface is a sphere with twice as many ends.</p>
+
+  <h2>What was computed</h2>
+  <ul>
+    <li>For the six-ended surface with ends ρ₁ωᵏ and 0.35ωᵏ, ω = e<sup>2πi/3</sup>, ρ₁ = 0.90579318515121640859, at 40 digits: the condition holds to 10⁻⁴⁰; every end is a pole of c or d; c and d have no common zero, so the surface is immersed; the Gauss map has degree 11; the three forms have no residues (to 10⁻¹⁵, by contour integrals); X(−1/z̄) = X(z) to 10⁻²⁶ by quadrature; the rotation by one third of a turn is a symmetry.</li>
+    <li>The same checks at 40 digits for one surface each with eight, ten and twelve ends and no symmetry. In double precision: 34 six-ended surfaces with a 3-fold rotation, six each with six, eight, ten and twelve ends and no symmetry, ten with ten ends and a 5-fold rotation.</li>
+    <li>For the seven surfaces of this model, in double precision: the closed form above is conformal to 10⁻¹⁴ and satisfies X(−1/z̄) = X(z) to 10⁻¹³.</li>
+    <li>Kusner's flowers with 3, 5, 7 and 9 ends are found by the same program at the values of his formula.</li>
+    <li>With four ends: no solution on forty random lines in the space of end sets, and R ≥ 16.7 on 3000 random sets.</li>
+  </ul>
+  <p>Not done: a proof that R is real and that it has one sign for four lines; error bounds; a referee; a description of the families (the count of conditions suggests dimension 2n − 4); self-crossings, which every projective plane in space has. Of [HKM24] and [KS96], the statements cited were read through a tool's account of the text; [Bry84] and [Kus87] were not read, and are cited as those two papers cite them.</p>
+
+  <h2>References</h2>
+  <ol class="pe-refs">
+    <li id="ref-Bry84">[Bry84] R. L. Bryant, A duality theorem for Willmore surfaces, J. Differential Geom. 20 (1984), 23–53. <a href="https://doi.org/10.4310/jdg/1214438991">doi:10.4310/jdg/1214438991</a></li>
+    <li id="ref-Kus87">[Kus87] R. Kusner, Conformal geometry and complete minimal surfaces, Bull. Amer. Math. Soc. 17 (1987), 291–295. <a href="https://doi.org/10.1090/S0273-0979-1987-15564-9">doi:10.1090/S0273-0979-1987-15564-9</a></li>
+    <li id="ref-KS96">[KS96] R. Kusner, N. Schmitt, The spinor representation of surfaces in space (1996). <a href="https://arxiv.org/abs/dg-ga/9610005">arXiv:dg-ga/9610005</a></li>
+    <li id="ref-HKM24">[HKM24] J. Hirsch, R. Kusner, E. Mäder-Baumdicker, Geometry of complete minimal surfaces at infinity and the Willmore index of their inversions, Calc. Var. Partial Differential Equations 63 (2024), 190. <a href="https://doi.org/10.1007/s00526-024-02792-8">doi:10.1007/s00526-024-02792-8</a></li>
+  </ol>
+  <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
+</main>
+
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = null, viewer = null, pending = false, mode = 'inv';
+  var el = function (id) { return document.getElementById(id); };
+  var whichIn = el('which'), partIn = el('part'), alphaIn = el('alpha'), centreIn = el('centre'), ballIn = el('ball'), where = el('where');
+  var TAU = 2 * Math.PI;
+
+  // X(z) = Re sum_k V_k/(z - p_k); returns null at an end
+  function X(s, x, y) {
+    var o = [0, 0, 0], p = s.p, V = s.V;
+    for (var k = 0; k < p.length; k++) {
+      var dx = x - p[k][0], dy = y - p[k][1], m = dx * dx + dy * dy;
+      if (m < 1e-18) return null;
+      var a = dx / m, b = -dy / m, v = V[k];                    // 1/(z - p) = a + i b
+      o[0] += v[0][0] * a - v[0][1] * b; o[1] += v[1][0] * a - v[1][1] * b; o[2] += v[2][0] * a - v[2][1] * b;
+    }
+    return o;
+  }
+  // the minimal surface in a ball: a grid on the hemisphere |z| <= 1, cut at the ball
+  function grid(s, v) {
+    var nr = 90, nc = 360, n = Math.round(nr * v.part / 8), rows = [], i, j, R2 = v.ball * v.ball;
+    for (i = 0; i <= n; i++) {
+      var t = Math.tan(0.25 * Math.PI * i / nr), r = [];
+      for (j = 0; j <= nc; j++) r.push(X(s, t * Math.cos(TAU * j / nc), t * Math.sin(TAU * j / nc)));
+      rows.push(r);
+    }
+    // a vertex outside the ball is kept, pulled back to the sphere, if a neighbour is inside
+    var inside = rows.map(function (r) { return r.map(function (q) { return !!q && q[0] * q[0] + q[1] * q[1] + q[2] * q[2] <= R2; }); });
+    var near = function (a, b) { for (var da = -1; da <= 1; da++) for (var db = -1; db <= 1; db++) { var u = inside[a + da]; if (u && u[b + db]) return true; } return false; };
+    return rows.map(function (r, a) { return r.map(function (q, b) {
+      if (!q) return null;
+      if (inside[a][b]) return [q[0] / v.ball, q[1] / v.ball, q[2] / v.ball];
+      if (!near(a, b)) return null;
+      var m = Math.hypot(q[0], q[1], q[2]);
+      return [q[0] / m, q[1] / m, q[2] / m];
+    }); });
+  }
+  // the inversion: cells of the hemisphere about z0, each split in four while its image is too large
+  function invMesh(s, v) {
+    var c = [s.dir[0] * v.h, s.dir[1] * v.h, s.dir[2] * v.h], z0 = [0, 0], best = 1 / 0, i, j;
+    function Y(zx, zy) {
+      var q = X(s, zx, zy);
+      if (!q) return [0, 0, 0];
+      var d = [q[0] - c[0], q[1] - c[1], q[2] - c[2]], m = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+      return [d[0] / m, d[1] / m, d[2] / m];
+    }
+    // z0: the point of the hemisphere whose image is nearest the centre of the inversion, the far side of the picture
+    var rad = 0;
+    for (i = 1; i <= 40; i++) for (j = 0; j < 96; j++) {
+      var tt = Math.tan(0.25 * Math.PI * i / 40), zx = tt * Math.cos(TAU * j / 96), zy = tt * Math.sin(TAU * j / 96), y = Y(zx, zy), m = Math.hypot(y[0], y[1], y[2]);
+      if (m > rad) { rad = m; z0 = [zx, zy]; }
+    }
+    function P(a, b) {                               // a in [0, 1]: colatitude/90 degrees about z0; b in [0, 1]: longitude/turn
+      var t = Math.tan(0.25 * Math.PI * a), wx = t * Math.cos(TAU * b), wy = t * Math.sin(TAU * b);
+      var ax = wx + z0[0], ay = wy + z0[1], bx = 1 - (z0[0] * wx + z0[1] * wy), by = -(z0[0] * wy - z0[1] * wx), bm = bx * bx + by * by;
+      return Y((ax * bx + ay * by) / bm, (ay * bx - ax * by) / bm);       // z = (w + z0)/(1 - conj(z0) w), a rotation of the sphere
+    }
+    var verts = [], faces = [], tol = 0.05 * rad, NA = 28, NB = 112, amax = v.part / 8, CAP = 30000;
+    function dist(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
+    function cell(a0, a1, b0, b1, p00, p10, p11, p01, depth) {
+      if (depth < 4 && faces.length < CAP && Math.max(dist(p00, p10), dist(p10, p11), dist(p11, p01), dist(p01, p00)) > tol) {
+        var am = (a0 + a1) / 2, bmid = (b0 + b1) / 2, pm0 = P(am, b0), pm1 = P(am, b1), p0m = P(a0, bmid), p1m = P(a1, bmid), pmm = P(am, bmid);
+        cell(a0, am, b0, bmid, p00, pm0, pmm, p0m, depth + 1); cell(am, a1, b0, bmid, pm0, p10, p1m, pmm, depth + 1);
+        cell(am, a1, bmid, b1, pmm, p1m, p11, pm1, depth + 1); cell(a0, am, bmid, b1, p0m, pmm, pm1, p01, depth + 1);
+        return;
+      }
+      var k = verts.length; verts.push(p00, p10, p11, p01); faces.push([k, k + 1, k + 2, k + 3]);
+    }
+    var na = Math.max(1, Math.round(NA * amax)), G = [];
+    for (i = 0; i <= na; i++) { var row = []; for (j = 0; j <= NB; j++) row.push(P(i / NA, j / NB)); G.push(row); }
+    for (var pass = 0; pass < 6; pass++) {            // if the cap on faces is reached, start again with a coarser tolerance
+      verts = []; faces = [];
+      for (i = 0; i < na; i++) for (j = 0; j < NB; j++) cell(i / NA, (i + 1) / NA, j / NB, (j + 1) / NB, G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1], 0);
+      if (faces.length < CAP) break;
+      tol *= 1.4;
+    }
+    // move the middle of the bounding box to the origin and scale to radius 1; the centre of the inversion is marked
+    var lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0], r1 = 0;
+    verts.forEach(function (q) { for (var a = 0; a < 3; a++) { if (q[a] < lo[a]) lo[a] = q[a]; if (q[a] > hi[a]) hi[a] = q[a]; } });
+    var mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+    verts.forEach(function (q) { r1 = Math.max(r1, dist(q, mid)); });
+    return { vertices: verts.map(function (q) { return [(q[0] - mid[0]) / r1, (q[1] - mid[1]) / r1, (q[2] - mid[2]) / r1]; }), faces: faces,
+             mark: [-mid[0] / r1, -mid[1] / r1, -mid[2] / r1] };
+  }
+  function onSphere(p) { var m = p[0] * p[0] + p[1] * p[1] + 1; return [2 * p[0] / m, 2 * p[1] / m, (m - 2) / m]; }
+  function scene(s, v) {
+    var views = [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1.2 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1.2 }];
+    if (mode === 'ends') {
+      var pts = s.p.map(onSphere), lines = [];
+      for (var k = 0; k < s.n; k++) lines.push({ pts: [pts[k], pts[k + s.n]], color: 'accent', width: 2.2 });
+      if (s.ico) s.ico.forEach(function (w) { lines.push({ pts: [w, [-w[0], -w[1], -w[2]]], color: 'ink', width: 0.8, alpha: 0.55 }); });
+      return {
+        version: 1, title: 'The ends of the surface with ' + s.n + ' ends, as ' + s.n + ' lines through the centre of a sphere',
+        alt: s.n + ' lines through the centre of a sphere, one for each end; drag to rotate.',
+        view: { yaw: 20, pitch: 25, zoom: 1.1 }, views: views,
+        atlas: { sphere: true, points: pts }, lines: lines
+      };
+    }
+    if (mode === 'inv') {
+      var g = invMesh(s, v);
+      return {
+        version: 1, title: 'Inversion of the minimal projective plane with ' + s.n + ' planar ends',
+        alt: 'A closed one-sided surface with ' + s.n + ' sheets through one point; drag to rotate.',
+        view: { yaw: 20, pitch: 25, zoom: 1.15 }, views: views, bounds: { center: [0, 0, 0], radius: 1 },
+        mesh: { vertices: g.vertices, faces: g.faces, grid: true, alpha: v.alpha },
+        points: [g.mark], pointStyle: { color: 'up', radius: 5 }
+      };
+    }
+    return {
+      version: 1, title: 'Minimal projective plane with ' + s.n + ' planar ends, in a ball',
+      alt: 'The part of a minimal surface inside a ball, with ' + s.n + ' nearly flat sheets leaving it; drag to rotate.',
+      view: { yaw: 20, pitch: 25, zoom: 1.15 }, views: views,
+      atlas: { sphere: true, surface: { type: 'grid', X: grid(s, v), alpha: v.alpha, edges: [] } }
+    };
+  }
+  function values() { return { k: Math.round(+whichIn.value), part: Math.round(+partIn.value), alpha: +alphaIn.value, h: +centreIn.value, ball: +ballIn.value }; }
+  function labels(v) {
+    var s = S[v.k];
+    el('which-out').textContent = s.n + ' ends';
+    el('part-out').textContent = v.part + ' of 8';
+    el('alpha-out').textContent = v.alpha.toFixed(2);
+    el('centre-out').textContent = v.h.toFixed(2);
+    el('ball-out').textContent = v.ball.toFixed(2);
+    centreIn.disabled = mode !== 'inv'; ballIn.disabled = mode !== 'min';
+    var sym = s.fold > 1 ? 'a ' + s.fold + '-fold rotation' : 'no symmetry';
+    where.textContent = s.title + ' (' + sym + '; ' + (s.status === 'cited' ? 'from the literature' : 'pending') + '). ' +
+      (mode === 'inv' ? 'Inverted at the point ' + v.h.toFixed(2) + (s.fold > 1 ? ' on its axis' : ' on a line through the surface') + ': ' + s.n + ' sheets pass through the centre.' + (Math.abs(v.h) < 0.1 ? ' The centre is on the surface here, so the picture runs off to infinity.' : '')
+        : mode === 'min' ? 'The part inside a ball of radius ' + v.ball.toFixed(2) + '.'
+        : s.n + ' lines through the centre of the sphere.' + (s.ico ? ' Thin: the six diagonals of an icosahedron.' : '')) +
+      (mode !== 'ends' && v.part < 8 ? ' A piece: the image of a cap of the parameter sphere.' : '');
+    Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr, i) {
+      if (i === v.k) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
+    });
+  }
+  function redraw() {
+    pending = false;
+    if (!S || !viewer || viewer.state !== 'ready') return;
+    var v = values(), sc = scene(S[v.k], v);
+    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
+  }
+  function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
+  [partIn, alphaIn, centreIn, ballIn].forEach(function (i) { i.addEventListener('input', changed); });
+  whichIn.addEventListener('input', function () { centreIn.value = S[Math.round(+whichIn.value)].h0; changed(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      changed();
+    });
+  });
+  function table() {
+    var tb = document.querySelector('#table tbody');
+    S.forEach(function (s, k) {
+      var tr = document.createElement('tr'), td0 = document.createElement('td'), btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = s.title;
+      btn.setAttribute('aria-label', 'Show: ' + s.title);
+      btn.addEventListener('click', function () { whichIn.value = k; centreIn.value = s.h0; changed(); el('viewer').scrollIntoView({ block: 'nearest' }); });
+      td0.appendChild(btn); tr.appendChild(td0);
+      [String(s.n), '4π · ' + s.n + ' = ' + (4 * Math.PI * s.n).toFixed(2), s.fold > 1 ? s.fold + '-fold rotation' : 'none', s.status === 'cited' ? 'cited [Kus87]' : 'pending, computed'].forEach(function (x) {
+        var td = document.createElement('td'); td.textContent = x; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  fetch('ends.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (recs) {
+    if (recs.length !== 7 || recs.some(function (s) { return s.p.length !== 2 * s.n || s.V.length !== 2 * s.n; })) throw new Error('unexpected data');
+    S = recs;
+    table();
+    centreIn.value = S[Math.round(+whichIn.value)].h0;
+    // a state can be given in the address: #s=2&mode=inv&h=1.5&ball=3&part=8
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var t = kv.split('='), key = t[0], val = t[1];
+      if (key === 's' && +val >= 0 && +val < S.length) { whichIn.value = Math.round(+val); centreIn.value = S[Math.round(+val)].h0; }
+      if (key === 'mode' && (val === 'inv' || val === 'min' || val === 'ends')) {
+        mode = val;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-mode') === val ? 'true' : 'false'); });
+      }
+    });
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var t = kv.split('='), key = t[0], val = +t[1];
+      if (!isFinite(val)) return;
+      if (key === 'h') centreIn.value = val;
+      if (key === 'ball') ballIn.value = val;
+      if (key === 'part') partIn.value = val;
+    });
+    var v = values();
+    viewer = Walleye.mount('#viewer', scene(S[v.k], v), { caption: false });
+    labels(v);
+    viewer.ready.then(function () { redraw(); });
+  }).catch(function (err) {
+    where.textContent = 'The surfaces did not load (' + err.message + '). Reload the page to try again.';
+  });
+})();
+</script>
+</body>
+</html>

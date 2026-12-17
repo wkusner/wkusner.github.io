@@ -242,3 +242,27 @@
 - key: Wom18
   text: "R. S. Womersley, Efficient spherical designs with good geometric properties, arXiv preprint (venue not checked here)."
   arxiv: "1709.01624"
+- key: Bry84
+  text: "R. L. Bryant, A duality theorem for Willmore surfaces, J. Differential Geom. 20 (1984), 23–53."
+  doi: "10.4310/jdg/1214438991"
+- key: Kus87
+  text: "R. Kusner, Conformal geometry and complete minimal surfaces, Bull. Amer. Math. Soc. 17 (1987), 291–295."
+  doi: "10.1090/S0273-0979-1987-15564-9"
+- key: Cos93
+  text: "C. J. Costa, Complete minimal surfaces in ℝ³ of genus one and four planar embedded ends, Proc. Amer. Math. Soc. 119 (1993), 1279–1287."
+  doi: "10.1090/S0002-9939-1993-1160295-2"
+- key: KS96
+  text: "R. Kusner, N. Schmitt, The spinor representation of surfaces in space (1996)."
+  arxiv: "dg-ga/9610005"
+- key: Sha05
+  text: "E. I. Shamaev, On one family of minimal tori in ℝ³ with planar embedded ends, Siberian Math. J. 46 (2005), 1135–1152."
+  doi: "10.1007/s11202-005-0108-9"
+- key: BT14
+  text: "C. Bohle, I. A. Taimanov, Euclidean minimal tori with planar ends and elliptic solitons, Int. Math. Res. Not. (2014)."
+  arxiv: "1212.5138"
+- key: Hel20
+  text: "S. Heller, Willmore spheres in the 3-sphere revisited (2020)."
+  arxiv: "2003.06922"
+- key: HKM24
+  text: "J. Hirsch, R. Kusner, E. Mäder-Baumdicker, Geometry of complete minimal surfaces at infinity and the Willmore index of their inversions, Calc. Var. Partial Differential Equations 63 (2024), 190."
+  doi: "10.1007/s00526-024-02792-8"

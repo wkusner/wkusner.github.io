@@ -49,3 +49,13 @@
     Annuli and strips: free boundary minimal surfaces in the ball. The critical
     catenoid and its covers, and the immersed annuli of the inner and outer bands and genus two,
     each with a 3D view.
+- key: planar_ends
+  title: Minimal surfaces with planar ends
+  url: /atlas/planar-ends/
+  image: /assets/atlas/planar-ends-six.png
+  alt: A closed one-sided surface with six sheets through one point, the inversion of a minimal projective plane with six planar ends
+  blurb: >-
+    Complete minimal surfaces whose ends are all flat, each a sum of planes:
+    which numbers of ends occur on spheres, projective planes, tori and Klein
+    bottles, from the literature, and projective planes with six, eight, ten
+    and twelve ends computed here, each with a 3D view.
