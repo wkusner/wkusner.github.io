@@ -18,6 +18,7 @@
   .pe-controls .pe-wide { grid-column: 1 / -1; }
   .pe-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 6.5rem; align-items: center; gap: 0.5rem; }
   .pe-controls label { font-weight: 600; }
+  .pe-controls select { width: 100%; }
   .pe-controls input[type="range"] { min-width: 0; width: 100%; }
   .pe-controls output { text-align: right; font-variant-numeric: tabular-nums; }
   .pe-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
@@ -28,6 +29,9 @@
   .pe-table tr[aria-current="true"] td { font-weight: 700; }
   .pe-table button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
   .pe-scroll { overflow-x: auto; }
+  .pe-legend { margin-top: 0.1rem; }
+  .pe-sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 0.15em; margin: 0 0.15em 0 0.4em; vertical-align: -0.05em; }
+  .pe-bar { display: inline-block; width: 9rem; height: 0.7em; border-radius: 0.2em; vertical-align: -0.05em; margin: 0 0.3em; }
   .pe-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pe-refs { font-family: var(--wy-sans); font-size: 0.92rem; }
 </style>
@@ -81,6 +85,31 @@
       <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
       <output id="alpha-out" for="alpha">1.00</output>
     </div>
+    <div class="wy-field">
+      <label for="detail">Detail</label>
+      <input type="range" id="detail" min="1" max="3" step="1" value="2">
+      <output id="detail-out" for="detail">fine</output>
+    </div>
+    <div class="wy-field">
+      <label for="colour">Colour</label>
+      <select id="colour">
+        <option value="plain" selected>Plain</option>
+        <option value="sides">Two sides</option>
+        <option value="end">By nearest end</option>
+        <option value="height">By height</option>
+        <option value="dist">By distance</option>
+      </select>
+      <span></span>
+    </div>
+    <div class="wy-field">
+      <label for="pal">Palette</label>
+      <select id="pal">
+        <option value="ember">Ember</option>
+        <option value="viridis">Viridis</option>
+        <option value="spectrum">Spectrum</option>
+      </select>
+      <span></span>
+    </div>
     <div class="wy-field pe-wide">
       <div class="wy-group" role="group" aria-label="What to show">
         <button type="button" class="wy-btn" data-mode="inv" aria-pressed="true">Inverted: a closed surface</button>
@@ -90,11 +119,13 @@
     </div>
   </div>
   <p class="pe-where" id="where" aria-live="polite">Loading the surfaces…</p>
+  <p class="pe-where pe-legend" id="legend"></p>
 
   <h2>What you are looking at</h2>
   <p><em>The minimal surface in a ball</em> shows the part of the surface inside a ball about one of its points; <em>Ball</em> sets the radius. Far out the surface is n flat sheets, one for each end, and each sheet leaves the ball almost as a plane. The lengths are in units of the median distance of the surface from that point.</p>
   <p><em>Inverted</em> shows the image of the whole surface under inversion in a sphere, rescaled to fill the frame. Each flat sheet closes up to a smooth disc through the centre of the inversion <a href="#ref-Bry84">[Bry84]</a>, so the image is a closed one-sided surface with n sheets through one point. It is a critical point of the bending energy ∫H², with energy 4πn. <em>Centre</em> moves the centre of the inversion along a line, the axis where there is one; the picture changes, the energy does not. For three ends this is a Boy surface.</p>
   <p><em>The ends as lines</em> shows where the ends sit on the sphere that parametrises the surface. Opposite points of that sphere are the same point of the surface, so each end is a line through the centre. For six ends the six diagonals of an icosahedron are drawn thin, for comparison.</p>
+  <p><em>Colour</em> is for reading the picture. <em>By nearest end</em> gives each point of the surface the colour of the end it is closest to on the parameter sphere, so each flat sheet of the surface has one colour; with the ends as lines it colours the lines the same way. <em>By height</em> and <em>By distance</em> use the same number of faces for each colour, so the whole palette is used: height is along the line or axis that the inversion is centred on, distance is from the many-fold point in the inverted view and from the centre of the ball in the other. <em>Two sides</em> paints the two sides of the sheet differently. The surface has only one side, so the two colours meet along a seam where the sheet is glued to itself. <em>Detail</em> sets how finely the surface is cut into faces: a face is split while its edges are long or it is far from flat, and a vertex that a finer neighbour adds on an edge is added to the coarser face, so there are no gaps. While a slider is dragged the picture is drawn at normal detail.</p>
   <p>Lower <em>Part</em> to see how the surface is laid down, starting from one point, or <em>Opacity</em> to see through the sheets. The viewer draws faces back to front, without a depth buffer; where sheets cross, a face can be drawn in the wrong order. In the ball the cut edge is the edge of the mesh, not a curve of the surface.</p>
 
   <h2>A sum of planes</h2>
@@ -114,6 +145,8 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
   </table>
   </div>
   <p>A minimal projective plane has no half-turn symmetry: the half-turn would fix a circle of the surface, which would have to lie in the axis. So its rotations have odd order. Proved in the working notes, read by no one else. Computed here: for an even number of petals the ends of Kusner's flower are not symmetric under z ↦ −1/z̄, so that surface is a sphere with twice as many ends.</p>
+
+  <p>Kusner&rsquo;s flower with three ends carries the minimal Möbius band of twist 5/3, and a band of twist m/q lies in a projective plane with a q-fold rotation only if m &equiv; &plusmn;1 (mod q); this is proved in the working notes and read by no one else. The bands are on their own page: <a href="/atlas/minimal-annuli/moebius-bands/">minimal Möbius bands with an edge of constant curvature</a>, also listed among the <a href="/atlas/minimal-annuli/">free boundary minimal surfaces</a>.</p>
 
   <h2>What was computed</h2>
   <ul>
@@ -141,7 +174,7 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
   'use strict';
   var S = null, viewer = null, pending = false, mode = 'inv';
   var el = function (id) { return document.getElementById(id); };
-  var whichIn = el('which'), partIn = el('part'), alphaIn = el('alpha'), centreIn = el('centre'), ballIn = el('ball'), where = el('where');
+  var whichIn = el('which'), partIn = el('part'), alphaIn = el('alpha'), centreIn = el('centre'), ballIn = el('ball'), detailIn = el('detail'), colourIn = el('colour'), palIn = el('pal'), where = el('where');
   var TAU = 2 * Math.PI;
 
   // X(z) = Re sum_k V_k/(z - p_k); returns null at an end
@@ -155,78 +188,186 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     }
     return o;
   }
-  // the minimal surface in a ball: a grid on the hemisphere |z| <= 1, cut at the ball
-  function grid(s, v) {
-    var nr = 90, nc = 360, n = Math.round(nr * v.part / 8), rows = [], i, j, R2 = v.ball * v.ball;
-    for (i = 0; i <= n; i++) {
-      var t = Math.tan(0.25 * Math.PI * i / nr), r = [];
-      for (j = 0; j <= nc; j++) r.push(X(s, t * Math.cos(TAU * j / nc), t * Math.sin(TAU * j / nc)));
-      rows.push(r);
+  // ---- adaptive quad meshes with shared vertices and no cracks
+  // f(a, b) -> { p: [x, y, z], z: [x, y] (the point of the parameter plane), inside: bool }; a runs over [0, na/pa], b over [0, 1) and wraps.
+  // A cell is split in four while an edge is longer than tol, or its middle is far from the mean of its corners, or (o.cut) it crosses the edge of the ball.
+  // A vertex that a finer neighbour has made on an edge is added to the polygon of the coarser cell, so the mesh has no gaps.
+  function adaptive(f, o) {
+    var S = 1 << o.depth, NB = o.nb * S, tol = o.tol, res = null;
+    function dist(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
+    for (var pass = 0; pass < 8 && !res; pass++) {
+      var verts = [], cache = {}, leaves = [], over = false;
+      var key = function (I, J) { return o.pole && I === 0 ? '0' : I + ',' + (J % NB); };
+      var vert = function (I, J) {
+        var k = key(I, J), hit = cache[k];
+        if (hit !== undefined) return hit;
+        verts.push(f(I / (o.pa * S), (J % NB) / NB)); return (cache[k] = verts.length - 1);
+      };
+      var cell = function (I, J, s) {
+        var c = [vert(I, J), vert(I + s, J), vert(I + s, J + s), vert(I, J + s)], P = c.map(function (i) { return verts[i]; }), k, m = 0, nin = 0;
+        for (k = 0; k < 4; k++) { m = Math.max(m, dist(P[k].p, P[(k + 1) % 4].p)); if (P[k].inside) nin++; }
+        if (o.cut && nin === 0) return;
+        if (s > 1 && leaves.length < 1.5 * o.cap) {
+          var need = m > tol;
+          if (!need && o.cut && nin < 4 && m > 0.4 * tol) need = true;
+          if (!need) {
+            var q = f((I + s / 2) / (o.pa * S), ((J + s / 2) % NB) / NB).p, mean = [0, 0, 0];
+            for (k = 0; k < 4; k++) for (var d = 0; d < 3; d++) mean[d] += P[k].p[d] / 4;
+            need = dist(q, mean) > 0.35 * tol;
+          }
+          if (need) { var h = s / 2; cell(I, J, h); cell(I + h, J, h); cell(I + h, J + h, h); cell(I, J + h, h); return; }
+        }
+        leaves.push([I, J, s]);
+      };
+      for (var i = 0; i < o.na; i++) for (var j = 0; j < o.nb; j++) cell(i * S, j * S, S);
+      if (leaves.length > o.cap) { tol *= 1.25; continue; }
+      var faces = [];
+      leaves.forEach(function (L) {
+        var I = L[0], J = L[1], s = L[2], poly = [], u, h;
+        var add = function (a, b) { h = cache[key(a, b)]; if (h !== undefined && poly[poly.length - 1] !== h) poly.push(h); };
+        for (u = 0; u < s; u++) add(I + u, J);
+        for (u = 0; u < s; u++) add(I + s, J + u);
+        for (u = 0; u < s; u++) add(I + s - u, J + s);
+        for (u = 0; u < s; u++) add(I, J + s - u);
+        if (poly.length > 1 && poly[0] === poly[poly.length - 1]) poly.pop();
+        if (poly.length >= 3) faces.push(poly);
+      });
+      res = { verts: verts, faces: faces, tol: tol };
     }
-    // a vertex outside the ball is kept, pulled back to the sphere, if a neighbour is inside
-    var inside = rows.map(function (r) { return r.map(function (q) { return !!q && q[0] * q[0] + q[1] * q[1] + q[2] * q[2] <= R2; }); });
-    var near = function (a, b) { for (var da = -1; da <= 1; da++) for (var db = -1; db <= 1; db++) { var u = inside[a + da]; if (u && u[b + db]) return true; } return false; };
-    return rows.map(function (r, a) { return r.map(function (q, b) {
-      if (!q) return null;
-      if (inside[a][b]) return [q[0] / v.ball, q[1] / v.ball, q[2] / v.ball];
-      if (!near(a, b)) return null;
-      var m = Math.hypot(q[0], q[1], q[2]);
-      return [q[0] / m, q[1] / m, q[2] / m];
-    }); });
+    return res;
   }
-  // the inversion: cells of the hemisphere about z0, each split in four while its image is too large
+  var DETAIL = [null,
+    { cap: 20000, inv: 0.05, ball: 0.07, depth: 4 },
+    { cap: 60000, inv: 0.03, ball: 0.04, depth: 5 },
+    { cap: 150000, inv: 0.018, ball: 0.022, depth: 6 }];
+  // the minimal surface in a ball (radius 1 after scaling); a vertex outside the ball is pulled back to its sphere
+  function ballMesh(s, v) {
+    var det = DETAIL[v.detail], R = v.ball;
+    function f(a, b) {
+      var t = Math.tan(0.25 * Math.PI * a), zx = t * Math.cos(TAU * b), zy = t * Math.sin(TAU * b), q = X(s, zx, zy);
+      if (!q) q = X(s, zx + 1e-7, zy + 1e-7);
+      var m = Math.hypot(q[0], q[1], q[2]), inside = m <= R, k = inside ? 1 / R : 1 / m;
+      return { p: [q[0] * k, q[1] * k, q[2] * k], z: [zx, zy], inside: inside };
+    }
+    var na = Math.max(1, Math.round(24 * v.part / 8));
+    var r = adaptive(f, { na: na, nb: 96, pa: 24, depth: det.depth, tol: det.ball, cap: det.cap, pole: true, cut: true });
+    return { vertices: r.verts.map(function (q) { return q.p; }), zs: r.verts.map(function (q) { return q.z; }), faces: r.faces, origin: [0, 0, 0] };
+  }
+  // the inversion: the image of the hemisphere about z0, the point whose image is farthest from the centre of the inversion
   function invMesh(s, v) {
-    var c = [s.dir[0] * v.h, s.dir[1] * v.h, s.dir[2] * v.h], z0 = [0, 0], best = 1 / 0, i, j;
+    var det = DETAIL[v.detail], c = [s.dir[0] * v.h, s.dir[1] * v.h, s.dir[2] * v.h], z0 = [0, 0], i, j;
     function Y(zx, zy) {
       var q = X(s, zx, zy);
       if (!q) return [0, 0, 0];
       var d = [q[0] - c[0], q[1] - c[1], q[2] - c[2]], m = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
       return [d[0] / m, d[1] / m, d[2] / m];
     }
-    // z0: the point of the hemisphere whose image is nearest the centre of the inversion, the far side of the picture
     var rad = 0;
     for (i = 1; i <= 40; i++) for (j = 0; j < 96; j++) {
       var tt = Math.tan(0.25 * Math.PI * i / 40), zx = tt * Math.cos(TAU * j / 96), zy = tt * Math.sin(TAU * j / 96), y = Y(zx, zy), m = Math.hypot(y[0], y[1], y[2]);
       if (m > rad) { rad = m; z0 = [zx, zy]; }
     }
-    function P(a, b) {                               // a in [0, 1]: colatitude/90 degrees about z0; b in [0, 1]: longitude/turn
+    function f(a, b) {                               // a: colatitude/90 degrees about z0; b: longitude/turn
       var t = Math.tan(0.25 * Math.PI * a), wx = t * Math.cos(TAU * b), wy = t * Math.sin(TAU * b);
       var ax = wx + z0[0], ay = wy + z0[1], bx = 1 - (z0[0] * wx + z0[1] * wy), by = -(z0[0] * wy - z0[1] * wx), bm = bx * bx + by * by;
-      return Y((ax * bx + ay * by) / bm, (ay * bx - ax * by) / bm);       // z = (w + z0)/(1 - conj(z0) w), a rotation of the sphere
+      var zx = (ax * bx + ay * by) / bm, zy = (ay * bx - ax * by) / bm;        // z = (w + z0)/(1 - conj(z0) w), a rotation of the sphere
+      return { p: Y(zx, zy), z: [zx, zy], inside: true };
     }
-    var verts = [], faces = [], tol = 0.05 * rad, NA = 28, NB = 112, amax = v.part / 8, CAP = 30000;
-    function dist(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
-    function cell(a0, a1, b0, b1, p00, p10, p11, p01, depth) {
-      if (depth < 4 && faces.length < CAP && Math.max(dist(p00, p10), dist(p10, p11), dist(p11, p01), dist(p01, p00)) > tol) {
-        var am = (a0 + a1) / 2, bmid = (b0 + b1) / 2, pm0 = P(am, b0), pm1 = P(am, b1), p0m = P(a0, bmid), p1m = P(a1, bmid), pmm = P(am, bmid);
-        cell(a0, am, b0, bmid, p00, pm0, pmm, p0m, depth + 1); cell(am, a1, b0, bmid, pm0, p10, p1m, pmm, depth + 1);
-        cell(am, a1, bmid, b1, pmm, p1m, p11, pm1, depth + 1); cell(a0, am, bmid, b1, p0m, pmm, pm1, p01, depth + 1);
-        return;
-      }
-      var k = verts.length; verts.push(p00, p10, p11, p01); faces.push([k, k + 1, k + 2, k + 3]);
-    }
-    var na = Math.max(1, Math.round(NA * amax)), G = [];
-    for (i = 0; i <= na; i++) { var row = []; for (j = 0; j <= NB; j++) row.push(P(i / NA, j / NB)); G.push(row); }
-    for (var pass = 0; pass < 6; pass++) {            // if the cap on faces is reached, start again with a coarser tolerance
-      verts = []; faces = [];
-      for (i = 0; i < na; i++) for (j = 0; j < NB; j++) cell(i / NA, (i + 1) / NA, j / NB, (j + 1) / NB, G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1], 0);
-      if (faces.length < CAP) break;
-      tol *= 1.4;
-    }
-    // move the middle of the bounding box to the origin and scale to radius 1; the centre of the inversion is marked
-    var lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0], r1 = 0;
-    verts.forEach(function (q) { for (var a = 0; a < 3; a++) { if (q[a] < lo[a]) lo[a] = q[a]; if (q[a] > hi[a]) hi[a] = q[a]; } });
+    var na = Math.max(1, Math.round(28 * v.part / 8));
+    var r = adaptive(f, { na: na, nb: 112, pa: 28, depth: det.depth, tol: det.inv * rad, cap: det.cap, pole: true, cut: false });
+    // the middle of the bounding box to the origin, scaled to radius 1; the centre of the inversion is marked
+    var lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0], r1 = 0, a;
+    r.verts.forEach(function (q) { for (a = 0; a < 3; a++) { if (q.p[a] < lo[a]) lo[a] = q.p[a]; if (q.p[a] > hi[a]) hi[a] = q.p[a]; } });
     var mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
-    verts.forEach(function (q) { r1 = Math.max(r1, dist(q, mid)); });
-    return { vertices: verts.map(function (q) { return [(q[0] - mid[0]) / r1, (q[1] - mid[1]) / r1, (q[2] - mid[2]) / r1]; }), faces: faces,
-             mark: [-mid[0] / r1, -mid[1] / r1, -mid[2] / r1] };
+    r.verts.forEach(function (q) { r1 = Math.max(r1, Math.hypot(q.p[0] - mid[0], q.p[1] - mid[1], q.p[2] - mid[2])); });
+    var origin = [-mid[0] / r1, -mid[1] / r1, -mid[2] / r1];
+    return { vertices: r.verts.map(function (q) { return [(q.p[0] - mid[0]) / r1, (q.p[1] - mid[1]) / r1, (q.p[2] - mid[2]) / r1]; }),
+             zs: r.verts.map(function (q) { return q.z; }), faces: r.faces, origin: origin, mark: origin };
   }
   function onSphere(p) { var m = p[0] * p[0] + p[1] * p[1] + 1; return [2 * p[0] / m, 2 * p[1] / m, (m - 2) / m]; }
+
+  // ---- colour
+  var PAL = {
+    ember:    ['#a3321a', '#e0782a', '#e8b84a', '#5fa8c4', '#2d6fb0', '#1b3a75'],
+    viridis:  ['#440154', '#3b528b', '#21908d', '#5dc863', '#fde725'],
+    spectrum: ['#7b2fa6', '#2f5fd0', '#1aa3b8', '#37b24d', '#e0b81a', '#e8590c', '#c92a2a']
+  };
+  function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function ramp(name, t) {
+    var st = PAL[name], x = Math.min(0.999999, Math.max(0, t)) * (st.length - 1), i = Math.floor(x), f = x - i, a = hex(st[i]), b = hex(st[i + 1]), o = '#';
+    for (var k = 0; k < 3; k++) { var h = Math.round(a[k] + (b[k] - a[k]) * f).toString(16); o += (h.length < 2 ? '0' : '') + h; }
+    return o;
+  }
+  function endColour(name, k) { return ramp(name, (0.07 + k * 0.6180339887) % 1); }   // golden-ratio steps keep neighbouring ends apart
+  // a value for every face: the end nearest its middle (0 .. n-1), the height along the axis, or the distance from the origin of the picture
+  function faceValues(g, s, mode) {
+    var ends = s.p.map(onSphere), out = [];
+    g.faces.forEach(function (f) {
+      var cx = 0, cy = 0, cz = 0, zx = 0, zy = 0, k;
+      for (k = 0; k < f.length; k++) { var q = g.vertices[f[k]]; cx += q[0]; cy += q[1]; cz += q[2]; var z = g.zs[f[k]]; zx += z[0]; zy += z[1]; }
+      cx /= f.length; cy /= f.length; cz /= f.length; zx /= f.length; zy /= f.length;
+      if (mode === 'end') {
+        var w = onSphere([zx, zy]), best = -2, bk = 0;
+        for (k = 0; k < ends.length; k++) { var d = w[0] * ends[k][0] + w[1] * ends[k][1] + w[2] * ends[k][2]; if (d > best) { best = d; bk = k; } }
+        out.push(bk % s.n);
+      } else if (mode === 'height') out.push(cx * s.dir[0] + cy * s.dir[1] + cz * s.dir[2]);
+      else out.push(Math.hypot(cx - g.origin[0], cy - g.origin[1], cz - g.origin[2]));
+    });
+    return out;
+  }
+  // the scene's meshes: one per colour (the viewer takes one colour for a mesh), each with only the vertices it uses
+  function meshesOf(g, s, v) {
+    var base = { grid: true, alpha: v.alpha };
+    if (v.colour === 'plain') return [Object.assign({ vertices: g.vertices, faces: g.faces }, base)];
+    if (v.colour === 'sides') return [Object.assign({ vertices: g.vertices, faces: g.faces, color: 'accent', back: 'up' }, base)];
+    var vals = faceValues(g, s, v.colour), nbin, bin = [], k;
+    if (v.colour === 'end') { nbin = s.n; bin = vals; }
+    else {
+      // equal numbers of faces in every colour, so that the whole range of colours is used
+      var order = vals.map(function (x, i) { return i; }).sort(function (i, j) { return vals[i] - vals[j]; });
+      nbin = 32; bin = new Array(vals.length);
+      order.forEach(function (i, r) { bin[i] = Math.min(nbin - 1, Math.floor(nbin * r / order.length)); });
+    }
+    var groups = [], out = [];
+    for (k = 0; k < nbin; k++) groups.push([]);
+    g.faces.forEach(function (f, i) { groups[bin[i]].push(f); });
+    groups.forEach(function (fs, b) {
+      if (!fs.length) return;
+      var map = {}, vs = [];
+      var faces = fs.map(function (f) { return f.map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(g.vertices[i]); } return map[i]; }); });
+      out.push(Object.assign({ vertices: vs, faces: faces, color: v.colour === 'end' ? endColour(v.pal, b) : ramp(v.pal, (b + 0.5) / nbin) }, base));
+    });
+    return out;
+  }
+  function legend(s, v) {
+    var L = el('legend'), words = { height: ['low', 'high', 'height along the axis, equal numbers of faces in each colour'], dist: ['near', 'far', 'distance from the many-fold point, equal numbers of faces in each colour'] };
+    if (mode === 'ends' && v.colour !== 'end' || v.colour === 'plain' || v.colour === 'sides') {
+      L.textContent = v.colour === 'sides' && mode !== 'ends' ? 'Two colours: the two sides of the sheet. A projective plane has only one side, so the colours meet along a seam.' : '';
+      return;
+    }
+    var h = '';
+    if (v.colour === 'end') {
+      h = 'Colour: the end nearest each point of the surface. ';
+      for (var k = 0; k < s.n; k++) h += '<span class="pe-sw" style="background:' + endColour(v.pal, k) + '"></span>' + (k + 1) + ' ';
+    } else {
+      var w = words[v.colour].slice(), st = [];
+      if (v.colour === 'dist' && mode === 'min') w[2] = 'distance from the centre of the ball, equal numbers of faces in each colour';
+      for (var i = 0; i <= 8; i++) st.push(ramp(v.pal, i / 8));
+      h = 'Colour: ' + w[2] + '. ' + w[0] + ' <span class="pe-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span> ' + w[1];
+    }
+    L.innerHTML = h;
+  }
+  var gcache = { key: null, g: null }, quick = false;     // the mesh is kept while only colours or opacity change
+  function geom(s, v) {
+    var key = [mode, v.k, v.part, v.detail, mode === 'inv' ? v.h : v.ball].join('|');
+    if (gcache.key !== key) { gcache.g = mode === 'inv' ? invMesh(s, v) : ballMesh(s, v); gcache.key = key; }
+    return gcache.g;
+  }
   function scene(s, v) {
     var views = [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1.2 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1.2 }];
     if (mode === 'ends') {
       var pts = s.p.map(onSphere), lines = [];
-      for (var k = 0; k < s.n; k++) lines.push({ pts: [pts[k], pts[k + s.n]], color: 'accent', width: 2.2 });
+      for (var k = 0; k < s.n; k++) lines.push({ pts: [pts[k], pts[k + s.n]], color: v.colour === 'end' ? endColour(v.pal, k) : 'accent', width: 2.2 });
       if (s.ico) s.ico.forEach(function (w) { lines.push({ pts: [w, [-w[0], -w[1], -w[2]]], color: 'ink', width: 0.8, alpha: 0.55 }); });
       return {
         version: 1, title: 'The ends of the surface with ' + s.n + ' ends, as ' + s.n + ' lines through the centre of a sphere',
@@ -236,23 +377,23 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
       };
     }
     if (mode === 'inv') {
-      var g = invMesh(s, v);
+      var g = geom(s, v);
       return {
         version: 1, title: 'Inversion of the minimal projective plane with ' + s.n + ' planar ends',
         alt: 'A closed one-sided surface with ' + s.n + ' sheets through one point; drag to rotate.',
         view: { yaw: 20, pitch: 25, zoom: 1.15 }, views: views, bounds: { center: [0, 0, 0], radius: 1 },
-        mesh: { vertices: g.vertices, faces: g.faces, grid: true, alpha: v.alpha },
-        points: [g.mark], pointStyle: { color: 'up', radius: 5 }
+        mesh: meshesOf(g, s, v), points: [g.mark], pointStyle: { color: 'up', radius: 5 }
       };
     }
+    var b = geom(s, v);
     return {
       version: 1, title: 'Minimal projective plane with ' + s.n + ' planar ends, in a ball',
       alt: 'The part of a minimal surface inside a ball, with ' + s.n + ' nearly flat sheets leaving it; drag to rotate.',
-      view: { yaw: 20, pitch: 25, zoom: 1.15 }, views: views,
-      atlas: { sphere: true, surface: { type: 'grid', X: grid(s, v), alpha: v.alpha, edges: [] } }
+      view: { yaw: 20, pitch: 25, zoom: 1.15 }, views: views, bounds: { center: [0, 0, 0], radius: 1 },
+      atlas: { sphere: true }, mesh: meshesOf(b, s, v)
     };
   }
-  function values() { return { k: Math.round(+whichIn.value), part: Math.round(+partIn.value), alpha: +alphaIn.value, h: +centreIn.value, ball: +ballIn.value }; }
+  function values() { return { k: Math.round(+whichIn.value), part: Math.round(+partIn.value), alpha: +alphaIn.value, h: +centreIn.value, ball: +ballIn.value, detail: quick ? 1 : Math.round(+detailIn.value), colour: colourIn.value, pal: palIn.value }; }
   function labels(v) {
     var s = S[v.k];
     el('which-out').textContent = s.n + ' ends';
@@ -260,6 +401,8 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     el('alpha-out').textContent = v.alpha.toFixed(2);
     el('centre-out').textContent = v.h.toFixed(2);
     el('ball-out').textContent = v.ball.toFixed(2);
+    el('detail-out').textContent = ['', 'normal', 'fine', 'finest'][Math.round(+detailIn.value)];
+    palIn.disabled = v.colour === 'plain' || v.colour === 'sides';
     centreIn.disabled = mode !== 'inv'; ballIn.disabled = mode !== 'min';
     var sym = s.fold > 1 ? 'a ' + s.fold + '-fold rotation' : 'no symmetry';
     where.textContent = s.title + ' (' + sym + '; ' + (s.status === 'cited' ? 'from the literature' : 'pending') + '). ' +
@@ -275,10 +418,15 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     pending = false;
     if (!S || !viewer || viewer.state !== 'ready') return;
     var v = values(), sc = scene(S[v.k], v);
-    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
+    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw(); legend(S[v.k], v);
   }
   function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
-  [partIn, alphaIn, centreIn, ballIn].forEach(function (i) { i.addEventListener('input', changed); });
+  [partIn, alphaIn, centreIn, ballIn, detailIn, colourIn, palIn].forEach(function (i) { i.addEventListener('input', changed); });
+  // while a slider is being dragged the mesh is drawn at normal detail; on release, at the detail chosen
+  [partIn, centreIn, ballIn, whichIn].forEach(function (i) {
+    i.addEventListener('input', function () { quick = true; });
+    i.addEventListener('change', function () { quick = false; changed(); });
+  });
   whichIn.addEventListener('input', function () { centreIn.value = S[Math.round(+whichIn.value)].h0; changed(); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
     b.addEventListener('click', function () {
@@ -324,6 +472,12 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
       if (key === 'h') centreIn.value = val;
       if (key === 'ball') ballIn.value = val;
       if (key === 'part') partIn.value = val;
+      if (key === 'detail' && val >= 1 && val <= 3) detailIn.value = Math.round(val);
+    });
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var t = kv.split('=');
+      if (t[0] === 'color' && ['plain', 'sides', 'end', 'height', 'dist'].indexOf(t[1]) >= 0) colourIn.value = t[1];
+      if (t[0] === 'pal' && PAL[t[1]]) palIn.value = t[1];
     });
     var v = values();
     viewer = Walleye.mount('#viewer', scene(S[v.k], v), { caption: false });

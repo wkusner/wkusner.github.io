@@ -62,3 +62,5 @@ The annuli of spectral genus at most one are classified in a proof tree, with a 
 Pending, computed and not proved: the genus-two annulus G2 18/11 lies in a one-parameter family of closed free boundary minimal annuli with the same rot and area. [An adjustable model of the family](/atlas/minimal-annuli/genus-two-family/).
 
 Pending: closed minimal Möbius bands of spectral genus one whose single edge is a curve of constant curvature and an asymptotic line, one for each twist m/q with m and q odd and 1 < m/q < 2. That the bands exist on the whole strip between the pole lines has a written proof, read by a blind AI referee and by no person; the edge is computed. They are not free boundary: there is no free boundary minimal Möbius band in the ball [[TC24]](#ref-TC24). [A model of ten bands](/atlas/minimal-annuli/moebius-bands/).
+
+The Möbius bands, and the strips whose ends are flat, are also listed under [minimal surfaces with planar ends](/atlas/planar-ends/), with an [adjustable model of minimal projective planes with planar ends](/atlas/planar-ends/projective-planes/).
