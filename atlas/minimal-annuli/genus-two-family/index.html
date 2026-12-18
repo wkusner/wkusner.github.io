@@ -101,6 +101,7 @@
         <button type="button" class="wy-btn" data-kappa="0">κ = 0</button>
         <button type="button" class="wy-btn" data-kappa="0.25">κ = ¼</button>
         <button type="button" class="wy-btn" data-kappa="0.5">κ = ½</button>
+        <button type="button" class="wy-btn" data-kappa="0.75">κ = ¾</button>
         <button type="button" class="wy-btn" id="play" aria-pressed="false">Sweep κ</button>
       </div>
     </div>
@@ -118,7 +119,7 @@
 
   <h2>What you are looking at</h2>
   <p>The surface sits inside the unit sphere and meets it at right angles along its two edges, drawn in red. Its axis is the z axis of the triad. One period of the surface is a turn by 18/11 of a full circle about that axis, so the whole annulus is 11 copies and winds 18 times. Lower <em>Periods</em> to see how one piece is laid down, or <em>Opacity</em> to see through the sheets.</p>
-  <p>At κ = 0 this is <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>, the genus-two annulus of TR-2026-1, Theorem 7. At κ = ½ it is a second annulus with the same symmetry. In between, the surface keeps the reflection in the plane z = 0, which exchanges the two edges, and the rotations of order 11, and loses the reflections in planes through the axis. κ is a point of a circle of length 1, and κ and 1 − κ give the same surface. So the slider goes once round the circle, 0 to 1, and returns to G2 18/11; the surface runs from κ = 0 to κ = ½ and back along the same shapes, and <em>Sweep κ</em> goes once round in 40 seconds at a steady rate, slowing to rest at κ = 0, ½ and 1, where the shape turns round, so that it does not jerk there. The members are computed for κ in [0, ½] only.</p>
+  <p>At κ = 0 this is <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>, the genus-two annulus of TR-2026-1, Theorem 7. At κ = ½ it is a second annulus with the same symmetry. In between, the surface keeps the reflection in the plane z = 0, which exchanges the two edges, and the rotations of order 11, and loses the reflections in planes through the axis. κ is a point of a circle of length 1, and the slider goes once round it, 0 to 1, back to G2 18/11. The members are computed for κ in [0, ½]. Beyond ½ the page draws the mirror image, in the plane y = 0, of the member 1 − κ. This is what the family does there: extrapolating the computed members one and two steps (0.02, 0.04) past κ = 0 and past κ = ½ gives, to 0.004 to 0.009 of the radius of the sphere (the extrapolation error is of that size), the mirror images of the members on the computed side, and not the members themselves. So the surface passes through G2 18/11 and through the second annulus without turning back, and <em>Sweep κ</em> goes once round in 40 seconds at a constant rate. The members are computed for κ in [0, ½] only.</p>
   <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
 
   <h2>Inversion</h2>
@@ -174,6 +175,8 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   }
   // one period at kappa: cubic interpolation (Lagrange, four nearest computed members, one-sided at the ends)
   // κ lives on a circle of length 1, and κ and 1 − κ give the same surface: the computed members cover κ in [0, ½]
+  // beyond ½ the family continues as the mirror image, in the plane y = 0, of the member 1 − κ (checked on the extrapolated family; see the text)
+  function mirrored(kappa) { return kappa - Math.floor(kappa) > 0.5; }
   function fold(kappa) { var k = kappa - Math.floor(kappa); return k > 0.5 ? 1 - k : k; }
   function member(kappa) {
     var n = fam.length, x = fold(kappa) * (n - 1) / 0.5, j = Math.min(Math.floor(x), n - 2), t = x - j;
@@ -189,10 +192,11 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     var j = Math.min(far.members.length - 1, Math.max(0, Math.round(fold(kappa) / 0.05))), M = far.members[j];
     if (!M.P) M.P = decode(M.q);
     var P = M.P, f = M.rmax / SCALE, rows = [], m, k, i, nt = far.cols, ang = ROT * M.sign;
+    var flip = mirrored(kappa), ys = flip ? -1 : 1;
     function row(m, k) {
       var c = Math.cos(m * ang), s = Math.sin(m * ang), r = [];
-      for (i = 0; i < nt; i++) { var o = 3 * (k * nt + i); r.push([f * (c * P[o] - s * P[o + 1]), f * (s * P[o] + c * P[o + 1]), f * P[o + 2]]); }
-      return r;
+      for (i = 0; i < nt; i++) { var o = 3 * (k * nt + i); r.push([f * (c * P[o] - s * P[o + 1]), ys * f * (s * P[o] + c * P[o + 1]), f * P[o + 2]]); }
+      return flip ? r.reverse() : r;                                     // a mirror image: reverse the winding so that the two sides keep their colours
     }
     for (m = 0; m < periods; m++) for (k = 0; k < far.rows; k++) rows.push(row(m, k));
     rows.push(row(periods, 0));
@@ -251,10 +255,11 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   }
   function baseScene(kappa, periods, alpha) {
     var P = member(kappa), rows = [], m, k, j, st = STRIDE[detailNow()] || 2, rpp = 0;
+    var flip = mirrored(kappa), ys = flip ? -1 : 1;
     function row(m, k) {
       var c = Math.cos(m * ROT), s = Math.sin(m * ROT), r = [];
-      for (j = 0; j < NT; j += st) { var o = 3 * (k * NT + j); r.push([c * P[o] - s * P[o + 1], s * P[o] + c * P[o + 1], P[o + 2]]); }
-      return r;
+      for (j = 0; j < NT; j += st) { var o = 3 * (k * NT + j); r.push([c * P[o] - s * P[o + 1], ys * (s * P[o] + c * P[o + 1]), P[o + 2]]); }
+      return flip ? r.reverse() : r;
     }
     for (k = 0; k < NTH; k += st) rpp++;
     for (m = 0; m < periods; m++) for (k = 0; k < NTH; k += st) rows.push(row(m, k));
@@ -361,7 +366,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     L.innerHTML = h;
   }
   function describe(kappa) {
-    var f = fold(kappa), same = Math.abs(f - kappa) > 1e-9 ? ' (the surface of κ = ' + f.toFixed(3) + ')' : '';
+    var f = fold(kappa), same = Math.abs(f - kappa) > 1e-9 ? ' (the mirror image, in the plane y = 0, of κ = ' + f.toFixed(3) + ')' : '';
     if (f < 0.0025) return 'κ = ' + (kappa < 0.0025 ? '0' : '1') + ': G2 18/11, with all its reflections.';
     if (f > 0.4975) return 'κ = ½: the second annulus with all its reflections.';
     return 'κ = ' + kappa.toFixed(3) + same + ': only the reflection in z = 0 and the rotations of order 11.';
@@ -408,33 +413,12 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   function stop() {
     if (playing) { cancelAnimationFrame(playing); playing = 0; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = 'Sweep κ'; if (sweepDrop) { sweepDrop = 0; changed(); } }
   }
-  // the loop in κ. The surface does not slow down on its own at κ = 0 and ½ (it moves at about the same speed all the way), and
-  // the shapes at κ and 1 − κ coincide, so a constant rate would make it turn round with a jerk there. The speed of κ therefore
-  // falls like the square root of the distance to 0, ½ and 1 (as for something thrown up and falling back), so that the shape
-  // comes to rest at the turning points and leaves them smoothly; between them it is constant.
-  var LOOP = null;
-  function loopTable() {
-    if (LOOP) return LOOP;
-    var n = 4000, W = 0.06, T = new Float64Array(n + 1), i, k, d;
-    for (i = 0; i < n; i++) {
-      k = (i + 0.5) / n; d = Math.min(k % 0.5, 0.5 - (k % 0.5));
-      T[i + 1] = T[i] + (1 / n) / Math.sqrt(Math.min(1, d / W));
-    }
-    for (i = 0; i <= n; i++) T[i] /= T[n];
-    return (LOOP = { n: n, T: T });
-  }
-  function loopTime(k) { var L = loopTable(), x = k * L.n, i = Math.min(L.n - 1, Math.floor(x)); return L.T[i] + (x - i) * (L.T[i + 1] - L.T[i]); }
-  function loopKappa(u) {
-    var L = loopTable(), lo = 0, hi = L.n, mid;
-    while (hi - lo > 1) { mid = (lo + hi) >> 1; if (L.T[mid] <= u) lo = mid; else hi = mid; }
-    return (lo + (u - L.T[lo]) / (L.T[lo + 1] - L.T[lo])) / L.n;
-  }
   function play() {
-    var t0 = performance.now(), u0 = loopTime(Math.min(1, Math.max(0, +kappaIn.value))), period = 40000, last = t0, ema = 16, frames = 0, lastDrop = t0;
+    var t0 = performance.now(), u0 = Math.min(1, Math.max(0, +kappaIn.value)), period = 40000, last = t0, ema = 16, frames = 0, lastDrop = t0;
     sweepDrop = 0;
     playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = 'Stop';
     (function tick(now) {
-      var k = loopKappa((u0 + (now - t0) / period) % 1);
+      var k = (u0 + (now - t0) / period) % 1;                              // once round the circle at a constant rate
       kappaIn.value = k.toFixed(5);
       labels(values()); redraw();                                        // in this frame, not the next
       frames++; ema = 0.9 * ema + 0.1 * (now - last); last = now;
