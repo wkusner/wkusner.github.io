@@ -722,10 +722,10 @@
     if (on === !!this._chk || this.state !== 'ready') return;
     if (on) {
       this._chk = { scene: this.scene, geo: this.geo, view: assign({}, this.view), pan: this.pan.slice() };
-      var sc = practiceScene();
-      this.stopAnim(); this.scene = sc; this.geo = buildScene(sc); this.view = assign({}, START, sc.view); this.pan = [0, 0];
+      var sc = practiceScene(), z0 = this.view.zoom;
+      this.stopAnim(); this.scene = sc; this.geo = buildScene(sc); this.view = assign({}, START, sc.view); this.view.zoom = z0 * sc.view.zoom; this.pan = this.pan.slice();   // your picture size and position carry over
     } else {
-      var c = this._chk; this._chk = null; this.scene = c.scene; this.geo = c.geo; this.view = c.view; this.pan = c.pan;
+      var c = this._chk, zc = this.view.zoom / practiceScene().view.zoom; this._chk = null; this.scene = c.scene; this.geo = c.geo; this.view = c.view; this.view.zoom = zc; /* the size and position you set stay */
     }
     this._css = null; if (this.chkBtn) this.chkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (this.chkNote) this.chkNote.hidden = !on;
@@ -735,7 +735,9 @@
     var self = this, id = 'wy-fit-' + this.id;
     var panel = this.mk('div', 'wy-fit', { id: id, hidden: '', role: 'region', 'aria-labelledby': id + '-title' });
     var title = make('p', 'wy-keys-title', { id: id + '-title', tabindex: '-1' }, 'Fit the stereo views to your eyes');
-    panel.appendChild(title);
+    var x = make('button', 'wy-btn wy-fit-x', { type: 'button', 'aria-label': 'Close the fit panel' }, 'Close');   // stays at the top however short the viewer is
+    x.addEventListener('click', function () { self.toggleFit(false); });
+    panel.appendChild(x); panel.appendChild(title);
     this.fitRows = {};
     FIT.forEach(function (f) {
       var row = make('div', 'wy-fit-row'), lab = make('label', null, { 'for': id + '-' + f[0] }, f[1]);
@@ -771,10 +773,20 @@
     panel.appendChild(acts);
     this.fitPanel = panel; this.fitTitle = title; this.syncFit();
   };
+  // the panel sits beside the two views when the margin is wide enough; otherwise it gets a strip of its own and the
+  // pictures are laid out in what is left, so that it never covers them
   P.placeFit = function () {
-    var f = this.fitPanel; if (!f || f.hidden) return;
-    var L = this.layout(), margin = L.stereo ? L.panes[0].x : 0;
-    f.style.width = margin >= 150 ? Math.floor(margin - 14) + 'px' : '';
+    var f = this.fitPanel; if (!f) return;
+    var want = 0, wide = '';
+    if (!f.hidden) {
+      this.fitReserve = 0;
+      var L = this.layout(), margin = L.stereo ? L.panes[0].x : 0;
+      if (margin >= 150) wide = Math.floor(margin - 14) + 'px';
+      else { want = Math.round(Math.min(272, 0.42 * this.W)) + 12; wide = (want - 12) + 'px'; }
+    }
+    f.style.width = wide;
+    if (want !== (this.fitReserve || 0) || want) { this.fitReserve = want; if (this._fitDrawn !== want) { this._fitDrawn = want; this.draw(); } }
+    else this._fitDrawn = 0;
   };
   P.syncFit = function () {
     if (!this.fitRows) return;
@@ -794,6 +806,7 @@
     if (open === isOpen) return;
     this.fitPanel.hidden = !open;
     if (!open && this._chk) this.setCheck(false);
+    if (!open) { this.fitReserve = 0; this._fitDrawn = 0; this.draw(); }
     if (this.fitBtn) this.fitBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { this.syncFit(); this.placeFit(); this.fitTitle.focus({ preventScroll: true }); }
     else if (this.fitBtn) this.fitBtn.focus({ preventScroll: true });
@@ -1314,15 +1327,15 @@
 
   // pane layout: the stage is always two panes wide; mono, anaglyph and wiggle use the scale of a stereo pane
   P.layout = function () {
-    var W = this.W, H = this.H, s = this.S(), m = this.mode, half = W / 2, pw = half;
+    var x0 = this.fitReserve || 0, W = this.W - x0, H = this.H, s = this.S(), m = this.mode, half = W / 2, pw = half;   // x0: a strip kept clear for the Fit panel
     var stereo = m === 'parallel' || m === 'cross';
     if (m === 'parallel') pw = Math.min(half, s.separationMm * s.pxPerMm);           // pane centres <= separation
     else if (m === 'cross' && s.crossMaxMm > 0) pw = Math.min(half, s.crossMaxMm * s.pxPerMm);
     var panes;
     if (stereo) {
-      var l = { x: W / 2 - pw, y: 0, w: pw, h: H, eye: m === 'parallel' ? -1 : 1 }, r = { x: W / 2, y: 0, w: pw, h: H, eye: m === 'parallel' ? 1 : -1 };
+      var l = { x: x0 + W / 2 - pw, y: 0, w: pw, h: H, eye: m === 'parallel' ? -1 : 1 }, r = { x: x0 + W / 2, y: 0, w: pw, h: H, eye: m === 'parallel' ? 1 : -1 };
       panes = [l, r];
-    } else panes = [{ x: 0, y: 0, w: W, h: H, eye: m === 'wiggle' ? this.eye : 0 }];
+    } else panes = [{ x: x0, y: 0, w: W, h: H, eye: m === 'wiggle' ? this.eye : 0 }];
     return { panes: panes, stereo: stereo, boxW: stereo ? pw : half, S: Math.min(stereo ? pw : half, H) };
   };
 
