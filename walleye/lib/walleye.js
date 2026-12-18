@@ -696,6 +696,31 @@
     ['separationMm', 'Parallel gap', 30, 80, 1, function (v) { return v + ' mm'; }, 'the largest distance between the centres of the two views'],
     ['crossMaxMm', 'Cross-eyed width', 0, 300, 5, function (v) { return +v ? v + ' mm' : 'widest'; }, 'the largest width of each view; 0 lets it fill half the stage']
   ];
+  function practiceScene() {                      // a gridded wall behind a staircase of seven bars: the right-hand bars are nearest, and brighter
+    var wall = { vertices: [], faces: [], color: 'surface', grid: true }, nx = 14, ny = 8, i, j, meshes = [wall];
+    for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) wall.vertices.push([-1.4 + 2.8 * i / nx, -0.9 + 1.8 * j / ny, -0.6]);
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var a = j * (nx + 1) + i; wall.faces.push([a, a + 1, a + nx + 2, a + nx + 1]); }
+    var cols = ['#1b3a75', '#2d6fb0', '#5fa8c4', '#8fbf9a', '#e8b84a', '#e0782a', '#c4411f'];
+    for (i = 0; i < 7; i++) {
+      var x = -1.0 + i * 0.33, z = -0.45 + i * 0.27, w = 0.13, h = 0.75, v = [];
+      [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].forEach(function (q) { v.push([x + w * q[0], -0.05 + h * q[1] / 2, z + w * q[2]]); });
+      meshes.push({ vertices: v, faces: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]], color: cols[i], wire: true });
+    }
+    return { version: 1, id: 'fit-check', title: 'Check: a staircase of bars in front of a wall', view: { yaw: 12, pitch: 8, zoom: 1.6 }, guides: { axes: false, floor: false, sphere: false }, mesh: meshes };
+  }
+  P.setCheck = function (on) {
+    if (on === !!this._chk || this.state !== 'ready') return;
+    if (on) {
+      this._chk = { scene: this.scene, geo: this.geo, view: assign({}, this.view), pan: this.pan.slice() };
+      var sc = practiceScene();
+      this.stopAnim(); this.scene = sc; this.geo = buildScene(sc); this.view = assign({}, START, sc.view); this.pan = [0, 0];
+    } else {
+      var c = this._chk; this._chk = null; this.scene = c.scene; this.geo = c.geo; this.view = c.view; this.pan = c.pan;
+    }
+    this._css = null; if (this.chkBtn) this.chkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (this.chkNote) this.chkNote.hidden = !on;
+    this.changed('check');
+  };
   P.buildFit = function () {
     var self = this, id = 'wy-fit-' + this.id;
     var panel = this.mk('div', 'wy-fit', { id: id, hidden: '', role: 'region', 'aria-labelledby': id + '-title' });
@@ -722,6 +747,10 @@
     fr.appendChild(fc); fr.appendChild(doc.createTextNode(' Frames and dots')); fr.title = 'the frames and dots around the two views help the eyes fuse';
     panel.appendChild(fr);
     ['wheel', 'pointerdown'].forEach(function (t) { panel.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    var cb = make('button', 'wy-btn', { type: 'button', 'aria-pressed': 'false' }, 'Check: staircase of bars');
+    cb.addEventListener('click', function () { self.setCheck(!self._chk); });
+    var cn = make('p', 'wy-fit-note2', { hidden: '' }, 'The seven bars should climb toward you from left to right, the red one nearest, all in front of the wall. If the right end sinks away instead, you are fusing the other way: choose the other mode (S). In Mono there is no depth to check.');
+    this.chkBtn = cb; this.chkNote = cn; panel.appendChild(cb); panel.appendChild(cn);
     var acts = make('p', 'wy-fit-acts');
     var reset = make('button', 'wy-btn', { type: 'button' }, 'Reset to the defaults');
     reset.addEventListener('click', function () { self.fitSet({ baseline: DEFAULTS.baseline, eyeMm: DEFAULTS.eyeMm, separationMm: DEFAULTS.separationMm, crossMaxMm: DEFAULTS.crossMaxMm }); });
@@ -754,6 +783,7 @@
     open = open == null ? !isOpen : !!open;
     if (open === isOpen) return;
     this.fitPanel.hidden = !open;
+    if (!open && this._chk) this.setCheck(false);
     if (this.fitBtn) this.fitBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { this.syncFit(); this.placeFit(); this.fitTitle.focus({ preventScroll: true }); }
     else if (this.fitBtn) this.fitBtn.focus({ preventScroll: true });
