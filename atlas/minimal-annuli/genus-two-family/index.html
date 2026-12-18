@@ -92,6 +92,11 @@
       <span></span>
     </div>
     <div class="wy-field">
+      <label for="smooth">Smooth</label>
+      <input type="checkbox" id="smooth" checked>
+      <span>smooth shading, no mesh lines</span>
+    </div>
+    <div class="wy-field">
       <div class="wy-group" role="group" aria-label="Jump along the family">
         <button type="button" class="wy-btn" data-kappa="0">κ = 0</button>
         <button type="button" class="wy-btn" data-kappa="0.25">κ = ¼</button>
@@ -160,7 +165,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   var fam = null, viewer = null, playing = 0, pending = false, sweepDrop = 0;
   function detailNow() { return Math.max(1, Math.round(+detailIn.value) - sweepDrop); }   // while sweeping the detail may drop (see tick)
   var el = function (id) { return document.getElementById(id); };
-  var kappaIn = el('kappa'), perIn = el('periods'), alphaIn = el('alpha'), detailIn = el('detail'), colourIn = el('colour'), palIn = el('pal'), where = el('where'), playBtn = el('play');
+  var kappaIn = el('kappa'), perIn = el('periods'), alphaIn = el('alpha'), detailIn = el('detail'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), where = el('where'), playBtn = el('play');
 
   function decode(b64) {
     var s = atob(b64), u = new Uint8Array(s.length);
@@ -278,22 +283,37 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   }
   // grids: lists of rows of points (or null); rows rpp to a period. Returns the meshes, or null for plain colour.
   function gridMeshes(grids, rpp, cm, pal, alpha) {
-    var verts = [], faces = [], vals = [], base = { grid: true, alpha: alpha };
+    var smooth = smoothIn.checked, verts = [], faces = [], vals = [], fnorm = [], base = { grid: !smooth, alpha: alpha };
     grids.forEach(function (X) {
-      var nr = X.length, nc = X[0].length, o0 = verts.length, i, j;
+      var nr = X.length, nc = X[0].length, o0 = verts.length, i, j, q, vn = smooth ? new Float64Array(3 * nr * nc) : null;
       for (i = 0; i < nr; i++) for (j = 0; j < nc; j++) verts.push(X[i][j]);
+      if (smooth) for (i = 0; i + 1 < nr; i++) for (j = 0; j + 1 < nc; j++) {     // vertex normals: the sum of the normals of the faces around it
+        var A = X[i][j], B = X[i + 1][j], C = X[i + 1][j + 1], D = X[i][j + 1];
+        if (!A || !B || !C || !D) continue;
+        var ux = C[0] - A[0], uy = C[1] - A[1], uz = C[2] - A[2], wx = D[0] - B[0], wy = D[1] - B[1], wz = D[2] - B[2];
+        var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, c4 = [i * nc + j, (i + 1) * nc + j, (i + 1) * nc + j + 1, i * nc + j + 1];
+        for (q = 0; q < 4; q++) { vn[3 * c4[q]] += nx; vn[3 * c4[q] + 1] += ny; vn[3 * c4[q] + 2] += nz; }
+      }
       for (i = 0; i + 1 < nr; i++) for (j = 0; j + 1 < nc; j++) {
         var a = o0 + i * nc + j, b = a + nc, c = b + 1, d = a + 1;
         if (!verts[a] || !verts[b] || !verts[c] || !verts[d]) continue;
         faces.push([a, b, c, d]);
+        if (smooth) {
+          var k0 = 3 * (i * nc + j), k1 = k0 + 3 * nc, fx = vn[k0] + vn[k0 + 3] + vn[k1] + vn[k1 + 3], fy = vn[k0 + 1] + vn[k0 + 4] + vn[k1 + 1] + vn[k1 + 4], fz = vn[k0 + 2] + vn[k0 + 5] + vn[k1 + 2] + vn[k1 + 5];
+          fnorm.push([fx, fy, fz]);
+        }
         if (cm === 'period') vals.push(Math.min(10, Math.floor(i / rpp)));
-        else {
+        else if (cm === 'height' || cm === 'dist') {
           var x = (verts[a][0] + verts[b][0] + verts[c][0] + verts[d][0]) / 4, y = (verts[a][1] + verts[b][1] + verts[c][1] + verts[d][1]) / 4, z = (verts[a][2] + verts[b][2] + verts[c][2] + verts[d][2]) / 4;
           vals.push(cm === 'height' ? z : Math.sqrt(x * x + y * y + z * z));
         }
       }
     });
-    if (cm === 'sides') return [Object.assign({ vertices: verts, faces: faces, color: 'accent', back: 'up' }, base)];
+    if (cm === 'plain' || cm === 'sides') {
+      var one = Object.assign({ vertices: verts, faces: faces }, cm === 'sides' ? { color: 'accent', back: 'up' } : { color: 'surface' }, base);
+      if (smooth) one.faceNormals = fnorm;
+      return [one];
+    }
     var nbin, bin;
     if (cm === 'period') { nbin = 11; bin = vals; }
     else {                                              // equal numbers of faces in every colour
@@ -303,18 +323,19 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     }
     var groups = [], out = [], k;
     for (k = 0; k < nbin; k++) groups.push([]);
-    faces.forEach(function (f, i) { groups[bin[i]].push(f); });
-    groups.forEach(function (fs, b) {
-      if (!fs.length) return;
-      var map = {}, vs = [];
-      var nf = fs.map(function (f) { return f.map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(verts[i]); } return map[i]; }); });
-      out.push(Object.assign({ vertices: vs, faces: nf, color: ramp(pal, cm === 'period' ? b / 10 : (b + 0.5) / nbin) }, base));
+    faces.forEach(function (f, i) { groups[bin[i]].push(i); });
+    groups.forEach(function (ids, b) {
+      if (!ids.length) return;
+      var map = {}, vs = [], fn = [];
+      var nf = ids.map(function (fi) { if (smooth) fn.push(fnorm[fi]); return faces[fi].map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(verts[i]); } return map[i]; }); });
+      var mesh = Object.assign({ vertices: vs, faces: nf, color: ramp(pal, cm === 'period' ? b / 10 : (b + 0.5) / nbin) }, base);
+      if (smooth) mesh.faceNormals = fn;
+      out.push(mesh);
     });
     return out;
   }
   function colourise(sc, alpha) {
     var cm = colourIn.value, pal = palIn.value;
-    if (cm === 'plain') return sc;
     var grids = [], edgeRows = null;
     if (sc.atlas && sc.atlas.surface) { grids.push(sc.atlas.surface.X); edgeRows = sc.atlas.surface.X; sc.atlas = { sphere: !!sc.atlas.sphere }; }
     if (sc.surface) { sc.surface.forEach(function (g) { if (g.type === 'grid') grids.push(g.X); }); delete sc.surface; }
@@ -372,7 +393,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     labels(values());
     if (!pending) { pending = true; requestAnimationFrame(redraw); }
   }
-  [kappaIn, perIn, alphaIn, detailIn, colourIn, palIn].forEach(function (i) { i.addEventListener('input', changed); });
+  [kappaIn, perIn, alphaIn, detailIn, colourIn, palIn, smoothIn].forEach(function (i) { i.addEventListener('input', changed); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (b) {
     b.addEventListener('click', function () {
       show = +b.getAttribute('data-show');
@@ -433,6 +454,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
       var t = kv.split('=');
       if (t[0] === 'color' && ['plain', 'sides', 'period', 'height', 'dist'].indexOf(t[1]) >= 0) colourIn.value = t[1];
       if (t[0] === 'pal' && PAL[t[1]]) palIn.value = t[1];
+      if (t[0] === 'smooth') smoothIn.checked = t[1] !== '0';
       if (t[0] === 'detail' && +t[1] >= 1 && +t[1] <= 3) detailIn.value = Math.round(+t[1]);
     });
     var v = values();

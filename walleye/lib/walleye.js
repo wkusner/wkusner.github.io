@@ -310,7 +310,7 @@
     }
     if (closed && prev >= 0 && first >= 0 && prev !== first) this.segs.push(prev, first, st);
   };
-  Builder.prototype.face = function (idx, fs) { this.faces.push({ i: idx, s: fs }); };
+  Builder.prototype.face = function (idx, fs, q) { this.faces.push({ i: idx, s: fs, q: q == null ? -1 : q }); };
   Builder.prototype.facePts = function (pts, fs) {
     for (var k = 0; k < pts.length; k++) if (!okPoint(pts[k])) return;
     var self = this; this.face(pts.map(function (p) { return self.vert(p); }), fs);
@@ -415,11 +415,21 @@
     var wire = m.wire, fs = B.faceStyle(m.color || 'surface', m.alpha, !!m.grid, m.back);
     var st = wire ? B.style(wire === 'only' ? (m.color || 'ink') : (m.edgeColor || 'muted'), num(m.edgeWidth, wire === 'only' ? 1.2 : 0.9), wire === 'only' ? 1 : 0.85) : -1;
     var seen = {};
-    (m.faces || []).forEach(function (f) {
+    var fnorm = m.faceNormals;            // optional smoothed normal for each face: shade by it, so that brightness runs on across faces
+    (m.faces || []).forEach(function (f, fi) {
       var idx = [];
       for (var k = 0; k < f.length; k++) { var q = map[f[k]]; if (q == null || q < 0) return; idx.push(q); }
       if (idx.length < 3) return;
-      if (wire !== 'only') B.face(idx, fs);
+      if (wire !== 'only') {
+        var nq = -1, nn = fnorm && fnorm[fi];
+        if (nn && okPoint(nn)) {          // carried as a point just off the face centre, so that it turns with the camera
+          var cx = 0, cy = 0, cz = 0, p0 = verts[f[0]], p1 = verts[f[1]], nl = Math.hypot(nn[0], nn[1], nn[2]) || 1, e;
+          for (k = 0; k < f.length; k++) { cx += verts[f[k]][0]; cy += verts[f[k]][1]; cz += verts[f[k]][2]; }
+          e = 0.25 * (Math.hypot(p0[0] - p1[0], p0[1] - p1[1], p0[2] - p1[2]) || 1e-3) / nl;
+          nq = B.vert([cx / f.length + e * nn[0], cy / f.length + e * nn[1], cz / f.length + e * nn[2]]);
+        }
+        B.face(idx, fs, nq);
+      }
       if (wire) for (k = 0; k < idx.length; k++) {
         var a = idx[k], b = idx[(k + 1) % idx.length], key = a < b ? a + ',' + b : b + ',' + a;
         if (!seen[key]) { seen[key] = 1; B.segs.push(a, b, st); }
@@ -1456,7 +1466,9 @@
       var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
       // camera axes (right, up, forward) are left-handed, which flips the Newell normal: this is "faces the camera"
       var facing = nx * cx + ny * cy + nz * cz > 0;
-      var lam = Math.abs(nx * lt[0] + ny * lt[1] + nz * lt[2]) / nl;
+      var lam, fq = g.faces[i].q;
+      if (fq >= 0) { var sx = X[fq] - cx, sy = Y[fq] - cy, sz = Z[fq] - cz; lam = Math.abs(sx * lt[0] + sy * lt[1] + sz * lt[2]) / (Math.sqrt(sx * sx + sy * sy + sz * sz) || 1); }   // smoothed normal
+      else lam = Math.abs(nx * lt[0] + ny * lt[1] + nz * lt[2]) / nl;
       var t = (cz - cam.zNear) / span, band = t < 0 ? 0 : t >= 1 ? 3 : Math.floor(t * 4);
       fk[i] = ((g.faces[i].s * 2 + (facing ? 0 : 1)) * 4 + band) * 48 + Math.min(47, Math.floor(lam * 48));
     }
