@@ -53,7 +53,7 @@
   <div class="fam-controls" role="group" aria-label="The family">
     <div class="wy-field">
       <label for="kappa">κ</label>
-      <input type="range" id="kappa" min="0" max="0.5" step="0.005" value="0">
+      <input type="range" id="kappa" min="0" max="1" step="0.005" value="0">
       <output id="kappa-out" for="kappa">0.000</output>
     </div>
     <div class="wy-field">
@@ -113,7 +113,7 @@
 
   <h2>What you are looking at</h2>
   <p>The surface sits inside the unit sphere and meets it at right angles along its two edges, drawn in red. Its axis is the z axis of the triad. One period of the surface is a turn by 18/11 of a full circle about that axis, so the whole annulus is 11 copies and winds 18 times. Lower <em>Periods</em> to see how one piece is laid down, or <em>Opacity</em> to see through the sheets.</p>
-  <p>At κ = 0 this is <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>, the genus-two annulus of TR-2026-1, Theorem 7. At κ = ½ it is a second annulus with the same symmetry. In between, the surface keeps the reflection in the plane z = 0, which exchanges the two edges, and the rotations of order 11, and loses the reflections in planes through the axis. κ and 1 − κ give the same surface, so the slider stops at ½.</p>
+  <p>At κ = 0 this is <a href="/atlas/minimal-annuli/g2-18-11/">G2 18/11</a>, the genus-two annulus of TR-2026-1, Theorem 7. At κ = ½ it is a second annulus with the same symmetry. In between, the surface keeps the reflection in the plane z = 0, which exchanges the two edges, and the rotations of order 11, and loses the reflections in planes through the axis. κ is a point of a circle of length 1, and κ and 1 − κ give the same surface. So the slider goes once round the circle, 0 to 1, and returns to G2 18/11; the surface runs from κ = 0 to κ = ½ and back along the same shapes, and <em>Sweep κ</em> goes round at a constant rate. The members are computed for κ in [0, ½] only.</p>
   <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
 
   <h2>Inversion</h2>
@@ -167,8 +167,10 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     return new Int16Array(u.buffer);
   }
   // one period at kappa: cubic interpolation (Lagrange, four nearest computed members, one-sided at the ends)
+  // κ lives on a circle of length 1, and κ and 1 − κ give the same surface: the computed members cover κ in [0, ½]
+  function fold(kappa) { var k = kappa - Math.floor(kappa); return k > 0.5 ? 1 - k : k; }
   function member(kappa) {
-    var n = fam.length, x = Math.min(Math.max(kappa, 0), 0.5) * (n - 1) / 0.5, j = Math.min(Math.floor(x), n - 2), t = x - j;
+    var n = fam.length, x = fold(kappa) * (n - 1) / 0.5, j = Math.min(Math.floor(x), n - 2), t = x - j;
     var a = Math.min(Math.max(j - 1, 0), n - 4), idx = [a, a + 1, a + 2, a + 3], w = [0, 0, 0, 0], i, m, out = new Float64Array(fam[0].length);
     for (i = 0; i < 4; i++) { w[i] = 1; for (m = 0; m < 4; m++) if (m !== i) w[i] *= (j - a + t - m) / (i - m); }
     var A = fam[idx[0]], B = fam[idx[1]], C = fam[idx[2]], D = fam[idx[3]];
@@ -178,7 +180,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
   var show = 0, CLIP = 3, CLIP2 = 5, far = null;
   // show 3: the whole image under inversion in the unit sphere, from meshes refined where the annulus passes near the centre
   function farScene(kappa, periods, alpha) {
-    var j = Math.min(far.members.length - 1, Math.max(0, Math.round(kappa / 0.05))), M = far.members[j];
+    var j = Math.min(far.members.length - 1, Math.max(0, Math.round(fold(kappa) / 0.05))), M = far.members[j];
     if (!M.P) M.P = decode(M.q);
     var P = M.P, f = M.rmax / SCALE, rows = [], m, k, i, nt = far.cols, ang = ROT * M.sign;
     function row(m, k) {
@@ -335,9 +337,10 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     L.innerHTML = h;
   }
   function describe(kappa) {
-    if (kappa < 0.0025) return 'κ = 0: G2 18/11, with all its reflections.';
-    if (kappa > 0.4975) return 'κ = ½: the second annulus with all its reflections.';
-    return 'κ = ' + kappa.toFixed(3) + ': only the reflection in z = 0 and the rotations of order 11.';
+    var f = fold(kappa), same = Math.abs(f - kappa) > 1e-9 ? ' (the surface of κ = ' + f.toFixed(3) + ')' : '';
+    if (f < 0.0025) return 'κ = ' + (kappa < 0.0025 ? '0' : '1') + ': G2 18/11, with all its reflections.';
+    if (f > 0.4975) return 'κ = ½: the second annulus with all its reflections.';
+    return 'κ = ' + kappa.toFixed(3) + same + ': only the reflection in z = 0 and the rotations of order 11.';
   }
   function values() { return { kappa: +kappaIn.value, periods: Math.round(+perIn.value), alpha: +alphaIn.value }; }
   function labels(v) {
@@ -349,7 +352,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     legend(v);
     var w = describe(v.kappa);
     if (show === 3 && far) {
-      var M = far.members[Math.min(far.members.length - 1, Math.max(0, Math.round(v.kappa / 0.05)))];
+      var M = far.members[Math.min(far.members.length - 1, Math.max(0, Math.round(fold(v.kappa) / 0.05)))];
       w = 'Whole inversion of the computed member κ = ' + M.k.toFixed(2) + ' (eleven members, κ in steps of 0.05). The annulus passes the centre at distance ' + M.d.toFixed(4) + ', so its image reaches radius ' + (1 / M.d).toFixed(1) + '; the unit sphere is the small circle.';
     }
     where.textContent = w;
@@ -379,12 +382,11 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
 
   function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = 'Sweep κ'; } }
   function play() {
-    var t0 = performance.now(), k0 = +kappaIn.value, period = 24000;            // there and back in 24 s
-    var phase0 = Math.asin(Math.min(1, Math.max(-1, 4 * k0 - 1)));
+    var t0 = performance.now(), k0 = +kappaIn.value, period = 36000;            // once round the circle of κ in 36 s, at a constant rate
     playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = 'Stop';
     (function tick(now) {
-      var ph = phase0 + 2 * Math.PI * (now - t0) / period;
-      kappaIn.value = (0.25 * (1 + Math.sin(ph))).toFixed(4);
+      var k = (k0 + (now - t0) / period) % 1;
+      kappaIn.value = k.toFixed(4);
       changed();
       playing = requestAnimationFrame(tick);
     })(t0);
