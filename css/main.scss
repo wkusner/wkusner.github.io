@@ -6,20 +6,28 @@
 
 
 // Our variables
-$base-font-family: Helvetica, Arial, sans-serif;
-$base-font-size:   16px;
-$small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.4;
+// Two families: a serif for reading (self-hosted, see _base.scss) and the system sans for
+// navigation, dates, tables and labels.
+$base-font-family: "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+$ui-font-family:   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-size:   18px;
+$small-font-size:  15px;
+$base-line-height: 1.55;
 
 $spacing-unit:     30px;
+$prose-width:      648px; // about 70 characters
 
-$text-color:       #111;
-$background-color: #fdfdfd;
-$brand-color:      #1f68c9; // 5.4:1 on the background (was #2a7ae2, 4.2:1)
+// Contrast ratios are against $background-color.
+$text-color:       #1d1b18; // 16.8:1
+$background-color: #fdfcf9;
+$brand-color:      #8c2d19; //  8.2:1, links; the oxide red of the Atlas drawings
+$brand-color-dark: #6b2213; // 11.0:1, visited and hover
 
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
+$grey-color:       #5c5751; //  7.0:1, secondary text
+$grey-color-dark:  #5c5751;
+$grey-color-light: #d9d4ca; // hairlines only
+$control-border:   #8a847a; //  3.6:1, borders of controls
+$tint-color:       #f4f0e7; // hover and code background
 
 $on-palm:          600px;
 $on-laptop:        800px;

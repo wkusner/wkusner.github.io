@@ -19,7 +19,7 @@ atlas_chart:
   xlabel: "N"
   ylabel: "least D found (log scale)"
   alt: "least spherical cap discrepancy found against N, with the lower bound 3/(2N)"
-  caption: "Least D found against N, coloured by level; the curve is the lower bound D ≥ 3/(2N) for N ≥ 3. Click a point to open its entry."
+  caption: "Least D found against N, colored by level; the curve is the lower bound D ≥ 3/(2N) for N ≥ 3. Click a point to open its entry."
 atlas_note: "The level says how the value at the stored configuration is known. The last column says which rows are proved to be the minimum, and where."
 atlas_columns:
   - [N, "N"]

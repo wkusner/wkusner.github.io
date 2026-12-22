@@ -1,5 +1,5 @@
-<script>
-  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+{% comment %} MathJax 3. With dollars=true, $...$ is inline math too (the paper pages). {% endcomment %}<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']{% if include.dollars %}, ['$', '$']{% endif %}], displayMath: [['\\[', '\\]']{% if include.dollars %}, ['$$', '$$']{% endif %}], processEscapes: true, tags: 'none' },
                      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] } };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

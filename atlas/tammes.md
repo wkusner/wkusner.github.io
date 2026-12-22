@@ -5,7 +5,7 @@ permalink: /atlas/tammes/
 atlas_key: tammes
 refs: [HSS, Kot91, TR-2026-3, Zen26]
 scope: "N points on the sphere S², measured by their least distance."
-hero_caption: "N = 12: caps of angular radius about 31.72° centred at the vertices of a regular icosahedron. The least angle between centres is arccos(1/√5) ≈ 63.43°."
+hero_caption: "N = 12: caps of angular radius about 31.72° centered at the vertices of a regular icosahedron. The least angle between centers is arccos(1/√5) ≈ 63.43°."
 atlas_levels: true
 atlas_tables: [main, tammes_best, tammes_critical, kissing_n12]
 atlas_caption: "Solved cases from the literature (N ≤ 14 and N = 24)"
@@ -22,8 +22,8 @@ atlas_chart:
   caption: "θ_N for the solved cases. Click a point to open its entry."
 atlas_columns:
   - [N, "N"]
-  - [min_angle_deg, "θ_N (degrees)"]
-  - [kissing_radius, "r_max(N)"]
+  - [min_angle_deg, "θ<sub>N</sub> (degrees)"]
+  - [kissing_radius, "r<sub>max</sub>(N)"]
   - [contacts, "contacts"]
   - [configuration, "configuration"]
   - [status, "status"]

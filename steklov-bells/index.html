@@ -38,7 +38,7 @@ button,select{font:inherit;color:inherit}
 <div class="runhead" data-folio="steklov-bells"></div>
 <header class="band top">
   <h1>The Steklov Bells</h1>
-  <p class="priv">Free boundary minimal surfaces as instruments. Finite-element spectra, good to about three digits (level 0); the disk's and the critical catenoid's are exact. The mathematics is on the <a href="/atlas/minimal-annuli/" style="color:var(--bronze)">Atlas card</a>.</p>
+  <p class="priv">Free boundary minimal surfaces as instruments. Finite-element spectra, good to about three digits; the disk's and the critical catenoid's are exact. The mathematics is on the <a href="/atlas/minimal-annuli/" style="color:var(--bronze)">Atlas card</a>.</p>
 </header>
 <nav class="band" style="padding-top:0;padding-bottom:0" aria-label="Instruments"><div id="chips"><span class="priv">Loading the instruments…</span></div></nav>
 
@@ -77,12 +77,12 @@ select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--li
   <div class="stage" id="stage"><canvas id="cv" aria-label="The surface. Click or tap to strike it; drag to turn it." tabindex="0"></canvas>
     <div class="vt" role="group" aria-label="View" id="vt">
       <label class="sl" data-tip="Slide from the surface to its flat conformal model. Steklov tones and modes are the same in both: the flat one is the bell you could cut from a sheet.">Flat <input id="sflat" type="range" min="0" max="1" step="0.01" value="0" aria-label="From the surface (0) to its flat conformal model (1)"></label>
-      <button id="binv" aria-pressed="false" hidden data-tip="Invert in the unit sphere, x ↦ x/|x|². Infinity comes to the centre, so surfaces that leave the ball show whole. Same instrument: inversion is conformal and fixes the rims.">Inverted</button>
+      <button id="binv" aria-pressed="false" hidden data-tip="Invert in the unit sphere, x ↦ x/|x|². Infinity comes to the center, so surfaces that leave the ball show whole. Same instrument: inversion is conformal and fixes the rims.">Inverted</button>
       <button id="bball" aria-pressed="true" data-tip="Show the unit sphere. A free boundary minimal surface meets it at right angles along its rims.">Unit ball</button>
       <select id="deco" aria-label="Decoration" data-tip="Nodal domains: the regions where a mode has one sign, with the nodal lines between. Sand: sand shaken off where the surface moves, gathering on the still lines (Chladni figures). Strike map: which tone each point plays best. Conformal grid: the coordinates that make the flat model. Energy: where the sound is now."><option value="none">No decoration</option><option value="nodal">Nodal domains</option><option value="sand">Sand (Chladni)</option><option value="map">Strike map</option><option value="grid">Conformal grid</option><option value="energy">Energy</option></select>
       <button id="bmute" data-tip="Stop everything now (Space or Esc).">Mute</button>
     </div>
-    <p class="hint" id="hint">Click to strike · drag to turn · the colour is the surface ringing, slowed down.</p></div>
+    <p class="hint" id="hint">Click to strike · drag to turn · the color is the surface ringing, slowed down.</p></div>
   <section class="panel" aria-label="Tuning">
     <p class="info" id="info" aria-live="polite"></p>
     <div class="row"><span class="lab" id="tl">Instrument</span>
@@ -516,7 +516,7 @@ $('#deco').onchange = e => { S.deco = e.target.value; if (S.deco === 'nodal' && 
   legend(); nodalLines(); if (S.deco === 'sand' || S.deco === 'energy') loop(); draw(); };
 $('#bright').addEventListener('input', e => { S.bright = +e.target.value; });
 document.querySelectorAll('#playmode button').forEach(b => b.onclick = () => { S.mode = b.dataset.p; document.querySelectorAll('#playmode button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#hint').textContent = {bow: 'Hold to bow, move to move the bow · arrow keys turn the view. Try Sand.', touch: 'Click to rest a finger on the surface · then strike or bow.', strike: 'Click to strike · drag to turn · the colour is the surface ringing, slowed down.'}[S.mode]; });
+  $('#hint').textContent = {bow: 'Hold to bow, move to move the bow · arrow keys turn the view. Try Sand.', touch: 'Click to rest a finger on the surface · then strike or bow.', strike: 'Click to strike · drag to turn · the color is the surface ringing, slowed down.'}[S.mode]; });
 $('#block').onchange = e => { S.lock = e.target.checked; };
 $('#bedge').onchange = e => { S.bedge = e.target.checked; };
 $('#bclear').onclick = () => { S.damp = null; draw(); };
@@ -700,7 +700,7 @@ let netlist = '';
 function circuit() {
   const c = S.cur; if (!c || !c.d.Lsurf) return; const d = c.d, closed = d.kind === 'annulus';
   if (d.kind !== 'strip' && !d.flatRatio) { ['#c_facts', '#c_tones', '#c_caps', '#c_plan'].forEach(x => $(x).innerHTML = ''); netlist = '';
-    $('#c_note').textContent = d.kind === 'disk' ? 'A disk has no square-lattice model: its conformal coordinates run down to a point at the centre. Use a polar lattice, or take the critical catenoid, whose lattice is uniform.' : 'This plate has no square-lattice model in this sheet; the annuli and strips do.'; return; }
+    $('#c_note').textContent = d.kind === 'disk' ? 'A disk has no square-lattice model: its conformal coordinates run down to a point at the center. Use a polar lattice, or take the critical catenoid, whose lattice is uniform.' : 'This plate has no square-lattice model in this sheet; the annuli and strips do.'; return; }
   const Nth = Math.max(6, Math.round(val('#c_N'))), L0 = val('#c_L') / 1000, Rc = val('#c_R'), ftarget = val('#c_f');
   // conformal aspect: across / around, in the same units
   let aspect; if (closed) aspect = Math.log(d.flatRatio) / (2 * Math.PI);
@@ -714,7 +714,7 @@ function circuit() {
     if (closed || i < Nth - 1) { const rim = j === 0 || j === Nt - 1, w = rim ? wa / 2 : wa;   // rim rows border one cell only: half conductance
       edge(id(i, j), id((i + 1) % Nth, j), w); edges.push([id(i, j), id((i + 1) % Nth, j), rim ? 'r' : 'a']); }
     if (j < Nt - 1) { const w = (!closed && (i === 0 || i === Nth - 1)) ? wc / 2 : wc; edge(id(i, j), id(i, j + 1), w); edges.push([id(i, j), id(i, j + 1), w < wc ? 'e' : 'c']); } }
-  // capacitors: rim j = 0 is the rim nearer the centre (annuli) / edge A; weights from the surface's rim length per bin
+  // capacitors: rim j = 0 is the rim nearer the center (annuli) / edge A; weights from the surface's rim length per bin
   const bins = binRims(c, Nth), order = closed ? (bins[0].rad <= bins[1].rad ? [0, 1] : [1, 0]) : [0, 1];
   const capw = new Float64Array(nodes); let tot = 0;
   [0, Nt - 1].forEach((j, r) => bins[order[r]].bins.forEach((w, i) => { capw[id(i, j)] = w; tot += w; }));

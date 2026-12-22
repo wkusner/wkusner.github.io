@@ -7,11 +7,11 @@
   title: Tammes and critical configurations
   url: /atlas/tammes/
   image: /assets/atlas/tammes-12-icosahedron.png
-  alt: Twelve equal spherical caps centred at the vertices of an icosahedron
+  alt: Twelve equal spherical caps centered at the vertices of an icosahedron
   blurb: >-
     The least distance of N points on the sphere: the solved cases of the
-    Tammes problem from the literature with contact graph and stress, best
-    known configurations up to N = 32, and the critical configurations of
+    Tammes problem from the literature, each with its contact graph and stress,
+    the best known configurations up to N = 32, and the critical configurations of
     twelve spheres found so far.
 - key: discrepancy
   title: Discrepancy
@@ -24,7 +24,7 @@
 - key: energies
   title: Energies on the sphere
   url: /atlas/energies/
-  image: /assets/atlas/tammes-12-icosahedron.png
+  image: /assets/atlas/energies-12-icosahedron.svg
   alt: Twelve points at the vertices of an icosahedron, the minimum of every Riesz energy for N = 12
   blurb: >-
     Thomson, Riesz and logarithmic energies of N points on the sphere: the
@@ -46,8 +46,8 @@
   image: /assets/atlas/critical-catenoid.png
   alt: The critical catenoid inside the unit ball
   blurb: >-
-    Annuli and strips: free boundary minimal surfaces in the ball. The critical
-    catenoid and its covers, and the immersed annuli of the inner and outer bands and genus two,
+    Free boundary minimal annuli and strips in the unit ball: the critical
+    catenoid and its covers, and immersed annuli of spectral genus one and two,
     each with a 3D view.
 - key: planar_ends
   title: Minimal surfaces with planar ends
@@ -55,7 +55,7 @@
   image: /assets/atlas/planar-ends-six.png
   alt: A closed one-sided surface with six sheets through one point, the inversion of a minimal projective plane with six planar ends
   blurb: >-
-    Complete minimal surfaces whose ends are all flat, each a sum of planes:
-    which numbers of ends occur on spheres, projective planes, tori and Klein
-    bottles, from the literature, and projective planes with six, eight, ten
-    and twelve ends computed here, each with a 3D view.
+    Complete minimal surfaces whose ends are all flat. Which numbers of ends
+    occur on spheres, projective planes, tori and Klein bottles is collected from
+    the literature; projective planes with six, eight, ten and twelve ends are
+    computed here, each with a 3D view.

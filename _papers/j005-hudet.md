@@ -15,6 +15,6 @@ volume: 50
 issue: 1
 pages: 45-61
 ---
-### Abstract:
+## Abstract
 
 We study a generalisation of the concept of hyperuniformity to spheres of arbitrary dimension. It is shown that QMC-designs and especially spherical designs are hyperuniform in our sense.

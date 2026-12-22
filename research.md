@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: /#papers
+sitemap: false
 title: Research
 permalink: /research/
 

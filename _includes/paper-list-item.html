@@ -1,0 +1,9 @@
+{% comment %} One entry of a paper list. Usage: {% include paper-list-item.html paper=paper %} {% endcomment %}
+{% assign p = include.paper %}{% assign coauthors = "" | split: "" %}{% for a in p.authors %}{% if a != site.my_authortag %}{% assign n = site.data.authors[a].name | strip | split: "|" %}{% assign coauthors = coauthors | concat: n %}{% endif %}{% endfor %}
+<li class="paper-list-paper">
+    <span class="paper-list-year">{{ p.year | default: "to appear" }}</span>
+    <div>
+        <a class="paper-list-title" href="{{ p.url }}">{{ p.title }}</a>
+        <div class="paper-list-reference">{% if coauthors.size > 0 %}with {{ coauthors | join: ", " }}. {% endif %}{% if p.type == "journal" %}<em>{{ site.data.journals[p.journal].title }}</em>{% elsif p.type == "conference" %}<em>Proc. of {{ site.data.conferences[p.conference].shortname }}</em>{% elsif p.arxiv %}arXiv:{{ p.arxiv }}{% endif %}</div>
+    </div>
+</li>

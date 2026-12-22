@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: /atlas/discrepancy/
+sitemap: false
 permalink: /SD/
 title: Spherical Discrepancy
 shorttitle:

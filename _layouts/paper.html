@@ -3,97 +3,33 @@ layout: default
 ---
 <div class="paper">
 
+  <p class="page-crumb"><a href="/#papers">All papers</a></p>
+
   <header class="paper-header">
     <h1 class="paper-title">{{ page.title }}</h1>
-    
-    <div class="paper-bibdata">
-        <table>
-            {% if page.authors %}
-            <tr>
-                <td class="paper-authors">
-                    Authors:
-                </td>
-                <td class="paper-authors">
-                    {% for author in page.authors %}
-                        {% assign author_h = site.data.authors[author] %}
-                        {% if author_h.url %}
-                            <a href="{{ author_h.url }}">{{ author_h.name }}</a>{% else %}{{ author_h.name }}{% endif %}{% if forloop.length == 2 %}{% if forloop.first %} and {% endif %}{% elsif forloop.length > 2 %}{% if forloop.rindex > 2 %}, {% elsif forloop.rindex == 2 %}, and {% endif %}{% endif %}{% endfor %}
-                </td>
-            </tr>
-            {% endif %}
-            <tr>
-                {% case page.type %}
-                {% when "journal" %}
-                    <td class="paper-journal-ref">
-                        Journal:
-                    </td>
-                    <td class="paper-journal-ref">
-                        {% assign journal = site.data.journals[page.journal] %}
-                        {% if journal.url %}
-                            <a class="journal-title" 
-                                href="{{journal.url}}">{{journal.title}}</a>{% else %}
-                            <span class="journal-title">{{journal.title}}</a>{% endif %}{% if page.volume %}, <span class="journal-volume">{{page.volume}}</span>{% if page.issue %}<span class="journal-issue">{{page.issue}}</span>{% if page.pages %}<span class="journal-pages">{{page.pages}}</span>{% endif %}{% endif %}{% endif %}{% if page.year %}, <span class="journal-year">{{page.year}}</span>.
-                        {% else %},<span class="journal-to-appear">to appear</span>.
-                        {% endif %}
-                    </td>
-                {% when "conference" %}
-                    <td class="paper-conference-ref">
-                        Proc. of:
-                    </td>
-                    <td class="paper-conference-ref">
-                        {% assign conference = site.data.conferences[page.conference] %}
-                        {% if conference.url %}
-                            <a class="conference-name"
-                                 href="{{conference.url}}">{{conference.name}}</a>{% else %}
-                            <span class="conference-name">{{conference.name}}</span>{% endif %}{% if page.conferenceprocname %} <span class="conference-procname">{{page.conferenceprocname}}</span>{% endif %}{% if page.pages %}, <span class="conference-pages">{{page.pages}}</span>{% endif %}{% if page.year %}, <span class="conference-year">{{page.year}}</span>{% endif %}.
-                    </td>
-                {% when "preprint" %}
-                <td class="paper-preprint-ref">
-                    Preprint:
-                </td>
-                <td class="paper-preprint-ref">
-                    {% if page.arxiv %}
-                        <span class="preprint-arxiv-id">{{page.arxiv}}</span>{% endif %}{% if page.year %}{% if page.arxiv %}, {% endif %}
-                        <span class="preprint-arxiv-year">{{page.year}}</span>
-                    {% endif %}
-                </td>
-                {% endcase %}
-            </tr>
-            {% if page.arxiv or page.doi or page.fulltexturl %}
-            <tr>
-                <td class="paper-text">
-                    Full text:
-                </td>
-                <td class="paper-text">
-                    {% if page.arxiv %}
-                        <a href="http://arxiv.org/abs/{{page.arxiv}}">arXiv</a>
-                    {% endif %}
-                    {% if page.doi %}
-                        {% if page.arxiv %}
-                            <span class="paper-text-sep">•</span>
-                        {% endif %}
-                        <a href="http://dx.doi.org/{{page.doi}}">DOI</a>
-                    {% endif %}
-                    {% if page.fulltexturl %}
-                        {% if page.arxiv or page.doi %}
-                            <span class="paper-text-sep">•</span>
-                        {% endif %}
-                        <a href="{{page.fulltexturl}}">URL</a>
-                    {% endif %}
-                </td>
-            </tr>
-            {% endif %}
-        </table>
-    </div>
+
+    {% if page.authors %}
+    <p class="paper-byline">{% for author in page.authors %}{% assign author_h = site.data.authors[author] %}{% if author_h.url %}<a href="{{ author_h.url }}">{{ author_h.name | strip }}</a>{% else %}{{ author_h.name | strip }}{% endif %}{% if forloop.length == 2 %}{% if forloop.first %} and {% endif %}{% elsif forloop.length > 2 %}{% if forloop.rindex > 2 %}, {% elsif forloop.rindex == 2 %}, and {% endif %}{% endif %}{% endfor %}</p>
+    {% endif %}
+
+    <p class="paper-venue">
+      {% case page.type %}
+      {% when "journal" %}{% assign journal = site.data.journals[page.journal] %}{% if journal.url %}<a href="{{ journal.url }}"><em>{{ journal.title }}</em></a>{% else %}<em>{{ journal.title }}</em>{% endif %}{% if page.volume %} <strong>{{ page.volume }}</strong>{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.pages %}, {{ page.pages | replace: "-", "–" }}{% endif %}, {{ page.year | default: "to appear" }}
+      {% when "conference" %}{% assign conference = site.data.conferences[page.conference] %}Proc. of {% if conference.url %}<a href="{{ conference.url }}">{{ conference.name }}</a>{% else %}{{ conference.name }}{% endif %}{% if page.conferenceprocname %} ({{ page.conferenceprocname }}){% endif %}{% if page.pages %}, {{ page.pages }}{% endif %}{% if page.year %}, {{ page.year }}{% endif %}
+      {% when "preprint" %}Preprint{% if page.year %}, {{ page.year }}{% endif %}
+      {% endcase %}
+    </p>
+
+    {% if page.arxiv or page.doi or page.fulltexturl %}
+    <p class="paper-links">
+      {% if page.arxiv %}<a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv:{{ page.arxiv }}</a>{% endif %}
+      {% if page.doi %}<a href="https://doi.org/{{ page.doi }}">doi:{{ page.doi }}</a>{% endif %}
+      {% if page.fulltexturl %}<a href="{{ page.fulltexturl }}">Full text</a>{% endif %}
+    </p>
+    {% endif %}
   </header>
 
- <!-- <div class="paper-abstract">
-    {{ content }}
-  </div>
-  -->
-  
-    <div class="paper">
-    <br>
+  <div class="paper-body">
     {{ content }}
   </div>
 

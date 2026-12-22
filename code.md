@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: https://github.com/wkusner
+sitemap: false
 title: Code
 permalink: /code/
 

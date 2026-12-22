@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: /
+sitemap: false
 title: About
 permalink: /about/
 ---

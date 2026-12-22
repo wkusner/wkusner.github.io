@@ -2,11 +2,13 @@
 layout: page
 title: personal communication
 permalink: /communications/
-description: "A citable record of contributions to the generation and dissemination of mathematical knowledge outside the usual papers: ideas and results credited in other authors' work as personal communications or acknowledgments, notes and technical reports, the data behind them, and sealed notes dated by their hash."
+own_heading: true
+description: "Mathematical work by Wöden Kusner outside the usual papers: ideas credited in other authors' papers, notes and technical reports with their data, and private notes dated by a published hash."
 ---
 
 <div class="pc-masthead">
-<p>A citable record of contributions to the generation and dissemination of mathematical knowledge outside the usual papers: ideas and results credited in other authors' work as personal communications or acknowledgments, notes and technical reports, the data behind them, and sealed notes dated by their hash.</p>
+<h1 class="post-title">personal communication</h1>
+<p>Mathematical work of mine that is not in the usual papers: ideas credited to me in other authors' papers, notes and technical reports with their data, and private notes whose dates are fixed by a published hash.</p>
 <p>Wöden Kusner · Lawrence University</p>
 <p>2026 · <a href="https://doi.org/10.5281/zenodo.24173109">doi:10.5281/zenodo.24173109</a> · CC BY 4.0</p>
 </div>
@@ -17,8 +19,6 @@ description: "A citable record of contributions to the generation and disseminat
 - A credit: W. Kusner, *personal communication*, PC-YYYY-N, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 - A note or report: W. Kusner, *Title*, note N-YYYY-N (or technical report TR-YYYY-N) in *personal communication*, Zenodo, [doi:10.5281/zenodo.24173109](https://doi.org/10.5281/zenodo.24173109)
 - A sealed note, by its hash: W. Kusner, *personal communication*, S-YYYY-N, sealed YYYY-MM-DD, SHA-256 `<the 64 hex digits below>`
-
----
 
 ## I. Credits {#credits}
 
@@ -41,8 +41,6 @@ Contributions credited in other authors' work, as personal communications or ack
 **As published.** "We are grateful to W. Kusner for pointing out [12] that (i) implies (ii)" (arXiv); Acknowledgments (AJM): "Wöden Kusner for pointing out how Corollary 4.2(i) implies 4.2(ii)."
 
 **Contribution (Corollary 4.2(ii)).** For an embedded free boundary minimal surface Σ ⊂ B³ of genus zero, each component of ∂Σ is a convex curve in S².
-
----
 
 ## II. Notes and reports {#notes}
 
@@ -105,11 +103,9 @@ Notes (N-YYYY-N) and technical reports (TR-YYYY-N) are self-contained write-ups 
 
 {% include report-hash.html id="TR-2026-3" %}
 
----
-
 ## III. Sealed {#sealed}
 
-SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sealed note is cited by its hash. It is revealed unchanged if and when its idea appears in print, and anyone can then check it: `shasum -a 256 S-YYYY-N.md` must match the hash below, and `ots verify S-YYYY-N.sha256.ots` confirms the date. Source: [sealed/LEDGER.md](https://github.com/wkusner/personal-communication/blob/main/sealed/LEDGER.md).
+These are private notes that I have not published. For each one I give a SHA-256 hash, a fingerprint of the file, with an OpenTimestamps proof of its date. If the idea later appears in print I will release the note unchanged, and anyone can check it against the hash: `shasum -a 256 S-YYYY-N.md` must match the hash below, and `ots verify S-YYYY-N.sha256.ots` confirms the date. Source: [sealed/LEDGER.md](https://github.com/wkusner/personal-communication/blob/main/sealed/LEDGER.md).
 
 <div class="pc-sealed-wrap">
 <table class="atlas-table pc-sealed">
@@ -120,10 +116,8 @@ SHA-256 hashes of private, dated notes, each with an OpenTimestamps proof. A sea
 </table>
 </div>
 
----
-
 ## About this record {#editorial}
 
-A self-published record; nothing in it is refereed unless an entry says so. Each release of the [source repository](https://github.com/wkusner/personal-communication) has its own version DOI under the concept DOI above. Notes and reports say how AI was used and whether anything was refereed. Corrections are issued as new entries, never by editing an old one.
+A self-published record; nothing in it is refereed unless an entry says so. Each release of the [source repository](https://github.com/wkusner/personal-communication) has its own DOI; the one above always leads to the latest release. Notes and reports say how AI was used and whether anything was refereed. Corrections are issued as new entries, never by editing an old one.
 
 *CC BY 4.0*

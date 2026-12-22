@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: /
+sitemap: false
 permalink: /bio/
 title: Research and academic profile
 shorttitle:

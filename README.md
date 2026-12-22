@@ -24,8 +24,10 @@ Below is a quick guide to some of the features.
 ### Editing
 To have posts added to link bar at top of page, add a shorttitle in their md file
 
-Edit the `_includes/aboutme.md` file to change the main page body content.
-Edit the `_includes/picture.html` to pull a picture from the `_assets` folder and also change title and affiliations.  
+The home page (`index.html`) is put together from these pieces, in this order:
+`_includes/picture.html` (name, title, photo and links), `_includes/interests.md`, the paper lists
+(built from `_papers`), the Atlas cards (`_data/atlas/categories.yml`), the teaching paragraph in
+`index.html` itself, and `_includes/aboutme.md` (background).
 The `_index.html` file in the main folder should be used to collate other pieces.
 The `_includes/footer.html` file can be edited to remove the github and twitter links etc.
 The `_layouts` has various templates for collections/.md files. 

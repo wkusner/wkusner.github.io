@@ -76,7 +76,7 @@
       <output id="part-out" for="part">8 of 8</output>
     </div>
     <div class="wy-field">
-      <label for="centre">Centre</label>
+      <label for="centre">Center</label>
       <input type="range" id="centre" min="-3" max="3" step="0.05" value="1.5">
       <output id="centre-out" for="centre">1.50</output>
     </div>
@@ -96,7 +96,7 @@
       <output id="detail-out" for="detail">fine</output>
     </div>
     <div class="wy-field">
-      <label for="colour">Colour</label>
+      <label for="colour">Color</label>
       <select id="colour">
         <option value="plain" selected>Plain</option>
         <option value="sides">Two sides</option>
@@ -130,9 +130,9 @@
 
   <h2>What you are looking at</h2>
   <p><em>The minimal surface in a ball</em> shows the part of the surface inside a ball about one of its points; <em>Ball</em> sets the radius. Far out the surface is n flat sheets, one for each end, and each sheet leaves the ball almost as a plane. The lengths are in units of the median distance of the surface from that point.</p>
-  <p><em>Inverted</em> shows the image of the whole surface under inversion in a sphere, rescaled to fill the frame. Each flat sheet closes up to a smooth disc through the centre of the inversion <a href="#ref-Bry84">[Bry84]</a>, so the image is a closed one-sided surface with n sheets through one point. It is a critical point of the bending energy ∫H², with energy 4πn. <em>Centre</em> moves the centre of the inversion along a line, the axis where there is one; the picture changes, the energy does not. For three ends this is a Boy surface.</p>
-  <p><em>The ends as lines</em> shows where the ends sit on the sphere that parametrises the surface. Opposite points of that sphere are the same point of the surface, so each end is a line through the centre. For six ends the six diagonals of an icosahedron are drawn thin, for comparison.</p>
-  <p><em>Colour</em> is for reading the picture. <em>By nearest end</em> gives each point of the surface the colour of the end it is closest to on the parameter sphere, so each flat sheet of the surface has one colour; with the ends as lines it colours the lines the same way. <em>By height</em> and <em>By distance</em> use the same number of faces for each colour, so the whole palette is used: height is along the line or axis that the inversion is centred on, distance is from the many-fold point in the inverted view and from the centre of the ball in the other. <em>Two sides</em> paints the two sides of the sheet differently. The surface has only one side, so the two colours meet along a seam where the sheet is glued to itself. <em>Detail</em> sets how finely the surface is cut into faces: a face is split while its edges are long or it is far from flat, and a vertex that a finer neighbour adds on an edge is added to the coarser face, so there are no gaps. While a slider is dragged the picture is drawn at normal detail.</p>
+  <p><em>Inverted</em> shows the image of the whole surface under inversion in a sphere, rescaled to fill the frame. Each flat sheet closes up to a smooth disk through the center of the inversion <a href="#ref-Bry84">[Bry84]</a>, so the image is a closed one-sided surface with n sheets through one point. It is a critical point of the bending energy ∫H², with energy 4πn. <em>Center</em> moves the center of the inversion along a line, the axis where there is one; the picture changes, the energy does not. For three ends this is a Boy surface.</p>
+  <p><em>The ends as lines</em> shows where the ends sit on the sphere that parametrises the surface. Opposite points of that sphere are the same point of the surface, so each end is a line through the center. For six ends the six diagonals of an icosahedron are drawn thin, for comparison.</p>
+  <p><em>Color</em> is for reading the picture. <em>By nearest end</em> gives each point of the surface the color of the end it is closest to on the parameter sphere, so each flat sheet of the surface has one color; with the ends as lines it colors the lines the same way. <em>By height</em> and <em>By distance</em> use the same number of faces for each color, so the whole palette is used: height is along the line or axis that the inversion is centered on, distance is from the many-fold point in the inverted view and from the center of the ball in the other. <em>Two sides</em> paints the two sides of the sheet differently. The surface has only one side, so the two colors meet along a seam where the sheet is glued to itself. <em>Detail</em> sets how finely the surface is cut into faces: a face is split while its edges are long or it is far from flat, and a vertex that a finer neighbor adds on an edge is added to the coarser face, so there are no gaps. While a slider is dragged the picture is drawn at normal detail.</p>
   <p>Lower <em>Part</em> to see how the surface is laid down, starting from one point, or <em>Opacity</em> to see through the sheets. The viewer draws faces back to front, without a depth buffer; where sheets cross, a face can be drawn in the wrong order. In the ball the cut edge is the edge of the mesh, not a curve of the surface.</p>
 
   <h2>A sum of planes</h2>
@@ -163,7 +163,7 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     <li>Kusner's flowers with 3, 5, 7 and 9 ends are found by the same program at the values of his formula.</li>
     <li>With four ends: no solution on forty random lines in the space of end sets, and R ≥ 16.7 on 3000 random sets.</li>
   </ul>
-  <p>Not done: a proof that R is real and that it has one sign for four lines; error bounds; a referee; a description of the families (the count of conditions suggests dimension 2n − 4); self-crossings, which every projective plane in space has. Of [HKM24] and [KS96], the statements cited were read through a tool's account of the text; [Bry84] and [Kus87] were not read, and are cited as those two papers cite them.</p>
+  <p>Not done: a proof that R is real and that it has one sign for four lines; error bounds; a referee; a description of the families (the count of conditions suggests dimension 2n − 4); self-crossings, which every projective plane in space has. The statements cited from [HKM24] and [KS96] were taken from summaries and have not yet been checked against the papers; [Bry84] and [Kus87] are cited as in those two papers.</p>
 
   <h2>References</h2>
   <ol class="pe-refs">
@@ -277,7 +277,7 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     var r = adaptive(f, { na: na, nb: 96, pa: 24, depth: det.depth, tol: det.ball, cap: det.cap, pole: true, cut: true });
     return { vertices: r.verts.map(function (q) { return q.p; }), zs: r.verts.map(function (q) { return q.z; }), faces: r.faces, origin: [0, 0, 0] };
   }
-  // the inversion: the image of the hemisphere about z0, the point whose image is farthest from the centre of the inversion
+  // the inversion: the image of the hemisphere about z0, the point whose image is farthest from the center of the inversion
   function invMesh(s, v) {
     var det = DETAIL[v.detail], c = [s.dir[0] * v.h, s.dir[1] * v.h, s.dir[2] * v.h], z0 = [0, 0], i, j;
     function Y(zx, zy) {
@@ -299,7 +299,7 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     }
     var na = Math.max(1, Math.round(28 * v.part / 8));
     var r = adaptive(f, { na: na, nb: 112, pa: 28, depth: det.depth, tol: det.inv * rad, cap: det.cap, pole: true, cut: false });
-    // the middle of the bounding box to the origin, scaled to radius 1; the centre of the inversion is marked
+    // the middle of the bounding box to the origin, scaled to radius 1; the center of the inversion is marked
     var lo = [1 / 0, 1 / 0, 1 / 0], hi = [-1 / 0, -1 / 0, -1 / 0], r1 = 0, a;
     r.verts.forEach(function (q) { for (a = 0; a < 3; a++) { if (q.p[a] < lo[a]) lo[a] = q.p[a]; if (q.p[a] > hi[a]) hi[a] = q.p[a]; } });
     var mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
@@ -364,20 +364,20 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     return out;
   }
   function legend(s, v) {
-    var L = el('legend'), words = { height: ['low', 'high', 'height along the axis, equal numbers of faces in each colour'], dist: ['near', 'far', 'distance from the many-fold point, equal numbers of faces in each colour'] };
+    var L = el('legend'), words = { height: ['low', 'high', 'height along the axis, equal numbers of faces in each color'], dist: ['near', 'far', 'distance from the many-fold point, equal numbers of faces in each color'] };
     if (mode === 'ends' && v.colour !== 'end' || v.colour === 'plain' || v.colour === 'sides') {
       L.textContent = v.colour === 'sides' && mode !== 'ends' ? 'Two colours: the two sides of the sheet. A projective plane has only one side, so the colours meet along a seam.' : '';
       return;
     }
     var h = '';
     if (v.colour === 'end') {
-      h = 'Colour: the end nearest each point of the surface. ';
+      h = 'Color: the end nearest each point of the surface. ';
       for (var k = 0; k < s.n; k++) h += '<span class="pe-sw" style="background:' + endColour(v.pal, k) + '"></span>' + (k + 1) + ' ';
     } else {
       var w = words[v.colour].slice(), st = [];
-      if (v.colour === 'dist' && mode === 'min') w[2] = 'distance from the centre of the ball, equal numbers of faces in each colour';
+      if (v.colour === 'dist' && mode === 'min') w[2] = 'distance from the center of the ball, equal numbers of faces in each color';
       for (var i = 0; i <= 8; i++) st.push(ramp(v.pal, i / 8));
-      h = 'Colour: ' + w[2] + '. ' + w[0] + ' <span class="pe-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span> ' + w[1];
+      h = 'Color: ' + w[2] + '. ' + w[0] + ' <span class="pe-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span> ' + w[1];
     }
     L.innerHTML = h;
   }
@@ -394,8 +394,8 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
       for (var k = 0; k < s.n; k++) lines.push({ pts: [pts[k], pts[k + s.n]], color: v.colour === 'end' ? endColour(v.pal, k) : 'accent', width: 2.2 });
       if (s.ico) s.ico.forEach(function (w) { lines.push({ pts: [w, [-w[0], -w[1], -w[2]]], color: 'ink', width: 0.8, alpha: 0.55 }); });
       return {
-        version: 1, title: 'The ends of the surface with ' + s.n + ' ends, as ' + s.n + ' lines through the centre of a sphere',
-        alt: s.n + ' lines through the centre of a sphere, one for each end; drag to rotate.',
+        version: 1, title: 'The ends of the surface with ' + s.n + ' ends, as ' + s.n + ' lines through the center of a sphere',
+        alt: s.n + ' lines through the center of a sphere, one for each end; drag to rotate.',
         view: { yaw: 20, pitch: 25, zoom: 1.1 }, views: views,
         atlas: { sphere: true, points: pts }, lines: lines
       };
@@ -430,9 +430,9 @@ condition  Σ_{l≠k} c_l/(p_k − p_l) = 0   and   Σ_{l≠k} d_l/(p_k − p_l)
     centreIn.disabled = mode !== 'inv'; ballIn.disabled = mode !== 'min';
     var sym = s.fold > 1 ? 'a ' + s.fold + '-fold rotation' : 'no symmetry';
     where.textContent = s.title + ' (' + sym + '; ' + (s.status === 'cited' ? 'from the literature' : 'pending') + '). ' +
-      (mode === 'inv' ? 'Inverted at the point ' + v.h.toFixed(2) + (s.fold > 1 ? ' on its axis' : ' on a line through the surface') + ': ' + s.n + ' sheets pass through the centre.' + (Math.abs(v.h) < 0.1 ? ' The centre is on the surface here, so the picture runs off to infinity.' : '')
+      (mode === 'inv' ? 'Inverted at the point ' + v.h.toFixed(2) + (s.fold > 1 ? ' on its axis' : ' on a line through the surface') + ': ' + s.n + ' sheets pass through the center.' + (Math.abs(v.h) < 0.1 ? ' The center is on the surface here, so the picture runs off to infinity.' : '')
         : mode === 'min' ? 'The part inside a ball of radius ' + v.ball.toFixed(2) + '.'
-        : s.n + ' lines through the centre of the sphere.' + (s.ico ? ' Thin: the six diagonals of an icosahedron.' : '')) +
+        : s.n + ' lines through the center of the sphere.' + (s.ico ? ' Thin: the six diagonals of an icosahedron.' : '')) +
       (mode !== 'ends' && v.part < 8 ? ' A piece: the image of a cap of the parameter sphere.' : '');
     Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr, i) {
       if (i === v.k) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');

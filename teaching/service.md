@@ -2,14 +2,15 @@
 layout: page
 permalink: /teaching/service/
 title: "Mentoring, service and honors"
+crumb: {title: Teaching, url: /teaching/}
 shorttitle:
 ---
 
-Teaching-related roles and recognition beyond the courses themselves, as on my CV.
+Teaching-related roles and honors, as on my CV.
 
 ### Honors
 
-* **Regents' Teaching Excellence Award** (2022, University System of Georgia). I was a member of the Instructional Corps of the University of Georgia Department of Mathematics, which received this state-wide award for excellence in teaching and in service to students.
+* **Regents' Teaching Excellence Award** (2022, University System of Georgia). I was a member of the Instructional Corps of the University of Georgia Department of Mathematics, which received this statewide award for excellence in teaching and service to students.
 * **UGA Teaching Academy Fellow**, 2021 to 2022.
 
 ### Certificates
@@ -22,11 +23,9 @@ Teaching-related roles and recognition beyond the courses themselves, as on my C
 * Mentor, Lawrence graduate school summer bootcamp: worked with a self-organized group of undergraduates to study for the GRE subject test and prepare graduate school applications.
 * Co-organizer, UGA Math Learning and Teaching Seminar, 2022.
 * UGA Calculus Exam Committee, 2021.
-* Mentor in the LS-PAC MODELS program, a nationwide mentorship opportunity for students from groups historically underrepresented in STEM.
+* Mentor in LS-PAC MODELS, a national mentoring program for students from groups historically underrepresented in STEM, 2021 to 2023.
 * Supervisor of undergraduate teaching assistants in MATH 1010 and 1011 at Vanderbilt, 2017 to 2018.
 
 ### Supervision
 
 I have supervised summer research projects, undergraduate theses and graduate research at Lawrence, Vanderbilt and TU Graz, and served on an honors thesis committee and a dissertation committee at Vanderbilt.
-
-<p><a href="/teaching/">Back to teaching</a></p>

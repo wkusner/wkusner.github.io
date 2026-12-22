@@ -168,7 +168,7 @@ tammes/solved-n05:
     - {step: "The Tammes problem.", refs: [Tam30]}
     - {step: "Solved for N = 5, 7, 8, 9.", refs: [SvdW51]}
     - {step: "The optimal configurations at r = 1 + √2 form a two-dimensional set.", refs: [KKLS18, kisscrit]}
-    - {step: "That set is a simplicial 2-complex, connected and not contractible, with Euler characteristic −10. In the square pyramid the centres are five vertices of an octahedron, and either point of an antipodal pair can move toward the empty sixth vertex (KKLS18, §4.4).", refs: [KKLS18]}
+    - {step: "That set is a simplicial 2-complex, connected and not contractible, with Euler characteristic −10. In the square pyramid the centers are five vertices of an octahedron, and either point of an antipodal pair can move toward the empty sixth vertex (KKLS18, §4.4).", refs: [KKLS18]}
 
 tammes/solved-n06:
   summary: "The regular octahedron, θ = 90°."

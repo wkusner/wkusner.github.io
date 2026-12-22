@@ -5,9 +5,9 @@ title: Teaching
 shorttitle:
 ---
 
-For a number of bureaucratic and legal reasons, I now try to keep most of my teaching confined to "university sanctioned" platforms. Current course materials live there, so these pages are summaries of what each class is about rather than the course sites themselves.
+For a number of bureaucratic and legal reasons, I now try to keep most of my teaching confined to "university sanctioned" platforms. Current course materials are there; these pages only say what each class is about.
 
-I teach mathematics, mostly the courses that carry students into and through calculus, with a good deal of probability and statistics along the way. This fall I am teaching MATH 103 (Preparation for Calculus), with MATH 102 (Foundations in Mathematics) and MATH 140 (Calculus) coming next, all at Lawrence University.
+I mostly teach the courses that lead up to and through calculus, and have taught a good deal of probability and statistics. In 2026-27 I am teaching MATH 103 (Preparation for Calculus), MATH 102 (Foundations in Mathematics) and MATH 140 (Calculus) at Lawrence University.
 
 ### Where I have taught
 

@@ -1,29 +1,10 @@
 ---
 layout: page
-title: Contact Information
+title: Contact
 shorttitle:
 permalink: /contact/
 ---
-## Electronic 
-email
-: wkusner@gmail.com
-: wkusner@tugraz.at
 
-phone
-: +43 ... ... ....
+Email is best: [{{ site.email }}](mailto:{{ site.email }}).
 
-
-## Visiting
-TU Graz
-: [Map](https://www.google.com/maps/place/Steyrergasse+30,+Graz+University+of+Technology,+Steyrerg.+30,+8010+Graz,+Austria/@47.0643095,15.4527626,20z/data=!3m1!5s0x476e4a85d4711fb9:0x1b6106826f735a80!4m2!3m1!1s0x476e4a85d381ee0f:0x32658b065eae639e)
-
-
-## Mailing Address
-Wöden Kusner\\
-Technische Universität Graz\\
-Institute of Analysis and Number Theory\\
-Steyrergasse 30/II\\
-8010 Graz\\
-AUSTRIA
-
-{:class="contact-info-mailing-address"}
+I am at the Quantitative Resource Center and in the [Department of Mathematics](https://www.lawrence.edu/academics/college/mathematics) at [Lawrence University](https://www.lawrence.edu/), Appleton, Wisconsin.

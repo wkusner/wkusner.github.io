@@ -14,6 +14,6 @@ volume: 217
 issue: 
 pages: 
 ---
-### Abstract:
+## Abstract
 
 We construct a pair of Gordian links: links in a common isotopy class with no isotopy between them preserving the total ropelength.

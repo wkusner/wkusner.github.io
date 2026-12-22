@@ -18,7 +18,7 @@ levels:
     text: "every identity and sign verified in exact arithmetic (in a number field, or by computer algebra)."
   - key: "4"
     name: independently checked
-    text: "accepted by a named independent checker. Nothing on the Atlas is at level 4, and nothing is called certified."
+    text: "accepted by a named independent checker. No entry is at this level."
 levels_note: "Floating-point output is never treated as proof."
 statuses:
   - key: cited
@@ -29,11 +29,11 @@ statuses:
     text: "stated and argued in a note or report, unrefereed."
   - key: sealed
     label: "[sealed]"
-    text: "not published: the argument, data or test is sealed by its hash in the ledger of personal communication and released later."
+    text: "not published yet. A dated fingerprint (hash) of the argument or data is posted in personal communication, so that it can be checked when it is released."
   - key: computed
     text: "computational evidence; no proof claimed."
   - key: pending
-    text: "computed and shown at level 0 before any write-up or seal; it may change or be withdrawn."
+    text: "computed recently and not written up; it may change or be withdrawn."
   - key: planned
     text: "not yet built."
   - key: conjecture

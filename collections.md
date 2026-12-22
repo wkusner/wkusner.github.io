@@ -11,7 +11,7 @@ category: blog
 
 Welcome to my secret list of posts, supposedly not linked elsewhere! 
 
-Post are time sensitive and my forgetting GMT+1 doesn't match so well with the "standard" GMT-5
+Posts are time sensitive and my forgetting GMT+1 doesn't match so well with the "standard" GMT-5
 
 <ul>
 {% for post in site.collection %}

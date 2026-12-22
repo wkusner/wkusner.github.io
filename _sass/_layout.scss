@@ -2,88 +2,154 @@
  * Site header
  */
 .site-header {
-//    this gray bar is kind of annoying
-//    border-top: 5px solid $grey-color-dark;
     border-bottom: 1px solid $grey-color-light;
-    min-height: 56px;
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    font-weight: 500;
 
-    // Positioning context for the mobile navigation icon
-    position: relative;
+    a, button { color: $text-color; text-decoration: none; }
+    a:hover, button:hover { text-decoration: underline; }
+
+    // Title at the left, menu at the right; without room (or script) the menu wraps below.
+    .wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 60px;
+
+        &:after { content: none; }
+    }
 }
 
-.site-title {
-    font-size: 26px;
-    line-height: 56px;
-    letter-spacing: -1px;
-    margin-bottom: 0;
-    float: left;
+.site-header .site-title {
+    font-family: $base-font-family;
+    font-size: 20px;
+    font-weight: 600;
 
-    &,
-    &:visited {
-        color: $grey-color-dark;
-    }
+    &:hover { text-decoration: none; }
 }
 
 .site-nav {
-    float: right;
-    line-height: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 8px 0;
+}
 
-    .menu-icon {
-        display: none;
+.menu-button {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/**
+ * Drop-downs in the site nav (_includes/teaching-menu.html, projects-menu.html; the lists are in
+ * _data/). Without JS they open on hover and focus; with JS (.js) the button controls them.
+ */
+.site-nav .nav-drop {
+    position: relative;
+}
+
+.site-nav .nav-drop-button {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.site-nav .nav-drop-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    width: 340px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    line-height: 1.4;
+    background-color: #fff;
+    border: 1px solid $grey-color-light;
+    border-radius: 2px;
+    box-shadow: 0 4px 14px rgba(29, 27, 24, 0.10);
+
+    li { margin: 0; }
+
+    a {
+        display: block;
+        padding: 8px 16px;
+
+        &:hover,
+        &:focus {
+            background-color: $tint-color;
+            text-decoration: none;
+        }
+
+        &[aria-current="page"] { font-weight: 700; }
     }
 
-    .page-link {
-        color: $text-color;
-        line-height: $base-line-height;
-
-        // Gaps between nav items, but not on the first one
-        &:not(:first-child) {
-            margin-left: 20px;
-        }
+    .nav-drop-note {
+        display: block;
+        font-size: 14px;
+        font-weight: 400;
+        color: $grey-color;
     }
+}
 
-    @include media-query($on-palm) {
-        position: absolute;
-        top: 9px;
-        right: 30px;
-        background-color: $background-color;
-        border: 1px solid $grey-color-light;
-        border-radius: 5px;
-        text-align: right;
+.site-nav .nav-drop:not(.js):hover .nav-drop-menu,
+.site-nav .nav-drop:not(.js):focus-within .nav-drop-menu,
+.site-nav .nav-drop.js.open .nav-drop-menu {
+    display: block;
+}
 
-        .menu-icon {
+// Phones: the Menu button opens a full-width panel; Teaching and Projects open inside it.
+@include media-query($on-palm) {
+    .site-header.js {
+        .menu-button { display: flex; }
+
+        .site-nav { display: none; }
+
+        &.open .site-nav {
             display: block;
-            float: right;
-            width: 36px;
-            height: 26px;
-            line-height: 0;
-            padding-top: 10px;
-            text-align: center;
-
-            > svg {
-                width: 18px;
-                height: 15px;
-
-                path {
-                    fill: $grey-color-dark;
-                }
-            }
+            width: 100%;
+            padding: 0 0 12px;
         }
 
-        .trigger {
-            clear: both;
-            display: none;
+        .site-nav > .page-link,
+        .nav-drop-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 44px;
+            padding: 0;
+            text-align: left;
+            border-top: 1px solid $grey-color-light;
         }
 
-        &:hover .trigger {
-            display: block;
-            padding-bottom: 5px;
+        .nav-drop-menu {
+            position: static;
+            width: auto;
+            padding: 0 0 8px;
+            background: none;
+            border: 0;
+            box-shadow: none;
+
+            a { padding: 11px 16px; }
         }
 
-        .page-link {
-            display: block;
-            padding: 5px 10px;
-        }
+        .nav-drop-note { display: none; }
     }
 }
 
@@ -93,68 +159,12 @@
  * Site footer
  */
 .site-footer {
+    margin-top: 40px;
+    padding: 24px 0 40px;
     border-top: 1px solid $grey-color-light;
-    padding: $spacing-unit 0;
-}
-
-.footer-heading {
-    font-size: 18px;
-    margin-bottom: $spacing-unit / 2;
-}
-
-.contact-list,
-.social-media-list {
-    list-style: none;
-    margin-left: 0;
-}
-
-.footer-col-wrapper {
-    font-size: 15px;
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
     color: $grey-color;
-    margin-left: -$spacing-unit / 2;
-    @extend %clearfix;
-}
-
-.footer-col {
-    float: left;
-    margin-bottom: $spacing-unit / 2;
-    padding-left: $spacing-unit / 2;
-}
-
-.footer-col-1 {
-    width: -webkit-calc(35% - (#{$spacing-unit} / 2));
-    width:         calc(35% - (#{$spacing-unit} / 2));
-}
-
-.footer-col-2 {
-    width: -webkit-calc(20% - (#{$spacing-unit} / 2));
-    width:         calc(20% - (#{$spacing-unit} / 2));
-}
-
-.footer-col-3 {
-    width: -webkit-calc(45% - (#{$spacing-unit} / 2));
-    width:         calc(45% - (#{$spacing-unit} / 2));
-}
-
-@include media-query($on-laptop) {
-    .footer-col-1,
-    .footer-col-2 {
-        width: -webkit-calc(50% - (#{$spacing-unit} / 2));
-        width:         calc(50% - (#{$spacing-unit} / 2));
-    }
-
-    .footer-col-3 {
-        width: -webkit-calc(100% - (#{$spacing-unit} / 2));
-        width:         calc(100% - (#{$spacing-unit} / 2));
-    }
-}
-
-@include media-query($on-palm) {
-    .footer-col {
-        float: none;
-        width: -webkit-calc(100% - (#{$spacing-unit} / 2));
-        width:         calc(100% - (#{$spacing-unit} / 2));
-    }
 }
 
 
@@ -163,15 +173,36 @@
  * Page content
  */
 .page-content {
-    padding: $spacing-unit 0;
+    padding: 40px 0 24px;
+
+    @include media-query($on-palm) { padding-top: 28px; }
 }
 
-h1.page-heading {
-    font-size: 30px;
+.page-content h2 {
+    font-size: 26px;
+    margin: 52px 0 14px;
+    padding-top: 14px;
+    border-top: 1px solid $grey-color-light;
+
+    @include media-query($on-palm) {
+        font-size: 23px;
+        margin-top: 40px;
+    }
 }
 
-h2.page-heading {
-    font-size: 25px;
+.page-content h3 {
+    font-size: 20px;
+    margin: 32px 0 6px;
+
+    @include media-query($on-palm) { font-size: 19px; }
+}
+
+.page-content h4 {
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    line-height: 1.4;
+    color: $grey-color;
+    margin: 24px 0 6px;
 }
 
 .post-list {
@@ -184,6 +215,7 @@ h2.page-heading {
 }
 
 .post-meta {
+    font-family: $ui-font-family;
     font-size: $small-font-size;
     color: $grey-color;
 }
@@ -193,131 +225,105 @@ h2.page-heading {
     font-size: 24px;
 }
 
+.page-crumb {
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    margin-bottom: 8px;
+}
+
 
 
 /**
- * Posts
+ * Posts and pages
  */
 .post-header {
-    margin-bottom: $spacing-unit;
+    margin-bottom: 24px;
 }
 
-.post-title {
-    font-size: 42px;
-    letter-spacing: -1px;
-    line-height: 1;
+.post-title,
+.paper-title {
+    font-size: 36px;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 0;
 
-    @include media-query($on-laptop) {
-        font-size: 36px;
-    }
+    @include media-query($on-palm) { font-size: 29px; }
 }
 
 .post-content {
     margin-bottom: $spacing-unit;
+}
 
-    h2 {
-        font-size: 32px;
+// Running text keeps a readable measure; tables, figures and card grids use the full width.
+.post-content > p,
+.post-content > ul,
+.post-content > ol,
+.course > p,
+.paper-body > p,
+.paper-body > ul,
+.home p,
+.home-prose ul {
+    max-width: $prose-width;
+}
+.post-content > ul, .post-content > ol, .paper-body > ul, .home-prose ul {
+    max-width: $prose-width - $spacing-unit; // the list is indented by $spacing-unit
+}
+.post-content > ul > li, .paper-body > ul > li, .home-prose ul > li { margin-bottom: 0.25em; }
 
-        @include media-query($on-laptop) {
-            font-size: 28px;
-        }
-    }
-
-    h3 {
-        font-size: 26px;
-
-        @include media-query($on-laptop) {
-            font-size: 22px;
-        }
-    }
-
-    h4 {
-        font-size: 20px;
-
-        @include media-query($on-laptop) {
-            font-size: 18px;
-        }
-    }
+/**
+ * Papers: the page of one paper
+ */
+.paper-byline { font-size: 18px; margin: 14px 0 4px; }
+.paper-venue { font-size: 16px; color: $grey-color; margin-bottom: 8px; }
+.paper-links {
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    font-weight: 500;
+    a { margin-right: 20px; }
 }
 
 /**
- * Papers
+ * Papers: lists (_includes/paper-list-item.html)
  */
-h1.paper-title {
-    font-size: 30px;
-    margin-bottom: 1.5 * $spacing-unit;
+.paper-list {
+    list-style: none;
+    margin: 0 0 $spacing-unit;
 }
 
-.paper-authors:first-child {
+.page-content .paper-list-heading {
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
     color: $grey-color;
-    width: 100px;
+    margin: 24px 0 10px;
 }
 
-.paper-journal-ref:first-child {
+.paper-list-paper {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    margin-bottom: 16px;
+
+    @include media-query($on-palm) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.paper-list-year {
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    line-height: 26px;
+    font-variant-numeric: tabular-nums;
     color: $grey-color;
-    width: 100px;
+
+    @include media-query($on-palm) { line-height: 1.4; }
 }
 
-.journal-title {
-    font-style: italic;
+.paper-list-title {
+    font-weight: 600;
+    line-height: 1.35;
 }
 
-.journal-volume {
-    font-weight: bold;
-}
-
-.journal-issue:before {
-    content: "(";
-}
-
-.journal-issue:after {
-    content: ")";
-}
-
-.journal-pages:before {
-    content: ":";
-}
-
-.paper-conference-ref:first-child {
+.paper-list-reference {
+    font-size: 16px;
+    line-height: 1.45;
     color: $grey-color;
-    width: 100px;
-}
-
-.conference-procname:before {
-    content: "(";
-}
-
-.conference-procname:after {
-    content: ")";
-}
-
-.paper-preprint-ref:first-child {
-    color: $grey-color;
-    width: 100px;
-}
-
-.preprint-arxiv-id:before {
-    content: "arXiv:";
-}
-
-.paper-text:first-child {
-    color: $grey-color;
-    width: 100px;
-}
-
-.paper-abstract {
-    display: block;
-    margin-top: 1.5 * $spacing-unit;
-}
-
-.paper-abstract:before {
-    content: "Abstract:";
-    color: $grey-color;
-    font-weight: bold;
-}
-
-.paper-text-sep {
-    font-size: $bullet-inline-scale;
 }
 
 /**
@@ -326,49 +332,7 @@ h1.paper-title {
 .author-list {
     margin-left: 0;
     padding-left: 0;
-    display: inline;
-}
-.author-list li {
-    display: inline;
-}
-
-.author-list li:not(:first-child):before {
-    content: " • ";
-    font-size: $bullet-inline-scale;
-}
-
-/**
- * paper lists
- */
-
-.journal-papers-list, .conference-papers-list, .preprints-list {
-    margin-bottom: 0.75 * $spacing-unit;
-}
-
-.paper-list-journal, .paper-list-conference, .paper-list-preprint {
-    display: inline;
-}
-.paper-list-paper {
-    display: block;
-    margin-top: 0.5 * $spacing-unit;
-}
-
-.paper-list-title {
-    display: block;
-//    font-weight: bold;
-    line-height: 1.2;
-}
-
-.paper-list-reference {
-    display: block;
-    color: $grey-color-dark;
-    line-height: 1.2;
-}
-
-.paper-list-authors {
-    display: block;
-    color: $grey-color-dark;
-    line-height: 1.2;
+    list-style: none;
 }
 
 /**
@@ -376,49 +340,6 @@ h1.paper-title {
  */
 .contact-info-mailing-address {
     line-height: 1.2;
-}
-
-/**
- * Short bio
- */
-.short-bio {
-    display: block;
-    clear: right;
-}
-
-/**
- * Picture and navigation stuff
- */
-.home-page-picture {
-    display: block;
-    
-    .picture {
-        float: right;
-        max-width: 25%;
-        margin-bottom:  $spacing-unit;
-    }
-    
-    .info {
-        display: block;
-//        padding-left: 35%;
-        line-height: 1.2;
-        font-size: 20px;
-//        padding-top: 90px;
-    }
-    
-    .name {
-//        font-weight: bold;
-        display: none;
-    }
-    
-    .job, .workplace, .employer {
-        color: $grey-color-dark;
-        display: block;
-    }
-    
-    @include media-query($on-palm) {
-        display: none;
-    }
 }
 
 /**
@@ -895,122 +816,70 @@ h1.paper-title {
 }
 
 /**
- * home page
+ * Home page
  */
-.home {
-    .home-research h1 {
-        margin-top: $spacing-unit;
+.home-id {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 168px;
+    gap: 16px 40px;
+    align-items: start;
+    padding-top: 12px;
+    margin-bottom: 28px;
+
+    @include media-query($on-palm) {
+        grid-template-columns: minmax(0, 1fr) 96px;
+        gap: 16px;
+        padding-top: 0;
     }
 }
 
-/**
- * Projects drop-down in the site nav (_includes/projects-menu.html).
- * Without JS it opens on hover and focus; with JS (.js) the button controls it.
- */
-.site-nav .nav-drop {
-    position: relative;
-    display: inline-block;
-    margin-left: 20px;
+.home-name {
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    margin: 0 0 10px;
+
+    @include media-query($on-palm) { font-size: 34px; }
 }
 
-.site-nav .nav-drop-button {
-    font: inherit;
-    color: $text-color;
-    background: none;
-    border: 0;
-    padding: 0;
+.home-role {
+    font-size: 19px;
+    line-height: 1.45;
+    color: $grey-color;
     margin: 0;
-    cursor: pointer;
-    line-height: $base-line-height;
 
-    &:hover { text-decoration: underline; }
+    @include media-query($on-palm) { font-size: 17px; }
 }
 
-.site-nav .nav-drop-menu {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 100%;
-    z-index: 20;
-    min-width: 240px;
-    margin: 0;
-    padding: 6px 0;
-    list-style: none;
-    line-height: $base-line-height;
-    text-align: left;
-    background-color: $background-color;
-    border: 1px solid $grey-color-light;
-    border-radius: 5px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-
-    li { margin: 0; }
-
-    a {
-        display: block;
-        padding: 6px 14px;
-        color: $text-color;
-        white-space: nowrap;
-
-        &:hover,
-        &:focus {
-            background-color: $grey-color-light;
-            text-decoration: none;
-        }
-
-        &[aria-current="page"] { font-weight: bold; }
-    }
-
-    .nav-drop-note {
-        display: block;
-        font-size: $small-font-size;
-        font-weight: normal;
-        color: $grey-color;
-    }
-}
-
-.site-nav .nav-drop:not(.js):hover .nav-drop-menu,
-.site-nav .nav-drop:not(.js):focus-within .nav-drop-menu,
-.site-nav .nav-drop.js.open .nav-drop-menu {
+.home-photo {
     display: block;
+    width: 168px;
+    height: 188px;
+    object-fit: cover;
+    object-position: 50% 20%;
+
+    @include media-query($on-palm) { width: 96px; height: 108px; }
 }
 
-@include media-query($on-palm) {
-    .site-nav .nav-drop {
-        display: block;
-        margin-left: 0;
-    }
+.home-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    list-style: none;
+    font-family: $ui-font-family;
+    font-size: $small-font-size;
+    font-weight: 500;
 
-    .site-nav .nav-drop-button {
-        display: block;
-        width: 100%;
-        padding: 5px 10px;
-        text-align: right;
-    }
-
-    // On small screens the list is always shown inside the hover-opened menu.
-    .site-nav .nav-drop-menu,
-    .site-nav .nav-drop.js .nav-drop-menu {
-        display: block;
-        position: static;
-        min-width: 0;
-        padding: 0 0 4px 0;
-        text-align: right;
-        border: 0;
-        box-shadow: none;
-
-        a {
-            padding: 4px 10px;
-            font-size: $small-font-size;
-        }
-    }
-
-    .site-nav .nav-drop-caret { display: none; }
+    li { white-space: nowrap; }
 }
 
 /**
  * Teaching pages (_includes/course-list.html, _data/courses.yml).
  */
-.course-place { color: $grey-color; margin-bottom: 0.5em; }
-.course-appointments { margin-bottom: $spacing-unit; }
-.course h3 { margin-bottom: 0; }
-.course-terms { color: $grey-color; font-size: $small-font-size; margin-bottom: 0.4em; }
+.course-place { font-size: 19px; color: $grey-color; margin-bottom: 0.5em; }
+.course-appointments { list-style: none; margin-left: 0; li { margin-bottom: 0.25em; } }
+.course { margin-bottom: 28px; p { margin-bottom: 0; } }
+.page-content .course h3 { margin: 0; }
+.page-content .course .course-terms { font-family: $ui-font-family; font-size: $small-font-size; color: $grey-color; margin: 2px 0 6px; }

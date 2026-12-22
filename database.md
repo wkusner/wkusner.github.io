@@ -1,5 +1,7 @@
 ---
-layout: page
+layout: redirect
+redirect_to: /atlas/
+sitemap: false
 permalink: /database/
 title: database
 shorttitle:

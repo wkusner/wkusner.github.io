@@ -5,6 +5,7 @@
   padding: $spacing-unit / 2 0;
   margin-bottom: $spacing-unit;
   text-align: center;
+  .post-title { margin-bottom: 10px; }
   p { margin: 0.2em 0; font-size: $small-font-size; }
 }
 .pc-sealed-wrap { overflow-x: auto; }

@@ -3,9 +3,10 @@ layout: default
 ---
 <div class="post">
 
-  <header class="post-header">
+  {% if page.crumb %}<p class="page-crumb"><a href="{{ page.crumb.url }}">{{ page.crumb.title }}</a></p>{% endif %}
+  {% unless page.own_heading %}<header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
-  </header>
+  </header>{% endunless %}
 
   <article class="post-content">
     {{ content }}

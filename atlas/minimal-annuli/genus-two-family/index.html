@@ -72,7 +72,7 @@
       <output id="detail-out" for="detail">fine</output>
     </div>
     <div class="wy-field">
-      <label for="colour">Colour</label>
+      <label for="colour">Color</label>
       <select id="colour">
         <option value="plain" selected>Plain</option>
         <option value="period">By period</option>
@@ -123,12 +123,12 @@
   <p>The viewer draws faces back to front, without a depth buffer. Where sheets cross, a face can be drawn in the wrong order.</p>
 
   <h2>Inversion</h2>
-  <p>The annulus meets the unit sphere at right angles, so it and its image under inversion in the sphere fit together along both edges with a continuous tangent plane. Together they form a closed surface, an immersed torus that the inversion maps to itself. <em>With its inversion</em> draws the image outside the sphere, cut off at radius 3. <em>Mirror view</em> draws the same closed surface after a further inversion, centred at the north pole of the sphere: the sphere becomes a plane, the annulus lies on one side of it and its image is the mirror image on the other.</p>
-  <p><em>Whole inversion</em> draws the image without a cut, for eleven members. Close to the centre each computed member crosses its axis at two points, at heights ±h, and by the rotations 11 sheets pass through each of them; h falls from 0.0365 at κ = 0 to 0.0079 at κ = ½. A nearly flat sheet at distance d from the centre inverts to a nearly round sphere of diameter 1/d through the centre. So the image is a small piece near the unit sphere and 22 large bubbles, 11 above and 11 below: about 31 across at κ = 0 and about 129 across at κ = ½. Lower <em>Periods</em> to see single bubbles; at κ = 0 a period begins in the middle of a bubble, so one period shows two halves. For κ ≥ 0.35 the mesh points of a bubble lie on a sphere of radius 1/(2d) to 0.1% of the radius.</p>
-  <p>No computed member passes through the centre: the least distance from the centre falls from 0.0319 at κ = 0 to 0.0078 at κ = ½ (computed at 26 values of κ). For a member that misses the centre the closed surface has ∫H² = 4 × area of the annulus = 425.60 = 33.87 × 4π, the same for every κ; this follows from the divergence theorem (on a minimal surface the divergence of x<sup>⊤</sup>/|x|² is 2⟨x, N⟩²/|x|⁴), and a direct integration over meshes at κ = 0, ¼ and ½ agrees to 0.7% or better. A round sphere has 4π, so each bubble should carry about 4π of it; that share was not computed. A member through the centre would lose 4π for each sheet through it, and its image would not be closed.</p>
+  <p>The annulus meets the unit sphere at right angles, so it and its image under inversion in the sphere fit together along both edges with a continuous tangent plane. Together they form a closed surface, an immersed torus that the inversion maps to itself. <em>With its inversion</em> draws the image outside the sphere, cut off at radius 3. <em>Mirror view</em> draws the same closed surface after a further inversion, centered at the north pole of the sphere: the sphere becomes a plane, the annulus lies on one side of it and its image is the mirror image on the other.</p>
+  <p><em>Whole inversion</em> draws the image without a cut, for eleven members. Close to the center each computed member crosses its axis at two points, at heights ±h, and by the rotations 11 sheets pass through each of them; h falls from 0.0365 at κ = 0 to 0.0079 at κ = ½. A nearly flat sheet at distance d from the center inverts to a nearly round sphere of diameter 1/d through the center. So the image is a small piece near the unit sphere and 22 large bubbles, 11 above and 11 below: about 31 across at κ = 0 and about 129 across at κ = ½. Lower <em>Periods</em> to see single bubbles; at κ = 0 a period begins in the middle of a bubble, so one period shows two halves. For κ ≥ 0.35 the mesh points of a bubble lie on a sphere of radius 1/(2d) to 0.1% of the radius.</p>
+  <p>No computed member passes through the center: the least distance from the center falls from 0.0319 at κ = 0 to 0.0078 at κ = ½ (computed at 26 values of κ). For a member that misses the center the closed surface has ∫H² = 4 × area of the annulus = 425.60 = 33.87 × 4π, the same for every κ; this follows from the divergence theorem (on a minimal surface the divergence of x<sup>⊤</sup>/|x|² is 2⟨x, N⟩²/|x|⁴), and a direct integration over meshes at κ = 0, ¼ and ½ agrees to 0.7% or better. A round sphere has 4π, so each bubble should carry about 4π of it; that share was not computed. A member through the center would lose 4π for each sheet through it, and its image would not be closed.</p>
 
   <h2>The family</h2>
-  <p>It is the closed form of the genus-two annuli [TR-2026-1, row 13] with the constant W = (½, 0) replaced by W + r, r = (κ/2, 0). The curve, the strip and the normalisation are those of G2 18/11.</p>
+  <p>It is the closed form of the genus-two annuli [TR-2026-1, row 13] with the constant W = (½, 0) replaced by W + r, r = (κ/2, 0). The curve, the strip and the normalization are those of G2 18/11.</p>
 <pre class="fam-math">curve    y² = (λ − λ₁)(λ − λ₂)(λ − λ₃)(λ − λ₄)(λ − λ₅)
          λ = 3.042582397194, 2.957502603781, 0.534818215835, −0.579128058164, −0.880810220246
 
@@ -146,14 +146,14 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
 
   <h2>What was computed</h2>
   <ul>
-    <li>At κ = 0, 0.04, 0.2 and 0.4, with 22 digits: both edges satisfy the free boundary equation to 10⁻¹⁹, and the sphere centres found at two points of each edge agree to 10⁻²¹.</li>
+    <li>At κ = 0, 0.04, 0.2 and 0.4, with 22 digits: both edges satisfy the free boundary equation to 10⁻¹⁹, and the sphere centers found at two points of each edge agree to 10⁻²¹.</li>
     <li>At eleven values of κ from 0 to ½, in double precision: the same to 10⁻¹¹, and no pole of the potential on a grid of the closed strip.</li>
     <li>The length of one period of an edge is 9.67270593128974313 at all four members of the first item, to 2·10⁻²². So the area is that of G2 18/11, 106.3997652442, for each of them.</li>
     <li>On an edge the least value of the conformal factor D rises from 1.7992 at κ = 0 to 2.3293 at κ = ½ and the greatest from 14.58 to 26.87, so the members are not congruent.</li>
-    <li>Inversion, 17 December 2026, at 26 values of κ: each period comes close to the centre twice, at the same distance, 0.031868 at κ = 0 falling to 0.007759 at κ = ½; next to each near pass the surface crosses its axis, at heights ±0.036515 falling to ±0.007899.</li>
+    <li>Inversion, 17 December 2026, at 26 values of κ: each period comes close to the center twice, at the same distance, 0.031868 at κ = 0 falling to 0.007759 at κ = ½; next to each near pass the surface crosses its axis, at heights ±0.036515 falling to ±0.007899.</li>
     <li>The integral of H² over the inverted annulus, computed directly on meshes of one period at κ = 0, ¼ and ½, is 4 × area to 0.7% or better, and the error falls by four when the mesh is doubled.</li>
   </ul>
-  <p>The picture uses 26 computed members, κ = 0, 0.02, …, 0.5, each on a mesh of 216 by 37 points for one period and translated so that the centre of the sphere is the origin; between them it interpolates by cubics through the four nearest members (predicting each computed member this way from its neighbours at twice the spacing is off by at most 0.0032 of the sphere's radius, so about 0.0002 at this spacing). On every mesh the two edges lie on the unit sphere to 10⁻¹⁴ and one period matches the turn by 18/11 to 10⁻¹⁴.</p>
+  <p>The picture uses 26 computed members, κ = 0, 0.02, …, 0.5, each on a mesh of 216 by 37 points for one period and translated so that the center of the sphere is the origin; between them it interpolates by cubics through the four nearest members (predicting each computed member this way from its neighbors at twice the spacing is off by at most 0.0032 of the sphere's radius, so about 0.0002 at this spacing). On every mesh the two edges lie on the unit sphere to 10⁻¹⁴ and one period matches the turn by 18/11 to 10⁻¹⁴.</p>
   <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
 </main>
 
@@ -187,7 +187,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     return out;
   }
   var show = 0, CLIP = 3, CLIP2 = 5, far = null;
-  // show 3: the whole image under inversion in the unit sphere, from meshes refined where the annulus passes near the centre
+  // show 3: the whole image under inversion in the unit sphere, from meshes refined where the annulus passes near the center
   function farScene(kappa, periods, alpha) {
     var j = Math.min(far.members.length - 1, Math.max(0, Math.round(fold(kappa) / 0.05))), M = far.members[j];
     if (!M.P) M.P = decode(M.q);
@@ -205,7 +205,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     return {
       _rpp: far.rows,
       version: 1, title: 'Genus-two family: the whole inversion, κ = ' + M.k.toFixed(2),
-      alt: 'The image of the annulus under inversion in the unit sphere, drawn whole: each period carries two large, nearly round bubbles, one for each pass of the annulus near the centre. The unit sphere is the small circle at the centre; drag to rotate.',
+      alt: 'The image of the annulus under inversion in the unit sphere, drawn whole: each period carries two large, nearly round bubbles, one for each pass of the annulus near the center. The unit sphere is the small circle at the center; drag to rotate.',
       view: { yaw: 30, pitch: 70, zoom: 1 },
       views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1 }],
       atlas: { sphere: false, surface: { type: 'grid', X: rows, alpha: alpha } },
@@ -267,7 +267,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     return {
       _rpp: rpp,
       version: 1, title: 'Genus-two family through the annulus 18/11',
-      alt: 'An immersed annulus inside the unit sphere, winding about an axis through the centre, with its two edges on the sphere; drag to rotate.',
+      alt: 'An immersed annulus inside the unit sphere, winding about an axis through the center, with its two edges on the sphere; drag to rotate.',
       view: { yaw: 30, pitch: 20, zoom: 1 },
       views: [{ name: 'Along the axis', yaw: 0, pitch: 0, zoom: 1 }, { name: 'Across the axis', yaw: 0, pitch: 85, zoom: 1 }],
       atlas: { sphere: true, surface: { type: 'grid', X: rows, alpha: alpha } }
@@ -360,9 +360,9 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     if (cm === 'sides') { L.textContent = 'Two colours: the two sides of the annulus.'; return; }
     for (i = 0; i <= 8; i++) st.push(ramp(pal, i / 8));
     var bar = '<span class="fam-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span>';
-    if (cm === 'period') h = 'Colour: the period, in order along the annulus. first ' + bar + ' last';
-    else if (cm === 'height') h = 'Colour: height along the axis, equal numbers of faces in each colour. low ' + bar + ' high';
-    else h = 'Colour: distance from the centre of the sphere, equal numbers of faces in each colour. near ' + bar + ' far';
+    if (cm === 'period') h = 'Color: the period, in order along the annulus. first ' + bar + ' last';
+    else if (cm === 'height') h = 'Color: height along the axis, equal numbers of faces in each color. low ' + bar + ' high';
+    else h = 'Color: distance from the center of the sphere, equal numbers of faces in each color. near ' + bar + ' far';
     L.innerHTML = h;
   }
   function describe(kappa) {
@@ -382,7 +382,7 @@ U = −i (1, 2)/P        W = (½, 0)        r = (κ/2, 0)        A = (0.18449994
     var w = describe(v.kappa);
     if (show === 3 && far) {
       var M = far.members[Math.min(far.members.length - 1, Math.max(0, Math.round(fold(v.kappa) / 0.05)))];
-      w = 'Whole inversion of the computed member κ = ' + M.k.toFixed(2) + ' (eleven members, κ in steps of 0.05). The annulus passes the centre at distance ' + M.d.toFixed(4) + ', so its image reaches radius ' + (1 / M.d).toFixed(1) + '; the unit sphere is the small circle.';
+      w = 'Whole inversion of the computed member κ = ' + M.k.toFixed(2) + ' (eleven members, κ in steps of 0.05). The annulus passes the center at distance ' + M.d.toFixed(4) + ', so its image reaches radius ' + (1 / M.d).toFixed(1) + '; the unit sphere is the small circle.';
     }
     if (playing && sweepDrop) w += ' The sweep is drawn at lower detail so that it keeps moving; stop it to see the detail you chose.';
     where.textContent = w;

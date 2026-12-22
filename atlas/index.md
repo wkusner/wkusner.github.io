@@ -4,9 +4,9 @@ title: Atlas
 permalink: /atlas/
 ---
 
-A database of critical configurations on the sphere and in the ball, with data, verification levels, and a report in [*personal communication*](/communications/) for each claim.
+A database of critical configurations of points on the sphere and of minimal surfaces. Each entry gives its data and says how the values are known: from the literature, proved, or only computed. Where I have written something up, the report is in [*personal communication*](/communications/).
 
-Cite as: W. Kusner, *Atlas* (Tammes, Discrepancy, Minimal annuli), wkusner.github.io/atlas/, 2026; DOI to be assigned.
+Cite as: W. Kusner, *Atlas*, wkusner.github.io/atlas/, 2026.
 
 <div class="atlas-cards">
 {% for c in site.data.atlas.categories %}

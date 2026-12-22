@@ -1,8 +1,27 @@
+// Site header: the Menu button on phones, and the drop-downs.
 // Header drop-downs (Projects, Teaching): button toggles the list; Escape closes and returns focus
 // to the button; arrows move between links; clicking or tabbing away closes it.
 // Without this script the CSS still opens the list on hover and focus.
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('[data-projects-menu], [data-nav-menu]'), init);
+
+  // Phones: the Menu button shows and hides the whole nav (the button is hidden without script).
+  var header = document.querySelector('[data-site-header]');
+  if (header) {
+    var menu = header.querySelector('.menu-button');
+    var setMenu = function (open) {
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      header.classList.toggle('open', open);
+    };
+    menu.hidden = false;
+    header.classList.add('js');
+    menu.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+    header.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !e.defaultPrevented && header.classList.contains('open')) { setMenu(false); menu.focus(); }
+    });
+    // a link to a place on the same page (Papers, on the home page) does not reload: close the menu
+    header.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  }
 
   function init(root) {
     var button = root.querySelector('button');

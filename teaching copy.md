@@ -1,5 +1,6 @@
 ---
 layout: page
+published: false
 permalink: /teaching/
 title: Teaching
 shorttitle:

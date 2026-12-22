@@ -21,7 +21,7 @@ layout: default
   </header>
 
   <article class="post-content">
-    <nav class="atlas-toc"><a href="#view">View</a> · {% if page.graph %}<a href="#graph">Contact graph</a> · {% endif %}<a href="#values">Values</a> · <a href="#properties">Properties</a> · <a href="#configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</a> · <a href="#ideas">Techniques and ideas</a> · <a href="#chain">References</a> · <a href="#notes">Notes</a></nav>
+    <nav class="atlas-toc"><a href="#view">View</a> · {% if page.graph %}<a href="#graph">Contact graph</a> · {% endif %}<a href="#values">Values</a> · <a href="#properties">Properties</a> · <a href="#configuration">{% if page.parametrization %}Parametrization{% else %}Configuration{% endif %}</a> · <a href="#ideas">Techniques and ideas</a> · <a href="#chain">References</a>{% if note %} · <a href="#notes">Notes</a>{% endif %}</nav>
 
     {% if page.scene %}
     <h2 id="view">View</h2>
@@ -44,7 +44,7 @@ layout: default
       {% endfor %}
       </tbody>
     </table>
-    {% if page.proof_reference and page.proof_reference != "" %}<p class="atlas-source">Proof reference in the atlas data: {{ page.proof_reference }}</p>{% endif %}
+    {% if page.proof_reference and page.proof_reference != "" %}<p class="atlas-source">Proof: {{ page.proof_reference }}</p>{% endif %}
     {% endif %}
 
     {% if page.properties %}
@@ -139,8 +139,8 @@ layout: default
     <p class="atlas-source">{% if page.provenance.source == "data-snapshot" %}Data snapshot of the Discrepancy repository (branch capdisc, commit 0b85c3f), entry {{ page.provenance.key }}.{% else %}{{ page.provenance.text }}{% endif %}</p>
     {% endif %}
 
-    <h2 id="notes">Notes</h2>
-    {% if note %}<div class="atlas-notes">{{ note | markdownify }}</div>{% else %}<p class="atlas-empty">No notes yet.</p>{% endif %}
+    {% if note %}<h2 id="notes">Notes</h2>
+    <div class="atlas-notes">{{ note | markdownify }}</div>{% endif %}
   </article>
 </div>
 <script src="/assets/atlas/viewer.js"></script>

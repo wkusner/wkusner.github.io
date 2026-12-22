@@ -22,49 +22,40 @@ Nothing here except a safety pig
 -->
 <div class="home">
     {% include picture.html %}
-    
-    {% include aboutme.html %}
 
-    <div class="home-research home-atlas">
-	<h2 class="page-heading">Atlas</h2>
-	<p>A database of critical configurations on the sphere and in the ball, with reports in <a href="/communications/"><em>personal communication</em></a>. <a href="/atlas/">Open the atlas</a>.</p>
-	<div class="atlas-cards">
-	{% for c in site.data.atlas.categories %}
-	  <a class="atlas-card" href="{{ c.url }}">
-	    <img src="{{ c.image }}" alt="{{ c.alt }}">
-	    <span class="atlas-card-title">{{ c.title }}</span>
-	  </a>
-	{% endfor %}
-	</div>
+    <div class="home-prose">
+    {% capture interests %}{% include interests.md %}{% endcapture %}
+    {{ interests | markdownify }}
     </div>
 
-    <div class="home-research"><!-- ugly hack -->
+    <section class="home-section" id="papers">
+        <h2 class="page-heading">Research</h2>
+        {% include journalpapers.html %}
+        {% include preprints.html %}
+    </section>
 
-	<h2 class="page-heading">Teaching</h2>
-	
-	<p> This fall I will be teaching MATH 103 (F26).
-	Next year I will be teaching MATH 102 (W27) and MATH 140 (S27).
-    	</p>
-	<p> I also direct Lawrence's Quantitative Resource Center, and keep a working <a href="/qrc/resources/">directory of free math, statistics, and data resources</a> for it (not an official Lawrence page).
-	</p>
-	<!--	<p> The most recent course I've taught is MATH 2250 – Calculus I for Science and Engineering.
-    	</p> :-->
+    <section class="home-section home-atlas" id="atlas">
+        <h2 class="page-heading">Atlas</h2>
+        <p>A database of critical configurations of points on the sphere and of minimal surfaces, with data and pictures. Some entries have a written report, collected under <a href="/communications/"><em>personal communication</em></a>. <a href="/atlas/">Open the atlas</a>.</p>
+        <div class="atlas-cards">
+        {% for c in site.data.atlas.categories %}
+          <a class="atlas-card" href="{{ c.url }}">
+            <img src="{{ c.image }}" alt="">
+            <span class="atlas-card-title">{{ c.title }}</span>
+          </a>
+        {% endfor %}
+        </div>
+    </section>
 
-    <h2 class="page-heading">Research</h2>
-        <p>
-             My research papers by type:
-           <!--  click on the titles to see abstracts and get the 
-             full text.  You can also see a -->
-            <!-- <a href="/coauthors/">list of my coauthors</a>.  Jump to:-->
-             <a href="#journal-papers">journal papers</a>; 
-           <!--  <a href="#conference-papers">conference papers</a>; -->
-             <a href="#preprints"> preprints</a>.
-         </p>
+    <section class="home-section" id="teaching">
+        <h2 class="page-heading">Teaching</h2>
+        <p>This winter I will be teaching MATH 102 (W27), and in the spring MATH 140 (S27). What I have taught, here and elsewhere, is on the <a href="/teaching/">teaching pages</a>.</p>
+        <p>I also direct Lawrence's Quantitative Resource Center, and keep a <a href="/qrc/resources/">directory of free math, statistics and data resources</a> for it (my own page, not an official Lawrence one).</p>
+    </section>
 
-      {% include journalpapers.html %}
-  
-     <!-- {% include conferencepapers.html %}-->
-  
-      {% include preprints.html %}
-    </div>
+    <section class="home-section home-prose" id="background">
+        <h2 class="page-heading">Background</h2>
+        {% capture aboutme %}{% include aboutme.md %}{% endcapture %}
+        {{ aboutme | markdownify }}
+    </section>
 </div>

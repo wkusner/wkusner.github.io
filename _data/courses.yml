@@ -11,7 +11,7 @@ lawrence:
   name: Lawrence University
   place: Appleton, Wisconsin
   appointments:
-    - {title: "Assistant Professor (Adjunct), Department of Mathematics", dates: "2025 to present"}
+    - {title: "Adjunct Assistant Professor, Department of Mathematics", dates: "2025 to present"}
     - {title: "Instructor, Department of Mathematics", dates: "2023 to 2025"}
     - {title: "Director of the Quantitative Resource Center", dates: "2025 to present", url: /teaching/qrc/}
   courses:
@@ -20,9 +20,9 @@ lawrence:
       terms: [Fall 2023, Spring 2024, Fall 2024, Winter 2025, Spring 2025, Fall 2025, Fall 2026]
       summary: >-
         An exploration of functions (polynomial, rational, exponential, logarithmic and
-        trigonometric) that prepares students for calculus at Lawrence. The course notes
-        include group activities such as one where each group writes exam problems on a
-        topic with a scoring key, then solves and marks another group's problems.
+        trigonometric) that prepares students for calculus at Lawrence. In one of the group
+        activities, each group writes exam problems and a scoring key, then solves and
+        grades another group's problems.
     - code: MATH 102
       title: Foundations in Mathematics
       terms: [Winter 2024, Winter 2026, Winter 2027 (upcoming)]
@@ -30,16 +30,16 @@ lawrence:
         A one-term preparatory course run as a seminar: short lectures, workshopped notes,
         group work and student presentations. Topics are the real numbers, inequalities,
         linear functions and equations, factoring, exponents and polynomials, rational and
-        radical expressions, and exponentials and logarithms. Weekly online learning modules
-        and readings carry the outside work, with three mini-exams, and the class also sets
-        aside time for study skills, educational philosophy and active learning.
+        radical expressions, and exponentials and logarithms. Outside class there are weekly
+        online modules and readings. There are three mini-exams, and we also set aside time
+        for study skills, educational philosophy and active learning.
     - code: MATH 140
       title: Calculus
       terms: [Spring 2026, Spring 2027 (upcoming)]
       summary: >-
         Functions, limits, derivatives, the Mean Value Theorem, the definition and properties
         of integrals and the Fundamental Theorem of Calculus, with applications to related
-        rates, curve sketching and optimization. (From the catalog description.)
+        rates, curve sketching and optimization.
     - code: MATH 591 (DS)
       title: "Directed study: Electrical Random Walks"
       terms: [Fall 2025]
@@ -80,8 +80,9 @@ georgia:
       summary: >-
         A review of integral calculus, then geometric and physical applications of the
         integral and a range of integration techniques, followed by sequences and series
-        (existence and evaluation of infinite sums), power and Taylor series that connect
-        back to differentiation and integration, and parametric curves and polar coordinates.
+        (existence and evaluation of infinite sums), power and Taylor series and their
+        relation to differentiation and integration, and parametric curves and polar
+        coordinates.
         Taught from OpenStax Calculus Volume 2.
 
 vanderbilt:
@@ -106,11 +107,11 @@ vanderbilt:
       summary: >-
         Distribution theory, order statistics, point estimation and hypothesis testing,
         normal univariate inference, Bayesian methods, sequential procedures, regression and
-        nonparametric methods (the catalog description). In Spring 2019 it was run as a
-        workshop and discussion seminar on top of the probability course: students chose,
-        produced and presented content, the main deliverable was a coherent set of course
-        notes, and the graduate section carried extra content and participation. The
-        primary text was DeGroot and Schervish, Probability and Statistics.
+        nonparametric methods. In Spring 2019 I ran it as a workshop and discussion seminar
+        building on the probability course: students chose, wrote up and presented the
+        material, and together produced a coherent set of course notes. The graduate section
+        had additional material and participation. The main text was DeGroot and Schervish,
+        Probability and Statistics.
     - code: MATH 1010
       title: Probability and Statistical Inference I
       terms: [Fall 2017, Fall 2018]
@@ -192,8 +193,8 @@ pittsburgh:
         written proofs before, taught from Machover, Set Theory, Logic and Their Limitations.
         It covers induction and recursion, the axioms of set theory, ordinals and cardinals,
         the axiom of choice and the construction of the number systems, then propositional
-        and first-order logic, recursive relations and arithmetic, and the great limiting
+        and first-order logic, recursive relations and arithmetic, and the limitative
         theorems of the twentieth century: Tarski's undefinability of truth, undecidability
-        and Goedel's incompleteness theorems.
+        and Gödel's incompleteness theorems.
     - {code: Math 1700, title: Introduction to Topology, terms: [Spring 2011], role: 'Assistant, in a course taught by Bogdan Ion, from Armstrong, Basic Topology'}
-    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: 'Assistant, in a course taught by Gartside'}
+    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: 'Assistant, in a course taught by P. Gartside'}
