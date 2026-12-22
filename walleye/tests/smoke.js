@@ -223,7 +223,7 @@ async function modesStable(page, stageSel, label, w, shotPrefix) {
       /* ---- setup ---- */
       page = await ctx.newPage();
       errors = watchConsole(page, `setup@${w}`);
-      await page.goto(base + '/walleye/setup/');
+      await page.goto(base + '/walleye/setup/?all');
       await ready(page);
       await page.waitForTimeout(150);
       await page.screenshot({ path: path.join(SHOTS, `setup-${w}.png`), fullPage: true });

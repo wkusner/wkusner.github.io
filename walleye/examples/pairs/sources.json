@@ -1,0 +1,799 @@
+{
+ "note": "Written by tools/library/photos.py. Matrices take pixels of the original to pixels of the finished picture.",
+ "pairs": [
+  {
+   "id": "moon-1871",
+   "original": "https://huggingface.co/datasets/metmuseum/openaccess/resolve/main/default/train/openaccess-00050-of-00052.parquet#objectID=813902",
+   "sha256": "af2c34aae366df73a6350c6f9efeaed26d30f8ec4d2b4bacbd044c42c3b5db30",
+   "crop_left": [
+    480,
+    330,
+    1930,
+    1650
+   ],
+   "crop_right": [
+    2060,
+    345,
+    3530,
+    1680
+   ],
+   "to_left": [
+    [
+     0.77330902,
+     0.0,
+     -446.9549
+    ],
+    [
+     0.0,
+     0.77330902,
+     -273.17597
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.76452358,
+     -0.009115901,
+     -1574.5575
+    ],
+    [
+     0.009115901,
+     0.76452358,
+     -298.72368
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "size": [
+    1042,
+    1000
+   ],
+   "matches": 321,
+   "rot_deg": 0.683,
+   "scale": 0.9887,
+   "v_shift_px": 2.61,
+   "v_residual_px": 0.75,
+   "v_residual_p95_px": 2.16,
+   "parallax_pct": [
+    -3.21,
+    0.0
+   ],
+   "near_minus_far_pct": 1.75
+  },
+  {
+   "id": "yosemite-glacier-point",
+   "original": "https://storage.googleapis.com/gcs-public-data--met/288150/26.jpg",
+   "sha256": "868b82e85f0857e3a9a8bac24f3a184f6a5d69da7b9900fa5aa6e1d7c83cc42c",
+   "crop_left": [
+    440,
+    104,
+    1790,
+    1830
+   ],
+   "crop_right": [
+    2160,
+    104,
+    3530,
+    1830
+   ],
+   "to_left": [
+    [
+     0.5880047,
+     0.0,
+     -312.50649
+    ],
+    [
+     0.0,
+     0.5880047,
+     -63.920387
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.58337108,
+     0.0067192767,
+     -1275.1405
+    ],
+    [
+     -0.007320126,
+     0.58708307,
+     -53.5616
+    ],
+    [
+     -4.3025394e-06,
+     4.0451058e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    737,
+    1000
+   ],
+   "matches": 3408,
+   "rot_deg": -0.504,
+   "scale": 1.0033,
+   "v_shift_px": -7.16,
+   "v_residual_px": 0.19,
+   "v_residual_p95_px": 0.75,
+   "parallax_pct": [
+    -1.9,
+    -0.0
+   ],
+   "near_minus_far_pct": 1.81
+  },
+  {
+   "id": "megatherium",
+   "original": "https://storage.googleapis.com/gcs-public-data--met/271658/0.jpg",
+   "sha256": "8bf6f1064fd0b0f49058c1d13536d47343b286365e80d027b259e0ab02473729",
+   "crop_left": [
+    90,
+    235,
+    1790,
+    2200
+   ],
+   "crop_right": [
+    1965,
+    235,
+    3680,
+    2200
+   ],
+   "to_left": [
+    [
+     0.52915847,
+     0.0,
+     -104.33193
+    ],
+    [
+     0.0,
+     0.52915847,
+     -127.18805
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.531225,
+     0.0083911341,
+     -1065.1578
+    ],
+    [
+     -0.0075448174,
+     0.52775024,
+     -121.56845
+    ],
+    [
+     4.2678778e-06,
+     -3.1129534e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    840,
+    1000
+   ],
+   "matches": 900,
+   "rot_deg": -1.055,
+   "scale": 0.9924,
+   "v_shift_px": -21.41,
+   "v_residual_px": 0.34,
+   "v_residual_p95_px": 1.8,
+   "parallax_pct": [
+    -6.92,
+    0.01
+   ],
+   "near_minus_far_pct": 6.27
+  },
+  {
+   "id": "lick-telescope",
+   "original": "https://huggingface.co/datasets/metmuseum/openaccess/resolve/main/default/train/openaccess-00050-of-00052.parquet#objectID=813899",
+   "sha256": "353edcc4022462ffbba750a15c0ff03b02b64849ac07bf1212e155f1e1e49791",
+   "crop_left": [
+    340,
+    150,
+    1925,
+    1840
+   ],
+   "crop_right": [
+    2100,
+    150,
+    3695,
+    1840
+   ],
+   "to_left": [
+    [
+     0.60947842,
+     0.0,
+     -252.88074
+    ],
+    [
+     0.0,
+     0.60947842,
+     -118.63115
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.60488797,
+     -0.0066523566,
+     -1272.0758
+    ],
+    [
+     0.0059838695,
+     0.60413139,
+     -115.53779
+    ],
+    [
+     6.688983e-08,
+     -1.4863304e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    918,
+    1000
+   ],
+   "matches": 1045,
+   "rot_deg": 0.564,
+   "scale": 0.9937,
+   "v_shift_px": 15.73,
+   "v_residual_px": 0.25,
+   "v_residual_p95_px": 1.36,
+   "parallax_pct": [
+    -7.35,
+    -0.01
+   ],
+   "near_minus_far_pct": 7.03
+  },
+  {
+   "id": "kew-lily-pond",
+   "original": "https://storage.googleapis.com/gcs-public-data--met/288289/2.jpg",
+   "sha256": "267112c4135f9f165f5a4915b4f740bd1f94939b9b301921b6c963507bbb7554",
+   "crop_left": [
+    375,
+    200,
+    1945,
+    1825
+   ],
+   "crop_right": [
+    2085,
+    200,
+    3650,
+    1825
+   ],
+   "to_left": [
+    [
+     0.62404945,
+     0.0,
+     -295.37909
+    ],
+    [
+     0.0,
+     0.62404945,
+     -127.57556
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.63046886,
+     0.0025950625,
+     -1322.0425
+    ],
+    [
+     -0.0014853291,
+     0.62835692,
+     -128.69314
+    ],
+    [
+     3.2332133e-06,
+     -1.0710469e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    916,
+    1000
+   ],
+   "matches": 968,
+   "rot_deg": -0.284,
+   "scale": 0.9996,
+   "v_shift_px": -5.11,
+   "v_residual_px": 0.19,
+   "v_residual_p95_px": 0.89,
+   "parallax_pct": [
+    -3.09,
+    -0.05
+   ],
+   "near_minus_far_pct": 2.56
+  },
+  {
+   "id": "kauterskill-fall",
+   "original": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/saam/SAAM-1994.91.265_1.jpg",
+   "sha256": "9c17f82782ff60dbcccdaef719b539cd9b64611e261087b019089b544aa46307",
+   "crop_left": [
+    170,
+    75,
+    1500,
+    1645
+   ],
+   "crop_right": [
+    1535,
+    75,
+    2865,
+    1645
+   ],
+   "to_left": [
+    [
+     0.64933842,
+     0.0,
+     -183.4228
+    ],
+    [
+     0.0,
+     0.64933842,
+     -65.381344
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.65904866,
+     -0.0013539079,
+     -1014.3391
+    ],
+    [
+     0.0047964872,
+     0.65832811,
+     -65.935904
+    ],
+    [
+     4.6969252e-06,
+     2.6260401e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    788,
+    1000
+   ],
+   "matches": 1165,
+   "rot_deg": 0.216,
+   "scale": 0.9993,
+   "v_shift_px": 11.38,
+   "v_residual_px": 0.26,
+   "v_residual_p95_px": 1.06,
+   "parallax_pct": [
+    -3.87,
+    -0.05
+   ],
+   "near_minus_far_pct": 3.15
+  },
+  {
+   "id": "flying-studio",
+   "original": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmah/NMAH-AHB2016q083563.jpg",
+   "sha256": "d6a38f93faf28425507e933cee3bcc7d42710f875df037bcc9bcb3d35d360623",
+   "crop_left": [
+    520,
+    300,
+    3010,
+    2740
+   ],
+   "crop_right": [
+    3060,
+    300,
+    5620,
+    2740
+   ],
+   "to_left": [
+    [
+     0.4162653,
+     0.0,
+     -219.22801
+    ],
+    [
+     0.0,
+     0.4162653,
+     -137.79686
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.41423333,
+     0.0008986661,
+     -1300.368
+    ],
+    [
+     -0.0015704495,
+     0.41371696,
+     -122.07712
+    ],
+    [
+     -1.6982297e-07,
+     -1.2099959e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    1026,
+    1000
+   ],
+   "matches": 1674,
+   "rot_deg": -0.206,
+   "scale": 0.9979,
+   "v_shift_px": 6.37,
+   "v_residual_px": 0.3,
+   "v_residual_p95_px": 1.46,
+   "parallax_pct": [
+    -4.85,
+    -0.05
+   ],
+   "near_minus_far_pct": 4.49
+  },
+  {
+   "id": "mariposa-grove",
+   "original": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/saam/SAAM-1994.91.247_1.jpg",
+   "sha256": "449e9f955c531bb115fe69e943be6058fdb9133649d1e60731b38ecd77fa514c",
+   "crop_left": [
+    220,
+    85,
+    1450,
+    1345
+   ],
+   "crop_right": [
+    1485,
+    85,
+    2710,
+    1345
+   ],
+   "to_left": [
+    [
+     0.81368093,
+     0.0,
+     -210.72945
+    ],
+    [
+     0.0,
+     0.81368093,
+     -78.535992
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.7953507,
+     0.0091492166,
+     -1196.1831
+    ],
+    [
+     -0.010844873,
+     0.79912354,
+     -54.594689
+    ],
+    [
+     -5.4912059e-06,
+     2.1992412e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    966,
+    1000
+   ],
+   "matches": 2019,
+   "rot_deg": -0.58,
+   "scale": 0.9907,
+   "v_shift_px": -4.27,
+   "v_residual_px": 0.17,
+   "v_residual_p95_px": 0.76,
+   "parallax_pct": [
+    -1.69,
+    -0.27
+   ],
+   "near_minus_far_pct": 1.51
+  },
+  {
+   "id": "broadway-rainy-day",
+   "original": "https://storage.googleapis.com/gcs-public-data--met/262760/0.jpg",
+   "sha256": "c053afd71c5ffb8abc77eb525c62805536b934cca45da324695ccd3bfaac6a8e",
+   "crop_left": [
+    250,
+    215,
+    1720,
+    1910
+   ],
+   "crop_right": [
+    2120,
+    215,
+    3600,
+    1910
+   ],
+   "to_left": [
+    [
+     0.60444801,
+     0.0,
+     -153.9062
+    ],
+    [
+     0.0,
+     0.60444801,
+     -132.75052
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.61135621,
+     0.00051874542,
+     -1330.2585
+    ],
+    [
+     -0.00026712889,
+     0.60800731,
+     -151.98757
+    ],
+    [
+     3.5137459e-06,
+     -3.7233894e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    857,
+    1000
+   ],
+   "matches": 2042,
+   "rot_deg": -0.193,
+   "scale": 1.0029,
+   "v_shift_px": -19.2,
+   "v_residual_px": 0.26,
+   "v_residual_p95_px": 1.28,
+   "parallax_pct": [
+    -1.53,
+    -0.04
+   ],
+   "near_minus_far_pct": 0.91
+  },
+  {
+   "id": "patent-office-hall",
+   "original": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_POB48.jpg",
+   "sha256": "6792495fd4c99ab6eafa7bc3d7ca5eb4e0896fa00fd97787a5f6ac44f4589a5c",
+   "crop_left": [
+    400,
+    260,
+    1900,
+    1780
+   ],
+   "crop_right": [
+    2160,
+    260,
+    3640,
+    1780
+   ],
+   "to_left": [
+    [
+     0.67896142,
+     0.0,
+     -274.39917
+    ],
+    [
+     0.0,
+     0.67896142,
+     -201.11664
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.66860157,
+     0.0095055619,
+     -1473.8278
+    ],
+    [
+     -0.012395,
+     0.66611879,
+     -149.22552
+    ],
+    [
+     -4.5219407e-07,
+     -5.4985584e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    962,
+    1000
+   ],
+   "matches": 1352,
+   "rot_deg": -1.043,
+   "scale": 0.9921,
+   "v_shift_px": 6.16,
+   "v_residual_px": 0.35,
+   "v_residual_p95_px": 2.16,
+   "parallax_pct": [
+    -1.23,
+    -0.04
+   ],
+   "near_minus_far_pct": 0.99
+  },
+  {
+   "id": "temple-collection",
+   "original": "https://storage.googleapis.com/gcs-public-data--met/271657/0.jpg",
+   "sha256": "7f9a177583b8c245bebfd47cfc816472c3a046731d69622caa385bb37afff531",
+   "crop_left": [
+    118,
+    238,
+    1820,
+    2190
+   ],
+   "crop_right": [
+    2003,
+    238,
+    3710,
+    2190
+   ],
+   "to_left": [
+    [
+     0.52159974,
+     0.0,
+     -92.477705
+    ],
+    [
+     0.0,
+     0.52159974,
+     -135.84061
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     0.5270822,
+     0.0049002167,
+     -1069.2728
+    ],
+    [
+     -0.0031414901,
+     0.52498374,
+     -121.45286
+    ],
+    [
+     4.0903403e-06,
+     -6.3218805e-07,
+     1.0
+    ]
+   ],
+   "size": [
+    854,
+    1000
+   ],
+   "matches": 1075,
+   "rot_deg": -0.565,
+   "scale": 0.9963,
+   "v_shift_px": 4.06,
+   "v_residual_px": 0.29,
+   "v_residual_p95_px": 1.98,
+   "parallax_pct": [
+    -2.59,
+    -0.01
+   ],
+   "near_minus_far_pct": 2.08
+  },
+  {
+   "id": "mars-twin-peaks",
+   "original": "https://archive.org/download/PIA02405/PIA02405.jpg",
+   "sha256": "b448f612a6e3fc853527bc22e14cb6f672219c30c13d0c16774e189568de4171",
+   "original_right": "https://archive.org/download/PIA02406/PIA02406.jpg",
+   "sha256_right": "859a22ceb9c9952043cc9e35609bcddc7384db92d0e7f7786e2109340741fc60",
+   "crop_left": [
+    2,
+    2,
+    1534,
+    663
+   ],
+   "crop_right": [
+    2,
+    2,
+    1534,
+    658
+   ],
+   "to_left": [
+    [
+     1.0,
+     0.0,
+     -8.1498414
+    ],
+    [
+     0.0,
+     1.0,
+     -6.820096
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "to_right": [
+    [
+     1.0295661,
+     -0.0048753677,
+     -3.9244074
+    ],
+    [
+     0.0046519549,
+     1.0181753,
+     -11.082343
+    ],
+    [
+     1.2341945e-05,
+     -5.4477593e-06,
+     1.0
+    ]
+   ],
+   "size": [
+    1524,
+    654
+   ],
+   "matches": 2523,
+   "rot_deg": 0.035,
+   "scale": 1.0122,
+   "v_shift_px": 2.84,
+   "v_residual_px": 0.34,
+   "v_residual_p95_px": 1.34,
+   "parallax_pct": [
+    -3.43,
+    0.08
+   ],
+   "near_minus_far_pct": 3.01
+  }
+ ]
+}

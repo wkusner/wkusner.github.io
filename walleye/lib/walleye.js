@@ -20,9 +20,9 @@
   'use strict';
 
   var doc = global.document;
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var MODES = ['mono', 'parallel', 'cross', 'anaglyph', 'wiggle'];
-  var MODE_LABEL = { mono: 'Mono', parallel: 'Parallel', cross: 'Cross-eyed', anaglyph: 'Anaglyph', wiggle: 'Wiggle' };
+  var MODE_LABEL = { mono: 'One picture', parallel: 'Parallel', cross: 'Cross-eyed', anaglyph: 'Red-cyan', wiggle: 'Wiggle' };
   var MODE_TITLE = {
     mono: 'One view, no stereo',
     parallel: 'Parallel (wall-eyed): left eye on the left view',
@@ -111,7 +111,16 @@
   /* ---------- 3. settings (localStorage 'walleye-settings') and theme ('walleye-theme') ---------- */
 
   var SETTINGS_KEY = 'walleye-settings', THEME_KEY = 'walleye-theme';
-  var DEFAULTS = { mode: 'mono', separationMm: 60, eyeMm: 63, pxPerMm: 96 / 25.4, baseline: 1, crossMaxMm: 0 };
+  // CSS pixels per millimetre before anyone has measured: 96 per inch on a desk, but a phone packs about 6 to the
+  // millimetre and a tablet about 5, and with 3.78 there the pair would be drawn far smaller than it needs to be.
+  function guessPxPerMm() {
+    try {
+      var small = Math.min(global.screen.width, global.screen.height);
+      if (matches('(pointer: coarse)') && small > 0) { if (small < 600) return 6; if (small < 1100) return 5.2; }
+    } catch (e) { /* no screen object */ }
+    return 96 / 25.4;
+  }
+  var DEFAULTS = { mode: 'mono', separationMm: 60, eyeMm: 63, pxPerMm: guessPxPerMm(), baseline: 1, crossMaxMm: 0 };
   var RANGES = { separationMm: [30, 80], eyeMm: [45, 80], pxPerMm: [1, 30], baseline: [0, 3], crossMaxMm: [0, 1000] };
 
   function storeGet(k) { try { return global.localStorage ? global.localStorage.getItem(k) : null; } catch (e) { return null; } }
@@ -131,6 +140,17 @@
   function loadSettings() {
     var s = assign({}, DEFAULTS), raw = storeGet(SETTINGS_KEY);
     if (raw) { try { cleanSettings(JSON.parse(raw), s); } catch (e) { /* ignore a damaged entry */ } }
+    else {
+      // before version 1.1 view.html kept its own store, 'walleye' ({mode, pxmm, ipd, depth, ...}): carry it over once
+      try {
+        var old = JSON.parse(storeGet('walleye') || 'null');
+        if (old && typeof old === 'object') {
+          cleanSettings({ mode: old.mode, pxPerMm: old.pxmm, eyeMm: old.ipd, separationMm: isNum(old.ipd) ? Math.min(DEFAULTS.separationMm, old.ipd - 2) : undefined,
+            baseline: isNum(old.depth) ? old.depth / 4 : undefined }, s);
+          storeSet(SETTINGS_KEY, JSON.stringify(s));
+        }
+      } catch (e) { /* ignore a damaged entry */ }
+    }
     return s;
   }
   var settings = loadSettings();
@@ -169,9 +189,9 @@
 
   /* ---------- 4. colours: theme tokens and CSS colours as [r, g, b, a] ---------- */
 
-  var TOKEN_FALLBACK = {
-    bg: '#fbfaf7', ink: '#26292d', accent: '#1c5d8a', up: '#9a3b17', low: '#1f5a96', surface: '#d9cfba',
-    muted: '#6f767e', plain: '#6b5a2e', faint: '#b7b2a6', 'axis-x': '#b3412a', 'axis-y': '#2f7d4a', 'axis-z': '#2a5fa8'
+  var TOKEN_FALLBACK = {                                    // the light values of --wy-scene-* in walleye.css
+    bg: '#fbfcfc', ink: '#17212b', accent: '#0e6478', up: '#b5371b', low: '#3d57a8', surface: '#c3d3d8',
+    muted: '#66757f', plain: '#7a5f12', faint: '#b3bfc7', 'axis-x': '#b5371b', 'axis-y': '#2f7d4a', 'axis-z': '#3d57a8'
   };
   var TOKENS = Object.keys(TOKEN_FALLBACK);
   var colorCache = {}, probe = null;
@@ -284,7 +304,7 @@
 
   function Builder() {
     this.V = []; this.segs = []; this.styles = []; this.styleIx = {};
-    this.faces = []; this.faceStyles = []; this.faceIx = {}; this.pts = []; this.labels = false;
+    this.faces = []; this.faceStyles = []; this.faceIx = {}; this.pts = []; this.labels = false; this.net = []; this.nets = [];
   }
   Builder.prototype.style = function (color, width, alpha, guide) {
     color = color || 'ink'; width = num(width, 1.5); alpha = num(alpha, 1);
@@ -310,10 +330,20 @@
     }
     if (closed && prev >= 0 && first >= 0 && prev !== first) this.segs.push(prev, first, st);
   };
-  Builder.prototype.face = function (idx, fs, q) { this.faces.push({ i: idx, s: fs, q: q == null ? -1 : q }); };
-  Builder.prototype.facePts = function (pts, fs) {
+  // m marks a face of a curved thing (a tube, a parametric surface), which a renderer may shade smoothly
+  Builder.prototype.face = function (idx, fs, q, m) { this.faces.push({ i: idx, s: fs, q: q == null ? -1 : q, m: !!m }); };
+  // a light net over a surface (about 14 by 12 lines however fine the mesh), for renderers that shade smoothly and so
+  // need something for the eyes to match; at(i, j) gives a vertex index or -1. Kept apart from segs: the canvas
+  // drawing outlines its faces instead.
+  Builder.prototype.netOver = function (nu, nv, at) {
+    var ku = Math.max(1, Math.round(nu / 14)), kv = Math.max(1, Math.round(nv / 12)), i, j, a, b;
+    this.nets.push({ at: this.net.length });
+    for (i = 0; i <= nu; i += ku) for (j = 0; j < nv; j++) { a = at(i, j); b = at(i, j + 1); if (a >= 0 && b >= 0) this.net.push(a, b); }
+    for (j = 0; j <= nv; j += kv) for (i = 0; i < nu; i++) { a = at(i, j); b = at(i + 1, j); if (a >= 0 && b >= 0) this.net.push(a, b); }
+  };
+  Builder.prototype.facePts = function (pts, fs, m) {
     for (var k = 0; k < pts.length; k++) if (!okPoint(pts[k])) return;
-    var self = this; this.face(pts.map(function (p) { return self.vert(p); }), fs);
+    var self = this; this.face(pts.map(function (p) { return self.vert(p); }), fs, -1, m);
   };
   Builder.prototype.point = function (p, o) {
     if (!okPoint(p)) return;
@@ -358,7 +388,7 @@
     var last = closed ? n : n - 1;
     for (i = 0; i < last; i++) {
       var r0 = rings[i], r1 = rings[(i + 1) % n];
-      for (var j = 0; j < sides; j++) B.face([r0[j], r1[j], r1[(j + 1) % sides], r0[(j + 1) % sides]], fs);
+      for (var j = 0; j < sides; j++) B.face([r0[j], r1[j], r1[(j + 1) % sides], r0[(j + 1) % sides]], fs, -1, true);
     }
   }
 
@@ -396,8 +426,9 @@
     if (wire !== 'only') {
       for (i = 0; i < nu; i++) for (j = 0; j < nv; j++) {
         var f = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]];
-        if (f[0] >= 0 && f[1] >= 0 && f[2] >= 0 && f[3] >= 0) B.face(f, fs);
+        if (f[0] >= 0 && f[1] >= 0 && f[2] >= 0 && f[3] >= 0) B.face(f, fs, -1, true);
       }
+      if (s.grid !== false && !wire) B.netOver(nu, nv, function (i, j) { return grid[i][j]; });
     }
     if (wire) {
       var st = B.style(wire === 'only' ? (s.color || 'accent') : 'muted', wire === 'only' ? 1.2 : 0.8, wire === 'only' ? 1 : 0.7);
@@ -410,6 +441,7 @@
   }
 
   function meshInto(B, m) {
+    if (m.grid) B.nets.push({ at: B.net.length, keep: true });   // asked for by name, so kept however small
     var verts = m.vertices || [], map = [];
     verts.forEach(function (p) { map.push(okPoint(p) ? B.vert(p) : -1); });
     var wire = m.wire, fs = B.faceStyle(m.color || 'surface', m.alpha, !!m.grid, m.back);
@@ -428,7 +460,11 @@
           e = 0.25 * (Math.hypot(p0[0] - p1[0], p0[1] - p1[1], p0[2] - p1[2]) || 1e-3) / nl;
           nq = B.vert([cx / f.length + e * nn[0], cy / f.length + e * nn[1], cz / f.length + e * nn[2]]);
         }
-        B.face(idx, fs, nq);
+        B.face(idx, fs, nq, nq >= 0);
+      }
+      if (m.grid && !wire) for (k = 0; k < idx.length; k++) {
+        var ga = idx[k], gb = idx[(k + 1) % idx.length], gk = ga < gb ? ga + ',' + gb : gb + ',' + ga;
+        if (!seen[gk]) { seen[gk] = 1; B.net.push(ga, gb); }
       }
       if (wire) for (k = 0; k < idx.length; k++) {
         var a = idx[k], b = idx[(k + 1) % idx.length], key = a < b ? a + ',' + b : b + ',' + a;
@@ -478,7 +514,8 @@
         for (j = 0; j <= nf; j++) { var f = TAU * j / nf; row.push(B.vert([L * Math.cosh(t) * Math.cos(f), L * Math.cosh(t) * Math.sin(f), L * t])); }
         G.push(row);
       }
-      for (i = 0; i < nt; i++) for (j = 0; j < nf; j++) B.face([G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1]], fs);
+      for (i = 0; i < nt; i++) for (j = 0; j < nf; j++) B.face([G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1]], fs, -1, true);
+      B.netOver(nt, nf, function (i, j) { return G[i][j]; });
       [-h, h].forEach(function (t) { B.polyline(circle([0, 0, L * t], [0, 0, 1], L * Math.cosh(t), 96), edge, false); });
     } else if (S.type === 'grid' && S.X && S.X.length) {
       var X = S.X, nr = X.length, nc = X[0].length, maxE = num(S.maxEdge, 0);
@@ -486,12 +523,41 @@
         var q = [X[i][j], X[i + 1][j], X[i + 1][j + 1], X[i][j + 1]];
         if (!q.every(okPoint)) continue;
         if (maxE && q.some(function (v, k) { var w = q[(k + 1) % 4]; return Math.hypot(v[0] - w[0], v[1] - w[1], v[2] - w[2]) > maxE; })) continue;
-        B.facePts(q, fs);
+        B.facePts(q, fs, true);
+      }
+      var nets = {};
+      B.netOver(nr - 1, nc - 1, function (i, j) {
+        var key = i * nc + j;
+        if (nets[key] == null) nets[key] = okPoint(X[i][j]) ? B.vert(X[i][j]) : -1;
+        return nets[key];
+      });
+      if (maxE) for (i = B.net.length - 2; i >= 0; i -= 2) {      // no net across a gap in the grid
+        var na = 3 * B.net[i], nb = 3 * B.net[i + 1];
+        if (Math.hypot(B.V[na] - B.V[nb], B.V[na + 1] - B.V[nb + 1], B.V[na + 2] - B.V[nb + 2]) > maxE) B.net.splice(i, 2);
       }
       var eds = S.edges ? S.edges.map(function (ed) { return ed.map(function (r) { return r && r[0]; }); })
                         : [0, nc - 1].map(function (c) { return X.map(function (row) { return row[c]; }); });
       eds.forEach(function (pts) { B.polyline(pts, edge, false); });
     }
+  }
+
+  // a scene's slider: { param or path: 'surface.params.t' (or a list of paths), min, max, step, value, ... }.
+  // Sets every path to `value` inside the scene object. Pages with no slider control draw the starting value.
+  function applySlider(scene, value) {
+    var sl = scene && scene.slider;
+    if (!sl || typeof sl !== 'object') return scene;
+    var v = num(value, num(sl.value, num(sl.min, 0)));
+    asList(sl.param).concat(asList(sl.path)).forEach(function (path) {
+      var keys = String(path).split('.'), o = scene;
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (!k || k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+        if (i === keys.length - 1) { o[k] = v; return; }
+        if (!own(o, k) || !o[k] || typeof o[k] !== 'object') { if (Array.isArray(o)) return; o[k] = {}; }
+        o = o[k];
+      }
+    });
+    return scene;
   }
 
   function buildScene(scene) {
@@ -528,7 +594,17 @@
       r = Math.sqrt(m2) || 1;
     }
 
+    // a small part of a scene (a ball at a corner, say) needs no net: drop the nets of surfaces under 0.6 r across
+    for (i = B.nets.length - 1; i >= 0; i--) {
+      if (B.nets[i].keep) continue;
+      var n0 = B.nets[i].at, n1 = i + 1 < B.nets.length ? B.nets[i + 1].at : B.net.length, nlo = [Infinity, Infinity, Infinity], nhi = [-Infinity, -Infinity, -Infinity];
+      for (var ni = n0; ni < n1; ni++) for (var nk = 0; nk < 3; nk++) { var nx = V[3 * B.net[ni] + nk]; if (nx < nlo[nk]) nlo[nk] = nx; if (nx > nhi[nk]) nhi[nk] = nx; }
+      if (Math.max(nhi[0] - nlo[0], nhi[1] - nlo[1], nhi[2] - nlo[2]) < 0.6 * r) B.net.splice(n0, n1 - n0);
+    }
+
     // guides
+    var low = Infinity;                                      // the lowest thing drawn: the floor ring goes just under it
+    for (i = 0; i < n; i++) low = Math.min(low, V[3 * i + 1]);
     var g = scene.guides || {}, sphere = null;
     var wantSphere = g.sphere != null ? g.sphere : (A ? A.sphere !== false : false);
     if (wantSphere) {
@@ -540,16 +616,23 @@
       if (sr > r) r = sr;
     }
     if (g.floor !== false) {
-      var fy = c[1] - r * 1.04, fl = B.style('faint', 1, 0.9, true), ft = B.style('faint', 1.6, 1, true);
-      B.polyline(circle([c[0], fy, c[2]], [0, 1, 0], r, 96), fl, false);
-      for (i = 0; i < 12; i++) {                      // ticks every 30 degrees; the one toward +z (front) is long
-        var a = TAU * i / 12, sx = Math.sin(a), sz = Math.cos(a), r0 = i ? 0.9 : 0.72;
-        B.polyline([[c[0] + r * r0 * sx, fy, c[2] + r * r0 * sz], [c[0] + r * sx, fy, c[2] + r * sz]], i ? fl : ft, false);
+      // everything within 1.15 r of the centre stays inside the frame at zoom 1 from every side, so the ring is made
+      // as wide as that allows at its height, and is left out if nothing worth drawing would fit
+      if (sphere) low = Math.min(low, sphere.c[1] - sphere.r);
+      if (scene.slider || !isFinite(low)) low = c[1] - r;    // a scene that changes shape keeps one floor
+      var fy = Math.max(low, c[1] - r) - 0.05 * r, fr = Math.min(r, Math.sqrt(Math.max(0, 1.3225 * r * r - (c[1] - fy) * (c[1] - fy))));
+      if (fr > 0.4 * r) {
+        var fl = B.style('faint', 1, 0.9, true), ft = B.style('faint', 1.6, 1, true);
+        B.polyline(circle([c[0], fy, c[2]], [0, 1, 0], fr, 96), fl, false);
+        for (i = 0; i < 12; i++) {                    // ticks every 30 degrees; the one toward +z (front) is long
+          var a = TAU * i / 12, sx = Math.sin(a), sz = Math.cos(a), r0 = i ? 0.9 : 0.72;
+          B.polyline([[c[0] + fr * r0 * sx, fy, c[2] + fr * r0 * sz], [c[0] + fr * sx, fy, c[2] + fr * sz]], i ? fl : ft, false);
+        }
       }
     }
     return {
       V: new Float64Array(V), segs: new Uint32Array(B.segs), styles: B.styles, faces: B.faces, faceStyles: B.faceStyles,
-      pts: B.pts, center: c, radius: r, sphere: sphere, axes: g.axes !== false
+      pts: B.pts, net: new Uint32Array(B.net), center: c, radius: r, sphere: sphere, axes: g.axes !== false
     };
   }
 
@@ -578,10 +661,10 @@
   var COACH = {
     start: 'Drag to turn it. Pinch, or hold Ctrl and scroll, to zoom. Home or 0 brings it back.',
     startPair: 'Drag to move the picture. Pinch, or hold Ctrl and scroll, to zoom. Home or 0 brings it back.',
-    mono: 'One view. Choose Parallel, Cross-eyed, Anaglyph or Wiggle to see depth.',
+    mono: 'One picture. Choose Parallel, Cross-eyed, Red-cyan or Wiggle to see depth.',
     parallel: 'Parallel: look through the screen as if at something far away until the two dots above meet. The middle picture has the depth.',
     cross: 'Cross-eyed: cross your eyes slightly until the two dots above become three. Hold the middle one.',
-    anaglyph: 'Anaglyph: wear red-cyan glasses, red over the left eye.',
+    anaglyph: 'Red-cyan: wear red-cyan glasses, red over the left eye.',
     wiggle: 'Wiggle: the view rocks between the two eyes; the depth shows in the motion.',
     wiggleStill: 'Wiggle is still because your system asks for less motion. Press the eye button, W, or tap the view to switch eyes.'
   };
@@ -761,7 +844,7 @@
     ['wheel', 'pointerdown'].forEach(function (t) { panel.addEventListener(t, function (e) { e.stopPropagation(); }); });
     var cb = make('button', 'wy-btn', { type: 'button', 'aria-pressed': 'false' }, 'Check: staircase of bars');
     cb.addEventListener('click', function () { self.setCheck(!self._chk); });
-    var cn = make('p', 'wy-fit-note2', { hidden: '' }, 'The seven bars should climb toward you from left to right, the red one nearest, all in front of the wall. If the right end sinks away instead, you are fusing the other way: choose the other mode (S). In Mono there is no depth to check.');
+    var cn = make('p', 'wy-fit-note2', { hidden: '' }, 'The seven bars should climb toward you from left to right, the red one nearest, all in front of the wall. If the right end sinks away instead, you are fusing the other way: choose the other mode (S). In One picture there is no depth to check.');
     this.chkBtn = cb; this.chkNote = cn; panel.appendChild(cb); panel.appendChild(cn);
     var acts = make('p', 'wy-fit-acts');
     var reset = make('button', 'wy-btn', { type: 'button' }, 'Reset to the defaults');
@@ -1013,7 +1096,7 @@
       case '4': case '5': case '6': case '7': case '8': case '9':
         var sv = this.sceneViews && this.sceneViews[+k - 4];
         if (sv) this.animateTo(sv, 'view'); else done = false; break;
-      case 's': case 'S': this.setMode(this.mode === 'parallel' ? 'cross' : 'parallel'); break;
+      case 's': case 'S': case 'x': case 'X': this.setMode(this.mode === 'parallel' ? 'cross' : 'parallel'); break;
       case 'm': case 'M': this.cycleMode(e.shiftKey ? -1 : 1); break;
       case ' ': if (onControl || pair) done = false; else this.setSpin(!this.spinning); break;
       case 'g': case 'G': if (pair) done = false; else this.setGuides(!this.guides); break;
@@ -1210,6 +1293,7 @@
 
   P.setScene = function (scene, base) {
     var self = this, kind = checkScene(scene);
+    applySlider(scene);
     this.scene = scene; this.geo = null; this.pair = null; this.sceneBase = base;
     this.distance = clamp(num(scene.distance, 3.2), 1.5, 50);
     this.baseline = clamp(num(scene.stereo && scene.stereo.baseline, 1), 0, 4);
@@ -1646,6 +1730,22 @@
     var i = viewers.indexOf(this); if (i >= 0) viewers.splice(i, 1);
   };
 
+  // One eye's view of a built scene on any 2D context, with no viewer mounted: view.html uses it where WebGL is missing.
+  // o: { w, h, dpr, eye (-1, 0, 1), yaw, pitch, zoom, pan, distance, baseline, mode, settings, tokens: {name: css colour, bg} }
+  function paintEye(ctx, geo, o) {
+    var v = Object.create(P), w = o.w, h = o.h, dpr = o.dpr || 1, tok = {};
+    TOKENS.forEach(function (n) { tok[n] = parseColor(o.tokens && o.tokens[n]) || parseColor(TOKEN_FALLBACK[n]); });
+    v.geo = assign({}, geo, { axes: false }); v._pal = { tok: tok, contrast: matches('(prefers-contrast: more)') };
+    v.view = { yaw: num(o.yaw, 0), pitch: num(o.pitch, 0), zoom: num(o.zoom, 1) }; v.pan = o.pan || [0, 0];
+    v.mode = o.mode === 'parallel' ? 'parallel' : 'cross'; v.guides = o.guides !== false;
+    v.distance = num(o.distance, 3.2); v.baseline = num(o.baseline, 1); v.opts = { settings: o.settings || null };
+    v.lastS = Math.min(w, h);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = rgba(tok.bg, 1); ctx.fillRect(0, 0, w, h);
+    v.draw3D(ctx, { panes: [{ x: 0, y: 0, w: w, h: h, eye: o.eye || 0 }], stereo: true, boxW: w, S: v.lastS });
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
   /* ---------- 8. theme and pixel-ratio watchers, auto-mount, export ---------- */
 
   function refreshAll() { colorCache = {}; viewers.forEach(function (v) { v.refresh(); }); syncThemeToggles(); }
@@ -1703,7 +1803,7 @@
     version: VERSION, modes: MODES.slice(), mount: mount, mountAll: mountAll,
     settings: settings, defaults: assign({}, DEFAULTS), saveSettings: saveSettings, resetSettings: resetSettings,
     generators: generators, theme: theme, viewers: viewers, describeView: describeView,
-    _buildScene: buildScene
+    applySlider: applySlider, _buildScene: buildScene, _paintEye: paintEye
   };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { mountAll(); });

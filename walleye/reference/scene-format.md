@@ -1,7 +1,9 @@
 # Walleye scene format, version 1
 
-A scene is one JSON object. `lib/walleye.js` reads it; this page says exactly
-what it reads. Fields the viewer does not know are ignored, so a scene can
+A scene is one JSON object. `lib/walleye.js` turns it into points, lines and
+faces, and two pages draw them: the **viewer** (`view.html`, WebGL) and the
+**embedded viewer** (`Walleye.mount`, canvas 2D). This page says what they
+read; where they differ it says so. Fields the viewer does not know are ignored, so a scene can
 carry notes of its own.
 
 Every field is optional except `version` and at least one of `points`,
@@ -23,6 +25,7 @@ yet." instead of an error.
   "views": [ { "name": "Along the axis", "yaw": 0, "pitch": 85 } ],
   "distance": 3.2,
   "stereo": { "baseline": 1.0 },
+  "slider": { "param": "surface.params.r", "label": "Thickness", "min": 0.1, "max": 0.6, "step": 0.01, "value": 0.4 },
   "guides": { "axes": true, "floor": true, "sphere": false },
   "bounds": { "center": [0, 0, 0], "radius": 1 },
 
@@ -62,18 +65,47 @@ origin, as in the atlas viewer.
 |---|---|---|
 | `view.yaw` | 30 | degrees about the vertical axis; positive moves the camera to the right (toward +x) |
 | `view.pitch` | 20 | degrees above the horizon; positive looks down. Clamped to -85..85 |
-| `view.zoom` | 1 | magnification, clamped to 0.5..4. At 1 the bounding sphere fills about 80% of a pane |
-| `views` | none | up to six extra named views `{name, yaw, pitch, zoom}`, shown as buttons and on keys 4 to 9 |
-| `distance` | 3.2 | camera distance in bounding-sphere radii, clamped to 1.5..50 |
+| `view.zoom` | 1 | magnification, clamped to 0.5..4 (0.5..12 in the viewer). At 1 the bounding sphere fills about 80% of a pane |
+| `views` | none | up to six extra named views `{name, yaw, pitch, zoom}`, on keys 4 to 9; the viewer shows them as buttons under the pictures |
+| `distance` | 3.2 (7 in the viewer) | camera distance in bounding-sphere radii, clamped to 1.5..50. Smaller is a stronger perspective |
 | `stereo.baseline` | 1 | multiplies the stereo baseline (0..4); 0 gives a flat pair |
-| `guides.axes` | true | the axis triad in each pane's lower-left corner |
-| `guides.floor` | true | a faint ring under the object with ticks every 30 degrees; the long tick points to the front (+z) |
+| `guides.axes` | true | the axis triad in each pane's lower-left corner (embedded viewer only) |
+| `guides.floor` | true | a faint ring under the object with ticks every 30 degrees; the long tick points to the front (+z). It sits just below the lowest point, no wider than keeps it inside the frame, and is left out when there is no room for a useful one |
 | `guides.sphere` | false (true for `atlas` unless `atlas.sphere` is false) | a faint sphere: `true` for the bounding sphere (the unit sphere for atlas scenes), or a number for that radius |
 
 The default baseline is 6% of the camera distance (about 3.4 degrees between
 the two eyes, as in the atlas viewer). The viewer caps it so that nothing
 comes out of the screen further than 8% of a pane's width, and in parallel
 mode so the far side never pushes the eyes past parallel. See `api.md`.
+
+## Slider
+
+One number in the scene that the reader can move, to bend, turn or cut the
+shape. The viewer puts a slider under the pictures, with a play button; it
+rebuilds the geometry at each step and keeps the camera and the framing. An
+embedded scene has no slider and draws the starting value.
+
+```json
+"slider": { "param": "surface.params.t", "label": "Bend", "min": 0, "max": 90, "step": 1, "value": 60,
+            "unit": "\u00b0", "play": true, "loop": "bounce", "seconds": 6 },
+"bounds": { "center": [0, 0, 0], "radius": 1.6 }
+```
+
+| field | default | meaning |
+|---|---|---|
+| `param` or `path` | | a dotted path inside the scene, such as `surface.params.t` or `lines.0.params.angle`; or a list of paths, all given the same value |
+| `min`, `max` | 0, 1 | the range |
+| `value` | `min` | where it starts. This is also the value that thumbnails and embedded copies show |
+| `step` | a hundredth of the range | the step; its decimals set how the value is printed |
+| `label` | `Change` | what is being changed, in a word or two |
+| `unit` | none | printed after the value |
+| `play` | true | `false` leaves the play button out. Nothing ever plays by itself |
+| `loop` | `bounce` | `bounce` runs back and forth; `wrap` starts again at `min` (for a full turn) |
+| `seconds` | 6 | time for one run from `min` to `max` |
+
+Give such a scene explicit `bounds` that hold the shape at every value;
+otherwise each step is framed afresh and the shape seems to breathe. Keep it
+to about 3,000 vertices so that it moves smoothly.
 
 ## Colours
 
@@ -83,16 +115,17 @@ Tokens follow the light and dark themes:
 | token | light | for |
 |---|---|---|
 | `ink` | near black | edges, points, labels |
-| `accent` | blue | the thing to look at |
-| `up` | rust | a second family; the atlas's upper caps and boundary curves |
+| `accent` | teal | the thing to look at |
+| `up` | vermilion | a second family; the atlas's upper caps and boundary curves |
 | `low` | blue | a third family; the atlas's lower caps; the back of one-sided surfaces is tinted toward it |
-| `surface` | warm grey | faces |
+| `surface` | pale blue-grey | faces |
 | `muted` | grey | secondary lines, mesh edges |
 | `plain` | olive brown | the atlas's plain caps |
 | `faint` | light grey | guides, zero-weight arcs |
 
 The axis triad uses `axis-x`, `axis-y`, `axis-z`. The tokens are the CSS
-custom properties `--wy-scene-<name>` in `lib/walleye.css`.
+custom properties `--wy-scene-<name>` in `lib/walleye.css`. The viewer keeps
+its own copy of them in `lib/view.js` (`TOKENS`); change both together.
 
 ## Points
 
@@ -132,9 +165,10 @@ custom properties `--wy-scene-<name>` in `lib/walleye.css`.
 | `wire` | false | `true` draws every edge once (in `edgeColor`, default `muted`, width `edgeWidth`, default 0.9) over the faces; `"only"` draws the edges and no faces |
 | `grid` | false | outline each face a little darker, which gives fusion something to hold on large flat faces |
 
-Faces are flat-shaded with one light and drawn back to front (painter's
-algorithm), together with lines and points. Very long faces next to short
-ones can sort wrongly; split them.
+The viewer shades curved surfaces smoothly and keeps the edges of solids
+sharp. The embedded viewer shades each face flat and draws back to front
+(painter's algorithm), together with lines and points; there, very long faces
+next to short ones can sort wrongly, so split them.
 
 ## Surface
 
@@ -150,7 +184,11 @@ ones can sort wrongly; split them.
 - `u` and `v` are `[start, end, steps]`, or a number of steps, or omitted
   (the generator's defaults). Steps are clamped to 2..400.
 - `params` override the generator's defaults.
-- `grid` is true by default for surfaces (face outlines, a mesh texture).
+- `grid` is true by default for surfaces. In the viewer it is a light net of
+  about 14 by 12 parameter lines, whatever the number of steps, left out for
+  surfaces that are small in the picture and when a line in the scene uses a
+  generator whose name ends in `-net`. In an embedded scene it is the face
+  outlines. `false` leaves the surface plain in both.
 - `wire`: `true` adds the parameter lines in `muted`; `"only"` draws only
   them, in `color`.
 - If the generator is a curve (`trefoil`, `torus-knot`, `helix`, `viviani`,
@@ -180,6 +218,10 @@ ones can sort wrongly; split them.
 | `viviani` | curve, closed | `a` 0.5 | t 0..4pi |
 | `hopf-fibres` (alias `hopf-fibration`) | curves | `rings` 3 (or a list of angles in radians), `count` 10 per ring, `n` 120 points each | |
 
+`lib/generators.js` adds more, listed at the top of that file. The viewer
+loads it; a page that embeds a scene using one must load it after
+`walleye.js`.
+
 Each generator is `{kind, title, params, u, v, f(u, v, p)}` for a surface,
 `{kind: 'curve', t, closed, f(t, p)}` for a curve and
 `{kind: 'curves', build(p)}` for a family; a page may add its own to
@@ -205,9 +247,10 @@ Each generator is `{kind, title, params, u, v, f(u, v, p)}` for a surface,
   image down, to correct a vertical misalignment.
 - `width` and `height` may be given for reference; the viewer uses the
   image's own size.
-- All five modes work, including anaglyph (both halves are made grey first)
+- All five modes work, including red-cyan (both halves are made grey first)
   and wiggle. Rotation, named views, spin and guides are off; drag pans,
-  zoom works, Home resets both.
+  zoom works, Reset undoes both. In the viewer the arrows nudge the two
+  pictures against each other, and the nudge is remembered for that pair.
 
 ## Atlas
 

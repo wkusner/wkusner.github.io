@@ -12,8 +12,8 @@ keep it that way.
   breaks old scenes needs a new version and a note in
   [scene-format.md](scene-format.md).
 - **No dependencies.** No libraries, no build step, no third-party hosts,
-  no fonts or scripts loaded from elsewhere. Command-line tools use the
-  Python 3 standard library only.
+  no fonts or scripts loaded from elsewhere (the viewer carries its own copy of three.js). Command-line tools are Python 3;
+  numpy is allowed for the example scripts, and opencv for photographs.
 - **Accessibility checklist** for every page and example:
   - a skip link and a visible focus ring;
   - everything works from the keyboard;
@@ -32,18 +32,13 @@ keep it that way.
 
 ## Proposing an example
 
-1. Write the scene JSON (see [scene-format.md](scene-format.md)), or add a
-   generator to `tools/make_examples.py`.
-2. Add a manifest entry:
-   `{id, title, category, scene, blurb, credit, tags, level, seed?}`.
-   Categories: historical, educational, mathematics, science, new, seeds.
-3. Give it alt text, a caption of one or two sentences, and a credit.
-4. Open it in the viewer in all five modes. Check that it fuses in parallel
-   and cross-eyed, and that the depth is mild.
-5. Run the smoke tests (below).
+The steps are in the README ("Adding an example"). What makes a good one:
 
-For a placeholder for later work, set `seed: true`; the gallery shows it with
-a seed badge.
+- One clear subject that fills the frame, with a front, a middle and a back. It must read at 230 px wide.
+- Few, thick curves or a shaded surface with a light grid; colour to tell two or three parts apart.
+- A `note` that says what it is and a `look` line that names something only depth shows.
+- Alt text, a credit, two or three named views, and a slider only where movement explains the shape.
+- Facts computed and asserted in the script, and a source you have opened.
 
 ## Smoke tests
 

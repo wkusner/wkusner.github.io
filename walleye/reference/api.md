@@ -1,7 +1,9 @@
 # Walleye library reference
 
 `lib/walleye.js` is one plain script (ES2017, no modules, no libraries, no
-`eval`). It defines `window.Walleye`. `lib/walleye.css` is the style every
+`eval`). It defines `window.Walleye`: the embedded viewer, the settings and
+the scene builder. The full viewer, `view.html`, is a page of its own built on
+top of it; see [The viewer page](#the-viewer-page). `lib/walleye.css` is the style every
 Walleye page shares and the viewer needs. The scene format is in
 [scene-format.md](scene-format.md); the rules behind both are in
 [design.md](design.md).
@@ -108,7 +110,7 @@ access is guarded; a private window just gets the defaults).
 | key | default | meaning |
 |---|---|---|
 | `mode` | `'mono'` | preferred mode |
-| `pxPerMm` | 96 / 25.4 = 3.78 | CSS pixels per millimetre on this screen (from the setup page's card) |
+| `pxPerMm` | a guess: 6 on a phone, 5.2 on a tablet, else 96 / 25.4 = 3.78 | CSS pixels per millimetre on this screen (measured with a card on the setup page) |
 | `eyeMm` | 63 | distance between the pupils |
 | `separationMm` | 60 | the furthest apart the two pane centres may be in parallel mode |
 | `crossMaxMm` | 0 | the widest a pane may be in cross-eyed mode (0: no limit) |
@@ -118,6 +120,10 @@ access is guarded; a private window just gets the defaults).
 viewer; it returns `false` if the browser would not store it.
 `Walleye.resetSettings()` goes back to `Walleye.defaults`. Settings changed
 in another tab are picked up.
+
+The viewer page once kept a store of its own, `localStorage['walleye']`. If
+that is there and `walleye-settings` is not, its mode, screen size, eye
+distance and depth are carried over once.
 
 ## Walleye.theme
 
@@ -138,10 +144,18 @@ Walleye.generators.paraboloid = { kind: 'surface', u: [0, 1, 16], v: [0, 6.2832,
   f: function (r, t, p) { return [r * Math.cos(t), p.a * r * r, r * Math.sin(t)]; } };
 ```
 
+`Walleye.applySlider(scene, value)` sets the number a scene's `slider` moves
+(see [scene-format.md](scene-format.md#slider)) and returns the scene.
+Loading a scene applies `scene.slider.value`, so to move an embedded scene,
+set that and call `viewer.load(scene)`.
+
 Also exported: `Walleye.version`, `Walleye.modes`, `Walleye.viewers` (live
 viewers), `Walleye.describeView(view)`.
 
 ## Modes and layout
+
+The buttons read One picture, Parallel, Cross-eyed, Red-cyan and Wiggle; the
+names in code stay `mono`, `parallel`, `cross`, `anaglyph` and `wiggle`.
 
 The stage is always two panes wide (2:1). Switching modes redraws inside the
 same box.
@@ -214,6 +228,79 @@ canvas is `role="img"` with the scene's `alt`. A polite live region names the
 view at most once a second ("Front-right (30 degrees right), tilted 20
 degrees down"), and not while spinning. Spin and wiggle pause when the stage
 is off screen or the tab is hidden.
+
+## The viewer page
+
+`view.html`, with `lib/view.css` and `lib/view.js` (a module; three.js comes
+from `vendor/`). It opens every kind of item in the catalog: `scene`, `pair`,
+`grid`, `mesh` and `sphere`.
+
+### Addresses
+
+| address | opens |
+|---|---|
+| `view.html#torus` | an item of `catalog.json` by its id |
+| `view.html?catalog=other.json#id` | another catalog (`examples/catalog.json` means the main one) |
+| `view.html?scene=examples/scenes/torus.json` | one scene file of this site by itself |
+
+Any of them also takes `mode`, `yaw`, `pitch`, `zoom` and `at` (the slider's
+value). "Copy link to this view" in the More menu writes them. A `mode` in the
+address is for that visit and does not change the reader's saved mode.
+
+### What it remembers
+
+`walleye-settings`, shared with every page, holds the mode, screen size, eye
+distance and depth. `localStorage['walleye-view']` holds what only this page
+needs: picture size and gap, the nudge of each photograph, see-through, side
+marks, the fused cursor, whether the About panel is open, and whether the
+first-visit note has been seen.
+
+### From script
+
+`window.walleyeView`, for tests and for making thumbnails:
+
+| member | does |
+|---|---|
+| `ready` | promise of `true` or `false` once the first item is shown or has failed |
+| `go(id)` | shows an item; promise of `true` or `false` |
+| `item()`, `items()` | the catalog entry on show; all of them |
+| `getMode()`, `setMode(m)` | the mode; setting it here is not saved |
+| `getView()`, `setView({yaw, pitch, zoom, pan, at})` | the view, in degrees; `at` is the slider's value |
+| `snapshot({width, height, eye, plate})` | a canvas with one eye (`'left'`, `'right'` or `'mid'`) of the item as it opens, in light colours on `plate`, without floor ring or marks |
+
+### Keys
+
+| key | does |
+|---|---|
+| arrows (Shift: faster) | turn; on a photograph, nudge the two pictures |
+| Alt + arrows | slide the picture |
+| `+` `-` | zoom, 0.5 to 12 times |
+| `C`, `0`, Home | start view; twice undoes a photograph's nudge |
+| `1` `2` `3`, `4` to `9` | front, top, side; the scene's own `views` |
+| `,` `.` | move the slider (`<` `>`: five times as far) |
+| Space | play the slider, or spin if there is none |
+| `N` `P`, Page Down, Page Up | next, previous |
+| `G`, `/`, Enter | the list inside both pictures |
+| `L` | library |
+| `M` / Shift+`M` | next / previous mode |
+| `X`, `W` | swap parallel and cross-eyed; other eye in still wiggle |
+| `A`, `T`, `O` | spin, see-through, mark the sides |
+| `F`, Shift+`F` | fused cursor, full screen |
+| `S`, `[` `]` | fit panel, picture size |
+| `I`, `?`, Esc | about, keys, close or stop |
+
+The wheel zooms toward the pointer over a picture and steps through the items
+over the strips beneath. Two fingers pinch and slide; a double tap goes back
+to the start.
+
+### How it differs from the embedded viewer
+
+Same off-axis cameras and comfort limits. It is drawn by WebGL from 7 radii
+away unless the scene gives a `distance`, shades curved surfaces smoothly, has
+no axis triad, and sizes each picture in millimetres, so that in parallel mode
+the middles are never further apart than the reader's eyes. Without WebGL,
+scenes are drawn by the library's canvas code and meshes say they cannot be
+shown.
 
 ## Page shell and CSS classes
 

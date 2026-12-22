@@ -3,265 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walleye examples</title>
-<meta name="description" content="Stereo examples for Walleye: historical figures, solids, surfaces, knots, attractors and a few seeds for later work.">
+<title>Library · Walleye</title>
+<meta name="description" content="Stereo pairs to look at in depth: solids, surfaces, knots, packings, crystals, motion and photographs.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/walleye/lib/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/walleye/lib/theme.css">
 <link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
 <style>
-  /* page-only additions; everything else comes from walleye.css */
-  .wy-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .5rem; padding: 0; list-style: none; }
-  .wy-chip { font: inherit; font-family: system-ui, sans-serif; font-size: .9rem; min-height: 2.75rem; padding: .4rem 1rem;
-    border-radius: 999px; cursor: pointer; color: inherit; background: transparent;
-    border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
-  .wy-chip:focus-visible, .wy-ex a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
-  .wy-count { font-family: system-ui, sans-serif; font-size: .9rem; margin: 0 0 1rem; opacity: .8; }
-  #grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-  .wy-ex { scroll-margin-block: 5rem; display: flex; flex-direction: column; gap: .5rem; padding: .75rem;
-    border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .5rem; }
-  .wy-ex[hidden] { display: none; }
-  .wy-ex:target { outline: 2px solid color-mix(in srgb, currentColor 50%, transparent); }
-  .wy-ex .thumb { display: block; aspect-ratio: 3 / 2; width: 100%; background-color: currentColor;
-    -webkit-mask: var(--thumb) center / contain no-repeat; mask: var(--thumb) center / contain no-repeat; }
-  .wy-ex .thumb.none { background: none; -webkit-mask: none; mask: none; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
-    display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: .85rem; opacity: .75; }
-  .wy-ex h2 { font-size: 1.05rem; line-height: 1.3; margin: 0; }
-  .wy-ex h2 a { color: inherit; text-decoration: none; }
-  .wy-ex h2 a:hover, .wy-ex h2 a:focus-visible { text-decoration: underline; }
-  .wy-ex .meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-family: system-ui, sans-serif; font-size: .8rem; }
-  .wy-ex p { margin: 0; font-size: .95rem; }
-  .wy-ex .links { display: flex; flex-direction: column; gap: .25rem; font-size: .9rem; }
+  .lib-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 0.75rem; }
+  .lib-head h1 { margin: 0; }
+  .lib-head p { margin: 0.25rem 0 0; max-width: 48rem; }
+  .lib-bar {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 0.5rem 0.75rem;
+    margin-inline: calc(-1 * var(--wy-gutter)); padding: 0.5rem var(--wy-gutter); background: var(--bg);
+  }
+  .lib-bar.is-stuck { border-bottom: 1px solid var(--line); }
+  .lib-bar input { flex: 1 1 8rem; min-width: 0; max-width: 26rem; padding-inline: 0.75rem; border-radius: var(--radius-s); font-size: 1rem; }
+  .lib-bar select { flex: none; border-radius: var(--radius-s); font-size: 0.9375rem; }
+  .lib-count { margin: 0; color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
+  .lib-bar .lib-jump { display: none; }
+
+  .lib-body { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; margin-top: 0.75rem; }
+  .lib-nav { position: sticky; top: 4.25rem; align-self: start; max-height: calc(100vh - 5rem); overflow-y: auto; margin-left: -0.6rem; padding: 2px; }
+  .lib-nav h2 { font-size: 0.9375rem; margin: 0 0 0.25rem 0.6rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .lib-nav ul { list-style: none; margin: 0; padding: 0; }
+  .lib-nav a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0.6rem; border-radius: var(--radius-s); color: var(--ink); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; }
+  .lib-nav a:hover { background: var(--far-soft); }
+  .lib-nav a[aria-current] { font-weight: 650; box-shadow: inset 3px 0 0 var(--far); border-radius: 0; }
+  .lib-nav span { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+  .lib-nav .is-empty a { color: var(--muted); pointer-events: none; }
+  @media (max-height: 42rem) { .lib-nav a { padding-block: 0.15rem; } }
+
+  .lib-group { margin: 0 0 2.5rem; }
+  .lib-group > h2 { margin: 0; scroll-margin-top: 4.5rem; }
+  .lib-group > .lib-blurb { max-width: none; margin: 0.15rem 0 0.85rem; color: var(--muted); }
+  .wy-stereo { scroll-margin-block: 5rem; }
+  #lib-groups .wy-stereos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.875rem; }
+  .wy-stereo-note { font-size: 0.875rem; }
+  .lib-none { padding: 2rem 0; }
+
+  [data-look="one"] #lib-groups .wy-stereos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+
+  @media (max-width: 60rem) {
+    .lib-body { display: block; margin-top: 0; }
+    .lib-bar .lib-jump { display: inline-flex; flex: none; }
+    .lib-count { display: none; }
+    .is-filtered .lib-count { display: block; order: 9; flex-basis: 100%; margin-top: -0.1rem; }
+    .lib-bar { flex-wrap: wrap; }
+    .lib-nav { display: none; position: fixed; z-index: 30; top: var(--nav-top, 3.75rem); right: var(--wy-gutter); left: auto; width: min(20rem, calc(100vw - 2 * var(--wy-gutter))); max-height: calc(100dvh - var(--nav-top, 3.75rem) - 0.75rem); padding: 0.4rem; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .lib-nav.is-open { display: block; }
+    .lib-nav h2 { display: none; }
+    .lib-nav a { padding: 0.55rem 0.75rem; min-height: 2.75rem; align-items: center; }
+  }
+  @media (max-width: 44rem) {
+    .lib-head p { display: none; }
+    .lib-head .wy-seg { width: 100%; }
+    .lib-body { padding-top: 0.6rem; }
+    #lib-groups .wy-stereos, [data-look="one"] #lib-groups .wy-stereos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .wy-stereo { padding: 0.35rem 0.35rem 0.55rem; }
+    .wy-stereo-pair { gap: 3px; }
+    .wy-stereo-title { font-size: 0.9375rem; margin-top: 0.4rem; }
+    .wy-stereo-note { display: none; }
+    .lib-bar { gap: 0.4rem; } .lib-bar input { flex-basis: 5rem; } .lib-bar select { max-width: 7.2rem; padding-inline: 0.3rem; } .lib-bar .lib-jump { padding-inline: 0.7rem; }
+  }
+  @media (min-width: 44.01rem) and (max-width: 60rem) { #lib-groups .wy-stereos { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.75rem; } .lib-body { padding-top: 0.4rem; } }
+  @media (max-height: 30rem) { .wy-stereo-note, .lib-head p { display: none; } .lib-bar { padding-block: 0.3rem; } }
 </style>
 </head>
 <body class="wy-page">
-<a class="wy-skip" href="#main">Skip to the examples</a>
+<a class="wy-skip" href="#lib-groups">Skip to the pictures</a>
 <header class="wy-header">
-  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <a class="wy-brand" href="/walleye/"><svg viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="var(--wy-near)"/><circle cx="20" cy="8" r="2.4" fill="var(--wy-near)"/></svg>Walleye</a>
   <nav class="wy-nav" aria-label="Walleye">
-    <a href="/walleye/start.html">Home</a>
+    <a href="/walleye/examples/" aria-current="page">Library</a>
     <a href="/walleye/view.html">Viewer</a>
-    <a href="/walleye/examples/" aria-current="page">Examples</a>
     <a href="/walleye/setup/">Set up</a>
-    <a href="/walleye/how-to/">How to</a>
+    <a href="/walleye/how-to/">Guide</a>
+  </nav>
+  <nav class="wy-elsewhere" aria-label="Elsewhere on the site">
     <a href="/atlas/">Atlas</a>
     <a href="/palace/">Wending House</a>
   </nav>
-  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
 </header>
 
-<main class="wy-main" id="main" tabindex="-1">
-  <h1>Examples</h1>
-  <p class="wy-lede">Figures to look at in stereo: a few reconstructed from early stereoscope papers, some solids and surfaces, knots, an attractor, and seeds for later work. Open one and choose a viewing mode.</p>
-
-  <div role="group" aria-labelledby="filter-label">
-    <p id="filter-label" class="wy-count" style="margin-bottom:0">Show</p>
-    <ul class="wy-chips" id="chips"></ul>
+<main id="main" class="wy-main" tabindex="-1">
+  <div class="lib-head">
+    <div>
+      <h1>Library</h1>
+      <p>Every card is a small stereo pair that you can join where it stands. Open one to turn it and see it larger.</p>
+    </div>
+    <div class="wy-seg" id="lib-look" role="group" aria-label="How the cards are laid out" hidden>
+      <button type="button" data-set-mode="parallel" aria-pressed="true">Parallel</button>
+      <button type="button" data-set-mode="cross" aria-pressed="false">Cross-eyed</button>
+      <button type="button" data-set-mode="mono" aria-pressed="false">One picture</button>
+    </div>
   </div>
-  <p class="wy-count" id="count" role="status" aria-live="polite"></p>
 
-  <ul id="grid" class="wy-grid" aria-label="Examples"></ul>
+  <div class="lib-bar" id="lib-bar" role="search" hidden>
+    <input type="search" id="lib-q" placeholder="Search" aria-label="Search the library" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <select id="lib-level" aria-label="Level">
+      <option value="">Any level</option>
+      <option value="intro">Intro</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+    <p class="lib-count" id="lib-count" role="status"></p>
+    <button type="button" class="wy-btn lib-jump" id="lib-jump" aria-expanded="false" aria-controls="lib-nav">Groups</button>
+  </div>
+
+  <div class="lib-body" id="lib-body">
+    <nav class="lib-nav" id="lib-nav" aria-label="Groups" hidden><h2>Groups</h2><ul></ul></nav>
+    <div id="lib-groups" tabindex="-1">
+      <p class="lib-none" id="lib-none" hidden></p>
+    </div>
+  </div>
 
   <noscript>
+    <p class="wy-note">The cards and the viewer need JavaScript, which is turned off in this browser. This is the plain list.</p>
+    <ul>
 <!-- noscript:start -->
-<ul>
-<li id="ns-wheatstone-frustum"><a href="/walleye/view.html?catalog=examples/catalog.json#wheatstone-frustum">Frustum of a square pyramid (after Wheatstone, 1838)</a> (historical, intro). A square pyramid with its top cut off, drawn as an outline and set to be seen from above, as in Wheatstone&#x27;s first stereoscope figures.</li>
-<li id="ns-wheatstone-cube"><a href="/walleye/view.html?catalog=examples/catalog.json#wheatstone-cube">A cube in outline (after Wheatstone, 1838)</a> (historical, intro). The simplest outline solid, a cube with all twelve edges drawn, of the kind used to show that a flat pair of drawings can give a solid.</li>
-<li id="ns-julesz-random-dot"><a href="/walleye/view.html?catalog=examples/catalog.json#julesz-random-dot">Random-dot field with a hidden square (after Julesz)</a> (historical, intermediate). About 2,600 dots on two depth planes: seen from the front the square is invisible, and with both eyes it floats in front of the field.</li>
-<li id="ns-public-domain-stereographs">Public-domain stereographs: pairs to be added (historical, intro, seed). A place held for photographic stereo pairs from public-domain collections, each to be added with its catalogue record.</li>
-<li id="ns-platonic-solids"><a href="/walleye/view.html?catalog=examples/catalog.json#platonic-solids">The five Platonic solids</a> (educational, intro). Tetrahedron, cube, octahedron, dodecahedron and icosahedron, left to right, each drawn as its edges inside a unit sphere.</li>
-<li id="ns-cube-diagonals"><a href="/walleye/view.html?catalog=examples/catalog.json#cube-diagonals">A cube with its four space diagonals</a> (educational, intro). The four long diagonals of a cube all cross at its centre, and each is the square root of three times an edge.</li>
-<li id="ns-axes-unit-cube"><a href="/walleye/view.html?catalog=examples/catalog.json#axes-unit-cube">Coordinate axes and the unit cube</a> (educational, intro). The x, y and z axes from the origin and the cube with corners at 0 and 1, to get used to which way is which in depth.</li>
-<li id="ns-double-helix"><a href="/walleye/view.html?catalog=examples/catalog.json#double-helix">A double helix (schematic)</a> (educational, intro). Two right-handed strands joined by rungs every 36 degrees, a drawing of the idea and not a model of real DNA.</li>
-<li id="ns-cubic-lattices"><a href="/walleye/view.html?catalog=examples/catalog.json#cubic-lattices">Simple, body-centred and face-centred cubic cells</a> (educational, intro). The three cubic unit cells side by side, with atoms as dots and nearest-neighbour contacts highlighted.</li>
-<li id="ns-right-hand-rule"><a href="/walleye/view.html?catalog=examples/catalog.json#right-hand-rule">The right-hand rule</a> (educational, intro). Curl the fingers of your right hand from the x axis (red-orange) toward y (the up axis) and the thumb points along z.</li>
-<li id="ns-catenoid"><a href="/walleye/view.html?catalog=examples/catalog.json#catenoid">The catenoid</a> (mathematics, intermediate). The surface of revolution of a catenary, a minimal surface with zero mean curvature, shaped like a soap film between two rings.</li>
-<li id="ns-helicoid"><a href="/walleye/view.html?catalog=examples/catalog.json#helicoid">The helicoid</a> (mathematics, intermediate). A spiral ramp swept out by a horizontal line that turns as it climbs; it is also a minimal surface.</li>
-<li id="ns-enneper"><a href="/walleye/view.html?catalog=examples/catalog.json#enneper">Enneper&#x27;s surface</a> (mathematics, intermediate). A self-intersecting minimal surface given by simple cubic polynomials, shown for parameters from -1.3 to 1.3.</li>
-<li id="ns-torus"><a href="/walleye/view.html?catalog=examples/catalog.json#torus">A torus</a> (mathematics, intro). The doughnut: a circle of radius 0.4 carried once around an axis at distance 1.</li>
-<li id="ns-trefoil-tube"><a href="/walleye/view.html?catalog=examples/catalog.json#trefoil-tube">The trefoil knot as a tube</a> (mathematics, intermediate). The simplest nontrivial knot, thickened into a tube so that over and under are easy to see.</li>
-<li id="ns-torus-knot-3-5"><a href="/walleye/view.html?catalog=examples/catalog.json#torus-knot-3-5">The (3,5) torus knot</a> (mathematics, intermediate). A closed curve that winds 3 times around the torus one way and 5 times the other, drawn over a faint torus.</li>
-<li id="ns-hopf-fibration"><a href="/walleye/view.html?catalog=examples/catalog.json#hopf-fibration">Hopf fibres, stereographically projected</a> (mathematics, advanced). Thirty circles in space, each one a fibre of the Hopf map from the 3-sphere to the 2-sphere, any two of which link once.</li>
-<li id="ns-clifford-torus"><a href="/walleye/view.html?catalog=examples/catalog.json#clifford-torus">The Clifford torus, projected</a> (mathematics, advanced). The flat torus sitting in the 3-sphere, stereographically projected to a round torus of revolution in ordinary space.</li>
-<li id="ns-klein-bottle"><a href="/walleye/view.html?catalog=examples/catalog.json#klein-bottle">A Klein bottle (figure-eight immersion)</a> (mathematics, advanced). A one-sided closed surface that cannot sit in 3-space without crossing itself; this is the figure-eight form.</li>
-<li id="ns-roman-surface"><a href="/walleye/view.html?catalog=examples/catalog.json#roman-surface">Steiner&#x27;s Roman surface</a> (mathematics, advanced). The image of the unit sphere under (x, y, z) to (yz, zx, xy): a projective plane squeezed into space with three double lines.</li>
-<li id="ns-tammes-12"><a href="/walleye/view.html?catalog=examples/catalog.json#tammes-12">Twelve points on a sphere (the Tammes problem, N=12)</a> (mathematics, intermediate). The icosahedron&#x27;s vertices are the best way to place 12 points on a sphere so that the closest pair is as far apart as possible, about 63.43 degrees.</li>
-<li id="ns-atlas-tammes-best-n15"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-tammes-best-n15">Tammes, N = 15</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
-<li id="ns-atlas-tammes-best-n16"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-tammes-best-n16">Tammes, N = 16</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
-<li id="ns-atlas-tammes-best-n17"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-tammes-best-n17">Tammes, N = 17</a> (mathematics, advanced). Caps of angular radius θ/2 about each point; contact arcs drawn with width proportional to their stress.</li>
-<li id="ns-atlas-annuli-cover2"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-annuli-cover2">Critical catenoid, 2-fold cover</a> (mathematics, advanced). The critical catenoid; the 2-fold cover runs around it 2 times.</li>
-<li id="ns-atlas-annuli-cover3"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-annuli-cover3">Critical catenoid, 3-fold cover</a> (mathematics, advanced). The critical catenoid; the 3-fold cover runs around it 3 times.</li>
-<li id="ns-atlas-annuli-cover4"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-annuli-cover4">Critical catenoid, 4-fold cover</a> (mathematics, advanced). The critical catenoid; the 4-fold cover runs around it 4 times.</li>
-<li id="ns-atlas-annuli-critical-catenoid"><a href="/walleye/view.html?catalog=examples/catalog.json#atlas-annuli-critical-catenoid">The critical catenoid</a> (mathematics, advanced). The two edges are drawn in red.</li>
-<li id="ns-lorenz-attractor"><a href="/walleye/view.html?catalog=examples/catalog.json#lorenz-attractor">The Lorenz attractor</a> (science, intermediate). One trajectory of the Lorenz system with sigma 10, rho 28, beta 8/3, wrapping around its two unstable fixed points.</li>
-<li id="ns-methane"><a href="/walleye/view.html?catalog=examples/catalog.json#methane">Methane, CH4</a> (science, intro). One carbon at the centre bonded to four hydrogens at the corners of a tetrahedron, every H-C-H angle 109.47 degrees.</li>
-<li id="ns-sodium-chloride"><a href="/walleye/view.html?catalog=examples/catalog.json#sodium-chloride">The sodium chloride lattice</a> (science, intro). Table salt in the rock-salt structure: each ion has six neighbours of the opposite kind, shown for a 3 by 3 by 3 block.</li>
-<li id="ns-dipole-field"><a href="/walleye/view.html?catalog=examples/catalog.json#dipole-field">Field lines of a magnetic dipole</a> (science, intermediate). Twenty-four field lines of a point dipole pointing up, on three nested shells, the same shape as a bar magnet far from its ends.</li>
-<li id="ns-inner-solar-system"><a href="/walleye/view.html?catalog=examples/catalog.json#inner-solar-system">Orbits of Mercury, Venus, Earth and Mars</a> (science, intermediate). The four inner planets&#x27; orbits to scale in size, eccentricity and tilt, with each planet at its J2000 position and the Sun at the centre.</li>
-<li id="ns-random-walk-3d"><a href="/walleye/view.html?catalog=examples/catalog.json#random-walk-3d">A random walk in three dimensions</a> (new, intro). Twenty-five hundred unit steps in uniformly random directions, coloured in three stretches from start to finish.</li>
-<li id="ns-fcc-packing-fragment"><a href="/walleye/view.html?catalog=examples/catalog.json#fcc-packing-fragment">A fragment of the face-centred cubic packing</a> (new, intermediate). The sphere centres of the densest-known lattice packing within two radii of one sphere, joined where spheres touch.</li>
-<li id="ns-tesseract"><a href="/walleye/view.html?catalog=examples/catalog.json#tesseract">The tesseract (4D hypercube), seen from 4D</a> (seeds, advanced, seed). A cube inside a cube: the 16 vertices and 32 edges of the 4D hypercube, projected to 3D by perspective from a viewpoint on the fourth axis.</li>
-<li id="ns-24-cell"><a href="/walleye/view.html?catalog=examples/catalog.json#24-cell">The 24-cell, projected</a> (seeds, advanced, seed). The 96 edges of the 24-cell, a regular 4D polytope with no 3D analogue, rotated a little in 4D and projected by perspective.</li>
-<li id="ns-rotation-4d-seed"><a href="/walleye/view.html?catalog=examples/catalog.json#rotation-4d-seed">A tesseract at one angle of a 4D rotation</a> (seeds, advanced, seed). The tesseract after turning in the xw, yw and zw planes, with edges coloured by their original axis; animating the rotation is planned.</li>
-<li id="ns-poincare-ball-geodesics"><a href="/walleye/view.html?catalog=examples/catalog.json#poincare-ball-geodesics">Geodesics in the Poincare ball</a> (seeds, advanced, seed). A few straight lines of hyperbolic space drawn in the ball model: arcs of circles that meet the boundary sphere at right angles.</li>
-</ul>
+<li><a href="/walleye/view.html#test-sphere">The test sphere</a> (Start here). A glass ball with a wire cube inside and three points on one diameter. It tells you whether you are looking the way the viewer expects.</li>
+<li><a href="/walleye/view.html#test-ball">A ball in front of a wall</a> (Start here). A made-up photograph pair with a known depth. It was turned, scaled and shifted on purpose, then put right by tools/align_pair.py.</li>
+<li><a href="/walleye/view.html#trefoil">A trefoil knot, ready to print</a> (Start here). A model file rather than a formula: the trefoil as a closed mesh for a 3D printer, opened to show that the viewer takes STL, OBJ, GLB and PLY models too.</li>
+<li><a href="/walleye/view.html#moon-1871">Full Moon, 1871</a> (Photographs and history). Two photographs of the full Moon by Lewis Morris Rutherfurd, taken on 2 June and 29 August 1871. The Moon rocks a little as it goes round, so the two nights show it from slightly different sides. South is to the left.</li>
+<li><a href="/walleye/view.html#yosemite-glacier-point">Nearly a mile straight down and only a step</a> (Photographs and history). A woman stands on the overhanging rock at Glacier Point, Yosemite, with Yosemite Falls across the valley. The title is the one printed on the card.</li>
+<li><a href="/walleye/view.html#megatherium">The Megatherium, British Museum</a> (Photographs and history). A cast of the skeleton of a giant ground sloth, in the British Museum, photographed in the 1850s by Roger Fenton.</li>
+<li><a href="/walleye/view.html#lick-telescope">The great telescope at Lick Observatory</a> (Photographs and history). The eye end of the 36-inch refracting telescope at Lick Observatory, Mount Hamilton, California, in 1902.</li>
+<li><a href="/walleye/view.html#kew-lily-pond">Lily pond in the conservatory, Kew Gardens</a> (Photographs and history). The lily pond under glass at Kew, London. The card carries a copyright date of 1900.</li>
+<li><a href="/walleye/view.html#kauterskill-fall">The Kauterskill Fall, Catskill Mountains</a> (Photographs and history). A waterfall in the Catskills, New York, in the 1860s, with a man standing on the bank. The card gives its height as 180 feet.</li>
+<li><a href="/walleye/view.html#flying-studio">The Flying Studio, Yosemite</a> (Photographs and history). Eadweard Muybridge photographed his own camp in Yosemite Valley in 1868: a dark tent, boxes and bottles among the boulders. He worked under the name Helios, which is written on the log in front.</li>
+<li><a href="/walleye/view.html#mariposa-grove">In the Mariposa Grove</a> (Photographs and history). A giant sequoia among younger trees in Mariposa County, California, by Carleton Watkins, from his Pacific Coast series.</li>
+<li><a href="/walleye/view.html#broadway-rainy-day">Broadway on a rainy day, 1859</a> (Photographs and history). Horse buses and walkers on wet paving in New York, photographed from above the street by Edward Anthony in 1859.</li>
+<li><a href="/walleye/view.html#patent-office-hall">The model hall of the Patent Office</a> (Photographs and history). The south hall of the United States Patent Office in Washington, about 1870, where models of inventions were kept in cases between the columns.</li>
+<li><a href="/walleye/view.html#temple-collection">The Temple Collection of Antiquities</a> (Photographs and history). A tall two-handled vase and smaller pieces under glass domes in the British Museum, photographed in the 1850s by Roger Fenton.</li>
+<li><a href="/walleye/view.html#mars-twin-peaks">Twin Peaks, Mars</a> (Photographs and history). The view southwest from the Mars Pathfinder lander in 1997. The two hills are about 30 to 35 metres high and about a kilometre away. Each eye&#x27;s picture was built from eight frames of the lander&#x27;s camera.</li>
+<li><a href="/walleye/view.html#wheatstone-frustum">A pyramid with its top cut off, after Wheatstone</a> (Photographs and history). Wheatstone used bare outlines like this in 1838 to show that two flat drawings are enough for depth. Here you look straight down on the cut top.</li>
+<li><a href="/walleye/view.html#wheatstone-cube">A cube in outline, after Wheatstone</a> (Photographs and history). All twelve edges are drawn, so one picture can be read two ways, with either face in front. The second picture settles it.</li>
+<li><a href="/walleye/view.html#julesz-random-dot">A square hidden in dots, after Julesz</a> (Photographs and history). 700 scattered dots, some of them on a square that floats in front of the rest. From the front it is hard to find in either picture alone. Turn it to see the step.</li>
+<li><a href="/walleye/view.html#random-dot-pair">Two sheets of random squares, after Julesz</a> (Photographs and history). Two 100 by 100 grids of black and white cells, the same except that a square in the middle is moved four cells sideways in the right eye&#x27;s sheet. Julesz made pairs like this by computer in 1960.</li>
+<li><a href="/walleye/view.html#platonic-solids">The five Platonic solids</a> (Solids). Tetrahedron, cube, octahedron, dodecahedron and icosahedron, each standing on a face. All five have their corners on spheres of the same size.</li>
+<li><a href="/walleye/view.html#leonardo-frame">An open frame in the manner of Leonardo</a> (Solids). The truncated icosahedron, twelve pentagons and twenty hexagons, built as a frame of solid bars so that the far side shows through the near one.</li>
+<li><a href="/walleye/view.html#five-tetrahedra">Five tetrahedra in one dodecahedron</a> (Solids). Five regular tetrahedra, one colour each, pass through one another. Their twenty corners are the twenty corners of a regular dodecahedron, each used once.</li>
+<li><a href="/walleye/view.html#stella-octangula">Stella octangula in its cube</a> (Solids). Two regular tetrahedra, one the mirror image of the other, share the eight corners of a cube. Together they fill exactly half of it, and their common part is an octahedron.</li>
+<li><a href="/walleye/view.html#great-stellated-dodecahedron">Kepler&#x27;s great stellated dodecahedron</a> (Solids). Twelve pentagrams that cut through one another. One of them is picked out in colour: its five points show and its middle is buried in the solid.</li>
+<li><a href="/walleye/view.html#dodecahedron-cube">A cube inside a dodecahedron</a> (Solids). Eight of the twenty corners of a dodecahedron are the corners of a cube. Each of its twelve edges is a diagonal of one of the twelve pentagons.</li>
+<li><a href="/walleye/view.html#golden-rectangles">Three golden rectangles in an icosahedron</a> (Solids). Three rectangles with sides in the golden ratio, each at right angles to the other two. Their twelve corners are the corners of a regular icosahedron.</li>
+<li><a href="/walleye/view.html#rhombic-dodecahedra">Rhombic dodecahedra filling space</a> (Solids). Each cell has twelve rhombic faces and meets twelve others face to face. Here is one cell (rust) in its nest, pulled slightly apart and with the front neighbours taken away.</li>
+<li><a href="/walleye/view.html#kelvin-cells">Kelvin&#x27;s cells: truncated octahedra filling space</a> (Solids). Each cell has eight hexagons and six squares and meets fourteen others. The teal cells touch the middle one across hexagons and the pale ones across squares.</li>
+<li><a href="/walleye/view.html#csaszar-polyhedron">Császár&#x27;s polyhedron: a torus with no diagonals</a> (Solids). Seven corners, fourteen triangles and one hole. Every pair of corners is joined by an edge, as in a tetrahedron; no ring built from flat triangles can have fewer corners.</li>
+<li><a href="/walleye/view.html#cube-diagonals">A cube and its four long diagonals</a> (Solids). The long diagonals join opposite corners and cross at the centre. Any two of them meet at the same angle, about 70.53 degrees.</li>
+<li><a href="/walleye/view.html#cannonball-pile">A pile of cannonballs: squares and triangles</a> (Packings). Thirty balls stacked as a square pyramid, 16 + 9 + 4 + 1. The level layers are square grids; the sloping faces, one of them coloured, are the tighter triangular layers.</li>
+<li><a href="/walleye/view.html#fcc-packing-fragment">Face-centred cubic: a block with its corner cut off</a> (Packings). The faces of the cube show balls in squares with one in each middle. Slice off a corner and the cut, coloured here, is a triangle of fifteen balls packed as tightly as a layer can be.</li>
+<li><a href="/walleye/view.html#twelve-spheres">Twelve spheres around one: room to spare</a> (Packings). Twelve equal balls all touch the rust one in the middle, with their centres at the corners of an icosahedron. No two of the twelve touch each other.</li>
+<li><a href="/walleye/view.html#twelve-spheres-moving">Twelve spheres on the move: from fcc to icosahedral</a> (Packings). Twelve equal balls move over the rust one in the middle without ever leaving it. They start as in the face-centred cubic packing, where each touches four neighbours, and end at the corners of an icosahedron, where none touch.</li>
+<li><a href="/walleye/view.html#twelve-fcc-hcp">Twelve around one, two ways: fcc and hcp</a> (Packings). Both clusters have six balls round the middle one, three on top and three below. At the back (left) the lower three are turned half way round from the upper three; at the front (right) they lie straight below them.</li>
+<li><a href="/walleye/view.html#fcc-hcp-stacking">Stacking layers: ABC against ABA</a> (Packings). Three close-packed layers, coloured by where they sit. In the left pile the third layer takes a new position, C, as in the face-centred cubic packing; in the right one it repeats the first, A, as in the hexagonal one.</li>
+<li><a href="/walleye/view.html#tammes-12">Twelve caps on a sphere (Tammes, N = 12)</a> (Packings). The largest twelve equal caps that fit on a sphere without overlapping. Their centres are the corners of an icosahedron, 63.43 degrees apart, and each cap touches five others.</li>
+<li><a href="/walleye/view.html#tammes-24">Twenty-four touching balls on a sphere</a> (Packings). Twenty-four equal balls round a smaller one, each touching five others: the corners of a snub cube. Two are lifted off to show the ball in the middle. The colours mark the six squares, in opposite pairs.</li>
+<li><a href="/walleye/view.html#atlas-tammes-best-n15">Caps on a sphere (Tammes, N = 15)</a> (Packings). Fifteen equal caps, 53.66 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 30 pairs; a thicker rod carries more of the stress that holds the arrangement tight.</li>
+<li><a href="/walleye/view.html#atlas-tammes-best-n16">Caps on a sphere (Tammes, N = 16)</a> (Packings). Sixteen equal caps, 52.24 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 32 pairs; a thicker rod carries more of the stress that holds the arrangement tight.</li>
+<li><a href="/walleye/view.html#atlas-tammes-best-n17">Caps on a sphere (Tammes, N = 17)</a> (Packings). Seventeen equal caps, 51.09 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 34 pairs; a thicker rod carries more of the stress that holds the arrangement tight.</li>
+<li><a href="/walleye/view.html#bowl-of-integers">Soddy&#x27;s bowl of integers</a> (Packings). Two balls of half the bowl&#x27;s radius, six of a third in a ring round their waist, then ever smaller balls filling the gaps, each touching those around it. Measured from the bowl, every radius is one over a whole number: 1/2, 1/3, then 1/5, 1/6 and on.</li>
+<li><a href="/walleye/view.html#tetrahelix">A rod of tetrahedra (the Boerdijk-Coxeter helix)</a> (Packings). Twelve regular tetrahedra glued face to face in a row. The outside faces make three ribbons, one colour each, that wind slowly round it, and no two corners ever come exactly in line along the rod.</li>
+<li><a href="/walleye/view.html#torus">A torus, rolled from a sheet</a> (Surfaces). A flat sheet closes into a tube, and the tube bends round into a torus. The two pairs of edges become the two coloured circles.</li>
+<li><a href="/walleye/view.html#mobius-band">A Möbius band, and an arrow that comes back upside down</a> (Surfaces). The arrow stands straight up from the band all the way along. After one trip round, 360 degrees, it is back where it began and points the other way; it takes a second trip to put it right.</li>
+<li><a href="/walleye/view.html#hyperboloid-strings">A hyperboloid made of straight strings</a> (Surfaces). Turn the top ring and the strings between the two rings, all straight and of fixed length, pull in to a waist. Two families of lines lie on the same hyperboloid of one sheet.</li>
+<li><a href="/walleye/view.html#villarceau-circles">Slicing a torus: Villarceau circles</a> (Surfaces). A plane through the centre of a torus cuts it in two rings when level and in two separate ovals when steep. In between, where it touches the torus twice, the cut is two crossing circles of equal size.</li>
+<li><a href="/walleye/view.html#monkey-saddle">A monkey saddle</a> (Surfaces). A saddle for a monkey: two valleys for its legs and a third for its tail. At the centre the curvature is zero, and three ridges (red) and three valleys (blue) meet there.</li>
+<li><a href="/walleye/view.html#whitney-umbrella">The Whitney umbrella</a> (Surfaces). Two sheets cross along the upright line, which stops at the marked point: there the two become one. No small push will remove such a pinch point.</li>
+<li><a href="/walleye/view.html#klein-bottle">A Klein bottle from a turning figure eight</a> (Surfaces). Carry a figure eight round a circle and give it half a turn on the way. It closes up into a Klein bottle, a surface with no inside, which crosses itself along the blue circle.</li>
+<li><a href="/walleye/view.html#klein-bottle-halves">A Klein bottle cut into two Möbius bands</a> (Surfaces). The bottle is cut along its plane of symmetry and the halves are drawn apart. Each half is a Möbius band, whose rim is one closed curve; it still passes through itself where the neck meets the wall.</li>
+<li><a href="/walleye/view.html#roman-surface">Steiner&#x27;s Roman surface</a> (Surfaces). The sphere under (x, y, z) to (yz, zx, xy), which sends opposite points to one point: a projective plane in space. It crosses itself along three segments that meet in the middle, and four planes touch it along whole circles.</li>
+<li><a href="/walleye/view.html#boys-surface">Boy&#x27;s surface</a> (Surfaces). Grow a disc until every edge point meets the one opposite: the result is a projective plane, smooth everywhere, that crosses itself in space. The red curve is the edge of the disc.</li>
+<li><a href="/walleye/view.html#clebsch-cubic">The Clebsch cubic and its 27 lines</a> (Surfaces). Every smooth cubic surface has 27 straight lines over the complex numbers. On this one, found by Clebsch, all 27 are real: twelve in red form a double-six, and the other fifteen are in blue.</li>
+<li><a href="/walleye/view.html#catenoid">The catenoid: a soap film between two rings</a> (Minimal surfaces). Pull the rings apart and the film narrows. A second catenoid, drawn in blue, spans the same rings but is unstable. At 1.3255 radii the two become one, and past it no film joins the rings: only two flat discs are left.</li>
+<li><a href="/walleye/view.html#helicoid">The helicoid</a> (Minimal surfaces). A level line turns as it climbs the axis. The surface it sweeps is minimal, and apart from the plane it is the only ruled minimal surface.</li>
+<li><a href="/walleye/view.html#catenoid-to-helicoid">Bending a catenoid into a helicoid</a> (Minimal surfaces). Cut the catenoid along a red line and it bends, without any stretching, into one turn of the helicoid. Every surface on the way is minimal, and each point keeps its normal direction.</li>
+<li><a href="/walleye/view.html#enneper">Enneper&#x27;s surface</a> (Minimal surfaces). A minimal surface given by cubic polynomials. Near the centre it is a saddle; over a larger disc its edge curls round, and beyond radius √3 = 1.732 it passes through itself. Always drawn the same size.</li>
+<li><a href="/walleye/view.html#scherk-tower">Scherk&#x27;s saddle tower</a> (Minimal surfaces). Two planes that cross, with the crossing line replaced by a tower of tunnels that run one way and then the other. It repeats for ever up and down, and further out the four wings are flatter and flatter.</li>
+<li><a href="/walleye/view.html#trinoid">A minimal surface with three ends</a> (Minimal surfaces). A sphere with three points removed, bent into a minimal surface. Each end flares out like half a catenoid.</li>
+<li><a href="/walleye/view.html#costa">Costa&#x27;s surface</a> (Minimal surfaces). A torus with three points removed, stretched into a minimal surface that never crosses itself. Until Costa found it, the plane, the catenoid and the helicoid were the only complete ones without self-crossings known, apart from those that repeat for ever.</li>
+<li><a href="/walleye/view.html#schwarz-p">Schwarz&#x27;s P surface: one cell</a> (Minimal surfaces). One cell of a minimal surface that repeats in three directions. Six openings, one in each face of the cube, lead to six more chambers like it.</li>
+<li><a href="/walleye/view.html#gyroid">The gyroid: one cubic cell</a> (Minimal surfaces). A minimal surface with no straight lines and no mirror planes. It divides space into two mirror-image networks of tunnels, one on the sandy side and one on the blue side.</li>
+<li><a href="/walleye/view.html#schwarz-d">Schwarz&#x27;s D surface: tunnels of the diamond</a> (Minimal surfaces). The D is for diamond: each side of this minimal surface is a network of tubes that branch four ways, like the bonds between carbon atoms in diamond.</li>
+<li><a href="/walleye/view.html#schwarz-gyroid-family">One surface bends into P, gyroid and D</a> (Minimal surfaces). A single patch bends without stretching from Schwarz&#x27;s P surface (0 degrees) through the gyroid (52) to Schwarz&#x27;s D surface (90). It stays minimal, and every point keeps its normal direction.</li>
+<li><a href="/walleye/view.html#cat1">The critical catenoid</a> (Free boundary annuli). The piece of a catenoid that meets the unit sphere at right angles along both edges. Area 5.2374.</li>
+<li><a href="/walleye/view.html#cat2">The critical catenoid, covered 2 times</a> (Free boundary annuli). The critical catenoid run round twice: the same surface to look at, counted twice over. Area 10.4748.</li>
+<li><a href="/walleye/view.html#cat3">The critical catenoid, covered 3 times</a> (Free boundary annuli). The critical catenoid run round three times: the same surface to look at, counted three times over. Area 15.7122.</li>
+<li><a href="/walleye/view.html#cat4">The critical catenoid, covered 4 times</a> (Free boundary annuli). The critical catenoid run round four times: the same surface to look at, counted four times over. Area 20.9496.</li>
+<li><a href="/walleye/view.html#fhm_3-5">Annulus with rotation 3/5</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis three times, and the shape repeats five times on the way. Area 16.2012.</li>
+<li><a href="/walleye/view.html#fhm_4-7">Annulus with rotation 4/7</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis four times, and the shape repeats seven times on the way. Area 22.2984.</li>
+<li><a href="/walleye/view.html#fhm_5-8">Annulus with rotation 5/8</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis five times, and the shape repeats eight times on the way. Area 26.4986.</li>
+<li><a href="/walleye/view.html#fhm_5-9">Annulus with rotation 5/9</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis five times, and the shape repeats nine times on the way. Area 28.4927.</li>
+<li><a href="/walleye/view.html#fhm_6-11">Annulus with rotation 6/11</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis six times, and the shape repeats eleven times on the way. Area 34.7249.</li>
+<li><a href="/walleye/view.html#fhm_7-12">Annulus with rotation 7/12</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis seven times, and the shape repeats twelve times on the way. Area 38.4605.</li>
+<li><a href="/walleye/view.html#fhm_7-13">Annulus with rotation 7/13</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis seven times, and the shape repeats thirteen times on the way. Area 40.9753.</li>
+<li><a href="/walleye/view.html#fhm_8-15">Annulus with rotation 8/15</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis eight times, and the shape repeats fifteen times on the way. Area 47.2359.</li>
+<li><a href="/walleye/view.html#out_2">Annulus with rotation 2</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis twice and the middle curve once. Area 11.5754.</li>
+<li><a href="/walleye/view.html#out_3">Annulus with rotation 3</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis three times and the middle curve twice. Area 16.8128.</li>
+<li><a href="/walleye/view.html#out_3-2">Annulus with rotation 3/2</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis three times and the middle curve once, and the shape repeats twice on the way. Area 17.9133.</li>
+<li><a href="/walleye/view.html#out_4-3">Annulus with rotation 4/3</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis four times and the middle curve once, and the shape repeats three times on the way. Area 24.2497.</li>
+<li><a href="/walleye/view.html#out_5-2">Annulus with rotation 5/2</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve three times, and the shape repeats twice on the way. Area 28.3882.</li>
+<li><a href="/walleye/view.html#out_5-3">Annulus with rotation 5/3</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve twice, and the shape repeats three times on the way. Area 29.4888.</li>
+<li><a href="/walleye/view.html#out_5-4">Annulus with rotation 5/4</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve once, and the shape repeats four times on the way. Area 30.5826.</li>
+<li><a href="/walleye/view.html#out_6-5">Annulus with rotation 6/5</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis six times and the middle curve once, and the shape repeats five times on the way. Area 36.9113.</li>
+<li><a href="/walleye/view.html#out_7-4">Annulus with rotation 7/4</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis seven times and the middle curve three times, and the shape repeats four times on the way. Area 41.0642.</li>
+<li><a href="/walleye/view.html#out_7-5">Annulus with rotation 7/5</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis seven times and the middle curve twice, and the shape repeats five times on the way. Area 42.1636.</li>
+<li><a href="/walleye/view.html#out_9-8">Annulus with rotation 9/8</a> (Free boundary annuli). A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis nine times and the middle curve once, and the shape repeats eight times on the way. Area 55.8724.</li>
+<li><a href="/walleye/view.html#hopf-link">The Hopf link</a> (Knots and links). Two circles that pass through each other once: the simplest link. No bending will separate them without cutting.</li>
+<li><a href="/walleye/view.html#trefoil-tube">The trefoil knot</a> (Knots and links). The simplest knot that cannot be undone. It has three crossings, and no drawing of it has fewer.</li>
+<li><a href="/walleye/view.html#figure-eight-knot">The figure-eight knot</a> (Knots and links). The only knot with four crossings. It can be moved to its own mirror image, which the trefoil cannot, and the space around it has a hyperbolic geometry.</li>
+<li><a href="/walleye/view.html#torus-knot-3-5">The (3,5) torus knot</a> (Knots and links). A curve that goes round the torus three times the long way and five times the short way before it closes.</li>
+<li><a href="/walleye/view.html#torus-knot-2-5">The (2,5) torus knot</a> (Knots and links). Twice round the long way and five times the short way. Seen from above it is a five-pointed star with five crossings, also called the cinquefoil.</li>
+<li><a href="/walleye/view.html#borromean-rings">The Borromean rings</a> (Knots and links). Three rings that cannot be pulled apart, although no two of them are linked: take any one away and the other two fall free.</li>
+<li><a href="/walleye/view.html#whitehead-link">The Whitehead link</a> (Knots and links). Two loops with linking number zero that still cannot be separated. The red loop goes through the ring once each way, with a twist in between.</li>
+<li><a href="/walleye/view.html#trefoil-pages">Surfaces spanning a trefoil, like the pages of a book</a> (Knots and links). The surface has the trefoil as its only edge; it is a torus with one disc cut out. Turn the page: the surfaces sweep once round the knot and fill all of space, without ever meeting except along the knot.</li>
+<li><a href="/walleye/view.html#hopf-fibration">The Hopf fibration</a> (Knots and links). The 3-sphere is filled by circles, one for each point of an ordinary sphere, and any two are linked once. Here are nine on a torus, the one inside the torus (dark), and the one down the middle, which passes through infinity and so looks straight.</li>
+<li><a href="/walleye/view.html#axes-unit-cube">Coordinate axes and the unit cube</a> (For class). To reach (1, 1, 1): one step along x (red), one along y (teal), one up along z (gold). The box is the unit cube.</li>
+<li><a href="/walleye/view.html#right-hand-rule">The cross product and the right-hand rule</a> (For class). Curl the fingers of your right hand from a (red) to b (teal), the way the dark arrow turns, and your thumb points along a x b (gold). Its length is the area of the violet parallelogram.</li>
+<li><a href="/walleye/view.html#line-and-plane">A line through a plane</a> (For class). A line (red) passes through a plane at one point, where the normal (gold) stands. The dark segment is the shadow of the line on the plane; the angle between line and plane is measured from it.</li>
+<li><a href="/walleye/view.html#triple-product">The box spanned by three vectors</a> (For class). The volume of the box is |a . (b x c)|: the area of the violet base, |a x b|, times the height, which is the dashed line and not the length of c.</li>
+<li><a href="/walleye/view.html#conic-sections">Four cuts through a cone</a> (For class). A level plane cuts the cone in a circle (teal), a tilted one in an ellipse (gold), one parallel to the side of the cone in a parabola (red), and an upright one in the two branches of a hyperbola (violet).</li>
+<li><a href="/walleye/view.html#cone-cut">Tilt the plane: circle, ellipse, parabola, hyperbola</a> (For class). One plane cuts a cone while you tilt it. Level gives a circle, then ellipses; at 58 degrees the plane is parallel to the side of the cone and the cut is a parabola; steeper still it is a hyperbola.</li>
+<li><a href="/walleye/view.html#dandelin-spheres">Dandelin&#x27;s two balls in a cone</a> (For class). A slanted plane cuts a cone in an ellipse. One ball fits above the plane and one below, each touching the cone along a gold ring and the plane at a red point; those two points are the foci.</li>
+<li><a href="/walleye/view.html#tangent-plane">A plane touching a dome</a> (For class). The tangent plane to z = f(x, y) at one point, with the normal arrow standing on it. Here the surface curves down in every direction, so the plane touches it at that point only.</li>
+<li><a href="/walleye/view.html#saddle-curvature">A saddle and its two principal curves</a> (For class). The surface z = 0.55 (x² - y²) bends up most steeply along the red curve and down along the teal one. The circle that fits each curve best at the middle is drawn too: one above the surface, one below.</li>
+<li><a href="/walleye/view.html#contour-map">A contour map that stands up</a> (For class). Level curves of a function with two hills, each hung at its own height above the page. Seen from straight above with one eye it is an ordinary flat contour map.</li>
+<li><a href="/walleye/view.html#gradient-field">A surface, its level curves and its gradient</a> (For class). Level curves drawn on the surface and again on the map below it. The arrows on the map are the gradient: they point uphill, square to the level curves.</li>
+<li><a href="/walleye/view.html#solid-of-revolution">Turning a region into a solid</a> (For class). The leaf between y = x² and y = √x turns about the x axis. Its upper edge sweeps out the teal outside, its lower edge the gold inside, and the red leaf is the region itself.</li>
+<li><a href="/walleye/view.html#washers">A solid of revolution cut into washers</a> (For class). The region between y = x² and y = √x, turned about the x axis and built from eight washers. A quarter is cut away to show the rectangles (red) that sweep them out.</li>
+<li><a href="/walleye/view.html#shells">The same idea with cylindrical shells</a> (For class). A dome under y = 1.65 - 1.5 x², turned about the vertical axis and built from six nested shells. A quarter is cut away: each red strip sweeps out one shell.</li>
+<li><a href="/walleye/view.html#two-cylinders">Where two cylinders meet</a> (For class). The part common to two equal round cylinders that cross at right angles (the Steinmetz solid). Each patch belongs to one of the cylinders, and every level slice is a square.</li>
+<li><a href="/walleye/view.html#riemann-columns">Columns under a surface</a> (For class). A double integral as a sum: thirty-six columns, each as tall as the surface is over the middle of its square. The surface itself is the red net.</li>
+<li><a href="/walleye/view.html#spherical-coordinates">Spherical coordinates</a> (For class). A point by its distance from the origin (red), its angle down from the z axis (gold) and its angle round from the x axis (teal). The dashed line drops to the xy plane.</li>
+<li><a href="/walleye/view.html#frenet-frame">The moving frame along a helix</a> (For class). At five points of a helix: the tangent T (red), the normal N (teal), which points at the axis, and the binormal B (gold), square to both.</li>
+<li><a href="/walleye/view.html#random-walk-3d">A random walk in space</a> (For class). 160 steps of length 1, each in a random direction, coloured in order: teal, green, gold, red. After n steps such a walk is typically about √n from its start, here about 13; this one ended 11 away.</li>
+<li><a href="/walleye/view.html#cubic-lattices">Three cubic crystal cells</a> (Atoms and crystals). Simple cubic (front left), body-centred (front right) and face-centred (behind, on top). Grey atoms sit at the corners of each cell; the coloured ones are what the other two add.</li>
+<li><a href="/walleye/view.html#methane">Methane</a> (Atoms and crystals). One carbon atom (the large ball) and four hydrogens at the corners of a regular tetrahedron. Every H-C-H angle is 109.47 degrees.</li>
+<li><a href="/walleye/view.html#sodium-chloride">Table salt</a> (Atoms and crystals). Twenty-seven ions of a salt crystal: chloride large and green, sodium small and violet. Inside a crystal each has six neighbours of the other kind, like the one in the middle here.</li>
+<li><a href="/walleye/view.html#diamond">Diamond</a> (Atoms and crystals). Eight cells of a diamond crystal. Every carbon atom has four neighbours, 1.54 angstrom away, at the corners of a tetrahedron.</li>
+<li><a href="/walleye/view.html#graphite">Graphite</a> (Atoms and crystals). Three sheets of carbon atoms. In a sheet the atoms are 1.42 angstrom apart; from sheet to sheet it is 3.36 angstrom, and the sheets hold on to each other only weakly.</li>
+<li><a href="/walleye/view.html#buckminsterfullerene">Buckminsterfullerene</a> (Atoms and crystals). Sixty carbon atoms in a hollow ball about 7 angstrom across, with the pattern of a football. Red rods are the 30 shorter bonds, shared by two hexagons.</li>
+<li><a href="/walleye/view.html#ice">Ordinary ice</a> (Atoms and crystals). Water molecules in ice: red oxygens, white hydrogens. Thick rods are bonds within a molecule; the thin blue ones are hydrogen bonds to the next.</li>
+<li><a href="/walleye/view.html#quartz">The spiral inside quartz</a> (Atoms and crystals). Quartz is built from tetrahedra: a silicon at the centre of each, an oxygen at every corner, each corner shared by two. Two of its chains are picked out here.</li>
+<li><a href="/walleye/view.html#alanine">A molecule and its mirror image</a> (Atoms and crystals). Alanine and its reflection: living things build their proteins from the left one. Grey is carbon, blue nitrogen, red oxygen and pale hydrogen.</li>
+<li><a href="/walleye/view.html#orbital-4f">A 4f orbital of hydrogen</a> (Atoms and crystals). The 4f state whose angular part is xyz. Each lobe is where the wave function is at least three tenths of its largest value; the two colours are its two signs.</li>
+<li><a href="/walleye/view.html#orbital-3d">A 3d orbital of hydrogen</a> (Atoms and crystals). The 3d state called z squared: two lobes of one sign along the axis and a ring of the other sign around the middle. The surface is where the wave function is a fifth of its largest value.</li>
+<li><a href="/walleye/view.html#double-helix">The double helix</a> (Atoms and crystals). Seventeen base pairs of B-form DNA, a little over a turn and a half: two backbones, and flat base pairs stacked 3.4 angstrom apart, each turned 36 degrees from the last. Gold pairs are A with T, grey pairs G with C.</li>
+<li><a href="/walleye/view.html#ubiquitin">A small protein: ubiquitin</a> (Atoms and crystals). The chain of ubiquitin, 76 amino acids long, found in almost every cell with a nucleus. Red ribbons are helices, blue arrows are the strands of a sheet.</li>
+<li><a href="/walleye/view.html#lac-repressor">A protein reading DNA</a> (Atoms and crystals). The DNA-binding end of the lac repressor (red), the switch that turns off the milk-sugar genes of the bacterium E. coli, on eleven base pairs of its DNA.</li>
+<li><a href="/walleye/view.html#gramicidin">A channel through a membrane</a> (Atoms and crystals). Gramicidin A, an antibiotic made by a soil bacterium. Two short chains, end to end, coil into a tube just wide enough for a line of water molecules and single ions.</li>
+<li><a href="/walleye/view.html#lorenz-attractor">The Lorenz attractor</a> (Motion and fields). Nineteen units of time on one path of the Lorenz equations, a stripped-down model of rising warm air. It circles one wing (red), then the other (blue), and never repeats.</li>
+<li><a href="/walleye/view.html#rossler-attractor">The Rössler attractor</a> (Motion and fields). A path that spirals outward on a flat disc (blue), is thrown up when it gets too wide (red), and folds back into the middle.</li>
+<li><a href="/walleye/view.html#dipole-field">The field round a magnetised ball</a> (Motion and fields). Field lines of a ball magnetised along its axis, the short rod: two nested families of eight. The Earth&#x27;s field is close to this shape.</li>
+<li><a href="/walleye/view.html#radiation-belt">A proton trapped by the Earth</a> (Motion and fields). One charged particle in a magnetic field shaped like the Earth&#x27;s. It spirals along a field line, is turned back north and south of the equator where the field grows stronger, and drifts slowly round the planet: that is how the Van Allen belts hold their particles.</li>
+<li><a href="/walleye/view.html#rutherford-scattering">Bouncing off a nucleus</a> (Motion and fields). Three rings of alpha particles come in side by side and are pushed away by a gold nucleus, the ball in the middle. The closer the aim, the sharper the turn: the innermost ring is turned back through 132 degrees.</li>
+<li><a href="/walleye/view.html#double-pendulum">Three pendulums, a hair apart</a> (Motion and fields). The path of the tip of a double pendulum, with time as the third direction, from the far square to the near one: six seconds. Three copies start in a row, each less than one degree from the next.</li>
+<li><a href="/walleye/view.html#light-wave">A light wave</a> (Motion and fields). Plane-polarised light, coming toward you along the arrow. The electric field (red) swings up and down, the magnetic field (blue) from side to side, in step.</li>
+<li><a href="/walleye/view.html#drum-mode">One note of a drum</a> (Motion and fields). A drumhead at the top of its swing in one of its pure tones: red is up, blue is down, and half a cycle later they change places. The drawn circle and the line across it never move.</li>
+<li><a href="/walleye/view.html#inner-solar-system">The inner planets and Halley&#x27;s comet</a> (Earth, sky and life). Orbits of Mercury, Venus, Earth and Mars, with each planet where it was on 1 January 2000, and the path of Halley&#x27;s comet, the open curve, drawn at its nearest to the Sun with its tail. Orbits are to scale, the bodies are not.</li>
+<li><a href="/walleye/view.html#big-dipper">The Big Dipper in depth</a> (Earth, sky and life). The seven stars of the Big Dipper, or Plough, at their measured distances, seen from the Earth. A thin line runs along the line of sight to each star.</li>
+<li><a href="/walleye/view.html#nearest-stars">Our nearest stars</a> (Earth, sky and life). The Sun, in the middle, and stars within 5 parsecs (16 light years); red ones are cool, blue ones hot. Each stands on a stalk rising from, or hanging below, the plane of the Earth&#x27;s equator.</li>
+<li><a href="/walleye/view.html#fiji-earthquakes">Earthquakes under Fiji and Tonga</a> (Earth, sky and life). 450 earthquakes seen from the south, to true scale: the top of the box is the surface of the sea and the bottom is 700 km down. Red is shallower than 200 km, blue deeper than 450.</li>
+<li><a href="/walleye/view.html#cumberland-edge">The edge of the Cumberland Mountains</a> (Earth, sky and life). Thirty kilometres of country on the border of Tennessee and Kentucky, seen from the south. Colours change with height; heights are drawn five times too large.</li>
+<li><a href="/walleye/view.html#maunga-whau">A volcano in Auckland</a> (Earth, sky and life). Maunga Whau, or Mount Eden, one of about fifty volcanoes under the city of Auckland. The block is 860 by 600 metres; heights are drawn twice too large.</li>
+<li><a href="/walleye/view.html#spiral-shell">A snail shell from three numbers</a> (Earth, sky and life). A circle carried round an axis while it grows, 2.1 times larger with every turn, and slides down as it goes. Three numbers fix the shape: how fast it grows, how far it is from the axis, how fast it slides.</li>
+<li><a href="/walleye/view.html#phyllotaxis">Seeds on a dome</a> (Earth, sky and life). 233 buds on a dome, numbered from the top, each turned 137.5 degrees round from the one before, as in many flower heads and cones. No spiral was drawn in: they appear by themselves.</li>
+<li><a href="/walleye/view.html#radiolarian">A shell inside a shell</a> (Earth, sky and life). The plan of a radiolarian, a single-celled sea creature with a glass skeleton: one lattice ball inside another, held by twelve spines. The outer ball has 162 openings, twelve of them five-sided.</li>
+<li><a href="/walleye/view.html#nerve-endings">The ends of two nerve cells</a> (Earth, sky and life). Two nerve fibres that carry news of the same smell, where they end in the brain of a fruit fly. The picture is about 45 micrometres across, roughly half the width of a hair.</li>
+<li><a href="/walleye/view.html#tesseract">A tesseract turning</a> (Other spaces). The cube of four dimensions, seen in perspective: the red cube is nearer in the fourth direction, so it looks larger, and the blue one is further off. Turning it in the fourth direction moves one through the other.</li>
+<li><a href="/walleye/view.html#rotation-4d-seed">A tesseract turning two ways at once</a> (Other spaces). In four dimensions a body can turn in two planes at once with no axis. Here the two turns go at the same speed, so every corner moves along a circle of the same kind as in the Hopf fibration.</li>
+<li><a href="/walleye/view.html#five-cell">The 5-cell: a tetrahedron one dimension up</a> (Other spaces). Five points in four dimensions, all the same distance apart, with all ten pairs joined. Four of them make the blue tetrahedron; the red edges lead to the fifth.</li>
+<li><a href="/walleye/view.html#sixteen-cell">The 16-cell</a> (Other spaces). Two points on each of four axes, each joined to all but its opposite. The blue edges make an ordinary octahedron; the red ones lead to the two points on the fourth axis.</li>
+<li><a href="/walleye/view.html#24-cell">The 24-cell turning</a> (Other spaces). The regular solid that belongs to four dimensions alone, with no relative in three or five: 24 corners and 24 octahedra. At the start it shows an octahedron (red) and a cuboctahedron (dark) of about the same size, round a small octahedron (blue). Thin lines are the edges that join them.</li>
+<li><a href="/walleye/view.html#tesseract-slices">Slicing a tesseract corner first</a> (Other spaces). A cube pushed corner first through a plane shows a triangle, a hexagon, a triangle. A tesseract pushed corner first through our space shows a tetrahedron, whose corners are then cut off until it is an octahedron, and then the same in reverse, pointing the other way.</li>
+<li><a href="/walleye/view.html#120-cell-rings">Linked rings of dodecahedra in the 120-cell</a> (Other spaces). The 120-cell is built from 120 equal regular dodecahedra. They fall into twelve rings of ten, stacked face to face, and any two rings are linked. Two of the twelve are drawn, projected from the 3-sphere.</li>
+<li><a href="/walleye/view.html#clifford-torus">The Clifford torus turning in the 3-sphere</a> (Other spaces). A flat torus that divides the 3-sphere into two equal halves, projected to space. As the sphere turns, its picture swells on one side; every curve drawn on it stays a perfect circle.</li>
+<li><a href="/walleye/view.html#hyperbolic-dodecahedron">A dodecahedron in hyperbolic space</a> (Other spaces). A regular dodecahedron drawn in the ball that stands for hyperbolic space. The larger it is, the sharper its edges: 116.6 degrees when tiny, 90 at 0.55, so that four fit round an edge, and 60 when its corners reach infinity.</li>
+<li><a href="/walleye/view.html#hyperbolic-honeycomb">Dodecahedra that fill hyperbolic space</a> (Other spaces). In ordinary space regular dodecahedra leave gaps. In hyperbolic space there is a size at which every angle is a right angle, and then they fit exactly: four round each edge and eight at each corner, like cubes. Seven of the eight round one corner are drawn, all the same size and shape.</li>
+<li><a href="/walleye/view.html#poincare-ball-geodesics">Many parallels through one point</a> (Other spaces). Hyperbolic space drawn in a ball: planes look like caps and lines like arcs that meet the sphere at right angles. Through a point off a plane, Euclid allows one parallel plane; here the red lines all miss the plane, and the blue ones only just do, meeting it at infinity.</li>
 <!-- noscript:end -->
+    </ul>
   </noscript>
 </main>
 
 <footer class="wy-footer">
-  <p>Walleye is a small toolkit with no dependencies. Historical figures here are reconstructions after published figures, not tracings or copies; each example gives its source.</p>
+  <p>Figures named after a historical source are redrawn from the published figure, not traced or copied. Each item gives its source in the viewer.</p>
+  <p>For makers: <a href="/walleye/viewer/">embed a viewer</a>, <a href="/walleye/reference/scene-format.md">scene format</a>, <a href="/walleye/reference/api.md">API</a>, <a href="/walleye/reference/design.md">design notes</a>, <a href="/walleye/reference/contributing.md">contributing</a>.</p>
+  <p class="wy-foot-elsewhere">Elsewhere on the site: <a href="/atlas/">Atlas</a>, <a href="/palace/">Wending House</a>.</p>
 </footer>
-
 <script src="/walleye/lib/walleye.js"></script>
+<script src="/walleye/lib/pages.js"></script>
 <script>
 (function () {
   'use strict';
-  var CATS = [
-    ['all', 'All'], ['historical', 'Historical'], ['educational', 'Educational'],
-    ['mathematics', 'Mathematics'], ['science', 'Science'], ['new', 'New'], ['seeds', 'Seeds']
-  ];
-  var LABEL = {};
-  CATS.forEach(function (c) { LABEL[c[0]] = c[1]; });
-  var LEVEL = { intro: 'Intro', intermediate: 'Intermediate', advanced: 'Advanced' };
-  var BASE = '/walleye/';
-  var grid = document.getElementById('grid');
-  var chips = document.getElementById('chips');
-  var count = document.getElementById('count');
-  var items = [];
-  var current = 'all';
+  var P = window.WalleyePages, el = P.el, $ = function (id) { return document.getElementById(id); };
+  var box = $('lib-groups'), nav = $('lib-nav'), bar = $('lib-bar'), q = $('lib-q'), level = $('lib-level'), jump = $('lib-jump'), none = $('lib-none');
+  var groups = [], items = [], byId = {}, aliases = {};
+  function reduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function plain(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'"); }
+  function hashId() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } }
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
-  function readFilter() {
-    var m = /[?&]category=([a-z]+)/.exec(location.search);
-    return m && LABEL[m[1]] ? m[1] : 'all';
-  }
-
-  function writeFilter(cat) {
-    var p = new URLSearchParams(location.search);
-    if (cat === 'all') p.delete('category'); else p.set('category', cat);
-    var qs = p.toString();
-    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-  }
-
-  function card(m) {
-    var li = el('li', 'wy-card wy-ex');
-    li.id = m.id;
-    li.setAttribute('data-category', m.category || '');
-    var href = m.scene ? BASE + 'view.html?catalog=examples/catalog.json#' + encodeURIComponent(m.id) : null;
-
-    var th = el('span', 'thumb');
-    th.setAttribute('aria-hidden', 'true');
-    if (m.thumb) {
-      th.style.setProperty('--thumb', 'url("' + BASE + m.thumb + '")');
-    } else {
-      th.className = 'thumb none';
-      th.textContent = m.scene ? 'no preview' : 'no image yet';
+  /* ---------- build ---------- */
+  function build(c) {
+    var order = {}, list = (c.groups || []).slice();
+    aliases = c.aliases || {};
+    function group(name) {
+      if (order[name]) return order[name];
+      var info = list.filter(function (g) { return g.name === name; })[0] || {};
+      var id = 'group-' + plain(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      var sec = el('section', 'lib-group'), h = el('h2', null, name), ul = el('ul', 'wy-stereos');
+      h.id = id; h.tabIndex = -1; sec.setAttribute('aria-labelledby', id);
+      sec.appendChild(h);
+      if (info.blurb) sec.appendChild(el('p', 'lib-blurb', info.blurb));
+      sec.appendChild(ul);
+      var li = el('li'), a = el('a', null, name), n = el('span');
+      a.href = '#' + id; a.appendChild(document.createTextNode(' ')); a.appendChild(n); li.appendChild(a);
+      return (order[name] = { name: name, sec: sec, ul: ul, h: h, li: li, a: a, n: n, items: [] });
     }
-    li.appendChild(th);
+    list.forEach(function (g) { groups.push(group(g.name)); });
+    c.items.forEach(function (m) {
+      var g = group(m.group || 'Other');
+      if (groups.indexOf(g) < 0) groups.push(g);
+      var it = { m: m, g: g, li: P.card(m), text: plain([m.title, m.short, m.group, m.note, m.look, m.credit, (m.tags || []).join(' '), m.id].join(' ')) };
+      it.li.id = m.id; it.a = it.li.querySelector('a');
+      g.items.push(it); g.ul.appendChild(it.li); items.push(it); byId[m.id] = it;
+    });
+    var frag = document.createDocumentFragment(), ul = nav.querySelector('ul');
+    groups = groups.filter(function (g) { return g.items.length; });
+    groups.forEach(function (g) { frag.appendChild(g.sec); ul.appendChild(g.li); });
+    box.appendChild(frag);
+    [bar, nav, $('lib-look')].forEach(function (e) { e.hidden = false; });
+  }
 
-    var h = el('h2');
-    var link = null;
-    if (href) {
-      link = el('a', null, m.title);
-      link.href = href;
-      h.appendChild(link);
-    } else {
-      h.textContent = m.title;
-    }
-    li.appendChild(h);
-
-    var meta = el('div', 'meta');
-    meta.appendChild(el('span', 'wy-badge', LABEL[m.category] || m.category));
-    if (m.seed) meta.appendChild(el('span', 'wy-badge wy-badge--seed', 'seed'));
-    meta.appendChild(el('span', null, LEVEL[m.level] || m.level || ''));
-    li.appendChild(meta);
-
-    li.appendChild(el('p', null, m.blurb));
-
-    if (m.links && m.links.length) {
-      var ls = el('div', 'links');
-      m.links.forEach(function (l) {
-        var a = el('a', null, l.label);
-        a.href = l.url;
-        a.rel = 'noopener';
-        ls.appendChild(a);
+  /* ---------- search and level, kept in the address so that Back restores them ---------- */
+  function apply(write) {
+    var words = plain(q.value).split(/\s+/).filter(Boolean), lv = level.value, shown = 0;
+    groups.forEach(function (g) {
+      var n = 0;
+      g.items.forEach(function (it) {
+        var on = (!lv || it.m.level === lv) && words.every(function (w) { return it.text.indexOf(w) >= 0; });
+        it.li.hidden = !on;
+        if (on) n++;
       });
-      li.appendChild(ls);
-      link = link || ls.firstChild;
-    }
-    li._focus = link;
-    return li;
-  }
-
-  function apply(cat, write) {
-    current = cat;
-    var shown = 0;
-    items.forEach(function (it) {
-      var on = cat === 'all' || it.m.category === cat;
-      it.li.hidden = !on;
-      if (on) shown++;
+      shown += n;
+      g.sec.hidden = !n; g.n.textContent = n; g.li.classList.toggle('is-empty', !n);
+      if (n) g.a.removeAttribute('tabindex'); else g.a.tabIndex = -1;
     });
-    var buttons = chips.querySelectorAll('button');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-cat') === cat ? 'true' : 'false');
+    var all = shown === items.length;
+    $('lib-count').textContent = all ? items.length + ' items' : shown + ' of ' + items.length;
+    bar.classList.toggle('is-filtered', !all || words.length > 0);
+    none.hidden = shown > 0;
+    if (!shown) {
+      none.textContent = 'Nothing here matches' + (q.value.trim() ? ' “' + q.value.trim() + '”' : '') + (lv ? ' at this level' : '') + '. ';
+      var b = el('button', 'wy-btn', 'Show everything'); b.type = 'button';
+      b.addEventListener('click', function () { clear(); q.focus(); });
+      none.appendChild(b);
     }
-    count.textContent = shown + (shown === 1 ? ' example' : ' examples') + (cat === 'all' ? '' : ' in ' + LABEL[cat].toLowerCase());
-    if (write) writeFilter(cat);
+    if (write) {
+      var p = new URLSearchParams(location.search);
+      p.delete('category');
+      if (q.value.trim()) p.set('q', q.value.trim()); else p.delete('q');
+      if (lv) p.set('level', lv); else p.delete('level');
+      var s = p.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    }
+    current();
   }
-
-  function reduced() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clear() { q.value = ''; level.value = ''; apply(true); }
+  function results() {                                       // after a search from half way down, start at the first find
+    var y = $('lib-body').getBoundingClientRect().top - bar.offsetHeight;
+    if (bar.classList.contains('is-stuck') && y < 0) { window.scrollBy({ top: y, behavior: 'instant' }); current(); }
   }
+  q.addEventListener('input', function () { apply(true); results(); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Escape' && q.value) { q.value = ''; apply(true); e.preventDefault(); } });
+  level.addEventListener('change', function () { apply(true); results(); });
 
+  /* ---------- a link to one card, and coming back from the viewer ---------- */
   function goToHash() {
-    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (!id) return;
-    var it = items.filter(function (x) { return x.m.id === id; })[0];
+    var id = hashId(), it = byId[aliases[id] || id];
     if (!it) return;
-    if (it.li.hidden) apply('all', true);
-    it.li.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
-    if (it.li._focus) it.li._focus.focus({ preventScroll: true });
+    if (it.li.hidden) clear();
+    items.forEach(function (x) { x.li.classList.toggle('is-returned', x === it); });
+    it.li.scrollIntoView({ block: 'center', behavior: 'instant' });
+    it.a.focus({ preventScroll: true });
   }
-
-  function build(list) {
-    list.forEach(function (m) {
-      var li = card(m);
-      items.push({ m: m, li: li });
-      grid.appendChild(li);
-    });
-    var n = {};
-    list.forEach(function (m) { n[m.category] = (n[m.category] || 0) + 1; });
-    CATS.forEach(function (c) {
-      if (c[0] !== 'all' && !n[c[0]]) return;
-      var li = el('li');
-      var b = el('button', 'wy-btn wy-chip', c[1] + ' (' + (c[0] === 'all' ? list.length : n[c[0]]) + ')');
-      b.type = 'button';
-      b.setAttribute('data-cat', c[0]);
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { apply(c[0], true); });
-      li.appendChild(b);
-      chips.appendChild(li);
-    });
-    var start = readFilter();
-    if (start !== 'all' && !n[start]) start = 'all';
-    apply(start, false);
-    goToHash();
-  }
-
-  fetch(BASE + 'examples/manifest.json')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) { build(Array.isArray(data) ? data : (data.examples || [])); })
-    .catch(function () {
-      count.textContent = 'The list could not be loaded. Try reloading the page.';
-    });
-
+  box.addEventListener('click', function (e) {              // so that Back lands on the card that was opened
+    var li = e.target.closest('.wy-stereo');
+    if (li && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) history.replaceState(null, '', location.pathname + location.search + '#' + encodeURIComponent(li.id));
+  });
   window.addEventListener('hashchange', goToHash);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) goToHash(); });
+
+  /* ---------- the group list: at the side, or behind the Groups button on narrow screens ---------- */
+  function openNav(on) {
+    nav.classList.toggle('is-open', on);
+    jump.setAttribute('aria-expanded', String(on));
+    if (on) {
+      nav.style.setProperty('--nav-top', Math.round(bar.getBoundingClientRect().bottom) + 'px');
+      var a = nav.querySelector('a[aria-current]') || nav.querySelector('li:not(.is-empty) a');
+      if (a) a.focus({ preventScroll: true });
+    }
+  }
+  jump.addEventListener('click', function () { openNav(!nav.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { openNav(false); jump.focus(); } });
+  document.addEventListener('pointerdown', function (e) { if (nav.classList.contains('is-open') && !nav.contains(e.target) && !jump.contains(e.target)) openNav(false); });
+  nav.addEventListener('focusout', function (e) { if (nav.classList.contains('is-open') && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== jump) openNav(false); });
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    openNav(false);
+    var h = document.getElementById(a.getAttribute('href').slice(1));
+    h.scrollIntoView({ block: 'start', behavior: reduced() ? 'instant' : 'smooth' });
+    h.focus({ preventScroll: true });
+  });
+  function current() {                                       // which group is at the top of the window
+    var line = bar.getBoundingClientRect().bottom + 60, now = null;
+    groups.forEach(function (g) { if (!g.sec.hidden && (!now || g.sec.getBoundingClientRect().top < line)) now = g; });
+    groups.forEach(function (g) { if (g === now) g.a.setAttribute('aria-current', 'true'); else g.a.removeAttribute('aria-current'); });
+    bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= 0);
+  }
+  var tick = 0;
+  window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; current(); }); }, { passive: true });
+
+  P.bindLook($('lib-look'), $('lib-body'), null);
+  P.catalog().then(function (c) {
+    build(c);
+    var p = new URLSearchParams(location.search);
+    q.value = p.get('q') || '';
+    level.value = p.get('level') || ''; if (level.selectedIndex < 0) level.value = '';
+    apply(false);
+    goToHash();
+  }).catch(function (e) {
+    none.hidden = false; none.textContent = 'The library could not be loaded. Try reloading the page.';
+    if (window.console) console.warn('Walleye library:', e);
+  });
 })();
 </script>
-<script src="/ga.js" async></script>
 </body>
 </html>

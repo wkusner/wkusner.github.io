@@ -3,68 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to make and view stereo images · Walleye</title>
-<meta name="description" content="How binocular depth works, how to free-view a stereo pair, and how to photograph, render or draw one.">
+<title>How to see and make stereo pictures · Walleye</title>
+<meta name="description" content="How binocular depth works, how to see a stereo pair without a device, and how to photograph, render or draw one.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/walleye/lib/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/walleye/lib/theme.css">
 <link rel="stylesheet" href="/walleye/lib/walleye.css">
-<style>
-  .howto-toc ol { columns: 1; padding-left: 1.4em; }
-  @media (min-width: 40em) { .howto-toc ol { columns: 2; } }
-  .howto-toc li { margin: .2em 0; }
-  pre { max-width: 100%; overflow-x: auto; padding: .75em; border: 1px solid currentColor; border-radius: 4px; font-size: .85rem; }
-  table { border-collapse: collapse; max-width: 100%; display: block; overflow-x: auto; }
-  th, td { text-align: left; padding: .3em .6em; border-bottom: 1px solid currentColor; vertical-align: top; }
-  .howto-refs li { margin: .4em 0; }
-  .howto-main h2 { margin-top: 2em; }
-  .howto-main { overflow-wrap: break-word; }
-</style>
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script src="/ga.js" async></script>
+<style>
+  .gd { display: grid; grid-template-columns: 15rem minmax(0, var(--wy-measure)); gap: 0 4rem; align-items: start; }
+  .gd-top { grid-column: 2; }
+  .gd-toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; font-size: 0.9375rem; line-height: 1.35; }
+  .gd-toc summary { font-weight: 650; padding: 0.4rem 0.75rem; cursor: pointer; }
+  .gd-toc ol { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+  .gd-toc a { display: block; padding: 0.35rem 0.75rem; color: var(--ink); text-decoration: none; border-left: 3px solid var(--line); }
+  .gd-toc a:hover { background: var(--far-soft); }
+  .gd-toc a[aria-current] { border-left-color: var(--far); font-weight: 650; }
+  .gd-body { grid-column: 2; min-width: 0; }
+  .gd-body h2, .gd-body h3 { scroll-margin-top: 1.5rem; }
+  .gd-body section + section { margin-top: 3rem; }
+  .gd-body section > h2 { margin-top: 0; }
+  .gd-body section > ul { padding-left: 1.2rem; } .gd-body ul li { margin: 0.35rem 0; }
+  .gd-body svg { display: block; width: 100%; }
+  .gd-body svg text { font: 500 13.5px var(--font); fill: var(--muted); } .gd-body svg .g-cap { font-weight: 650; font-size: 15px; fill: var(--ink); }
+  .g-scr { stroke: var(--line-strong); stroke-width: 3; } .g-ray { fill: none; stroke: var(--ink); stroke-width: 1.4; } .g-dash { stroke-dasharray: 4 4; }
+  .g-eye { fill: var(--ink); } .g-far { fill: var(--far); } .g-near { fill: var(--near); } .g-tick { stroke: var(--ink); stroke-width: 2; } .g-cam { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+  .g-box { fill: none; stroke-width: 2; } .g-l { stroke: var(--near); } .g-r { stroke: var(--far); }
+  .g-pane { fill: var(--plate); stroke: var(--line-strong); } .g-sq { fill: var(--plate); fill-opacity: 0.6; stroke-width: 2.5; stroke: var(--line-strong); } .g-dash2 { stroke-dasharray: 5 4; } .g-sqfar { stroke: var(--far); } .g-sqnear { stroke: var(--near); }
+  .gd-body svg .t-far { fill: var(--far); } .gd-body svg .t-near { fill: var(--near); }
+  @media (min-width: 60.01rem) { .gd-toc summary { list-style: none; cursor: default; pointer-events: none; } .gd-toc summary::-webkit-details-marker { display: none; } }
+  @media (max-width: 60rem) {
+    .gd { display: block; max-width: var(--wy-measure); }
+    .gd-toc { position: static; max-height: none; margin: 0 0 2rem; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); }
+    .gd-toc summary { padding: 0.75rem 1rem; }
+    .gd-toc ol { padding: 0 0.25rem 0.5rem; }
+    .gd-toc a { border-left: 0; padding: 0.7rem 0.75rem; }
+    .gd-body svg text { font-size: 17px; } .gd-body svg .g-cap { font-size: 19px; }
+  }
+</style>
 </head>
 <body class="wy-page">
 <a class="wy-skip" href="#main">Skip to the content</a>
 <header class="wy-header">
-  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <a class="wy-brand" href="/walleye/"><svg viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="var(--wy-near)"/><circle cx="20" cy="8" r="2.4" fill="var(--wy-near)"/></svg>Walleye</a>
   <nav class="wy-nav" aria-label="Walleye">
-    <a href="/walleye/start.html">Home</a>
+    <a href="/walleye/examples/">Library</a>
     <a href="/walleye/view.html">Viewer</a>
-    <a href="/walleye/examples/">Examples</a>
     <a href="/walleye/setup/">Set up</a>
-    <a href="/walleye/how-to/" aria-current="page">How to</a>
+    <a href="/walleye/how-to/" aria-current="page">Guide</a>
+  </nav>
+  <nav class="wy-elsewhere" aria-label="Elsewhere on the site">
     <a href="/atlas/">Atlas</a>
     <a href="/palace/">Wending House</a>
   </nav>
-  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
 </header>
 
-<main id="main" class="wy-main howto-main">
-  <h1>How to make and view stereo images</h1>
-  <p class="wy-lede">A stereo pair is two pictures of the same thing from two nearby points. This page explains why that gives depth, how to see it without a device, and how to make pairs from photographs, from 3D models and by hand.</p>
+<main id="main" class="wy-main gd" tabindex="-1">
+  <div class="gd-top">
+    <h1>How to see and make stereo pictures</h1>
+    <p class="wy-lede">A stereo pair is two pictures of the same thing from two nearby points. This page explains why that gives depth, how to see it without a device, and how to make pairs from photographs, from 3D models and by hand.</p>
+  </div>
 
-  <nav class="howto-toc" aria-labelledby="toc-h">
-    <h2 id="toc-h">Contents</h2>
-    <ol>
-      <li><a href="#depth">How depth works</a></li>
-      <li><a href="#parallel-cross">Free-viewing: parallel and cross-eyed</a></li>
-      <li><a href="#comfort">Comfort, and when to stop</a></li>
-      <li><a href="#alternatives">Anaglyph, wiggle, and no stereo vision</a></li>
-      <li><a href="#photos">Taking stereo photographs</a></li>
-      <li><a href="#aligning">Aligning and cropping a pair</a></li>
-      <li><a href="#rendering">Rendering pairs of models and mathematics</a></li>
-      <li><a href="#drawing">Drawing a pair by hand</a></li>
-      <li><a href="#history">A short history</a></li>
-      <li><a href="#checklist">Checklist</a></li>
-      <li><a href="#sources">Sources</a></li>
-    </ol>
+  <nav class="gd-toc" aria-label="On this page">
+    <details id="toc">
+      <summary>On this page</summary>
+      <ol>
+        <li><a href="#depth">How depth works</a></li>
+        <li><a href="#parallel-cross">Free-viewing: parallel and cross-eyed</a></li>
+        <li><a href="#comfort">Comfort, and when to stop</a></li>
+        <li><a href="#alternatives">Red-cyan, wiggle, and no stereo vision</a></li>
+        <li><a href="#photos">Taking stereo photographs</a></li>
+        <li><a href="#aligning">Aligning and cropping a pair</a></li>
+        <li><a href="#rendering">Rendering pairs of models and mathematics</a></li>
+        <li><a href="#drawing">Drawing a pair by hand</a></li>
+        <li><a href="#history">A short history</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </details>
   </nav>
 
+  <div class="gd-body">
   <section aria-labelledby="depth">
     <h2 id="depth">How depth works</h2>
     <p>Your eyes are about 6 cm apart, so each sees the world from a slightly different place. A near object lands at different positions on the two retinas. A far object lands at nearly the same position. The difference in position is called <strong>disparity</strong>. The brain reads it as depth.</p>
     <p>Two other things happen when you look at something. The eyes turn inward until both point at it: this is <strong>convergence</strong>. The lenses change shape to bring it into focus: this is <strong>accommodation</strong>. In ordinary life the two agree. A near object needs strong convergence and strong focus.</p>
     <p>A screen breaks the agreement. The picture is flat and at a fixed distance, so focus stays at the screen. Convergence, though, follows the depth you are shown. This conflict is one reason stereo images tire some people, especially when the depth is large (Hoffman and others, 2008).</p>
     <h3 id="why-limited">Why parallel viewing has a limit and cross-eyed viewing does not</h3>
-    <p>In <em>parallel</em> viewing the left image is on the left. For a point at infinity your eyes look straight ahead, so the two images of it should be as far apart as your eyes are. If corresponding points in the pair are further apart than that, your eyes would have to point outward, which most people cannot do. So corresponding points in the two panes can be at most about one eye separation apart, roughly 6 to 6.5 cm on the screen. This limits how wide each pane can be. That is why the <a href="/walleye/setup/">setup page</a> asks for your screen size.</p>
+    <p>In <em>parallel</em> viewing the left image is on the left. For a point at infinity your eyes look straight ahead, so the two images of it should be as far apart as your eyes are. If corresponding points in the pair are further apart than that, your eyes would have to point outward, which most people cannot do. So corresponding points in the two panes can be at most about one eye separation apart, roughly 6 to 6.5 cm on the screen. This limits how wide each pane can be. That is why the <a href="/walleye/setup/">setup page</a> asks how big your screen is.</p>
+    <figure class="wy-figure">
+      <svg viewBox="0 0 640 262" role="img" aria-labelledby="f1t"><title id="f1t">Seen from above: in parallel viewing the lines of sight meet behind the screen; in cross-eyed viewing they cross in front of it.</title>
+        <g>
+          <path class="g-scr" d="M20 130H300"/><text x="300" y="122" text-anchor="end">screen</text>
+          <path class="g-ray" d="M130 226L144.3 130M190 226L175.7 130"/><path class="g-ray g-dash" d="M144.3 130L160 24M175.7 130L160 24"/>
+          <circle class="g-far" cx="160" cy="24" r="6"/><text x="174" y="29">seen here, behind</text>
+          <path class="g-tick" d="M144.3 124v12M175.7 124v12"/><text x="136" y="122" text-anchor="end">L</text><text x="184" y="122">R</text>
+          <circle class="g-eye" cx="130" cy="226" r="8"/><circle class="g-eye" cx="190" cy="226" r="8"/><text x="112" y="231" text-anchor="end">left eye</text><text x="208" y="231">right eye</text>
+          <text class="g-cap" x="160" y="256" text-anchor="middle">Parallel</text>
+        </g>
+        <g transform="translate(330 0)">
+          <path class="g-scr" d="M20 60H300"/><text x="300" y="52" text-anchor="end">screen</text>
+          <path class="g-ray" d="M130 226L213 60M190 226L107 60"/>
+          <circle class="g-near" cx="160" cy="166" r="6"/><text x="180" y="170">seen here, in front</text>
+          <path class="g-tick" d="M213 54v12M107 54v12"/><text x="101" y="50" text-anchor="end">R</text><text x="219" y="50">L</text>
+          <circle class="g-eye" cx="130" cy="226" r="8"/><circle class="g-eye" cx="190" cy="226" r="8"/><text x="112" y="231" text-anchor="end">left eye</text><text x="208" y="231">right eye</text>
+          <text class="g-cap" x="160" y="256" text-anchor="middle">Cross-eyed</text>
+        </g>
+      </svg>
+      <figcaption>From above. L and R mark the same point in the left and the right picture. The two lines of sight meet where the point is seen.</figcaption>
+    </figure>
     <p>In <em>cross-eyed</em> viewing the images are swapped: the left image is on the right. The eyes turn inward, which they can do by a large amount, so the panes can be as wide as you like. The price is that the eyes converge nearer than the screen, which is more tiring for many people, and that an image made for parallel viewing looks inside out until you swap it.</p>
   </section>
 
@@ -80,7 +130,7 @@
     </ol>
     <h3 id="cross">Cross-eyed</h3>
     <ol class="wy-steps">
-      <li>Switch the viewer to cross-eyed (key <kbd>S</kbd> swaps modes), so the images are in the right order.</li>
+      <li>Switch the viewer to cross-eyed (the <kbd>X</kbd> key swaps the two), so the images are in the right order.</li>
       <li>Hold a finger between your eyes and the screen, in line with the dots. Look at the finger. The dots will double.</li>
       <li>Move the finger until the inner two copies of the dots merge into one. Then you have three dots.</li>
       <li>Slowly take the finger away, keeping your eyes where they are. Shift your attention to the middle image.</li>
@@ -96,23 +146,23 @@
       <li>Reduce glare. A plain, dim background behind the pair helps.</li>
       <li>Make the depth small to begin with. Large depth is harder.</li>
       <li>Look away from time to time. Rest your eyes on something distant.</li>
-      <li><strong>Stop if you get a headache, nausea or eye pain.</strong> Do not push through it. If it happens every time, use anaglyph or wiggle, or see an eye-care professional.</li>
+      <li><strong>Stop if you get a headache, nausea or eye pain.</strong> Do not push through it. If it happens every time, use red-cyan or wiggle, or see an eye-care professional.</li>
     </ul>
   </section>
 
   <section aria-labelledby="alternatives">
-    <h2 id="alternatives">Anaglyph, wiggle, and no stereo vision</h2>
-    <p><strong>Anaglyph</strong> puts the left view in red and the right in cyan. With red-cyan glasses each eye sees one view. No eye training is needed. Colour is poor, and some people see ghosting.</p>
-    <p><strong>Wiggle</strong> (a wigglegram) alternates the two views several times a second. There is no binocular fusion. The depth comes from motion: near things move more than far things. It works with one eye. Walleye turns it off under the reduced-motion setting and gives a manual left and right toggle instead.</p>
-    <p>Some people cannot fuse a stereo pair, because of a squint, a large difference between the eyes, or sight in one eye only. A few percent of people are affected, and the exact figure depends on how it is tested, so none is given here. These readers can still get depth from motion. In Walleye, turning the object (the turntable) is also a depth cue, and so is wiggle. Both are first-class options in the viewer.</p>
+    <h2 id="alternatives">Red-cyan, wiggle, and no stereo vision</h2>
+    <p><strong>Red-cyan</strong> (an anaglyph) puts the left view in red and the right in cyan. With red-cyan glasses each eye sees one view. No eye training is needed. Colour is poor, and some people see ghosting.</p>
+    <p><strong>Wiggle</strong> (a wigglegram) alternates the two views several times a second. There is no binocular fusion. The depth comes from motion: near things move more than far things. It works with one eye. If your system asks for less motion, Walleye keeps the picture still and gives you a button that switches eyes.</p>
+    <p>Some people cannot fuse a stereo pair, because of a squint, a large difference between the eyes, or sight in one eye only. How many depends on how it is tested, so no figure is given here. These readers can still get depth from motion. In Walleye you can turn the object by hand or choose wiggle.</p>
   </section>
 
   <section aria-labelledby="photos">
     <h2 id="photos">Taking stereo photographs</h2>
     <h3 id="cha-cha">One camera: the cha-cha</h3>
-    <p>For still scenes you need only one camera. Take a picture, shift the camera sideways by a few centimetres, and take another. Shift your weight from one foot to the other, keeping the camera level and aimed the same way. This is called the cha-cha. The first picture is the left view; the second is the right one.</p>
+    <p>For still scenes you need only one camera. Take a picture, move the camera a few centimetres to the right, and take another. Shift your weight from the left foot to the right, keeping the camera level and aimed the same way. This is called the cha-cha. The first picture is the left view; the second is the right one.</p>
     <h3 id="baseline">How far to shift</h3>
-    <p>A starting rule of thumb is the <strong>1/30 rule</strong>: the baseline is about one thirtieth of the distance to the nearest object. A nearest object at 3 m suggests 10 cm. The rule is a start, not a law. It gives mild, comfortable depth for ordinary scenes. It fails for very close subjects, where the baseline needed is small and the pair is easy to over-do, and for far landscapes, where a larger baseline (hyper-stereo) makes the scene look like a model. A large baseline also makes things look smaller. When in doubt, take several pairs with different baselines and keep the one that fuses easily.</p>
+    <p>A starting rule of thumb is the <strong>1/30 rule</strong>: the baseline is about one thirtieth of the distance to the nearest object. A nearest object at 3 m suggests 10 cm. The rule is a start, not a law. It gives mild, comfortable depth for ordinary scenes. It fails for very close subjects, where the baseline needed is small and the pair is easy to over-do, and for far landscapes, where a larger baseline (hyper-stereo) makes the scene look like a model. When in doubt, take several pairs with different baselines and keep the one that fuses easily.</p>
     <h3 id="two-cameras">Two cameras</h3>
     <p>Two cameras on a bar, or two phones side by side, take both pictures at once and so handle moving subjects. They must be level with each other, point the same way, and have the same zoom and settings. Trigger them together as closely as you can. A baseline of 6 to 7 cm matches human eyes, but the cameras are usually wider than that, and the 1/30 rule then sets the closest subject.</p>
     <h3 id="photo-rules">Rules that matter</h3>
@@ -143,7 +193,26 @@
     <p>For a 3D model you are free to place the two cameras exactly, so you can avoid most problems of photography.</p>
     <h3 id="offaxis">Off-axis, not toe-in</h3>
     <p>There are two ways to set up the cameras. In <strong>toe-in</strong> both cameras are turned inward to point at the centre of the scene. In <strong>off-axis</strong> (parallel) both cameras look in the same direction, and each camera's frustum is skewed so the two images of the screen plane coincide. Toe-in is simple but it tilts the two image planes against each other. A square far from the centre of the picture then has different heights in the two views. This is <strong>vertical parallax</strong>, and it grows towards the corners. It makes fusion harder. Off-axis gives only horizontal disparity, which is what the eyes expect. A parallel pair with a horizontal image shift (for example cropped or offset) is equivalent.</p>
-    <p>Which method the Walleye library uses is written in <a href="/walleye/reference/api.md">the API notes</a>.</p>
+    <figure class="wy-figure">
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="f2t"><title id="f2t">Two camera layouts seen from above, and the shape each gives to a square: toe-in makes the two pictures lean apart, off-axis keeps them level.</title>
+        <g>
+          <path class="g-scr" d="M70 40H250"/><circle class="g-near" cx="160" cy="40" r="5"/>
+          <path class="g-ray" d="M120 160L160 40L200 160"/><path class="g-cam" d="M108.6 156.2L131.4 163.8M188.6 163.8L211.4 156.2"/>
+          <circle class="g-eye" cx="120" cy="160" r="6"/><circle class="g-eye" cx="200" cy="160" r="6"/>
+          <path class="g-box g-l" d="M112 190L152 194V226L112 230Z"/><path class="g-box g-r" d="M208 190L168 194V226L208 230Z"/>
+          <text class="g-cap" x="160" y="20" text-anchor="middle">Toe-in</text>
+        </g>
+        <g transform="translate(320 0)">
+          <path class="g-scr" d="M70 40H250"/><circle class="g-near" cx="160" cy="40" r="5"/>
+          <path class="g-ray" d="M120 160V42M200 160V42"/><path class="g-cam" d="M108 160H132M188 160H212"/>
+          <circle class="g-eye" cx="120" cy="160" r="6"/><circle class="g-eye" cx="200" cy="160" r="6"/>
+          <path class="g-box g-l" d="M112 190H152V230H112Z"/><path class="g-box g-r" d="M168 190H208V230H168Z"/>
+          <text class="g-cap" x="160" y="20" text-anchor="middle">Off-axis</text>
+        </g>
+      </svg>
+      <figcaption>Cameras from above, and below them the picture each gives of a square that faces them. Toe-in turns the square into two different keystones, so its corners no longer lie at the same heights. Off-axis keeps every height the same.</figcaption>
+    </figure>
+    <p>Walleye is off-axis throughout.</p>
     <h3 id="render-baseline">Baseline relative to distance</h3>
     <p>Use a baseline proportional to the distance from the cameras to the object, not a fixed number. Walleye's default is 6% of that distance, about 3.4 degrees between the two lines of sight. The 1/30 rule above is about 3.3% of the distance to the nearest point, so 6% is stronger. Reduce it if the pair is hard to fuse. Frame the object once, from its bounding sphere, so it does not change size as you turn it.</p>
     <h3 id="scene-json">Using Walleye scene JSON</h3>
@@ -153,7 +222,7 @@
   "id": "cube",
   "title": "A cube",
   "alt": "A wire cube seen in perspective.",
-  "caption": "A unit cube.",
+  "caption": "A cube with sides of length 2.",
   "credit": "Made for this guide.",
   "lines": [
     {"pts": [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]], "closed": true},
@@ -164,12 +233,13 @@
     {"pts": [[-1, 1,-1],[-1, 1,1]]}
   ]
 }</code></pre>
-    <p>To put it on a page, add the library and a <code>div</code>:</p>
-<pre><code>&lt;script src="/walleye/lib/walleye.js"&gt;&lt;/script&gt;
+    <p>To put it on a page, add the stylesheet, the library and a <code>div</code>. The <a href="/walleye/viewer/">embedding page</a> has the options.</p>
+<pre><code>&lt;link rel="stylesheet" href="/walleye/lib/walleye.css"&gt;
+&lt;script src="/walleye/lib/walleye.js"&gt;&lt;/script&gt;
 &lt;div data-walleye data-src="/walleye/examples/scenes/cube.json"&gt;&lt;/div&gt;</code></pre>
     <p>Here is a live example from the library, made the same way:</p>
     <figure class="wy-figure">
-      <div data-walleye data-src="/walleye/examples/scenes/tammes-12.json"></div>
+      <div data-walleye data-src="/walleye/examples/scenes/borromean-rings.json"></div>
     </figure>
   </section>
 
@@ -184,6 +254,12 @@
       <li>Only shift horizontally. Keep heights identical.</li>
       <li>Redraw the lines between the shifted points. View the pair in parallel, or swap the halves for cross-eyed.</li>
     </ol>
+    <figure class="wy-figure">
+      <svg viewBox="0 0 640 214" role="img" aria-labelledby="f3t"><title id="f3t">A hand-drawn pair: the near square is shifted toward the middle in both pictures, the far square away from it.</title>
+        <rect class="g-pane" x="130" y="10" width="180" height="180" rx="3"/><rect class="g-sq g-sqfar" x="181" y="38" width="60" height="60"/><rect class="g-sq g-dash2" x="182" y="62" width="76" height="76"/><rect class="g-sq g-sqnear" x="195" y="100" width="68" height="68"/><rect class="g-pane" x="330" y="10" width="180" height="180" rx="3"/><rect class="g-sq g-sqfar" x="399" y="38" width="60" height="60"/><rect class="g-sq g-dash2" x="382" y="62" width="76" height="76"/><rect class="g-sq g-sqnear" x="377" y="100" width="68" height="68"/><text class="g-cap" x="220" y="209" text-anchor="middle">Left picture</text><text class="g-cap" x="420" y="209" text-anchor="middle">Right picture</text><text class="t-far" x="118" y="60" text-anchor="end">far</text><text x="118" y="104" text-anchor="end">screen</text><text class="t-near" x="118" y="150" text-anchor="end">near</text>
+      </svg>
+      <figcaption>The same three squares drawn for parallel viewing. The dashed square sits at the screen and has not moved. The near one is moved to the right on the left and to the left on the right; the far one the other way.</figcaption>
+    </figure>
     <p>Keep shifts small, a few millimetres at most for a pane about 6 cm wide, so the pair stays easy to fuse. If you draw a pair for cross-eyed viewing, swap the halves.</p>
   </section>
 
@@ -194,10 +270,10 @@
       <li><strong>1849.</strong> David Brewster describes a stereoscope that uses lenses (a lenticular stereoscope), which is smaller and easier to use than mirrors. See Brewster (1856) for his account.</li>
       <li><strong>1861.</strong> Oliver Wendell Holmes designs a light hand-held viewer, which was widely copied and made stereographs popular (Holmes, 1859, writes on the stereoscope; the hand viewer followed).</li>
       <li><strong>1939.</strong> The View-Master brings stereo pairs on a disc of film to a mass audience.</li>
-      <li><strong>1960.</strong> Bela Julesz shows with computer-generated random-dot stereograms that depth can be seen from disparity alone, with no recognisable shape in either image (Julesz, 1960).</li>
+      <li><strong>1960.</strong> Béla Julesz shows with computer-generated random-dot stereograms that depth can be seen from disparity alone, with no recognisable shape in either image (Julesz, 1960).</li>
       <li><strong>1990s.</strong> Autostereograms, single images that hide a stereo pair in a repeating pattern, become popular (Tyler and Clarke, 1990).</li>
     </ul>
-    <p>The gallery has reconstructions of some historical figures. They are redrawn from the published figure with the source named, and are labelled as reconstructions.</p>
+    <p>The <a href="/walleye/examples/">library</a> has reconstructions of some historical figures. They are redrawn from the published figure with the source named, and are labelled as reconstructions.</p>
   </section>
 
   <section aria-labelledby="checklist">
@@ -209,10 +285,10 @@
       <li>Is the order right: left image on the left for parallel, swapped for cross-eyed?</li>
       <li>For parallel viewing, are corresponding points no further apart than the eyes (about 6 cm)?</li>
       <li>Is the background plain?</li>
-      <li>Is there an anaglyph or wiggle option, and is there a text description (alt text) of the image?</li>
+      <li>Is there a red-cyan or wiggle option, and is there a text description (alt text) of the image?</li>
       <li>Are the source, credit and licence of every photograph written down?</li>
     </ul>
-    <p>Next: <a href="/walleye/view.html">open the viewer</a> or <a href="/walleye/examples/">browse the examples</a>.</p>
+    <p>Next: <a href="/walleye/view.html">open the viewer</a> or <a href="/walleye/examples/">browse the library</a>.</p>
   </section>
 
   <section aria-labelledby="sources">
@@ -227,24 +303,34 @@
       <li>Wheatstone, C. "Contributions to the physiology of vision. Part the first. On some remarkable, and hitherto unobserved, phenomena of binocular vision", <em>Philosophical Transactions of the Royal Society</em>, 1838.</li>
     </ul>
   </section>
+  </div>
 </main>
 
 <footer class="wy-footer">
-  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/start.html">Home</a> · <a href="/walleye/reference/contributing.md">Contributing</a></p>
+  <p>For makers: <a href="/walleye/viewer/">embed a viewer</a>, <a href="/walleye/reference/scene-format.md">scene format</a>, <a href="/walleye/reference/api.md">API</a>, <a href="/walleye/reference/design.md">design notes</a>, <a href="/walleye/reference/contributing.md">contributing</a>.</p>
+  <p class="wy-foot-elsewhere">Elsewhere on the site: <a href="/atlas/">Atlas</a>, <a href="/palace/">Wending House</a>.</p>
 </footer>
 <script src="/walleye/lib/walleye.js"></script>
+<script src="/walleye/lib/generators.js"></script>
 <script>
 (function () {
-  function go(smooth) {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    var el = document.getElementById(id);
-    if (!el) return;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ block: 'center', behavior: (smooth && !reduce) ? 'smooth' : 'auto' });
+  'use strict';
+  var toc = document.getElementById('toc'), wide = matchMedia('(min-width: 60.01rem)');
+  function fold() { toc.open = wide.matches; }
+  fold(); wide.addEventListener('change', fold);
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a')), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  toc.addEventListener('click', function (e) { if (e.target.closest('a') && !wide.matches) toc.open = false; });
+  toc.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
+  var tick = 0;
+  function here() {
+    var now = -1;
+    tick = 0;
+    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < innerHeight * 0.35) now = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = heads.length - 1;
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
-  window.addEventListener('load', function () { go(false); setTimeout(function () { go(false); }, 300); });
-  window.addEventListener('hashchange', function (e) { go(true); });
+  addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(here); }, { passive: true });
+  here();
 })();
 </script>
 </body>
