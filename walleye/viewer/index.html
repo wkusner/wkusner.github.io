@@ -3,58 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viewer · Walleye</title>
-<meta name="description" content="The Walleye stereo viewer: one scene, seen in mono, parallel, cross-eyed, anaglyph or wiggle.">
+<title>Embed a viewer · Walleye</title>
+<meta name="description" content="Put a Walleye stereo viewer on your own page: a working example and the lines to copy.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/walleye/lib/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/walleye/lib/theme.css">
 <link rel="stylesheet" href="/walleye/lib/walleye.css">
 <script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<script src="/walleye/lib/walleye.js" defer></script>
 <script src="/ga.js" async></script>
+<script src="/walleye/lib/walleye.js" defer onload="window.coreGenerators = Object.keys(Walleye.generators)"></script>
+<script src="/walleye/lib/generators.js" defer></script>
 <style>
-  .vw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
-  .vw-head h1 { margin-bottom: 0.25rem; }
-  .vw-meta { font-family: var(--wy-sans); font-size: 0.9rem; color: var(--wy-muted); margin: 0.25rem 0 0; }
+  .em { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  .em-top { grid-column: 1 / -1; }
+  .em-side { min-width: 0; }
+  .em h2 { margin: 0 0 0.5rem; }
+  .em-side h2 + p { margin-bottom: 0.75rem; }
+  .em-title { display: flex; align-items: baseline; gap: 0.75rem; }
+  #viewer { margin: 0.5rem 0 0; }
+  .em-meta { font-size: 0.9375rem; color: var(--muted); margin: 0.75rem 0 0; }
+  .em-code { position: relative; }
+  .em-code pre { margin: 0; padding-top: 3.25rem; max-height: 26rem; font-size: 0.8125rem; }
+  .em-code button { position: absolute; top: 0.5rem; right: 0.5rem; }
+  .em-side section { margin: 0 0 2rem; }
+  .em-side table { font-size: 0.9375rem; } .em-side th { white-space: nowrap; }
+  @media (max-width: 60rem) { .em { display: block; } .em-side { margin-top: 2.5rem; } }
 </style>
 </head>
 <body class="wy-page">
 <a class="wy-skip" href="#stage">Skip to the viewer</a>
 <header class="wy-header">
-  <a class="wy-brand" href="/walleye/start.html">Walleye</a>
+  <a class="wy-brand" href="/walleye/"><svg viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="var(--wy-near)"/><circle cx="20" cy="8" r="2.4" fill="var(--wy-near)"/></svg>Walleye</a>
   <nav class="wy-nav" aria-label="Walleye">
-    <a href="/walleye/start.html">Home</a>
-    <a href="/walleye/viewer/" aria-current="page">Viewer</a>
-    <a href="/walleye/examples/">Examples</a>
+    <a href="/walleye/examples/">Library</a>
+    <a href="/walleye/view.html">Viewer</a>
     <a href="/walleye/setup/">Set up</a>
-    <a href="/walleye/how-to/">How to</a>
+    <a href="/walleye/how-to/">Guide</a>
+  </nav>
+  <nav class="wy-elsewhere" aria-label="Elsewhere on the site">
     <a href="/atlas/">Atlas</a>
     <a href="/palace/">Wending House</a>
   </nav>
-  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
 </header>
 
-<main id="main" class="wy-main">
-  <p class="wy-crumb"><a id="back" href="/walleye/examples/">&larr; Back to the gallery</a></p>
-  <div class="vw-head">
-    <h1 id="title">Viewer</h1>
-    <span id="seed" class="wy-badge wy-badge--seed" hidden>seed</span>
+<main id="main" class="wy-main em" tabindex="-1">
+  <div class="em-top">
+    <p class="wy-crumb"><a id="back" href="/walleye/examples/">Back to the library</a></p>
+    <h1>Embed a viewer</h1>
+    <p class="wy-lede">This page shows the small viewer that other pages can carry, with the lines to copy. To look at things, use the <a href="/walleye/view.html">viewer</a> itself, which has more room.</p>
   </div>
 
-  <div id="viewer" class="wy-reserve">
-    <div class="wy-stage" id="stage"></div>
+  <div>
+    <div class="em-title"><h2 id="title">A trefoil knot</h2> <span id="seed" class="wy-badge wy-badge--seed" hidden>seed</span></div>
+    <div id="viewer" class="wy-reserve">
+      <div class="wy-stage" id="stage"></div>
+    </div>
+    <noscript><p class="wy-note">The viewer draws with JavaScript, which is turned off in this browser.</p></noscript>
+    <p class="em-meta" id="meta" hidden></p>
   </div>
-  <noscript><p class="wy-note">The viewer draws with JavaScript, which is turned off in this browser.</p></noscript>
 
-  <p class="vw-meta" id="meta" hidden></p>
-
-  <aside class="wy-note" aria-label="Viewing help">
-    <p>New to free-viewing? <a href="/walleye/setup/">Set up your eyes</a> first: it measures your screen so the two views sit the right distance apart, and lets you practise. Anaglyph needs red-cyan glasses; wiggle needs nothing.</p>
-    <p>Press <kbd>?</kbd> for the keys. <kbd>0</kbd> or Home always brings the starting view back.</p>
-  </aside>
+  <div class="em-side">
+    <section aria-labelledby="h-code">
+      <h2 id="h-code">Copy this</h2>
+      <p>These lines make the viewer on this page. The stylesheet follows light and dark by itself.</p>
+      <div class="em-code"><button type="button" class="wy-btn" id="copy" aria-live="polite">Copy</button><pre tabindex="0" aria-label="The lines to copy"><code id="code"></code></pre></div>
+    </section>
+    <section aria-labelledby="h-opts">
+      <h2 id="h-opts">Options</h2>
+      <p>Add these to the <code>div</code>. From a script, call <code>Walleye.mount(element, scene, options)</code>.</p>
+      <table>
+        <tr><th scope="row"><code>data-mode</code></th><td><code>mono</code>, <code>parallel</code>, <code>cross</code>, <code>anaglyph</code> or <code>wiggle</code>. Left out, the reader's own setting is used.</td></tr>
+        <tr><th scope="row"><code>data-controls</code></th><td><code>false</code> hides the buttons.</td></tr>
+        <tr><th scope="row"><code>data-caption</code></th><td><code>false</code> hides the caption and credit.</td></tr>
+        <tr><th scope="row"><code>data-coach</code></th><td><code>false</code> hides the line of help.</td></tr>
+        <tr><th scope="row"><code>data-height</code></th><td>A height in place of the 2 to 1 shape, such as <code>300px</code>.</td></tr>
+      </table>
+    </section>
+    <p>The <a href="/walleye/reference/scene-format.md">scene format</a> says how to describe your own shape, and the <a href="/walleye/reference/api.md">API</a> has the rest. To show another scene here, add <code>?scene=examples/scenes/torus.json</code> to the address.</p>
+  </div>
 </main>
 
 <footer class="wy-footer">
-  <p>Walleye is a small toolkit for stereo pairs. <a href="/walleye/reference/api.md">API</a> · <a href="/walleye/reference/scene-format.md">Scene format</a> · <a href="/walleye/reference/design.md">Design</a></p>
+  <p>For makers: <a href="/walleye/viewer/">embed a viewer</a>, <a href="/walleye/reference/scene-format.md">scene format</a>, <a href="/walleye/reference/api.md">API</a>, <a href="/walleye/reference/design.md">design notes</a>, <a href="/walleye/reference/contributing.md">contributing</a>.</p>
+  <p class="wy-foot-elsewhere">Elsewhere on the site: <a href="/atlas/">Atlas</a>, <a href="/palace/">Wending House</a>.</p>
 </footer>
 
 <script>
@@ -63,6 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!window.Walleye) return;
   var W = window.Walleye;
   var params = new URLSearchParams(location.search);
+  var LIB = '/walleye/';
   var base = new URL('../', location.href);              // the walleye/ folder: ?scene= paths are relative to it
   var titleEl = document.getElementById('title'), meta = document.getElementById('meta');
 
@@ -88,6 +122,27 @@ document.addEventListener('DOMContentLoaded', function () {
     guides: { axes: true, floor: true, sphere: false }
   };
 
+  // some scenes in the library are drawn by the extra generators in lib/generators.js
+  function needsMore(scene) {
+    var core = window.coreGenerators || [];
+    return ['surface', 'lines'].some(function (k) {
+      return [].concat(scene[k] || []).some(function (o) { var g = o && (o.expr || o.generator); return g && core.indexOf(g) < 0; });
+    });
+  }
+  // the lines to copy, for the scene on show; the demo's own scene is small enough to go in the page itself
+  function snippet(path, scene) {
+    var tail = path
+      ? '<div data-walleye data-src="' + path + '"></div>'
+      : '<div data-walleye>\n  <script type="application/json">\n  {\n' + ['version', 'title', 'alt', 'view', 'surface'].map(function (k) { return '    "' + k + '": ' + JSON.stringify(k === 'version' ? 1 : scene[k]); }).join(',\n') + '\n  }\n  <\/script>\n</div>';
+    document.getElementById('code').textContent = '<link rel="stylesheet" href="' + LIB + 'lib/walleye.css">\n<script src="' + LIB + 'lib/walleye.js"><\/script>\n' + (needsMore(scene) ? '<script src="' + LIB + 'lib/generators.js"><\/script>\n' : '') + '\n' + tail;
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, text = document.getElementById('code').textContent;
+    function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy'; }, 2000); }
+    function pick() { getSelection().selectAllChildren(document.getElementById('code')); say('Selected: now copy'); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { say('Copied'); }, pick); else pick();
+  });
+
   var raw = params.get('scene'), url = sceneUrl(raw), mode = params.get('mode');
   var opts = { keys: 'page', mode: W.modes.indexOf(mode) >= 0 ? mode : null };
   var viewer = W.mount(document.getElementById('viewer'), url || demo, opts);
@@ -100,17 +155,16 @@ document.addEventListener('DOMContentLoaded', function () {
   viewer.root.addEventListener('walleye:load', function (e) {
     var s = e.detail.scene;
     titleEl.textContent = s.title || 'Untitled scene';
-    document.title = (s.title || 'Viewer') + ' · Walleye';
+    snippet(url ? new URL(url).pathname : null, s);
     document.getElementById('seed').hidden = !s.seed;
     if (url) {
       meta.hidden = false;
-      meta.textContent = 'Scene file: ';
+      meta.textContent = 'The scene shown here: ';
       var a = document.createElement('a'); a.href = url; a.textContent = raw; meta.appendChild(a);
     }
   });
   viewer.root.addEventListener('walleye:error', function () {
     titleEl.textContent = 'This scene could not be shown';
-    document.title = 'Scene not available · Walleye';
   });
 
   // keep the mode in the query string; replaceState never scrolls and never touches the hash

@@ -1,0 +1,53 @@
+/* Walleye: the one set of tokens, for the viewer, the pages and embedded views.
+ *
+ * Colour carries meaning. The two accents are the two directions of depth, taken from the
+ * test sphere and from red-cyan glasses: --near (vermilion) comes toward you, --far (teal)
+ * sinks away. Everything else is a flat cool grey, because texture and tint behind a pair
+ * fight fusion.
+ *
+ * Type: Atkinson Hyperlegible Next, drawn by the Braille Institute for low-vision readers
+ * (SIL Open Font Licence, fonts/LICENSE). One family everywhere.
+ *
+ * Light and dark follow the system unless <html data-theme="light|dark"> says otherwise
+ * (stored under 'walleye-theme').
+ */
+@font-face { font-family: "Hyperlegible"; src: url("fonts/hyperlegible.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hyperlegible"; src: url("fonts/hyperlegible-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hyperlegible"; src: url("fonts/hyperlegible-ext.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: light;
+  --bg: #edf0f2;            /* the mount the pictures sit on */
+  --raised: #ffffff;        /* panels, cards, menus */
+  --plate: #fbfcfc;         /* behind a picture */
+  --ink: #17212b;
+  --muted: #4d5b68;
+  --line: #ccd5db;
+  --line-strong: #74828f;
+  --near: #b5371b;
+  --far: #0e6478;
+  --far-soft: #dcebef;
+  --on-far: #ffffff;
+  --focus: #0e6478;
+  --shadow: 0 1px 2px rgb(23 33 43 / .08), 0 8px 28px rgb(23 33 43 / .10);
+  --font: "Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+  --radius-s: 6px;
+  --tap: 44px;              /* smallest touch target */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #10161b; --raised: #19222a; --plate: #161e25; --ink: #e6ebef; --muted: #a2b0bb;
+    --line: #2c3842; --line-strong: #6d7d8a; --near: #f28c6e; --far: #74c6d8; --far-soft: #1c333b;
+    --on-far: #0b1a1f; --focus: #8fd3e2; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 28px rgb(0 0 0 / .45);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10161b; --raised: #19222a; --plate: #161e25; --ink: #e6ebef; --muted: #a2b0bb;
+  --line: #2c3842; --line-strong: #6d7d8a; --near: #f28c6e; --far: #74c6d8; --far-soft: #1c333b;
+  --on-far: #0b1a1f; --focus: #8fd3e2; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 28px rgb(0 0 0 / .45);
+}
+@media (prefers-contrast: more) { :root { --muted: var(--ink); --line: var(--line-strong); } }

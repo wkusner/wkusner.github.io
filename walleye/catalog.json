@@ -1,25 +1,102 @@
 {
- "title": "walleye",
+ "title": "Walleye",
+ "groups": [
+  {
+   "name": "Start here",
+   "blurb": "Two pairs that tell you whether you are seeing depth the right way round, and a model file."
+  },
+  {
+   "name": "Photographs and history",
+   "blurb": "Stereographs from the 1850s to Mars, and the first drawings made for the stereoscope."
+  },
+  {
+   "name": "Solids",
+   "blurb": "Polyhedra, whole, nested and open."
+  },
+  {
+   "name": "Packings",
+   "blurb": "Balls and caps that touch: around one ball, in layers, and on a sphere."
+  },
+  {
+   "name": "Surfaces",
+   "blurb": "Surfaces that cross themselves, have one side, or are made of straight lines."
+  },
+  {
+   "name": "Minimal surfaces",
+   "blurb": "Soap-film shapes, from the catenoid to the gyroid. Some of them bend while you watch."
+  },
+  {
+   "name": "Free boundary annuli",
+   "blurb": "Minimal annuli in the unit ball that meet the sphere at right angles, as on the Atlas."
+  },
+  {
+   "name": "Knots and links",
+   "blurb": "Which strand is in front? With depth you can see it."
+  },
+  {
+   "name": "For class",
+   "blurb": "Figures for calculus and geometry: tangent planes, slices, solids of revolution, vectors."
+  },
+  {
+   "name": "Atoms and crystals",
+   "blurb": "Molecules, crystals, orbitals and proteins. The credit says which come from measured data."
+  },
+  {
+   "name": "Motion and fields",
+   "blurb": "Attractors, orbits, field lines and waves."
+  },
+  {
+   "name": "Earth, sky and life",
+   "blurb": "Terrain, earthquakes, stars, shells and nerve cells."
+  },
+  {
+   "name": "Other spaces",
+   "blurb": "Four dimensions and hyperbolic space, brought into ordinary space."
+  }
+ ],
+ "aliases": {
+  "atlas-annuli-critical-catenoid": "cat1",
+  "atlas-annuli-cover2": "cat2",
+  "atlas-annuli-cover3": "cat3",
+  "atlas-annuli-cover4": "cat4"
+ },
  "items": [
   {
    "id": "test-sphere",
-   "title": "Test: a glass ball with a cube, and points near, centre and far",
-   "group": "Tests",
+   "title": "The test sphere",
+   "short": "Test sphere",
+   "group": "Start here",
    "kind": "sphere",
-   "short": "sphere",
    "yaw": 0.6684,
    "pitch": 0.2624,
-   "note": "From the stereo set-up of The critical catenoid, in pictures. The vermilion point marked near should float toward you, the teal one marked far should sink behind the centre, and the cube should look solid. If near and far are swapped, change the mode."
+   "note": "A glass ball with a wire cube inside and three points on one diameter. It tells you whether you are looking the way the viewer expects.",
+   "look": "The point marked near should float toward you and the one marked far should sink behind the centre. If they are swapped, change between parallel and cross-eyed.",
+   "credit": "From the stereo set-up of The critical catenoid, in pictures.",
+   "tags": [
+    "test",
+    "sphere",
+    "cube"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/test-sphere.webp"
   },
   {
    "id": "test-ball",
-   "title": "Test: a ball before a wall (synthetic)",
-   "group": "Tests",
+   "title": "A ball in front of a wall",
+   "short": "Ball and wall",
+   "group": "Start here",
    "kind": "pair",
    "L": "items/test-ball-L.jpg",
    "R": "items/test-ball-R.jpg",
    "aspect": 1.2806804374240583,
-   "note": "",
+   "note": "A made-up photograph pair with a known depth. It was turned, scaled and shifted on purpose, then put right by tools/align_pair.py.",
+   "look": "The ball should stand clear of the wall behind it.",
+   "credit": "Synthetic pair from tools/synth_pair.py.",
+   "tags": [
+    "test",
+    "pair"
+   ],
+   "level": "intro",
    "align": {
     "matches": 2299,
     "rot_deg": 2.0003199409297743,
@@ -30,226 +107,3407 @@
      -5.117368698120117,
      0.01794138178229332
     ]
-   }
-  },
-  {
-   "id": "cat1",
-   "title": "Critical catenoid, 1-fold",
-   "group": "Annuli: Critical catenoid covers",
-   "kind": "grid",
-   "src": "data/cat1.json",
-   "ball": true,
-   "note": "m = 1, w = 1, 1 period; area 5.2374"
-  },
-  {
-   "id": "cat2",
-   "title": "Critical catenoid, 2-fold",
-   "group": "Annuli: Critical catenoid covers",
-   "kind": "grid",
-   "src": "data/cat2.json",
-   "ball": true,
-   "note": "m = 2, w = 2, 2 periods; area 10.4748"
-  },
-  {
-   "id": "cat3",
-   "title": "Critical catenoid, 3-fold",
-   "group": "Annuli: Critical catenoid covers",
-   "kind": "grid",
-   "src": "data/cat3.json",
-   "ball": true,
-   "note": "m = 3, w = 3, 3 periods; area 15.7122"
-  },
-  {
-   "id": "cat4",
-   "title": "Critical catenoid, 4-fold",
-   "group": "Annuli: Critical catenoid covers",
-   "kind": "grid",
-   "src": "data/cat4.json",
-   "ball": true,
-   "note": "m = 4, w = 4, 4 periods; area 20.9496"
-  },
-  {
-   "id": "fhm_3-5",
-   "title": "Rot 3/5",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_3-5.json",
-   "ball": true,
-   "note": "m = 3, w = 3, 5 periods; area 16.2012"
-  },
-  {
-   "id": "fhm_4-7",
-   "title": "Rot 4/7",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_4-7.json",
-   "ball": true,
-   "note": "m = 4, w = 4, 7 periods; area 22.2984"
-  },
-  {
-   "id": "fhm_5-8",
-   "title": "Rot 5/8",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_5-8.json",
-   "ball": true,
-   "note": "m = 5, w = 5, 8 periods; area 26.4986"
-  },
-  {
-   "id": "fhm_5-9",
-   "title": "Rot 5/9",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_5-9.json",
-   "ball": true,
-   "note": "m = 5, w = 5, 9 periods; area 28.4927"
-  },
-  {
-   "id": "fhm_6-11",
-   "title": "Rot 6/11",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_6-11.json",
-   "ball": true,
-   "note": "m = 6, w = 6, 11 periods; area 34.7249"
-  },
-  {
-   "id": "fhm_7-12",
-   "title": "Rot 7/12",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_7-12.json",
-   "ball": true,
-   "note": "m = 7, w = 7, 12 periods; area 38.4605"
-  },
-  {
-   "id": "fhm_7-13",
-   "title": "Rot 7/13",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_7-13.json",
-   "ball": true,
-   "note": "m = 7, w = 7, 13 periods; area 40.9753"
-  },
-  {
-   "id": "fhm_8-15",
-   "title": "Rot 8/15",
-   "group": "Annuli: FHM branch",
-   "kind": "grid",
-   "src": "data/fhm_8-15.json",
-   "ball": true,
-   "note": "m = 8, w = 8, 15 periods; area 47.2359"
-  },
-  {
-   "id": "out_2",
-   "title": "Rot 2",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_2.json",
-   "ball": true,
-   "note": "m = 2, w = 1, 1 period; area 11.5754"
-  },
-  {
-   "id": "out_3",
-   "title": "Rot 3",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_3.json",
-   "ball": true,
-   "note": "m = 3, w = 2, 1 period; area 16.8128"
-  },
-  {
-   "id": "out_3-2",
-   "title": "Rot 3/2",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_3-2.json",
-   "ball": true,
-   "note": "m = 3, w = 1, 2 periods; area 17.9133"
-  },
-  {
-   "id": "out_4-3",
-   "title": "Rot 4/3",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_4-3.json",
-   "ball": true,
-   "note": "m = 4, w = 1, 3 periods; area 24.2497"
-  },
-  {
-   "id": "out_5-2",
-   "title": "Rot 5/2",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_5-2.json",
-   "ball": true,
-   "note": "m = 5, w = 3, 2 periods; area 28.3882"
-  },
-  {
-   "id": "out_5-3",
-   "title": "Rot 5/3",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_5-3.json",
-   "ball": true,
-   "note": "m = 5, w = 2, 3 periods; area 29.4888"
-  },
-  {
-   "id": "out_5-4",
-   "title": "Rot 5/4",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_5-4.json",
-   "ball": true,
-   "note": "m = 5, w = 1, 4 periods; area 30.5826"
-  },
-  {
-   "id": "out_6-5",
-   "title": "Rot 6/5",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_6-5.json",
-   "ball": true,
-   "note": "m = 6, w = 1, 5 periods; area 36.9113"
-  },
-  {
-   "id": "out_7-4",
-   "title": "Rot 7/4",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_7-4.json",
-   "ball": true,
-   "note": "m = 7, w = 3, 4 periods; area 41.0642"
-  },
-  {
-   "id": "out_7-5",
-   "title": "Rot 7/5",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_7-5.json",
-   "ball": true,
-   "note": "m = 7, w = 2, 5 periods; area 42.1636"
-  },
-  {
-   "id": "out_9-8",
-   "title": "Rot 9/8",
-   "group": "Annuli: Outer band",
-   "kind": "grid",
-   "src": "data/out_9-8.json",
-   "ball": true,
-   "note": "m = 9, w = 1, 8 periods; area 55.8724"
+   },
+   "thumb": "examples/thumbs/test-ball.webp"
   },
   {
    "id": "trefoil",
-   "title": "Trefoil knot (test print)",
-   "group": "Prints",
+   "title": "A trefoil knot, ready to print",
+   "short": "Trefoil print",
+   "group": "Start here",
    "kind": "mesh",
    "src": "items/trefoil.mesh.json",
    "format": "json",
    "up": "z",
-   "color": null,
-   "note": "",
-   "original": "trefoil.stl"
+   "note": "A model file rather than a formula: the trefoil as a closed mesh for a 3D printer, opened to show that the viewer takes STL, OBJ, GLB and PLY models too.",
+   "look": "Follow one strand and say, at each crossing, whether it passes in front or behind.",
+   "credit": "Mesh from tools/trefoil_stl.py.",
+   "tags": [
+    "test",
+    "knot",
+    "model",
+    "3D print"
+   ],
+   "level": "intro",
+   "original": "trefoil.stl",
+   "thumb": "examples/thumbs/trefoil.webp"
+  },
+  {
+   "id": "moon-1871",
+   "title": "Full Moon, 1871",
+   "short": "Full Moon",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/moon-1871-L.jpg",
+   "R": "examples/pairs/moon-1871-R.jpg",
+   "aspect": 1.042,
+   "note": "Two photographs of the full Moon by Lewis Morris Rutherfurd, taken on 2 June and 29 August 1871. The Moon rocks a little as it goes round, so the two nights show it from slightly different sides. South is to the left.",
+   "look": "The flat disc becomes a ball: the rayed crater Copernicus, above the middle, comes forward and the edges fall away.",
+   "credit": "\"Full Moon: The Left Hand Moon was Photographed June 2nd, 1871. The Right Hand Moon was Photographed Aug. 29, 1871\". Lewis Morris Rutherfurd; published by E. & H. T. Anthony, 1871. The Metropolitan Museum of Art, 1982.1182.291, gift of Weston J. Naef, 1982. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/813902"
+    }
+   ],
+   "tags": [
+    "moon",
+    "astronomy",
+    "1871",
+    "rutherfurd"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 321,
+    "rot_deg": 0.683,
+    "scale": 0.9887,
+    "v_shift_px": 2.61,
+    "v_residual_px": 0.75,
+    "v_residual_p95_px": 2.16,
+    "parallax_pct": [
+     -3.21,
+     0.0
+    ],
+    "near_minus_far_pct": 1.75
+   },
+   "thumb": "examples/thumbs/moon-1871.webp"
+  },
+  {
+   "id": "yosemite-glacier-point",
+   "title": "Nearly a mile straight down and only a step",
+   "short": "Glacier Point",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/yosemite-glacier-point-L.jpg",
+   "R": "examples/pairs/yosemite-glacier-point-R.jpg",
+   "aspect": 0.737,
+   "note": "A woman stands on the overhanging rock at Glacier Point, Yosemite, with Yosemite Falls across the valley. The title is the one printed on the card.",
+   "look": "The rock and the woman stand clear in front, and behind her there is nothing until the far wall of the valley.",
+   "credit": "\"Nearly a mile straight down and only a step, from Glacier Point (N. W.), Yosemite, Cal.\", no. 6030, copyright 1902. Underwood & Underwood. The Metropolitan Museum of Art, 1982.1182.592-.615 (one of a boxed set), gift of Weston J. Naef, 1982. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/288150"
+    }
+   ],
+   "tags": [
+    "yosemite",
+    "landscape",
+    "1902",
+    "underwood"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 3408,
+    "rot_deg": -0.504,
+    "scale": 1.0033,
+    "v_shift_px": -7.16,
+    "v_residual_px": 0.19,
+    "v_residual_p95_px": 0.75,
+    "parallax_pct": [
+     -1.9,
+     -0.0
+    ],
+    "near_minus_far_pct": 1.81
+   },
+   "thumb": "examples/thumbs/yosemite-glacier-point.webp"
+  },
+  {
+   "id": "megatherium",
+   "title": "The Megatherium, British Museum",
+   "short": "Megatherium",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/megatherium-L.jpg",
+   "R": "examples/pairs/megatherium-R.jpg",
+   "aspect": 0.84,
+   "note": "A cast of the skeleton of a giant ground sloth, in the British Museum, photographed in the 1850s by Roger Fenton.",
+   "look": "The ribs open into a cage you can see through, with the glass case of the front corner well before it and the wall of bones behind.",
+   "credit": "\"The Megatherium, British Museum\". Roger Fenton, 1850s. Albumen silver print from glass negative. The Metropolitan Museum of Art, X.663.2. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/271658"
+    }
+   ],
+   "tags": [
+    "skeleton",
+    "museum",
+    "1850s",
+    "fenton"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 900,
+    "rot_deg": -1.055,
+    "scale": 0.9924,
+    "v_shift_px": -21.41,
+    "v_residual_px": 0.34,
+    "v_residual_p95_px": 1.8,
+    "parallax_pct": [
+     -6.92,
+     0.01
+    ],
+    "near_minus_far_pct": 6.27
+   },
+   "thumb": "examples/thumbs/megatherium.webp"
+  },
+  {
+   "id": "lick-telescope",
+   "title": "The great telescope at Lick Observatory",
+   "short": "Lick telescope",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/lick-telescope-L.jpg",
+   "R": "examples/pairs/lick-telescope-R.jpg",
+   "aspect": 0.918,
+   "note": "The eye end of the 36-inch refracting telescope at Lick Observatory, Mount Hamilton, California, in 1902.",
+   "look": "The hand wheels and rods stand out toward you one behind another, and the long tube runs back to the dome.",
+   "credit": "\"The Wonderful Universe Explorer, The Great 36-inch Equatorial Telescope, Lick Observatory, Mt. Hamilton, California\", copyright 1902. Underwood & Underwood. The Metropolitan Museum of Art, 1982.1182.266, gift of Weston J. Naef, 1982. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/813899"
+    }
+   ],
+   "tags": [
+    "telescope",
+    "machine",
+    "1902",
+    "underwood"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 1045,
+    "rot_deg": 0.564,
+    "scale": 0.9937,
+    "v_shift_px": 15.73,
+    "v_residual_px": 0.25,
+    "v_residual_p95_px": 1.36,
+    "parallax_pct": [
+     -7.35,
+     -0.01
+    ],
+    "near_minus_far_pct": 7.03
+   },
+   "thumb": "examples/thumbs/lick-telescope.webp"
+  },
+  {
+   "id": "kew-lily-pond",
+   "title": "Lily pond in the conservatory, Kew Gardens",
+   "short": "Kew lily pond",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/kew-lily-pond-L.jpg",
+   "R": "examples/pairs/kew-lily-pond-R.jpg",
+   "aspect": 0.916,
+   "note": "The lily pond under glass at Kew, London. The card carries a copyright date of 1900.",
+   "look": "The floating leaves lie flat on the water and run away from you, and the big leaves stand up on their stalks above them.",
+   "credit": "\"Lily Pond in the Conservatory, Kew Gardens, London, England\", no. 1152, copyright 1900. Griffith & Griffith (Geo. W. Griffith, publisher). The Metropolitan Museum of Art, 1982.1182.963-.964 (one of a pair), gift of Weston J. Naef, 1982. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/288289"
+    }
+   ],
+   "tags": [
+    "garden",
+    "conservatory",
+    "plants",
+    "1900"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 968,
+    "rot_deg": -0.284,
+    "scale": 0.9996,
+    "v_shift_px": -5.11,
+    "v_residual_px": 0.19,
+    "v_residual_p95_px": 0.89,
+    "parallax_pct": [
+     -3.09,
+     -0.05
+    ],
+    "near_minus_far_pct": 2.56
+   },
+   "thumb": "examples/thumbs/kew-lily-pond.webp"
+  },
+  {
+   "id": "kauterskill-fall",
+   "title": "The Kauterskill Fall, Catskill Mountains",
+   "short": "Kauterskill Fall",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/kauterskill-fall-L.jpg",
+   "R": "examples/pairs/kauterskill-fall-R.jpg",
+   "aspect": 0.788,
+   "note": "A waterfall in the Catskills, New York, in the 1860s, with a man standing on the bank. The card gives its height as 180 feet.",
+   "look": "Roots and bare branches reach out in front, the man stands behind them, and the falling water hangs well clear of the cliff.",
+   "credit": "\"The Artistic Series: The Kauterskill Fall, 180 feet High, Catskill Mountains\". E. & H. T. Anthony and Co., 1863-1869. Smithsonian American Art Museum, 1994.91.265, purchase from the Charles Isaacs Collection. CC0 (Smithsonian Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://americanart.si.edu/collections/search/artwork/?id=35355"
+    }
+   ],
+   "tags": [
+    "waterfall",
+    "catskills",
+    "1860s",
+    "anthony"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 1165,
+    "rot_deg": 0.216,
+    "scale": 0.9993,
+    "v_shift_px": 11.38,
+    "v_residual_px": 0.26,
+    "v_residual_p95_px": 1.06,
+    "parallax_pct": [
+     -3.87,
+     -0.05
+    ],
+    "near_minus_far_pct": 3.15
+   },
+   "thumb": "examples/thumbs/kauterskill-fall.webp"
+  },
+  {
+   "id": "flying-studio",
+   "title": "The Flying Studio, Yosemite",
+   "short": "Flying Studio",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/flying-studio-L.jpg",
+   "R": "examples/pairs/flying-studio-R.jpg",
+   "aspect": 1.026,
+   "note": "Eadweard Muybridge photographed his own camp in Yosemite Valley in 1868: a dark tent, boxes and bottles among the boulders. He worked under the name Helios, which is written on the log in front.",
+   "look": "The log with HELIOS on it is nearest, then the boots and boxes, the tent and boulder, and last the trees.",
+   "credit": "\"The Flying Studio\", no. 114. Eadweard Muybridge, 1868. National Museum of American History, Smithsonian Institution, 1988.0542.06. CC0 (Smithsonian Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://n2t.net/ark:/65665/ng49ca746b2-ab95-704b-e053-15f76fa0b4fa"
+    }
+   ],
+   "tags": [
+    "muybridge",
+    "yosemite",
+    "camera",
+    "1868"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 1674,
+    "rot_deg": -0.206,
+    "scale": 0.9979,
+    "v_shift_px": 6.37,
+    "v_residual_px": 0.3,
+    "v_residual_p95_px": 1.46,
+    "parallax_pct": [
+     -4.85,
+     -0.05
+    ],
+    "near_minus_far_pct": 4.49
+   },
+   "thumb": "examples/thumbs/flying-studio.webp"
+  },
+  {
+   "id": "mariposa-grove",
+   "title": "In the Mariposa Grove",
+   "short": "Mariposa Grove",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/mariposa-grove-L.jpg",
+   "R": "examples/pairs/mariposa-grove-R.jpg",
+   "aspect": 0.966,
+   "note": "A giant sequoia among younger trees in Mariposa County, California, by Carleton Watkins, from his Pacific Coast series.",
+   "look": "Two dark trunks stand close on either side like a doorway, and the great tree rises some way behind them.",
+   "credit": "\"Watkins' Pacific Coast: In the Mariposa Grove, Mariposa County, California\". Carleton E. Watkins, 1868-1880. Smithsonian American Art Museum, 1994.91.247, purchase from the Charles Isaacs Collection. CC0 (Smithsonian Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://americanart.si.edu/collections/search/artwork/?id=35525"
+    }
+   ],
+   "tags": [
+    "watkins",
+    "trees",
+    "california"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 2019,
+    "rot_deg": -0.58,
+    "scale": 0.9907,
+    "v_shift_px": -4.27,
+    "v_residual_px": 0.17,
+    "v_residual_p95_px": 0.76,
+    "parallax_pct": [
+     -1.69,
+     -0.27
+    ],
+    "near_minus_far_pct": 1.51
+   },
+   "thumb": "examples/thumbs/mariposa-grove.webp"
+  },
+  {
+   "id": "broadway-rainy-day",
+   "title": "Broadway on a rainy day, 1859",
+   "short": "Broadway, 1859",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/broadway-rainy-day-L.jpg",
+   "R": "examples/pairs/broadway-rainy-day-R.jpg",
+   "aspect": 0.857,
+   "note": "Horse buses and walkers on wet paving in New York, photographed from above the street by Edward Anthony in 1859.",
+   "look": "The awnings and the people below come forward, the banner hangs over the street, and the traffic runs back into the haze.",
+   "credit": "\"Broadway on a Rainy Day\". Edward Anthony, 1859. Albumen silver print. The Metropolitan Museum of Art, 1980.1056.1, Warner Communications Inc. Purchase Fund, 1980. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/262760"
+    }
+   ],
+   "tags": [
+    "street",
+    "new york",
+    "1859",
+    "anthony"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 2042,
+    "rot_deg": -0.193,
+    "scale": 1.0029,
+    "v_shift_px": -19.2,
+    "v_residual_px": 0.26,
+    "v_residual_p95_px": 1.28,
+    "parallax_pct": [
+     -1.53,
+     -0.04
+    ],
+    "near_minus_far_pct": 0.91
+   },
+   "thumb": "examples/thumbs/broadway-rainy-day.webp"
+  },
+  {
+   "id": "patent-office-hall",
+   "title": "The model hall of the Patent Office",
+   "short": "Patent Office",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/patent-office-hall-L.jpg",
+   "R": "examples/pairs/patent-office-hall-R.jpg",
+   "aspect": 0.962,
+   "note": "The south hall of the United States Patent Office in Washington, about 1870, where models of inventions were kept in cases between the columns.",
+   "look": "The nearest columns stand beside you and the vaults step back one after another to the bright window at the end.",
+   "credit": "\"Patent Office - South Model Hall\". John F. Jarvis, c. 1870. National Portrait Gallery, Smithsonian Institution, NPG.POB48. CC0 (Smithsonian Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://npg.si.edu/object/npg_NPG.POB48"
+    }
+   ],
+   "tags": [
+    "interior",
+    "columns",
+    "washington",
+    "1870s"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 1352,
+    "rot_deg": -1.043,
+    "scale": 0.9921,
+    "v_shift_px": 6.16,
+    "v_residual_px": 0.35,
+    "v_residual_p95_px": 2.16,
+    "parallax_pct": [
+     -1.23,
+     -0.04
+    ],
+    "near_minus_far_pct": 0.99
+   },
+   "thumb": "examples/thumbs/patent-office-hall.webp"
+  },
+  {
+   "id": "temple-collection",
+   "title": "The Temple Collection of Antiquities",
+   "short": "Temple Collection",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/temple-collection-L.jpg",
+   "R": "examples/pairs/temple-collection-R.jpg",
+   "aspect": 0.854,
+   "note": "A tall two-handled vase and smaller pieces under glass domes in the British Museum, photographed in the 1850s by Roger Fenton.",
+   "look": "The corner of the plinth and the small figure come forward, and the glass domes have an inside with something in it.",
+   "credit": "\"The Temple. Collection of Antiquities\". Roger Fenton, 1850s. Albumen silver print from glass negative. The Metropolitan Museum of Art, X.663.1. Public domain; image CC0 (The Met Open Access).",
+   "links": [
+    {
+     "label": "Catalogue record",
+     "url": "https://www.metmuseum.org/art/collection/search/271657"
+    }
+   ],
+   "tags": [
+    "museum",
+    "vase",
+    "1850s",
+    "fenton"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 1075,
+    "rot_deg": -0.565,
+    "scale": 0.9963,
+    "v_shift_px": 4.06,
+    "v_residual_px": 0.29,
+    "v_residual_p95_px": 1.98,
+    "parallax_pct": [
+     -2.59,
+     -0.01
+    ],
+    "near_minus_far_pct": 2.08
+   },
+   "thumb": "examples/thumbs/temple-collection.webp"
+  },
+  {
+   "id": "mars-twin-peaks",
+   "title": "Twin Peaks, Mars",
+   "short": "Twin Peaks, Mars",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/mars-twin-peaks-L.jpg",
+   "R": "examples/pairs/mars-twin-peaks-R.jpg",
+   "aspect": 2.3303,
+   "note": "The view southwest from the Mars Pathfinder lander in 1997. The two hills are about 30 to 35 metres high and about a kilometre away. Each eye's picture was built from eight frames of the lander's camera.",
+   "look": "The rocks sort themselves by distance across the plain, right out to the two hills on the horizon.",
+   "credit": "\"Twin Peaks in Super Resolution\", PIA02405 (left eye) and PIA02406 (right eye). Imager for Mars Pathfinder, University of Arizona and JPL; NASA, 1997, released 1999. NASA/JPL image, free to use with credit; read from the NASA collection at the Internet Archive.",
+   "links": [
+    {
+     "label": "Left eye, PIA02405",
+     "url": "https://archive.org/details/PIA02405"
+    },
+    {
+     "label": "Right eye, PIA02406",
+     "url": "https://archive.org/details/PIA02406"
+    },
+    {
+     "label": "NASA Photojournal",
+     "url": "https://photojournal.jpl.nasa.gov/catalog/PIA02405"
+    }
+   ],
+   "tags": [
+    "mars",
+    "nasa",
+    "landscape",
+    "1997"
+   ],
+   "level": "intro",
+   "align": {
+    "matches": 2523,
+    "rot_deg": 0.035,
+    "scale": 1.0122,
+    "v_shift_px": 2.84,
+    "v_residual_px": 0.34,
+    "v_residual_p95_px": 1.34,
+    "parallax_pct": [
+     -3.43,
+     0.08
+    ],
+    "near_minus_far_pct": 3.01
+   },
+   "thumb": "examples/thumbs/mars-twin-peaks.webp"
+  },
+  {
+   "id": "wheatstone-frustum",
+   "title": "A pyramid with its top cut off, after Wheatstone",
+   "short": "Cut-off pyramid",
+   "group": "Photographs and history",
+   "kind": "scene",
+   "src": "examples/scenes/wheatstone-frustum.json",
+   "note": "Wheatstone used bare outlines like this in 1838 to show that two flat drawings are enough for depth. Here you look straight down on the cut top.",
+   "look": "One picture is a square inside a square; with both eyes the small square rises toward you.",
+   "credit": "After the outline figures in Charles Wheatstone, \"Contributions to the physiology of vision. Part the first\", Philosophical Transactions of the Royal Society 128 (1838), 371-394. Our own proportions, not a tracing.",
+   "links": [
+    {
+     "label": "The 1838 paper",
+     "url": "https://archive.org/details/jstor-108203"
+    }
+   ],
+   "tags": [
+    "wheatstone",
+    "stereoscope",
+    "outline",
+    "1838"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/wheatstone-frustum.webp"
+  },
+  {
+   "id": "wheatstone-cube",
+   "title": "A cube in outline, after Wheatstone",
+   "short": "Outline cube",
+   "group": "Photographs and history",
+   "kind": "scene",
+   "src": "examples/scenes/wheatstone-cube.json",
+   "note": "All twelve edges are drawn, so one picture can be read two ways, with either face in front. The second picture settles it.",
+   "look": "The coloured face is in front and stays there; close one eye and the cube can turn inside out.",
+   "credit": "After the outline figures in Charles Wheatstone, \"Contributions to the physiology of vision. Part the first\", Philosophical Transactions of the Royal Society 128 (1838), 371-394. Our own proportions, not a tracing.",
+   "links": [
+    {
+     "label": "The 1838 paper",
+     "url": "https://archive.org/details/jstor-108203"
+    }
+   ],
+   "tags": [
+    "wheatstone",
+    "stereoscope",
+    "cube",
+    "outline",
+    "1838"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/wheatstone-cube.webp"
+  },
+  {
+   "id": "julesz-random-dot",
+   "title": "A square hidden in dots, after Julesz",
+   "short": "Hidden square",
+   "group": "Photographs and history",
+   "kind": "scene",
+   "src": "examples/scenes/julesz-random-dot.json",
+   "note": "700 scattered dots, some of them on a square that floats in front of the rest. From the front it is hard to find in either picture alone. Turn it to see the step.",
+   "look": "After a few seconds a smaller square of dots lifts off the field, with a clean edge that nobody drew.",
+   "credit": "After Bela Julesz, \"Binocular depth perception of computer-generated patterns\", Bell System Technical Journal 39 (1960), 1125-1162. Our own dots, from a fixed seed.",
+   "tags": [
+    "julesz",
+    "random dots",
+    "cyclopean"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/julesz-random-dot.webp"
+  },
+  {
+   "id": "random-dot-pair",
+   "title": "Two sheets of random squares, after Julesz",
+   "short": "Random squares",
+   "group": "Photographs and history",
+   "kind": "pair",
+   "L": "examples/pairs/random-dot-pair-L.png",
+   "R": "examples/pairs/random-dot-pair-R.png",
+   "aspect": 1.0,
+   "note": "Two 100 by 100 grids of black and white cells, the same except that a square in the middle is moved four cells sideways in the right eye's sheet. Julesz made pairs like this by computer in 1960.",
+   "look": "A square floats in front of the page, though neither sheet has any outline to find.",
+   "credit": "After Bela Julesz, \"Binocular depth perception of computer-generated patterns\", Bell System Technical Journal 39 (1960), 1125-1162. Our own dots, from a fixed seed.",
+   "tags": [
+    "julesz",
+    "random dots",
+    "cyclopean",
+    "1960"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/random-dot-pair.webp"
+  },
+  {
+   "id": "platonic-solids",
+   "title": "The five Platonic solids",
+   "short": "Platonic solids",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/platonic-solids.json",
+   "note": "Tetrahedron, cube, octahedron, dodecahedron and icosahedron, each standing on a face. All five have their corners on spheres of the same size.",
+   "look": "Two stand in front and three behind, all on one level.",
+   "credit": "Classical (Euclid, Elements XIII). Corner, edge and face counts are checked: 4, 6, 4; 8, 12, 6; 6, 12, 8; 20, 30, 12; 12, 30, 20.",
+   "tags": [
+    "platonic",
+    "polyhedra",
+    "regular"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/platonic-solids.webp"
+  },
+  {
+   "id": "leonardo-frame",
+   "title": "An open frame in the manner of Leonardo",
+   "short": "Leonardo's open frame",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/leonardo-frame.json",
+   "note": "The truncated icosahedron, twelve pentagons and twenty hexagons, built as a frame of solid bars so that the far side shows through the near one.",
+   "look": "Look through the front openings to the inside of the back wall, a full ball-width behind.",
+   "credit": "After the hollow ('vacuus') solids Leonardo da Vinci drew for Luca Pacioli's De divina proportione (Venice, 1509), which include this one. A new construction, not a tracing.",
+   "tags": [
+    "truncated icosahedron",
+    "Leonardo",
+    "Pacioli",
+    "frame"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/leonardo-frame.webp"
+  },
+  {
+   "id": "five-tetrahedra",
+   "title": "Five tetrahedra in one dodecahedron",
+   "short": "Five tetrahedra",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/five-tetrahedra.json",
+   "note": "Five regular tetrahedra, one colour each, pass through one another. Their twenty corners are the twenty corners of a regular dodecahedron, each used once.",
+   "look": "Between the points are small pits where all five colours meet, and every one of them twists the same way.",
+   "credit": "Edmund Hess described the compound in 1876. The visible pieces are cut exactly in the build script.",
+   "tags": [
+    "compound",
+    "tetrahedron",
+    "dodecahedron",
+    "chiral"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/five-tetrahedra.webp"
+  },
+  {
+   "id": "stella-octangula",
+   "title": "Stella octangula in its cube",
+   "short": "Stella octangula",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/stella-octangula.json",
+   "note": "Two regular tetrahedra, one the mirror image of the other, share the eight corners of a cube. Together they fill exactly half of it, and their common part is an octahedron.",
+   "look": "The crossing diagonals lie flat in the faces of the cube, and between them the pits run in to the octahedron.",
+   "credit": "The name is Kepler's. Volume, one half of the cube, checked from the cut faces.",
+   "tags": [
+    "compound",
+    "tetrahedron",
+    "cube",
+    "Kepler"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/stella-octangula.webp"
+  },
+  {
+   "id": "great-stellated-dodecahedron",
+   "title": "Kepler's great stellated dodecahedron",
+   "short": "Stellated dodecahedron",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/great-stellated-dodecahedron.json",
+   "note": "Twelve pentagrams that cut through one another. One of them is picked out in colour: its five points show and its middle is buried in the solid.",
+   "look": "The five coloured triangles lie in one flat plane, with the other spikes standing up through it.",
+   "credit": "Kepler, Harmonice Mundi (1619). The twenty tips are checked to be the corners of a regular dodecahedron, three pentagrams meeting at each.",
+   "tags": [
+    "Kepler-Poinsot",
+    "star polyhedron",
+    "pentagram",
+    "Kepler"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/great-stellated-dodecahedron.webp"
+  },
+  {
+   "id": "dodecahedron-cube",
+   "title": "A cube inside a dodecahedron",
+   "short": "Cube in a dodecahedron",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/dodecahedron-cube.json",
+   "note": "Eight of the twenty corners of a dodecahedron are the corners of a cube. Each of its twelve edges is a diagonal of one of the twelve pentagons.",
+   "look": "A low roof of two slopes and two ends stands clear of every face of the cube.",
+   "credit": "Euclid, Elements XIII.17, builds the dodecahedron this way. Checked here: each pentagon carries one cube edge, and edge to side is the golden ratio.",
+   "tags": [
+    "dodecahedron",
+    "cube",
+    "golden ratio",
+    "polyhedra"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/dodecahedron-cube.webp"
+  },
+  {
+   "id": "golden-rectangles",
+   "title": "Three golden rectangles in an icosahedron",
+   "short": "Golden rectangles",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/golden-rectangles.json",
+   "note": "Three rectangles with sides in the golden ratio, each at right angles to the other two. Their twelve corners are the corners of a regular icosahedron.",
+   "look": "Follow the rim of one rectangle: it goes round the outside of a second and through the inside of the third.",
+   "credit": "Classical. The side ratio and the twelve corners are checked in the build script; the three rims are linked like Borromean rings.",
+   "tags": [
+    "icosahedron",
+    "golden ratio",
+    "Borromean",
+    "polyhedra"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/golden-rectangles.webp"
+  },
+  {
+   "id": "rhombic-dodecahedra",
+   "title": "Rhombic dodecahedra filling space",
+   "short": "Rhombic dodecahedra",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/rhombic-dodecahedra.json",
+   "note": "Each cell has twelve rhombic faces and meets twelve others face to face. Here is one cell (rust) in its nest, pulled slightly apart and with the front neighbours taken away.",
+   "look": "The rust cell sits deep in the hollow left by the missing ones.",
+   "credit": "These are the Voronoi cells of the face-centred cubic lattice, the space nearest to each ball in the cannonball packing. Four colours are enough: checked for the thirteen cells.",
+   "tags": [
+    "tiling",
+    "honeycomb",
+    "Voronoi cell",
+    "fcc lattice"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/rhombic-dodecahedra.webp"
+  },
+  {
+   "id": "kelvin-cells",
+   "title": "Kelvin's cells: truncated octahedra filling space",
+   "short": "Kelvin's cells",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/kelvin-cells.json",
+   "note": "Each cell has eight hexagons and six squares and meets fourteen others. The teal cells touch the middle one across hexagons and the pale ones across squares.",
+   "look": "The rust cell stands in front of a wall of teal ones, and the pale ones sit further out along the axes.",
+   "credit": "Lord Kelvin proposed slightly curved cells of this kind in 1887 as the foam of equal bubbles with least wall area; Weaire and Phelan found a better one in 1994. Flat-faced cells are drawn here.",
+   "tags": [
+    "tiling",
+    "honeycomb",
+    "foam",
+    "Kelvin",
+    "bcc lattice"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/kelvin-cells.webp"
+  },
+  {
+   "id": "csaszar-polyhedron",
+   "title": "Császár's polyhedron: a torus with no diagonals",
+   "short": "Császár polyhedron",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/csaszar-polyhedron.json",
+   "note": "Seven corners, fourteen triangles and one hole. Every pair of corners is joined by an edge, as in a tetrahedron; no ring built from flat triangles can have fewer corners.",
+   "look": "The speck of daylight low in the middle is the far end of the tunnel, which twists between the low corners.",
+   "credit": "After Ákos Császár, 'A polyhedron without diagonals', Acta Sci. Math. Szeged 13 (1949). Proportions chosen here for clearance; checked: 21 edges, V - E + F = 0, no face crosses another.",
+   "tags": [
+    "torus",
+    "polyhedron",
+    "complete graph",
+    "K7"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/csaszar-polyhedron.webp"
+  },
+  {
+   "id": "cube-diagonals",
+   "title": "A cube and its four long diagonals",
+   "short": "Cube diagonals",
+   "group": "Solids",
+   "kind": "scene",
+   "src": "examples/scenes/cube-diagonals.json",
+   "note": "The long diagonals join opposite corners and cross at the centre. Any two of them meet at the same angle, about 70.53 degrees.",
+   "look": "Each rod starts at a near corner and ends at a far one, and all four cross in the middle of the box.",
+   "credit": "Elementary geometry; the angle is arccos(1/3), checked in the build script.",
+   "tags": [
+    "cube",
+    "diagonals",
+    "equiangular lines"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cube-diagonals.webp"
+  },
+  {
+   "id": "cannonball-pile",
+   "title": "A pile of cannonballs: squares and triangles",
+   "short": "Cannonball pile",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/cannonball-pile.json",
+   "note": "Thirty balls stacked as a square pyramid, 16 + 9 + 4 + 1. The level layers are square grids; the sloping faces, one of them coloured, are the tighter triangular layers.",
+   "look": "The coloured face leans away from you as one flat sheet of ten balls.",
+   "credit": "Both layers belong to the same face-centred cubic packing. Thomas Hales proved that no packing of equal balls is denser (Annals of Mathematics 162, 2005). Contacts checked.",
+   "tags": [
+    "fcc",
+    "cannonball",
+    "Kepler conjecture",
+    "close packing"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cannonball-pile.webp"
+  },
+  {
+   "id": "fcc-packing-fragment",
+   "title": "Face-centred cubic: a block with its corner cut off",
+   "short": "fcc block",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/fcc-packing-fragment.json",
+   "note": "The faces of the cube show balls in squares with one in each middle. Slice off a corner and the cut, coloured here, is a triangle of fifteen balls packed as tightly as a layer can be.",
+   "look": "The coloured layer is a tilted flat cut that runs back into the block.",
+   "credit": "The density of the packing is π/√18, about 0.7405. Balls buried on all sides are left out of the drawing (10 of them). Contacts checked.",
+   "tags": [
+    "fcc",
+    "packing",
+    "density",
+    "Kepler conjecture"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/fcc-packing-fragment.webp"
+  },
+  {
+   "id": "twelve-spheres",
+   "title": "Twelve spheres around one: room to spare",
+   "short": "Twelve around one",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/twelve-spheres.json",
+   "note": "Twelve equal balls all touch the rust one in the middle, with their centres at the corners of an icosahedron. No two of the twelve touch each other.",
+   "look": "The rust ball shows through the gaps, one layer further in than the others.",
+   "credit": "The gap between neighbours is 0.103 of a radius (checked). That thirteen cannot touch was proved by Schütte and van der Waerden in 1953.",
+   "tags": [
+    "kissing number",
+    "icosahedron",
+    "spheres",
+    "Newton-Gregory"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/twelve-spheres.webp"
+  },
+  {
+   "id": "twelve-spheres-moving",
+   "title": "Twelve spheres on the move: from fcc to icosahedral",
+   "short": "fcc to icosahedral",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/twelve-spheres-moving.json",
+   "note": "Twelve equal balls move over the rust one in the middle without ever leaving it. They start as in the face-centred cubic packing, where each touches four neighbours, and end at the corners of an icosahedron, where none touch.",
+   "look": "The square openings close up to diamonds and then to pairs of triangles, while the rust ball stays deep inside.",
+   "credit": "Up to scale, this is the motion Buckminster Fuller called the jitterbug. Checked at 101 steps: all twelve keep touching the middle ball and no two overlap.",
+   "tags": [
+    "kissing number",
+    "fcc",
+    "icosahedron",
+    "jitterbug",
+    "slider"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/twelve-spheres-moving.webp"
+  },
+  {
+   "id": "twelve-fcc-hcp",
+   "title": "Twelve around one, two ways: fcc and hcp",
+   "short": "fcc and hcp twelves",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/twelve-fcc-hcp.json",
+   "note": "Both clusters have six balls round the middle one, three on top and three below. At the back (left) the lower three are turned half way round from the upper three; at the front (right) they lie straight below them.",
+   "look": "Compare the bottom three balls of the two clusters: one set looks out through the gaps, the other sits under the top set.",
+   "credit": "Neighbourhoods of a ball in the face-centred cubic and the hexagonal close packing. Checked: twelve touch the middle ball in each, and each has 24 further contacts.",
+   "tags": [
+    "fcc",
+    "hcp",
+    "kissing number",
+    "close packing"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/twelve-fcc-hcp.webp"
+  },
+  {
+   "id": "fcc-hcp-stacking",
+   "title": "Stacking layers: ABC against ABA",
+   "short": "ABC and ABA stacking",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/fcc-hcp-stacking.json",
+   "note": "Three close-packed layers, coloured by where they sit. In the left pile the third layer takes a new position, C, as in the face-centred cubic packing; in the right one it repeats the first, A, as in the hexagonal one.",
+   "look": "Look down the middle of the right pile: a straight shaft runs to the bottom. In the left one a ball closes it.",
+   "credit": "Standard description of the two close packings. Checked: no overlaps, neighbouring layers rest in each other's hollows, and the shaft is open only in ABA.",
+   "tags": [
+    "fcc",
+    "hcp",
+    "close packing",
+    "layers"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/fcc-hcp-stacking.webp"
+  },
+  {
+   "id": "tammes-12",
+   "title": "Twelve caps on a sphere (Tammes, N = 12)",
+   "short": "Tammes N = 12",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/tammes-12.json",
+   "note": "The largest twelve equal caps that fit on a sphere without overlapping. Their centres are the corners of an icosahedron, 63.43 degrees apart, and each cap touches five others.",
+   "look": "The rods between touching caps bow out over the ball, nearest where they cross the middle of the front.",
+   "credit": "Tammes (1930) asked for the best placing; N = 12 was settled by László Fejes Tóth in 1943. Separation arctan 2 and the thirty contacts are checked; the caps cover 0.896 of the sphere.",
+   "tags": [
+    "Tammes problem",
+    "sphere",
+    "icosahedron",
+    "spherical caps",
+    "contact graph"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/tammes-12.webp"
+  },
+  {
+   "id": "tammes-24",
+   "title": "Twenty-four touching balls on a sphere",
+   "short": "Tammes N = 24",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/tammes-24.json",
+   "note": "Twenty-four equal balls round a smaller one, each touching five others: the corners of a snub cube. Two are lifted off to show the ball in the middle. The colours mark the six squares, in opposite pairs.",
+   "look": "You look down into the nest, past the front ring of balls to the pale one at the bottom.",
+   "credit": "R. M. Robinson proved in 1961 that no 24 points on a sphere are further apart than these, 43.69 degrees (Math. Annalen 144). Contacts and angle checked.",
+   "tags": [
+    "Tammes problem",
+    "snub cube",
+    "spheres",
+    "chiral"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/tammes-24.webp"
+  },
+  {
+   "id": "atlas-tammes-best-n15",
+   "title": "Caps on a sphere (Tammes, N = 15)",
+   "short": "Tammes N = 15",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n15.json",
+   "note": "Fifteen equal caps, 53.66 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 30 pairs; a thicker rod carries more of the stress that holds the arrangement tight.",
+   "look": "Turn it to find the largest bare patches, then compare the thick and thin rods round them.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n15/. Checked here: separation, contacts and balance of the stress at every point. Best known, not proved best.",
+   "tags": [
+    "Tammes problem",
+    "sphere",
+    "spherical caps",
+    "contact graph",
+    "stress"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/atlas-tammes-best-n15.webp"
+  },
+  {
+   "id": "atlas-tammes-best-n16",
+   "title": "Caps on a sphere (Tammes, N = 16)",
+   "short": "Tammes N = 16",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n16.json",
+   "note": "Sixteen equal caps, 52.24 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 32 pairs; a thicker rod carries more of the stress that holds the arrangement tight.",
+   "look": "Follow a chain of rods from the front until it slips over the edge of the ball.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n16/. Checked here: separation, contacts and balance of the stress at every point. Best known, not proved best.",
+   "tags": [
+    "Tammes problem",
+    "sphere",
+    "spherical caps",
+    "contact graph",
+    "stress"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/atlas-tammes-best-n16.webp"
+  },
+  {
+   "id": "atlas-tammes-best-n17",
+   "title": "Caps on a sphere (Tammes, N = 17)",
+   "short": "Tammes N = 17",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/atlas-tammes-best-n17.json",
+   "note": "Seventeen equal caps, 51.09 degrees from centre to centre, in the best arrangement known. The rods join caps that touch, 34 pairs; a thicker rod carries more of the stress that holds the arrangement tight.",
+   "look": "The bare patches between caps differ in size, and the rods stand off the ball around them.",
+   "credit": "From the Atlas of critical configurations, /atlas/tammes/best-n17/. Checked here: separation, contacts and balance of the stress at every point. Best known, not proved best.",
+   "tags": [
+    "Tammes problem",
+    "sphere",
+    "spherical caps",
+    "contact graph",
+    "stress"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/atlas-tammes-best-n17.webp"
+  },
+  {
+   "id": "bowl-of-integers",
+   "title": "Soddy's bowl of integers",
+   "short": "Bowl of integers",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/bowl-of-integers.json",
+   "note": "Two balls of half the bowl's radius, six of a third in a ring round their waist, then ever smaller balls filling the gaps, each touching those around it. Measured from the bowl, every radius is one over a whole number: 1/2, 1/3, then 1/5, 1/6 and on.",
+   "look": "The small balls sit back in the pockets between the large ones, close to the wall of the bowl.",
+   "credit": "Frederick Soddy, 'The bowl of integers and the hexlet', Nature 139 (1937), 77-79. 68 balls, down to radius 1/9, computed from Soddy's relation; whole numbers and no overlaps are checked.",
+   "tags": [
+    "Apollonian packing",
+    "Soddy",
+    "hexlet",
+    "integers",
+    "spheres"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/bowl-of-integers.webp"
+  },
+  {
+   "id": "tetrahelix",
+   "title": "A rod of tetrahedra (the Boerdijk-Coxeter helix)",
+   "short": "Tetrahelix",
+   "group": "Packings",
+   "kind": "scene",
+   "src": "examples/scenes/tetrahelix.json",
+   "note": "Twelve regular tetrahedra glued face to face in a row. The outside faces make three ribbons, one colour each, that wind slowly round it, and no two corners ever come exactly in line along the rod.",
+   "look": "Three ribbons climb over the front and drop away behind; seen from the end, the corners never line up.",
+   "credit": "After A. H. Boerdijk (1952) and H. S. M. Coxeter. Each step turns by arccos(-2/3), about 131.81 degrees, which is not a rational part of a turn. All edges checked equal.",
+   "tags": [
+    "tetrahedron",
+    "helix",
+    "Boerdijk-Coxeter",
+    "tetrahelix"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/tetrahelix.webp"
+  },
+  {
+   "id": "torus",
+   "title": "A torus, rolled from a sheet",
+   "short": "Torus",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/torus.json",
+   "note": "A flat sheet closes into a tube, and the tube bends round into a torus. The two pairs of edges become the two coloured circles.",
+   "look": "Run it back: the short edges swing out toward you as the ring opens, and the seams come apart in depth.",
+   "credit": "Classical. The first half of the slider only bends the sheet; the second half has to stretch it, since a round torus is not flat. Drawn larger as it closes.",
+   "tags": [
+    "torus",
+    "gluing",
+    "developable"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/torus.webp"
+  },
+  {
+   "id": "mobius-band",
+   "title": "A Möbius band, and an arrow that comes back upside down",
+   "short": "Möbius band",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/mobius-band.json",
+   "note": "The arrow stands straight up from the band all the way along. After one trip round, 360 degrees, it is back where it began and points the other way; it takes a second trip to put it right.",
+   "look": "Follow the edge with your eye: it passes from the outer rim to the inner one and is a single closed curve.",
+   "credit": "August Ferdinand Möbius and Johann Benedict Listing (1858). Checked: the ends of the strip meet with a half twist and the normal returns reversed.",
+   "tags": [
+    "Möbius band",
+    "non-orientable",
+    "one-sided"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/mobius-band.webp"
+  },
+  {
+   "id": "hyperboloid-strings",
+   "title": "A hyperboloid made of straight strings",
+   "short": "String hyperboloid",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/hyperboloid-strings.json",
+   "note": "Turn the top ring and the strings between the two rings, all straight and of fixed length, pull in to a waist. Two families of lines lie on the same hyperboloid of one sheet.",
+   "look": "Follow one red string: it starts at the bottom ring and arrives at the top one more than a quarter turn further round, straight all the way.",
+   "credit": "Christopher Wren (1669) described the hyperboloid as a surface made of straight lines. String length 2.6, ring radius 1; each string is checked to lie on x² + z² = w² + (1 − w²)y²/h².",
+   "tags": [
+    "ruled surface",
+    "hyperboloid",
+    "quadric"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/hyperboloid-strings.webp"
+  },
+  {
+   "id": "villarceau-circles",
+   "title": "Slicing a torus: Villarceau circles",
+   "short": "Villarceau circles",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/villarceau-circles.json",
+   "note": "A plane through the centre of a torus cuts it in two rings when level and in two separate ovals when steep. In between, where it touches the torus twice, the cut is two crossing circles of equal size.",
+   "look": "Both circles lie flat in the one tilted plane, though each climbs over the ring on one side and passes under it on the other.",
+   "credit": "Yvon Villarceau (1848). The two circles have the radius of the core circle, which is checked here on the torus R = 1, r = 0.45, where the plane tilts by arcsin 0.45.",
+   "tags": [
+    "torus",
+    "section",
+    "circles"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/villarceau-circles.webp"
+  },
+  {
+   "id": "monkey-saddle",
+   "title": "A monkey saddle",
+   "short": "Monkey saddle",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/monkey-saddle.json",
+   "note": "A saddle for a monkey: two valleys for its legs and a third for its tail. At the centre the curvature is zero, and three ridges (red) and three valleys (blue) meet there.",
+   "look": "The rim goes up and down three times on its way round; the ridge nearest you hides the start of the valley behind it.",
+   "credit": "The graph y = 0.4(x³ − 3xz²), the real part of a cube.",
+   "tags": [
+    "saddle",
+    "critical point",
+    "curvature"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/monkey-saddle.webp"
+  },
+  {
+   "id": "whitney-umbrella",
+   "title": "The Whitney umbrella",
+   "short": "Whitney umbrella",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/whitney-umbrella.json",
+   "note": "Two sheets cross along the upright line, which stops at the marked point: there the two become one. No small push will remove such a pinch point.",
+   "look": "The two parabolas face each other front to back, and every straight ruling between them crosses the upright line.",
+   "credit": "Hassler Whitney (1944). The ruled surface x = uv, y = v², z = u, on which x² = z²y.",
+   "tags": [
+    "singularity",
+    "ruled surface",
+    "pinch point"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/whitney-umbrella.webp"
+  },
+  {
+   "id": "klein-bottle",
+   "title": "A Klein bottle from a turning figure eight",
+   "short": "Klein bottle",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/klein-bottle.json",
+   "note": "Carry a figure eight round a circle and give it half a turn on the way. It closes up into a Klein bottle, a surface with no inside, which crosses itself along the blue circle.",
+   "look": "At the open end you look down two tunnels side by side; follow them round and each turns into the other.",
+   "credit": "Felix Klein (1882); the figure-eight immersion is a standard one. The gluing (u + 2π, v) to (u, −v) is checked.",
+   "tags": [
+    "Klein bottle",
+    "non-orientable",
+    "immersion"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/klein-bottle.webp"
+  },
+  {
+   "id": "klein-bottle-halves",
+   "title": "A Klein bottle cut into two Möbius bands",
+   "short": "Klein bottle, halved",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/klein-bottle-halves.json",
+   "note": "The bottle is cut along its plane of symmetry and the halves are drawn apart. Each half is a Möbius band, whose rim is one closed curve; it still passes through itself where the neck meets the wall.",
+   "look": "The near half floats free in front of the far one, and between them you see inside the bottle, down the neck to the base.",
+   "credit": "Felix Klein (1882). The familiar bottle shape in a standard trigonometric form; checked that each half closes with a flip.",
+   "tags": [
+    "Klein bottle",
+    "Möbius band",
+    "cutting"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/klein-bottle-halves.webp"
+  },
+  {
+   "id": "roman-surface",
+   "title": "Steiner's Roman surface",
+   "short": "Roman surface",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/roman-surface.json",
+   "note": "The sphere under (x, y, z) to (yz, zx, xy), which sends opposite points to one point: a projective plane in space. It crosses itself along three segments that meet in the middle, and four planes touch it along whole circles.",
+   "look": "The three coloured segments cross at right angles in the middle of the solid, with each end pinched shut at the surface.",
+   "credit": "Jakob Steiner (1844). Checked: x²y² + y²z² + z²x² = xyz, opposite points of the sphere, and the four circles of contact.",
+   "tags": [
+    "projective plane",
+    "Steiner",
+    "quartic"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/roman-surface.webp"
+  },
+  {
+   "id": "boys-surface",
+   "title": "Boy's surface",
+   "short": "Boy's surface",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/boys-surface.json",
+   "note": "Grow a disc until every edge point meets the one opposite: the result is a projective plane, smooth everywhere, that crosses itself in space. The red curve is the edge of the disc.",
+   "look": "Three petals lean in over one another, one in front and two behind; move the slider up and each closes through its neighbour.",
+   "credit": "Werner Boy (1901); parametrised by Robert Bryant and Rob Kusner. Checked: opposite points of the unit circle have the same image, and the three-fold symmetry.",
+   "tags": [
+    "projective plane",
+    "immersion",
+    "Willmore"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/boys-surface.webp"
+  },
+  {
+   "id": "clebsch-cubic",
+   "title": "The Clebsch cubic and its 27 lines",
+   "short": "Clebsch cubic",
+   "group": "Surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/clebsch-cubic.json",
+   "note": "Every smooth cubic surface has 27 straight lines over the complex numbers. On this one, found by Clebsch, all 27 are real: twelve in red form a double-six, and the other fifteen are in blue.",
+   "look": "The rods run straight through curving tunnels: each one lies on the surface along its whole length and comes out at the back.",
+   "credit": "Alfred Clebsch (1871). Checked: all 27 lines lie on x₀ + … + x₄ = 0, x₀³ + … + x₄³ = 0, and each meets ten others.",
+   "tags": [
+    "cubic surface",
+    "27 lines",
+    "algebraic geometry"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/clebsch-cubic.webp"
+  },
+  {
+   "id": "catenoid",
+   "title": "The catenoid: a soap film between two rings",
+   "short": "Catenoid",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/catenoid.json",
+   "note": "Pull the rings apart and the film narrows. A second catenoid, drawn in blue, spans the same rings but is unstable. At 1.3255 radii the two become one, and past it no film joins the rings: only two flat discs are left.",
+   "look": "The blue surface hangs in the middle of the film, touching it only at the rings; watch the space between them close.",
+   "credit": "Leonhard Euler (1744). Checked: zero mean curvature, the greatest distance 1.3255, and that two discs already have less area from 1.0554 on.",
+   "tags": [
+    "catenoid",
+    "soap film",
+    "stability"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/catenoid.webp"
+  },
+  {
+   "id": "helicoid",
+   "title": "The helicoid",
+   "short": "Helicoid",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/helicoid.json",
+   "note": "A level line turns as it climbs the axis. The surface it sweeps is minimal, and apart from the plane it is the only ruled minimal surface.",
+   "look": "Follow the red edge: it comes toward you, passes in front of the axis and goes behind it, a half turn away from the blue one.",
+   "credit": "Shown to be minimal by Jean Baptiste Meusnier (1776); Eugène Catalan (1842) proved it the only ruled one besides the plane. Mean curvature checked numerically.",
+   "tags": [
+    "helicoid",
+    "ruled surface",
+    "helix"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/helicoid.webp"
+  },
+  {
+   "id": "catenoid-to-helicoid",
+   "title": "Bending a catenoid into a helicoid",
+   "short": "Catenoid to helicoid",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/catenoid-to-helicoid.json",
+   "note": "Cut the catenoid along a red line and it bends, without any stretching, into one turn of the helicoid. Every surface on the way is minimal, and each point keeps its normal direction.",
+   "look": "The two red edges part from each other in depth and slide in opposite directions, one up and one down.",
+   "credit": "The associate family of Pierre Ossian Bonnet. Checked at five angles: zero mean curvature and the same metric, cosh²v (du² + dv²).",
+   "tags": [
+    "associate family",
+    "isometry",
+    "catenoid",
+    "helicoid"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/catenoid-to-helicoid.webp"
+  },
+  {
+   "id": "enneper",
+   "title": "Enneper's surface",
+   "short": "Enneper's surface",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/enneper.json",
+   "note": "A minimal surface given by cubic polynomials. Near the centre it is a saddle; over a larger disc its edge curls round, and beyond radius √3 = 1.732 it passes through itself. Always drawn the same size.",
+   "look": "The two high ends of the red edge lean in toward each other over the top, while the two low ends, front and back, do the same underneath.",
+   "credit": "Alfred Enneper (1864). Checked: zero mean curvature, and that opposite edge points first meet at radius √3.",
+   "tags": [
+    "Enneper",
+    "self-intersection",
+    "polynomial"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/enneper.webp"
+  },
+  {
+   "id": "scherk-tower",
+   "title": "Scherk's saddle tower",
+   "short": "Scherk's tower",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/scherk-tower.json",
+   "note": "Two planes that cross, with the crossing line replaced by a tower of tunnels that run one way and then the other. It repeats for ever up and down, and further out the four wings are flatter and flatter.",
+   "look": "One tunnel runs toward you and the other across; the straight blue lines between them lie on the surface.",
+   "credit": "Heinrich Scherk (1834): sin y = sinh x sinh z. Checked: zero mean curvature, and every vertex on that equation.",
+   "tags": [
+    "Scherk",
+    "periodic",
+    "desingularisation"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/scherk-tower.webp"
+  },
+  {
+   "id": "trinoid",
+   "title": "A minimal surface with three ends",
+   "short": "Trinoid",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/trinoid.json",
+   "note": "A sphere with three points removed, bent into a minimal surface. Each end flares out like half a catenoid.",
+   "look": "Two bells open toward you and the third faces away; you see down two throats that meet in the middle.",
+   "credit": "Luquésio Jorge and William Meeks (1983). Closed-form Weierstrass integral, g = z², dh = z² dz/(z³ − 1)². Checked: zero mean curvature and three boundary curves on a sphere with three holes.",
+   "tags": [
+    "Jorge-Meeks",
+    "k-noid",
+    "ends"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/trinoid.webp"
+  },
+  {
+   "id": "costa",
+   "title": "Costa's surface",
+   "short": "Costa's surface",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/costa.json",
+   "note": "A torus with three points removed, stretched into a minimal surface that never crosses itself. Until Costa found it, the plane, the catenoid and the helicoid were the only complete ones without self-crossings known, apart from those that repeat for ever.",
+   "look": "On the right a tunnel runs in above the flat sheet and down into the bottom bell. Turn it over: from below, others lead up into the top one.",
+   "credit": "Celso Costa (1982); shown to be free of self-crossings by David Hoffman and William Meeks (1985). Drawn from Alfred Gray's formulas in Weierstrass functions; checked: zero mean curvature, and a torus with three holes.",
+   "tags": [
+    "Costa",
+    "embedded",
+    "genus 1",
+    "ends"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/costa.webp"
+  },
+  {
+   "id": "schwarz-p",
+   "title": "Schwarz's P surface: one cell",
+   "short": "Schwarz P",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/schwarz-p.json",
+   "note": "One cell of a minimal surface that repeats in three directions. Six openings, one in each face of the cube, lead to six more chambers like it.",
+   "look": "You look in through the near opening, across the chamber, and out through the ones behind it.",
+   "credit": "Hermann Amandus Schwarz (1865). Integrated from its Weierstrass data; checked: zero mean curvature, and a cell that is a sphere with six holes.",
+   "tags": [
+    "triply periodic",
+    "Schwarz",
+    "crystal"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/schwarz-p.webp"
+  },
+  {
+   "id": "gyroid",
+   "title": "The gyroid: one cubic cell",
+   "short": "Gyroid",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/gyroid.json",
+   "note": "A minimal surface with no straight lines and no mirror planes. It divides space into two mirror-image networks of tunnels, one on the sandy side and one on the blue side.",
+   "look": "Pick one tunnel and go in: it spirals away from you through the cube and never meets the tunnels of the other colour.",
+   "credit": "Alan Schoen (1970). The same Weierstrass data as Schwarz's P and D surfaces, turned by 51.985 degrees from P. Checked: zero mean curvature.",
+   "tags": [
+    "triply periodic",
+    "gyroid",
+    "crystal",
+    "chiral"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/gyroid.webp"
+  },
+  {
+   "id": "schwarz-d",
+   "title": "Schwarz's D surface: tunnels of the diamond",
+   "short": "Schwarz D",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/schwarz-d.json",
+   "note": "The D is for diamond: each side of this minimal surface is a network of tubes that branch four ways, like the bonds between carbon atoms in diamond.",
+   "look": "Four arms leave the middle chamber for alternate corners of the cube, some toward you and some away, like the arms of a tetrahedron.",
+   "credit": "Hermann Amandus Schwarz (1865). Integrated from its Weierstrass data; mean curvature checked numerically.",
+   "tags": [
+    "triply periodic",
+    "Schwarz",
+    "diamond"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/schwarz-d.webp"
+  },
+  {
+   "id": "schwarz-gyroid-family",
+   "title": "One surface bends into P, gyroid and D",
+   "short": "P, gyroid, D",
+   "group": "Minimal surfaces",
+   "kind": "scene",
+   "src": "examples/scenes/schwarz-gyroid-family.json",
+   "note": "A single patch bends without stretching from Schwarz's P surface (0 degrees) through the gyroid (52) to Schwarz's D surface (90). It stays minimal, and every point keeps its normal direction.",
+   "look": "At 90 degrees the coloured curves all become straight lines in space; at 0 each one lies in a mirror plane instead.",
+   "credit": "The associate family of Schwarz (1865) with the gyroid of Alan Schoen (1970), from the Weierstrass data 1/√(1 + 14w⁴ + w⁸). Mean curvature checked at four angles.",
+   "tags": [
+    "associate family",
+    "gyroid",
+    "Schwarz",
+    "isometry"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/schwarz-gyroid-family.webp"
+  },
+  {
+   "id": "cat1",
+   "title": "The critical catenoid",
+   "short": "Critical catenoid",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/cat1.json",
+   "ball": true,
+   "note": "The piece of a catenoid that meets the unit sphere at right angles along both edges. Area 5.2374.",
+   "look": "The waist hangs free in the middle of the ball while both red edges lie on the glass.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "catenoid"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/cat1.webp"
+  },
+  {
+   "id": "cat2",
+   "title": "The critical catenoid, covered 2 times",
+   "short": "Catenoid × 2",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/cat2.json",
+   "ball": true,
+   "note": "The critical catenoid run round twice: the same surface to look at, counted twice over. Area 10.4748.",
+   "look": "The waist hangs free in the middle of the ball while both red edges lie on the glass.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "catenoid"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/cat2.webp"
+  },
+  {
+   "id": "cat3",
+   "title": "The critical catenoid, covered 3 times",
+   "short": "Catenoid × 3",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/cat3.json",
+   "ball": true,
+   "note": "The critical catenoid run round three times: the same surface to look at, counted three times over. Area 15.7122.",
+   "look": "The waist hangs free in the middle of the ball while both red edges lie on the glass.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "catenoid"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/cat3.webp"
+  },
+  {
+   "id": "cat4",
+   "title": "The critical catenoid, covered 4 times",
+   "short": "Catenoid × 4",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/cat4.json",
+   "ball": true,
+   "note": "The critical catenoid run round four times: the same surface to look at, counted four times over. Area 20.9496.",
+   "look": "The waist hangs free in the middle of the ball while both red edges lie on the glass.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "catenoid"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/cat4.webp"
+  },
+  {
+   "id": "fhm_3-5",
+   "title": "Annulus with rotation 3/5",
+   "short": "Rotation 3/5",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_3-5.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis three times, and the shape repeats five times on the way. Area 16.2012.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_3-5.webp"
+  },
+  {
+   "id": "fhm_4-7",
+   "title": "Annulus with rotation 4/7",
+   "short": "Rotation 4/7",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_4-7.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis four times, and the shape repeats seven times on the way. Area 22.2984.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_4-7.webp"
+  },
+  {
+   "id": "fhm_5-8",
+   "title": "Annulus with rotation 5/8",
+   "short": "Rotation 5/8",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_5-8.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis five times, and the shape repeats eight times on the way. Area 26.4986.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_5-8.webp"
+  },
+  {
+   "id": "fhm_5-9",
+   "title": "Annulus with rotation 5/9",
+   "short": "Rotation 5/9",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_5-9.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis five times, and the shape repeats nine times on the way. Area 28.4927.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_5-9.webp"
+  },
+  {
+   "id": "fhm_6-11",
+   "title": "Annulus with rotation 6/11",
+   "short": "Rotation 6/11",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_6-11.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis six times, and the shape repeats eleven times on the way. Area 34.7249.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_6-11.webp"
+  },
+  {
+   "id": "fhm_7-12",
+   "title": "Annulus with rotation 7/12",
+   "short": "Rotation 7/12",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_7-12.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis seven times, and the shape repeats twelve times on the way. Area 38.4605.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_7-12.webp"
+  },
+  {
+   "id": "fhm_7-13",
+   "title": "Annulus with rotation 7/13",
+   "short": "Rotation 7/13",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_7-13.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis seven times, and the shape repeats thirteen times on the way. Area 40.9753.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_7-13.webp"
+  },
+  {
+   "id": "fhm_8-15",
+   "title": "Annulus with rotation 8/15",
+   "short": "Rotation 8/15",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/fhm_8-15.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. The edges and the middle curve each go round the axis eight times, and the shape repeats fifteen times on the way. Area 47.2359.",
+   "look": "Follow one red edge round the ball and see which sheets pass in front of it and which behind.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch found by Isabel Fernández, Laurent Hauswirth and Pablo Mira (Arch. Ration. Mech. Anal. 247, 2023).",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "FHM branch"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/fhm_8-15.webp"
+  },
+  {
+   "id": "out_2",
+   "title": "Annulus with rotation 2",
+   "short": "Rotation 2",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_2.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis twice and the middle curve once. Area 11.5754.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_2.webp"
+  },
+  {
+   "id": "out_3",
+   "title": "Annulus with rotation 3",
+   "short": "Rotation 3",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_3.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis three times and the middle curve twice. Area 16.8128.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_3.webp"
+  },
+  {
+   "id": "out_3-2",
+   "title": "Annulus with rotation 3/2",
+   "short": "Rotation 3/2",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_3-2.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis three times and the middle curve once, and the shape repeats twice on the way. Area 17.9133.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_3-2.webp"
+  },
+  {
+   "id": "out_4-3",
+   "title": "Annulus with rotation 4/3",
+   "short": "Rotation 4/3",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_4-3.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis four times and the middle curve once, and the shape repeats three times on the way. Area 24.2497.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_4-3.webp"
+  },
+  {
+   "id": "out_5-2",
+   "title": "Annulus with rotation 5/2",
+   "short": "Rotation 5/2",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_5-2.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve three times, and the shape repeats twice on the way. Area 28.3882.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_5-2.webp"
+  },
+  {
+   "id": "out_5-3",
+   "title": "Annulus with rotation 5/3",
+   "short": "Rotation 5/3",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_5-3.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve twice, and the shape repeats three times on the way. Area 29.4888.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_5-3.webp"
+  },
+  {
+   "id": "out_5-4",
+   "title": "Annulus with rotation 5/4",
+   "short": "Rotation 5/4",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_5-4.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis five times and the middle curve once, and the shape repeats four times on the way. Area 30.5826.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_5-4.webp"
+  },
+  {
+   "id": "out_6-5",
+   "title": "Annulus with rotation 6/5",
+   "short": "Rotation 6/5",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_6-5.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis six times and the middle curve once, and the shape repeats five times on the way. Area 36.9113.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_6-5.webp"
+  },
+  {
+   "id": "out_7-4",
+   "title": "Annulus with rotation 7/4",
+   "short": "Rotation 7/4",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_7-4.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis seven times and the middle curve three times, and the shape repeats four times on the way. Area 41.0642.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_7-4.webp"
+  },
+  {
+   "id": "out_7-5",
+   "title": "Annulus with rotation 7/5",
+   "short": "Rotation 7/5",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_7-5.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis seven times and the middle curve twice, and the shape repeats five times on the way. Area 42.1636.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_7-5.webp"
+  },
+  {
+   "id": "out_9-8",
+   "title": "Annulus with rotation 9/8",
+   "short": "Rotation 9/8",
+   "group": "Free boundary annuli",
+   "kind": "grid",
+   "src": "data/out_9-8.json",
+   "ball": true,
+   "note": "A free boundary minimal annulus: mean curvature zero, and square to the unit sphere along both edges. Each edge goes round the axis nine times and the middle curve once, and the shape repeats eight times on the way. Area 55.8724.",
+   "look": "See through one sheet to the next: the bands lie at different depths where a flat picture stacks them.",
+   "credit": "Rebuilt from its family parameters as on the Atlas; the area, the edges on the sphere and the closing of the seam were checked. On the branch the Atlas calls the outer band.",
+   "links": [
+    {
+     "label": "Minimal annuli in the Atlas",
+     "url": "/atlas/minimal-annuli/"
+    }
+   ],
+   "tags": [
+    "minimal surface",
+    "annulus",
+    "free boundary",
+    "Outer band"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/out_9-8.webp"
+  },
+  {
+   "id": "hopf-link",
+   "title": "The Hopf link",
+   "short": "Hopf link",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/hopf-link.json",
+   "note": "Two circles that pass through each other once: the simplest link. No bending will separate them without cutting.",
+   "look": "A good first link to fuse: each ring goes in front of the other at one crossing and behind it at the next.",
+   "credit": "Named after Heinz Hopf. Linking number computed: 1 in absolute value.",
+   "tags": [
+    "link",
+    "linking number"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/hopf-link.webp"
+  },
+  {
+   "id": "trefoil-tube",
+   "title": "The trefoil knot",
+   "short": "Trefoil",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/trefoil-tube.json",
+   "note": "The simplest knot that cannot be undone. It has three crossings, and no drawing of it has fewer.",
+   "look": "At each crossing the near strand stands well clear of the far one; go round once and you pass over, under, over, under, over, under.",
+   "credit": "Checked: the tube does not touch itself and its Alexander polynomial is t² − t + 1.",
+   "tags": [
+    "knot",
+    "trefoil"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/trefoil-tube.webp"
+  },
+  {
+   "id": "figure-eight-knot",
+   "title": "The figure-eight knot",
+   "short": "Figure-eight knot",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/figure-eight-knot.json",
+   "note": "The only knot with four crossings. It can be moved to its own mirror image, which the trefoil cannot, and the space around it has a hyperbolic geometry.",
+   "look": "Every strand dips from the near layer to the far one and back as it goes round, so each crossing shows plainly which strand is in front.",
+   "credit": "Robert Riley and William Thurston found the hyperbolic structure in the 1970s. Checked: Alexander polynomial t² − 3t + 1, and the tube is clear of itself.",
+   "tags": [
+    "knot",
+    "hyperbolic knot"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/figure-eight-knot.webp"
+  },
+  {
+   "id": "torus-knot-3-5",
+   "title": "The (3,5) torus knot",
+   "short": "(3,5) torus knot",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/torus-knot-3-5.json",
+   "note": "A curve that goes round the torus three times the long way and five times the short way before it closes.",
+   "look": "The red cord goes down through the hole five times; follow it in, under the ring and up again at the back.",
+   "credit": "Checked: the cord rests on the torus without touching itself, and has the Alexander polynomial of the (3,5) torus knot.",
+   "tags": [
+    "knot",
+    "torus knot"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/torus-knot-3-5.webp"
+  },
+  {
+   "id": "torus-knot-2-5",
+   "title": "The (2,5) torus knot",
+   "short": "(2,5) torus knot",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/torus-knot-2-5.json",
+   "note": "Twice round the long way and five times the short way. Seen from above it is a five-pointed star with five crossings, also called the cinquefoil.",
+   "look": "The two strands stay on opposite sides of the ring, one on top while the other is underneath.",
+   "credit": "Checked: the cord rests on the torus without touching itself, and has the Alexander polynomial of the (2,5) torus knot.",
+   "tags": [
+    "knot",
+    "torus knot"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/torus-knot-2-5.webp"
+  },
+  {
+   "id": "borromean-rings",
+   "title": "The Borromean rings",
+   "short": "Borromean rings",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/borromean-rings.json",
+   "note": "Three rings that cannot be pulled apart, although no two of them are linked: take any one away and the other two fall free.",
+   "look": "Blue goes round red, red round yellow and yellow round blue. In depth you can check each one for yourself.",
+   "credit": "Named after the arms of the Borromeo family. Checked: the three linking numbers are 0. Round circles cannot make this link; ovals can.",
+   "tags": [
+    "link",
+    "Brunnian",
+    "symmetry"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/borromean-rings.webp"
+  },
+  {
+   "id": "whitehead-link",
+   "title": "The Whitehead link",
+   "short": "Whitehead link",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/whitehead-link.json",
+   "note": "Two loops with linking number zero that still cannot be separated. The red loop goes through the ring once each way, with a twist in between.",
+   "look": "Count the red strands through the blue ring: one comes toward you and one goes away.",
+   "credit": "J. H. C. Whitehead (1930s). Checked: linking number 0, determinant 8, so the loops are not unlinked.",
+   "tags": [
+    "link",
+    "linking number"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/whitehead-link.webp"
+  },
+  {
+   "id": "trefoil-pages",
+   "title": "Surfaces spanning a trefoil, like the pages of a book",
+   "short": "Pages of the trefoil",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/trefoil-pages.json",
+   "note": "The surface has the trefoil as its only edge; it is a torus with one disc cut out. Turn the page: the surfaces sweep once round the knot and fill all of space, without ever meeting except along the knot.",
+   "look": "The sheet is stretched from near strands of the knot to far ones; as the page turns it swells out on one side, toward you and then away.",
+   "credit": "John Milnor (1968): the pages are arg(z² + w³) = constant in the 3-sphere, projected from a point on page 0. That page and those near it run off to infinity and are cut off here. The knot's Alexander polynomial is checked.",
+   "tags": [
+    "Seifert surface",
+    "fibred knot",
+    "Milnor fibration",
+    "open book"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/trefoil-pages.webp"
+  },
+  {
+   "id": "hopf-fibration",
+   "title": "The Hopf fibration",
+   "short": "Hopf fibration",
+   "group": "Knots and links",
+   "kind": "scene",
+   "src": "examples/scenes/hopf-fibration.json",
+   "note": "The 3-sphere is filled by circles, one for each point of an ordinary sphere, and any two are linked once. Here are nine on a torus, the one inside the torus (dark), and the one down the middle, which passes through infinity and so looks straight.",
+   "look": "Where the ring is cut away the coloured circles hang free in front of the dark one: follow any of them round and it is a perfect flat circle.",
+   "credit": "Heinz Hopf (1931), projected stereographically from (0, 0, 0, 1). Checked: the fibres are flat, lie on a round torus, and every two have linking number 1.",
+   "tags": [
+    "Hopf fibration",
+    "3-sphere",
+    "linking",
+    "stereographic projection"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/hopf-fibration.webp"
+  },
+  {
+   "id": "axes-unit-cube",
+   "title": "Coordinate axes and the unit cube",
+   "short": "Axes and cube",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/axes-unit-cube.json",
+   "note": "To reach (1, 1, 1): one step along x (red), one along y (teal), one up along z (gold). The box is the unit cube.",
+   "look": "The x axis comes out toward you and the point (1, 1, 1) is the corner of the box that is nearest in the starting view.",
+   "credit": "Right-handed axes with z up, as in most calculus books. (The scene files themselves have y up; see the scene format page.)",
+   "tags": [
+    "axes",
+    "cube",
+    "coordinates",
+    "orientation"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/axes-unit-cube.webp"
+  },
+  {
+   "id": "right-hand-rule",
+   "title": "The cross product and the right-hand rule",
+   "short": "Right-hand rule",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/right-hand-rule.json",
+   "note": "Curl the fingers of your right hand from a (red) to b (teal), the way the dark arrow turns, and your thumb points along a x b (gold). Its length is the area of the violet parallelogram.",
+   "look": "The gold arrow stands straight up out of the plane of the other two.",
+   "credit": "a = (1.55, 0.15, 0), b = (0.35, 1.25, 0); area 1.885. The gold arrow is drawn at three quarters of its length.",
+   "tags": [
+    "right-hand rule",
+    "cross product",
+    "vectors",
+    "orientation"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/right-hand-rule.webp"
+  },
+  {
+   "id": "line-and-plane",
+   "title": "A line through a plane",
+   "short": "Line and plane",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/line-and-plane.json",
+   "note": "A line (red) passes through a plane at one point, where the normal (gold) stands. The dark segment is the shadow of the line on the plane; the angle between line and plane is measured from it.",
+   "look": "Half of the line comes up toward you and half goes on behind the plane.",
+   "credit": "The angle here is 45.1 degrees, and the dashed line meets the plane at right angles. Checked in the build script.",
+   "tags": [
+    "vectors",
+    "line",
+    "plane",
+    "projection",
+    "normal"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/line-and-plane.webp"
+  },
+  {
+   "id": "triple-product",
+   "title": "The box spanned by three vectors",
+   "short": "Triple product",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/triple-product.json",
+   "note": "The volume of the box is |a . (b x c)|: the area of the violet base, |a x b|, times the height, which is the dashed line and not the length of c.",
+   "look": "The dashed line drops straight to the base while the gold edge leans away from it.",
+   "credit": "a = (1.7, 0.2, 0), b = (0.4, 1.5, 0), c = (0, 0.75, 1.3): base 2.47, height 1.30, volume 3.211. Checked both ways.",
+   "tags": [
+    "vectors",
+    "triple product",
+    "determinant",
+    "volume"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/triple-product.webp"
+  },
+  {
+   "id": "conic-sections",
+   "title": "Four cuts through a cone",
+   "short": "Conic sections",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/conic-sections.json",
+   "note": "A level plane cuts the cone in a circle (teal), a tilted one in an ellipse (gold), one parallel to the side of the cone in a parabola (red), and an upright one in the two branches of a hyperbola (violet).",
+   "look": "The curves wrap round the cone: the hyperbola lies on the near side, and the far arcs of the circle and ellipse show through.",
+   "credit": "The parabola plane is parallel to a side of the cone. That every curve lies on the cone, and the number of branches, are checked.",
+   "tags": [
+    "conic sections",
+    "cone",
+    "ellipse",
+    "parabola",
+    "hyperbola"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/conic-sections.webp"
+  },
+  {
+   "id": "cone-cut",
+   "title": "Tilt the plane: circle, ellipse, parabola, hyperbola",
+   "short": "Tilting the cut",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/cone-cut.json",
+   "note": "One plane cuts a cone while you tilt it. Level gives a circle, then ellipses; at 58 degrees the plane is parallel to the side of the cone and the cut is a parabola; steeper still it is a hyperbola.",
+   "look": "As the plane tips, the red curve lengthens down the near side of the cone toward you, and then opens at the bottom.",
+   "credit": "The cone has half angle 32 degrees, so the parabola comes at 58. Near 74 degrees the plane goes through the tip, and the hyperbola becomes two crossing lines.",
+   "tags": [
+    "conic sections",
+    "cone",
+    "ellipse",
+    "parabola",
+    "hyperbola",
+    "slider"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cone-cut.webp"
+  },
+  {
+   "id": "dandelin-spheres",
+   "title": "Dandelin's two balls in a cone",
+   "short": "Dandelin spheres",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/dandelin-spheres.json",
+   "note": "A slanted plane cuts a cone in an ellipse. One ball fits above the plane and one below, each touching the cone along a gold ring and the plane at a red point; those two points are the foci.",
+   "look": "The balls sit in the cone in front of its back wall, with the plane passing between them.",
+   "credit": "Germinal Pierre Dandelin, 1822. From any point of the ellipse the two red distances add up to the gold length between the rings: checked at 72 points. The front of the cone is left out.",
+   "tags": [
+    "conic sections",
+    "ellipse",
+    "foci",
+    "cone",
+    "Dandelin"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/dandelin-spheres.webp"
+  },
+  {
+   "id": "tangent-plane",
+   "title": "A plane touching a dome",
+   "short": "Tangent plane",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/tangent-plane.json",
+   "note": "The tangent plane to z = f(x, y) at one point, with the normal arrow standing on it. Here the surface curves down in every direction, so the plane touches it at that point only.",
+   "look": "The plane clears the dome everywhere but at the red point, and the gap widens toward its corners.",
+   "credit": "f(x, y) = 1.25 - 0.42 x² - 0.30 y². That the plane stays above the surface is checked in the build script.",
+   "tags": [
+    "calculus",
+    "tangent plane",
+    "partial derivatives",
+    "normal"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/tangent-plane.webp"
+  },
+  {
+   "id": "saddle-curvature",
+   "title": "A saddle and its two principal curves",
+   "short": "Saddle",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/saddle-curvature.json",
+   "note": "The surface z = 0.55 (x² - y²) bends up most steeply along the red curve and down along the teal one. The circle that fits each curve best at the middle is drawn too: one above the surface, one below.",
+   "look": "The two circles touch the saddle at the same point from opposite sides, at right angles to each other.",
+   "credit": "Each circle has radius 1 / (2 x 0.55) = 0.91, one over the principal curvature. The curvatures are equal and opposite, so the mean curvature at the middle is 0.",
+   "tags": [
+    "calculus",
+    "curvature",
+    "saddle",
+    "osculating circle"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/saddle-curvature.webp"
+  },
+  {
+   "id": "contour-map",
+   "title": "A contour map that stands up",
+   "short": "Contour map",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/contour-map.json",
+   "note": "Level curves of a function with two hills, each hung at its own height above the page. Seen from straight above with one eye it is an ordinary flat contour map.",
+   "look": "With both eyes the flat map rises into two hills, the red curves nearest to you.",
+   "credit": "Nine levels, 0.15 apart, of a sum of two Gaussian bumps. The points are solved onto their levels in the build script.",
+   "tags": [
+    "calculus",
+    "level curves",
+    "contour map"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/contour-map.webp"
+  },
+  {
+   "id": "gradient-field",
+   "title": "A surface, its level curves and its gradient",
+   "short": "Gradient field",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/gradient-field.json",
+   "note": "Level curves drawn on the surface and again on the map below it. The arrows on the map are the gradient: they point uphill, square to the level curves.",
+   "look": "The surface floats a clear distance above the map, and each curve hangs straight over its own shadow.",
+   "credit": "Four level curves of a sum of two Gaussian bumps; arrows from central differences, longer where the surface is steeper. That they cross the curves at right angles is checked.",
+   "tags": [
+    "calculus",
+    "gradient",
+    "level curves",
+    "vector field"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/gradient-field.webp"
+  },
+  {
+   "id": "solid-of-revolution",
+   "title": "Turning a region into a solid",
+   "short": "Solid of revolution",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/solid-of-revolution.json",
+   "note": "The leaf between y = x² and y = √x turns about the x axis. Its upper edge sweeps out the teal outside, its lower edge the gold inside, and the red leaf is the region itself.",
+   "look": "The red leaf tips away from you over the back, passes underneath and comes up at the front, leaving the solid behind it.",
+   "credit": "A full turn has volume 3π/10. By Pappus that is the area, 1/3, times the distance its centre of mass travels; both are checked. Lengths along the axis are drawn twice as long as radii.",
+   "tags": [
+    "calculus",
+    "volume",
+    "solid of revolution",
+    "Pappus",
+    "slider"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/solid-of-revolution.webp"
+  },
+  {
+   "id": "washers",
+   "title": "A solid of revolution cut into washers",
+   "short": "Washers",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/washers.json",
+   "note": "The region between y = x² and y = √x, turned about the x axis and built from eight washers. A quarter is cut away to show the rectangles (red) that sweep them out.",
+   "look": "Look in through the cut: the hole widens toward the right, and each washer has its own thickness and depth.",
+   "credit": "Exact volume 3π/10 = 0.9425; the eight washers here, measured at their middles, give 0.9506. Lengths along the axis are drawn 2.2 times as long as radii, to spread the washers out.",
+   "tags": [
+    "calculus",
+    "volume",
+    "solid of revolution",
+    "washers"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/washers.webp"
+  },
+  {
+   "id": "shells",
+   "title": "The same idea with cylindrical shells",
+   "short": "Shells",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/shells.json",
+   "note": "A dome under y = 1.65 - 1.5 x², turned about the vertical axis and built from six nested shells. A quarter is cut away: each red strip sweeps out one shell.",
+   "look": "The shells step down toward you like a round staircase, one tube inside the next.",
+   "credit": "Exact volume 2.8274; the six shells, with heights taken at their middles, give 2.8602. Both are computed in the build script.",
+   "tags": [
+    "calculus",
+    "volume",
+    "solid of revolution",
+    "cylindrical shells"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/shells.webp"
+  },
+  {
+   "id": "two-cylinders",
+   "title": "Where two cylinders meet",
+   "short": "Two cylinders",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/two-cylinders.json",
+   "note": "The part common to two equal round cylinders that cross at right angles (the Steinmetz solid). Each patch belongs to one of the cylinders, and every level slice is a square.",
+   "look": "The four creases run like the seams of a tent, and the rods of each cylinder carry on past the solid toward you and away.",
+   "credit": "For radius 1 the volume is 16/3: no π. Known to Archimedes. Computed here from the square slices of area 4(1 - y²).",
+   "tags": [
+    "calculus",
+    "volume",
+    "cylinders",
+    "Steinmetz solid"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/two-cylinders.webp"
+  },
+  {
+   "id": "riemann-columns",
+   "title": "Columns under a surface",
+   "short": "Riemann columns",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/riemann-columns.json",
+   "note": "A double integral as a sum: thirty-six columns, each as tall as the surface is over the middle of its square. The surface itself is the red net.",
+   "look": "The net dips below the near edge of some column tops and rises above the far edge, crossing each top through its middle.",
+   "credit": "z = 1.2 + 0.5 sin(1.25x + 0.4) + 0.55 cos(1.5y - 0.3) on a square of side 2.7. Volume 11.2832; the columns give 11.3270.",
+   "tags": [
+    "calculus",
+    "double integral",
+    "Riemann sum"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/riemann-columns.webp"
+  },
+  {
+   "id": "spherical-coordinates",
+   "title": "Spherical coordinates",
+   "short": "Spherical coordinates",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/spherical-coordinates.json",
+   "note": "A point by its distance from the origin (red), its angle down from the z axis (gold) and its angle round from the x axis (teal). The dashed line drops to the xy plane.",
+   "look": "The gold quarter disc stands up from the floor and swings out toward you, with the point on its rim.",
+   "credit": "Drawn for rho = 1.6, theta = 68 degrees, phi = 48 degrees, with theta measured round from x and phi down from z, as in most American calculus books. Physics books often swap the two letters.",
+   "tags": [
+    "calculus",
+    "coordinates",
+    "sphere",
+    "angles"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/spherical-coordinates.webp"
+  },
+  {
+   "id": "frenet-frame",
+   "title": "The moving frame along a helix",
+   "short": "Frenet frame",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/frenet-frame.json",
+   "note": "At five points of a helix: the tangent T (red), the normal N (teal), which points at the axis, and the binormal B (gold), square to both.",
+   "look": "The teal arrows all point in at one vertical line, from the front of the coil and from the back.",
+   "credit": "Helix of radius 1 rising 0.42 per radian: curvature 0.850 and torsion 0.357, the same at every point. The Frenet equations are checked by differences.",
+   "tags": [
+    "calculus",
+    "curves",
+    "Frenet frame",
+    "curvature",
+    "torsion",
+    "helix"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/frenet-frame.webp"
+  },
+  {
+   "id": "random-walk-3d",
+   "title": "A random walk in space",
+   "short": "Random walk",
+   "group": "For class",
+   "kind": "scene",
+   "src": "examples/scenes/random-walk-3d.json",
+   "note": "160 steps of length 1, each in a random direction, coloured in order: teal, green, gold, red. After n steps such a walk is typically about √n from its start, here about 13; this one ended 11 away.",
+   "look": "From the front the path seems to cross itself again and again; with depth nearly every crossing is one strand passing well behind another.",
+   "credit": "Generated with a fixed seed (Python random, 2026); directions uniform on the sphere.",
+   "tags": [
+    "random walk",
+    "probability",
+    "generated"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/random-walk-3d.webp"
+  },
+  {
+   "id": "cubic-lattices",
+   "title": "Three cubic crystal cells",
+   "short": "Cubic cells",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/cubic-lattices.json",
+   "note": "Simple cubic (front left), body-centred (front right) and face-centred (behind, on top). Grey atoms sit at the corners of each cell; the coloured ones are what the other two add.",
+   "look": "The middle atom of the second cube floats inside it, while the six extra atoms of the third lie exactly in its faces.",
+   "credit": "Standard crystallography, for example Ashcroft and Mermin, Solid State Physics (1976), chapter 4. A drawing: the cells have the same edge and the atoms are small so that you can see through.",
+   "tags": [
+    "crystal",
+    "lattice",
+    "unit cell"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cubic-lattices.webp"
+  },
+  {
+   "id": "methane",
+   "title": "Methane",
+   "short": "Methane",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/methane.json",
+   "note": "One carbon atom (the large ball) and four hydrogens at the corners of a regular tetrahedron. Every H-C-H angle is 109.47 degrees.",
+   "look": "One hydrogen comes toward you and one goes away: the angles look unequal on the page and equal once the molecule has depth.",
+   "credit": "The angle is arccos(-1/3). C-H bond 1.087 angstrom, the usual experimental value (NIST CCCBDB). Balls are not to scale. Computed here.",
+   "tags": [
+    "molecule",
+    "tetrahedron",
+    "chemistry"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/methane.webp"
+  },
+  {
+   "id": "sodium-chloride",
+   "title": "Table salt",
+   "short": "Salt",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/sodium-chloride.json",
+   "note": "Twenty-seven ions of a salt crystal: chloride large and green, sodium small and violet. Inside a crystal each has six neighbours of the other kind, like the one in the middle here.",
+   "look": "Take the view down the body diagonal: the ions part into sheets, one behind the other, all chloride and then all sodium.",
+   "credit": "Rock-salt structure, W. L. Bragg (1913); cell edge 5.64 angstrom. The ratio of the balls is that of the ionic radii 1.81 and 1.02 angstrom (Shannon 1976), both halved so that you can see in. Computed here.",
+   "tags": [
+    "crystal",
+    "salt",
+    "ionic"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/sodium-chloride.webp"
+  },
+  {
+   "id": "diamond",
+   "title": "Diamond",
+   "short": "Diamond",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/diamond.json",
+   "note": "Eight cells of a diamond crystal. Every carbon atom has four neighbours, 1.54 angstrom away, at the corners of a tetrahedron.",
+   "look": "Take the view down a channel: what looks like a solid block opens into straight six-sided tunnels running away from you.",
+   "credit": "Diamond structure, W. H. and W. L. Bragg (1913); cell edge 3.567 angstrom. Coordinates and bond counts computed and checked here.",
+   "tags": [
+    "crystal",
+    "carbon",
+    "tetrahedral"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/diamond.webp"
+  },
+  {
+   "id": "graphite",
+   "title": "Graphite",
+   "short": "Graphite",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/graphite.json",
+   "note": "Three sheets of carbon atoms. In a sheet the atoms are 1.42 angstrom apart; from sheet to sheet it is 3.36 angstrom, and the sheets hold on to each other only weakly.",
+   "look": "From above, the middle sheet is shifted: half of its atoms sit under atoms and half under the centres of rings, and with depth you can tell the sheets apart.",
+   "credit": "Cell edges 2.464 and 6.711 angstrom from P. Trucano and R. Chen, \"Structure of graphite by neutron diffraction\", Nature 258 (1975), 136. Coordinates computed here.",
+   "tags": [
+    "crystal",
+    "carbon",
+    "layers"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/graphite.webp"
+  },
+  {
+   "id": "buckminsterfullerene",
+   "title": "Buckminsterfullerene",
+   "short": "C60",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/buckminsterfullerene.json",
+   "note": "Sixty carbon atoms in a hollow ball about 7 angstrom across, with the pattern of a football. Red rods are the 30 shorter bonds, shared by two hexagons.",
+   "look": "It is a cage with nothing in it: look through a near hexagon to the inside of the far wall.",
+   "credit": "H. W. Kroto and others, Nature 318 (1985), 162. Bond lengths 1.401 and 1.458 angstrom from K. Hedberg and others, Science 254 (1991), 410 (electron diffraction of the gas); the coordinates are solved from them here.",
+   "tags": [
+    "molecule",
+    "carbon",
+    "polyhedron"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/buckminsterfullerene.webp"
+  },
+  {
+   "id": "ice",
+   "title": "Ordinary ice",
+   "short": "Ice",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/ice.json",
+   "note": "Water molecules in ice: red oxygens, white hydrogens. Thick rods are bonds within a molecule; the thin blue ones are hydrogen bonds to the next.",
+   "look": "Look down the hexagonal tunnel: that open space makes ice lighter than water.",
+   "credit": "Ice Ih, drawn with ideal tetrahedral angles and every O-O distance 2.76 angstrom. Which way each molecule points is random within the ice rules (one hydrogen on each bond, two on each oxygen): L. Pauling, J. Am. Chem. Soc. 57 (1935), 2680. A computed model, not measured positions.",
+   "tags": [
+    "crystal",
+    "water",
+    "hydrogen bond"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/ice.webp"
+  },
+  {
+   "id": "quartz",
+   "title": "The spiral inside quartz",
+   "short": "Quartz",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/quartz.json",
+   "note": "Quartz is built from tetrahedra: a silicon at the centre of each, an oxygen at every corner, each corner shared by two. Two of its chains are picked out here.",
+   "look": "The two chains climb round an open shaft like a double spiral stair.",
+   "credit": "Room-pressure positions from L. Levien, C. T. Prewitt and D. J. Weidner, \"Structure and elastic properties of quartz at pressure\", American Mineralogist 65 (1980), 920, space group P3221. Si-O distances and shared corners checked here.",
+   "tags": [
+    "crystal",
+    "mineral",
+    "chirality",
+    "helix"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/quartz.webp"
+  },
+  {
+   "id": "alanine",
+   "title": "A molecule and its mirror image",
+   "short": "Two hands of alanine",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/alanine.json",
+   "note": "Alanine and its reflection: living things build their proteins from the left one. Grey is carbon, blue nitrogen, red oxygen and pale hydrogen.",
+   "look": "Try to turn the right one in your head until it lies on the left one: in depth you can see that something always ends up on the wrong side.",
+   "credit": "L-alanine, ideal coordinates of component ALA in the wwPDB Chemical Component Dictionary (CC0); the other molecule is its reflection, D-alanine. Handedness checked here by the sign of a triple product.",
+   "tags": [
+    "molecule",
+    "chirality",
+    "amino acid"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/alanine.webp"
+  },
+  {
+   "id": "orbital-4f",
+   "title": "A 4f orbital of hydrogen",
+   "short": "4f orbital",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/orbital-4f.json",
+   "note": "The 4f state whose angular part is xyz. Each lobe is where the wave function is at least three tenths of its largest value; the two colours are its two signs.",
+   "look": "On the page the lobes pile up; in depth four stand in front and four behind, at the corners of a cube.",
+   "credit": "Exact solution of the Schrödinger equation for hydrogen: r³ exp(-r/4a) xyz/r³. The surface is solved for along each direction and checked here.",
+   "tags": [
+    "quantum",
+    "hydrogen",
+    "orbital",
+    "isosurface"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/orbital-4f.webp"
+  },
+  {
+   "id": "orbital-3d",
+   "title": "A 3d orbital of hydrogen",
+   "short": "3d orbital",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/orbital-3d.json",
+   "note": "The 3d state called z squared: two lobes of one sign along the axis and a ring of the other sign around the middle. The surface is where the wave function is a fifth of its largest value.",
+   "look": "The ring passes in front of the waist and behind it without touching the lobes.",
+   "credit": "Exact solution of the Schrödinger equation for hydrogen: r² exp(-r/3a) (3 cos² - 1). The surface is solved for along each direction and checked here.",
+   "tags": [
+    "quantum",
+    "hydrogen",
+    "orbital",
+    "isosurface"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/orbital-3d.webp"
+  },
+  {
+   "id": "double-helix",
+   "title": "The double helix",
+   "short": "DNA",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/double-helix.json",
+   "note": "Seventeen base pairs of B-form DNA, a little over a turn and a half: two backbones, and flat base pairs stacked 3.4 angstrom apart, each turned 36 degrees from the last. Gold pairs are A with T, grey pairs G with C.",
+   "look": "The two grooves are not equal: follow the wide one and the narrow one round to the back.",
+   "credit": "A model from published numbers: flat base pairs in the standard frame of W. K. Olson and others, J. Mol. Biol. 313 (2001), 229, with the fibre values of rise and twist (3.38 angstrom, 36 degrees). The backbone runs through the mean place of the phosphates in PDB entry 1LCD. Structure: J. D. Watson and F. H. C. Crick, Nature 171 (1953), 737.",
+   "tags": [
+    "DNA",
+    "helix",
+    "molecule",
+    "biology"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/double-helix.webp"
+  },
+  {
+   "id": "ubiquitin",
+   "title": "A small protein: ubiquitin",
+   "short": "Ubiquitin",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/ubiquitin.json",
+   "note": "The chain of ubiquitin, 76 amino acids long, found in almost every cell with a nucleus. Red ribbons are helices, blue arrows are the strands of a sheet.",
+   "look": "The long helix lies across the front of the sheet, clear of it, with the strands curving behind.",
+   "credit": "Measured: PDB entry 1UBI (X-ray), R. Ramage and others, Biochem. J. 299 (1994), 151. PDB data are free of copyright (CC0). The ribbon is drawn through the measured alpha carbons.",
+   "tags": [
+    "protein",
+    "biology",
+    "molecule",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/ubiquitin.webp"
+  },
+  {
+   "id": "lac-repressor",
+   "title": "A protein reading DNA",
+   "short": "Lac repressor on DNA",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/lac-repressor.json",
+   "note": "The DNA-binding end of the lac repressor (red), the switch that turns off the milk-sugar genes of the bacterium E. coli, on eleven base pairs of its DNA.",
+   "look": "One helix of the protein lies deep in the wide groove, where it can feel the edges of the base pairs; the rest of the protein stays outside.",
+   "credit": "Measured: PDB entry 1LCD, first model (NMR in solution with restrained dynamics), V. P. Chuprina and others, J. Mol. Biol. 234 (1993), 446. PDB data are free of copyright (CC0).",
+   "tags": [
+    "protein",
+    "DNA",
+    "biology",
+    "measured"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/lac-repressor.webp"
+  },
+  {
+   "id": "gramicidin",
+   "title": "A channel through a membrane",
+   "short": "Gramicidin channel",
+   "group": "Atoms and crystals",
+   "kind": "scene",
+   "src": "examples/scenes/gramicidin.json",
+   "note": "Gramicidin A, an antibiotic made by a soil bacterium. Two short chains, end to end, coil into a tube just wide enough for a line of water molecules and single ions.",
+   "look": "Look down the pore: the backbone is only the wall of the tube, and the hole runs straight through both halves.",
+   "credit": "Measured: PDB entry 1GRM (NMR), A. L. Lomize, V. Yu. Orekhov and A. S. Arseniev, Biol. Membr. (USSR) 18 (1992), 182. The coil is the running mean of the measured backbone; grey pegs are its C=O bonds. PDB data are free of copyright (CC0).",
+   "tags": [
+    "protein",
+    "antibiotic",
+    "helix",
+    "measured"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/gramicidin.webp"
+  },
+  {
+   "id": "lorenz-attractor",
+   "title": "The Lorenz attractor",
+   "short": "Lorenz",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/lorenz-attractor.json",
+   "note": "Nineteen units of time on one path of the Lorenz equations, a stripped-down model of rising warm air. It circles one wing (red), then the other (blue), and never repeats.",
+   "look": "The wings are thin leaves set at an angle to each other, and the path slips from one to the other where they meet near the bottom.",
+   "credit": "E. N. Lorenz, \"Deterministic nonperiodic flow\", J. Atmospheric Sciences 20 (1963), 130; sigma 10, rho 28, beta 8/3. Computed here by fourth-order Runge-Kutta, step 0.0025, checked against half the step over five units of time; as with any chaotic path, the later turns are typical, not exact.",
+   "tags": [
+    "chaos",
+    "attractor",
+    "differential equation"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/lorenz-attractor.webp"
+  },
+  {
+   "id": "rossler-attractor",
+   "title": "The Rössler attractor",
+   "short": "Rössler",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/rossler-attractor.json",
+   "note": "A path that spirals outward on a flat disc (blue), is thrown up when it gets too wide (red), and folds back into the middle.",
+   "look": "Follow the red part: it lifts off the disc, turns over and lands inside the spiral, a stretch and a fold that make the motion chaotic.",
+   "credit": "O. E. Rössler, \"An equation for continuous chaos\", Physics Letters A 57 (1976), 397; a = b = 0.2, c = 5.7. Heights are drawn at three quarters of their size. Computed here by fourth-order Runge-Kutta, step 0.005, checked against half the step.",
+   "tags": [
+    "chaos",
+    "attractor",
+    "differential equation"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/rossler-attractor.webp"
+  },
+  {
+   "id": "dipole-field",
+   "title": "The field round a magnetised ball",
+   "short": "Dipole field",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/dipole-field.json",
+   "note": "Field lines of a ball magnetised along its axis, the short rod: two nested families of eight. The Earth's field is close to this shape.",
+   "look": "The lines form two cages, one inside the other, and the near lines stand well clear of the ball.",
+   "credit": "Exact: along a line of a point dipole the distance is r = L sin²(angle from the axis), here with L = 2.2 and 3.6 radii (J. D. Jackson, Classical Electrodynamics, chapter 5). Each line is checked here against the field.",
+   "tags": [
+    "magnetism",
+    "field lines",
+    "dipole"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/dipole-field.webp"
+  },
+  {
+   "id": "radiation-belt",
+   "title": "A proton trapped by the Earth",
+   "short": "Radiation belt",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/radiation-belt.json",
+   "note": "One charged particle in a magnetic field shaped like the Earth's. It spirals along a field line, is turned back north and south of the equator where the field grows stronger, and drifts slowly round the planet: that is how the Van Allen belts hold their particles.",
+   "look": "The spiral wraps the Earth in a cage: see it pass behind the planet and come round in front again.",
+   "credit": "Computed here: a positive particle in a pure dipole field, starting three Earth radii out, by fourth-order Runge-Kutta, step 0.004. Its speed and its canonical angular momentum about the axis stay constant. The spiral is far wider than that of most trapped protons, so that you can see it. The belts: J. A. Van Allen and others, Jet Propulsion 28 (1958), 588.",
+   "tags": [
+    "magnetism",
+    "charged particle",
+    "space",
+    "Earth"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/radiation-belt.webp"
+  },
+  {
+   "id": "rutherford-scattering",
+   "title": "Bouncing off a nucleus",
+   "short": "Rutherford scattering",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/rutherford-scattering.json",
+   "note": "Three rings of alpha particles come in side by side and are pushed away by a gold nucleus, the ball in the middle. The closer the aim, the sharper the turn: the innermost ring is turned back through 132 degrees.",
+   "look": "The paths open like a flower toward you, away from you and to the sides; only depth tells which petals point where.",
+   "credit": "Computed here: motion under a 1/r repulsion, fourth-order Runge-Kutta, energy and angular momentum checked. The angle of turn agrees with E. Rutherford, Philosophical Magazine 21 (1911), 669: tan(half angle) = d/2b. Lengths are in units of d, the closest approach of a head-on hit; the nucleus itself would be too small to see.",
+   "tags": [
+    "physics",
+    "scattering",
+    "Kepler",
+    "nucleus"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/rutherford-scattering.webp"
+  },
+  {
+   "id": "double-pendulum",
+   "title": "Three pendulums, a hair apart",
+   "short": "Double pendulum",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/double-pendulum.json",
+   "note": "The path of the tip of a double pendulum, with time as the third direction, from the far square to the near one: six seconds. Three copies start in a row, each less than one degree from the next.",
+   "look": "Far away the three threads run as one; as they come toward you they part, and by the front they have nothing to do with each other.",
+   "credit": "Computed here: two equal point masses on arms of one metre, no friction, let go from rest at 115 and 132 degrees from hanging. Fourth-order Runge-Kutta, step 0.001 s, checked against half the step; energy constant to a millionth of a joule per kilogram.",
+   "tags": [
+    "chaos",
+    "mechanics",
+    "pendulum"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/double-pendulum.webp"
+  },
+  {
+   "id": "light-wave",
+   "title": "A light wave",
+   "short": "Light wave",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/light-wave.json",
+   "note": "Plane-polarised light, coming toward you along the arrow. The electric field (red) swings up and down, the magnetic field (blue) from side to side, in step.",
+   "look": "The two waves stand at right angles to each other and to the way the light goes, which no flat drawing can show.",
+   "credit": "The plane-wave solution of Maxwell's equations; checked here that E cross B points along the travel. A drawing of field strength along one line: nothing in the light itself moves sideways.",
+   "tags": [
+    "light",
+    "electromagnetism",
+    "wave"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/light-wave.webp"
+  },
+  {
+   "id": "drum-mode",
+   "title": "One note of a drum",
+   "short": "Drum",
+   "group": "Motion and fields",
+   "kind": "scene",
+   "src": "examples/scenes/drum-mode.json",
+   "note": "A drumhead at the top of its swing in one of its pure tones: red is up, blue is down, and half a cycle later they change places. The drawn circle and the line across it never move.",
+   "look": "The surface goes through the level of the rim exactly along the inner circle and the line across it.",
+   "credit": "The solution J1(kr) cos(angle) of the wave equation on a disc, with k at the second zero of J1, 7.0156. Heights are exaggerated. Zeros and equation checked here.",
+   "tags": [
+    "sound",
+    "vibration",
+    "wave"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/drum-mode.webp"
+  },
+  {
+   "id": "inner-solar-system",
+   "title": "The inner planets and Halley's comet",
+   "short": "Inner solar system",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/inner-solar-system.json",
+   "note": "Orbits of Mercury, Venus, Earth and Mars, with each planet where it was on 1 January 2000, and the path of Halley's comet, the open curve, drawn at its nearest to the Sun with its tail. Orbits are to scale, the bodies are not.",
+   "look": "The four planets keep almost to one plane, while the comet climbs up through it, rounds the Sun above it and drops away below (thin lines measure its height).",
+   "credit": "Planets: mean elements at J2000, E. M. Standish, \"Keplerian elements for approximate positions of the major planets\", JPL Solar System Dynamics. Comet 1P/Halley: elements after its 1986 return, JPL Small-Body Database. Computed and checked here.",
+   "tags": [
+    "astronomy",
+    "orbits",
+    "planets",
+    "comet"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/inner-solar-system.webp"
+  },
+  {
+   "id": "big-dipper",
+   "title": "The Big Dipper in depth",
+   "short": "Big Dipper",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/big-dipper.json",
+   "note": "The seven stars of the Big Dipper, or Plough, at their measured distances, seen from the Earth. A thin line runs along the line of sight to each star.",
+   "look": "Five of the stars (blue) really are neighbours, all about 80 light years away; the two end stars (red) lie far behind them and only happen to line up.",
+   "credit": "Measured: positions and parallaxes from the Hipparcos Catalogue (ESA, 1997, SP-1200). Credit: ESA; the catalogue is under CC BY-NC 3.0 IGO. Read from the copy rohk/hipparcos-catalog on Hugging Face. Distances run from 24 to 38 parsecs, each good to 3 per cent. Larger balls are truly brighter stars.",
+   "tags": [
+    "astronomy",
+    "stars",
+    "constellation",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/big-dipper.webp"
+  },
+  {
+   "id": "nearest-stars",
+   "title": "Our nearest stars",
+   "short": "Nearest stars",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/nearest-stars.json",
+   "note": "The Sun, in the middle, and stars within 5 parsecs (16 light years); red ones are cool, blue ones hot. Each stands on a stalk rising from, or hanging below, the plane of the Earth's equator.",
+   "look": "The Sun is in the middle of a crowd: find the stars in front of it, and the ones hanging below the ring.",
+   "credit": "Measured: the 34 entries of the Hipparcos Catalogue (ESA, 1997, SP-1200) with parallax over 0.2 arcseconds, known to 5 per cent. Credit: ESA; the catalogue is under CC BY-NC 3.0 IGO. Read from the copy rohk/hipparcos-catalog on Hugging Face. Hipparcos missed many of the faintest neighbours. Sizes follow true brightness, not width; colours follow the B-V index.",
+   "tags": [
+    "astronomy",
+    "stars",
+    "map",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/nearest-stars.webp"
+  },
+  {
+   "id": "fiji-earthquakes",
+   "title": "Earthquakes under Fiji and Tonga",
+   "short": "Earthquakes",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/fiji-earthquakes.json",
+   "note": "450 earthquakes seen from the south, to true scale: the top of the box is the surface of the sea and the bottom is 700 km down. Red is shallower than 200 km, blue deeper than 450.",
+   "look": "The dots lie on one curved sheet that slopes down to the left: the floor of the Pacific, sliding under the plate next to it.",
+   "credit": "Measured: the data set \"quakes\" that comes with R, events of magnitude above 4 near Fiji since 1964, from J. Woodhouse, Harvard, by way of the Harvard PRIM-H project. Shown are those of magnitude 4.4 and more between 15.5 and 28 degrees south and east of longitude 176.5 degrees east.",
+   "tags": [
+    "geology",
+    "earthquake",
+    "plate tectonics",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/fiji-earthquakes.webp"
+  },
+  {
+   "id": "cumberland-edge",
+   "title": "The edge of the Cumberland Mountains",
+   "short": "Cumberland edge",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/cumberland-edge.json",
+   "note": "Thirty kilometres of country on the border of Tennessee and Kentucky, seen from the south. Colours change with height; heights are drawn five times too large.",
+   "look": "The high ground ends in a nearly straight wall above the flat green valley, and you can see how deep the side valleys cut back into it.",
+   "credit": "Measured: the elevation grid jacksboro_fault_dem.npz from the sample data of matplotlib, 236 to 1076 m, averaged here over blocks of five by five samples. The package does not say who surveyed it; the 3 arc-second spacing is that of the public United States and Shuttle radar grids.",
+   "tags": [
+    "terrain",
+    "map",
+    "geology",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cumberland-edge.webp"
+  },
+  {
+   "id": "maunga-whau",
+   "title": "A volcano in Auckland",
+   "short": "Maunga Whau",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/maunga-whau.json",
+   "note": "Maunga Whau, or Mount Eden, one of about fifty volcanoes under the city of Auckland. The block is 860 by 600 metres; heights are drawn twice too large.",
+   "look": "You look over the near rim down into the crater, which is a good deal deeper than it seems on the flat picture.",
+   "credit": "The data set \"volcano\" that comes with R: heights on a 10 m grid, digitised from a topographic map by Ross Ihaka, who says they \"should not be regarded as accurate\".",
+   "tags": [
+    "terrain",
+    "volcano",
+    "map",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/maunga-whau.webp"
+  },
+  {
+   "id": "spiral-shell",
+   "title": "A snail shell from three numbers",
+   "short": "Spiral shell",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/spiral-shell.json",
+   "note": "A circle carried round an axis while it grows, 2.1 times larger with every turn, and slides down as it goes. Three numbers fix the shape: how fast it grows, how far it is from the axis, how fast it slides.",
+   "look": "Look in at the mouth: the tube runs back behind the lip and round, getting narrower.",
+   "credit": "A computed drawing, not a real shell, after D. M. Raup, \"Geometric analysis of shell coiling: general problems\", Journal of Paleontology 40 (1966), 1178. The ribs and the brown bands are added for looks.",
+   "tags": [
+    "shell",
+    "spiral",
+    "growth",
+    "biology"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/spiral-shell.webp"
+  },
+  {
+   "id": "phyllotaxis",
+   "title": "Seeds on a dome",
+   "short": "Phyllotaxis",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/phyllotaxis.json",
+   "note": "233 buds on a dome, numbered from the top, each turned 137.5 degrees round from the one before, as in many flower heads and cones. No spiral was drawn in: they appear by themselves.",
+   "look": "Red buds are thirteen apart in the count and blue ones twenty-one: follow a coloured spiral over the shoulder of the dome and round the back.",
+   "credit": "The golden-angle model, H. Vogel, \"A better way to construct the sunflower head\", Mathematical Biosciences 44 (1979), 179, laid on a dome here with an equal area for each bud. Checked: nearest neighbours differ by Fibonacci numbers. A model, not a measured plant.",
+   "tags": [
+    "plants",
+    "golden ratio",
+    "spiral",
+    "Fibonacci"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/phyllotaxis.webp"
+  },
+  {
+   "id": "radiolarian",
+   "title": "A shell inside a shell",
+   "short": "Radiolarian",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/radiolarian.json",
+   "note": "The plan of a radiolarian, a single-celled sea creature with a glass skeleton: one lattice ball inside another, held by twelve spines. The outer ball has 162 openings, twelve of them five-sided.",
+   "look": "See through the outer net to the red one hanging in the middle, and through that to the core.",
+   "credit": "A computed idealisation, not a scan: icosahedral lattices, in the spirit of the plates in E. Haeckel, Report on the Radiolaria collected by H.M.S. Challenger (1887). Real skeletons are less regular. Euler's count checked here.",
+   "tags": [
+    "biology",
+    "plankton",
+    "polyhedron",
+    "skeleton"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/radiolarian.webp"
+  },
+  {
+   "id": "nerve-endings",
+   "title": "The ends of two nerve cells",
+   "short": "Nerve endings",
+   "group": "Earth, sky and life",
+   "kind": "scene",
+   "src": "examples/scenes/nerve-endings.json",
+   "note": "Two nerve fibres that carry news of the same smell, where they end in the brain of a fruit fly. The picture is about 45 micrometres across, roughly half the width of a hair.",
+   "look": "The two fibres arrive as one cable and then fan out, and in depth each twig belongs plainly to the red cell or the blue one.",
+   "credit": "Measured: the ends, in the lateral horn, of two DA1 projection neurons traced in the electron-microscope volume of the Janelia hemibrain, L. K. Scheffer and others, eLife 9 (2020), e57443, from the example data of the navis package. Twigs shorter than 1.5 micrometres are left out, and the thickness of the branches is made up.",
+   "tags": [
+    "brain",
+    "neuron",
+    "biology",
+    "measured"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/nerve-endings.webp"
+  },
+  {
+   "id": "tesseract",
+   "title": "A tesseract turning",
+   "short": "Tesseract",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/tesseract.json",
+   "note": "The cube of four dimensions, seen in perspective: the red cube is nearer in the fourth direction, so it looks larger, and the blue one is further off. Turning it in the fourth direction moves one through the other.",
+   "look": "As you turn it, the inner cube slides sideways and is out through a face of the outer one by 90 degrees; at 180 they have changed places.",
+   "credit": "Checked: 16 vertices and 32 edges. Perspective from a point on the fourth axis. See H. S. M. Coxeter, Regular Polytopes.",
+   "tags": [
+    "4D",
+    "polytope",
+    "tesseract",
+    "hypercube"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/tesseract.webp"
+  },
+  {
+   "id": "rotation-4d-seed",
+   "title": "A tesseract turning two ways at once",
+   "short": "Tesseract, double turn",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/rotation-4d-seed.json",
+   "note": "In four dimensions a body can turn in two planes at once with no axis. Here the two turns go at the same speed, so every corner moves along a circle of the same kind as in the Hopf fibration.",
+   "look": "No line stays still: the whole frame screws round and through itself, and every corner takes its turn at the front.",
+   "credit": "An equal double rotation (Clifford translation) in the x-w and y-z planes. Checked: 16 vertices and 32 edges.",
+   "tags": [
+    "4D",
+    "polytope",
+    "tesseract",
+    "double rotation"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/rotation-4d-seed.webp"
+  },
+  {
+   "id": "five-cell",
+   "title": "The 5-cell: a tetrahedron one dimension up",
+   "short": "5-cell",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/five-cell.json",
+   "note": "Five points in four dimensions, all the same distance apart, with all ten pairs joined. Four of them make the blue tetrahedron; the red edges lead to the fifth.",
+   "look": "The fifth point starts right in the middle of the tetrahedron, clear of every face, and comes out between two corners, across an edge, as it turns.",
+   "credit": "Checked: 5 vertices and 10 edges of equal length. Perspective from a point on the fourth axis. See H. S. M. Coxeter, Regular Polytopes.",
+   "tags": [
+    "4D",
+    "polytope",
+    "simplex"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/five-cell.webp"
+  },
+  {
+   "id": "sixteen-cell",
+   "title": "The 16-cell",
+   "short": "16-cell",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/sixteen-cell.json",
+   "note": "Two points on each of four axes, each joined to all but its opposite. The blue edges make an ordinary octahedron; the red ones lead to the two points on the fourth axis.",
+   "look": "The two red corners start together in the middle and move out to left and right, while the left and right corners of the octahedron come in to take their place.",
+   "credit": "Checked: 8 vertices and 24 edges. Perspective from a point on the fourth axis. See H. S. M. Coxeter, Regular Polytopes.",
+   "tags": [
+    "4D",
+    "polytope",
+    "cross-polytope"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/sixteen-cell.webp"
+  },
+  {
+   "id": "24-cell",
+   "title": "The 24-cell turning",
+   "short": "24-cell",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/24-cell.json",
+   "note": "The regular solid that belongs to four dimensions alone, with no relative in three or five: 24 corners and 24 octahedra. At the start it shows an octahedron (red) and a cuboctahedron (dark) of about the same size, round a small octahedron (blue). Thin lines are the edges that join them.",
+   "look": "The small blue octahedron hangs in the middle, clear of the cage round it; half a turn makes it the large one and shrinks the red.",
+   "credit": "Ludwig Schläfli (1850s). Checked: 24 vertices and 96 edges. Perspective from a point on the fourth axis. See H. S. M. Coxeter, Regular Polytopes.",
+   "tags": [
+    "4D",
+    "polytope",
+    "24-cell"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/24-cell.webp"
+  },
+  {
+   "id": "tesseract-slices",
+   "title": "Slicing a tesseract corner first",
+   "short": "Tesseract slices",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/tesseract-slices.json",
+   "note": "A cube pushed corner first through a plane shows a triangle, a hexagon, a triangle. A tesseract pushed corner first through our space shows a tetrahedron, whose corners are then cut off until it is an octahedron, and then the same in reverse, pointing the other way.",
+   "look": "The four red faces are where corners are being cut off, on the near side and the far side; at one half they have grown until all eight faces are equal triangles.",
+   "credit": "Checked by counting corners: 4 to begin with, 12 in between, 6 at the middle. The faces are the slices of the tesseract's eight cubes.",
+   "tags": [
+    "4D",
+    "tesseract",
+    "cross-section"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/tesseract-slices.webp"
+  },
+  {
+   "id": "120-cell-rings",
+   "title": "Linked rings of dodecahedra in the 120-cell",
+   "short": "120-cell rings",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/120-cell-rings.json",
+   "note": "The 120-cell is built from 120 equal regular dodecahedra. They fall into twelve rings of ten, stacked face to face, and any two rings are linked. Two of the twelve are drawn, projected from the 3-sphere.",
+   "look": "Each ring goes through the middle of the other. The cells are all the same size in four dimensions; the big ones are only nearer the point of projection.",
+   "credit": "Ludwig Schläfli (1850s). Checked: 120 cells with 12 neighbours each, twelve rings of ten that use every cell once, and linking number 1.",
+   "tags": [
+    "4D",
+    "120-cell",
+    "dodecahedron",
+    "Hopf fibration"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/120-cell-rings.webp"
+  },
+  {
+   "id": "clifford-torus",
+   "title": "The Clifford torus turning in the 3-sphere",
+   "short": "Clifford torus",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/clifford-torus.json",
+   "note": "A flat torus that divides the 3-sphere into two equal halves, projected to space. As the sphere turns, its picture swells on one side; every curve drawn on it stays a perfect circle.",
+   "look": "The far side swells while the hole shrinks and slides toward you.",
+   "credit": "William Kingdon Clifford. The torus |z₁| = |z₂| in the unit 3-sphere, projected from (0, 0, 0, 1); its pictures are Dupin cyclides. Kept to one size on the page.",
+   "tags": [
+    "Clifford torus",
+    "3-sphere",
+    "Dupin cyclide",
+    "stereographic projection"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/clifford-torus.webp"
+  },
+  {
+   "id": "hyperbolic-dodecahedron",
+   "title": "A dodecahedron in hyperbolic space",
+   "short": "Hyperbolic dodecahedron",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/hyperbolic-dodecahedron.json",
+   "note": "A regular dodecahedron drawn in the ball that stands for hyperbolic space. The larger it is, the sharper its edges: 116.6 degrees when tiny, 90 at 0.55, so that four fit round an edge, and 60 when its corners reach infinity.",
+   "look": "The faces are flat in hyperbolic space but look scooped out, and the corners reach forward from them toward the sphere.",
+   "credit": "Poincaré ball model; faces lie on spheres that meet the boundary at right angles. Angles computed from the face planes. At 72 degrees (0.74) five fit round an edge; opposite faces then glue to the Seifert-Weber space (1933).",
+   "tags": [
+    "hyperbolic",
+    "Poincaré ball",
+    "dodecahedron"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/hyperbolic-dodecahedron.webp"
+  },
+  {
+   "id": "hyperbolic-honeycomb",
+   "title": "Dodecahedra that fill hyperbolic space",
+   "short": "Hyperbolic honeycomb",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/hyperbolic-honeycomb.json",
+   "note": "In ordinary space regular dodecahedra leave gaps. In hyperbolic space there is a size at which every angle is a right angle, and then they fit exactly: four round each edge and eight at each corner, like cubes. Seven of the eight round one corner are drawn, all the same size and shape.",
+   "look": "Look into the gap: three flat walls meet at a square corner in the middle of the ball, just like the corner of a room.",
+   "credit": "The honeycomb {5,3,4} in the Poincaré ball, cells drawn slightly small. Checked: three faces meet at right angles at a corner, and one cell fills an eighth of the ball exactly.",
+   "tags": [
+    "hyperbolic",
+    "honeycomb",
+    "Poincaré ball",
+    "right-angled"
+   ],
+   "level": "advanced",
+   "thumb": "examples/thumbs/hyperbolic-honeycomb.webp"
+  },
+  {
+   "id": "poincare-ball-geodesics",
+   "title": "Many parallels through one point",
+   "short": "Hyperbolic parallels",
+   "group": "Other spaces",
+   "kind": "scene",
+   "src": "examples/scenes/poincare-ball-geodesics.json",
+   "note": "Hyperbolic space drawn in a ball: planes look like caps and lines like arcs that meet the sphere at right angles. Through a point off a plane, Euclid allows one parallel plane; here the red lines all miss the plane, and the blue ones only just do, meeting it at infinity.",
+   "look": "The blue arcs form a cone that comes down to the rim of the cap all round, front and back, and never touches the cap inside the ball.",
+   "credit": "Eugenio Beltrami (1868) and Henri Poincaré (1882). Checked: the cap and the arcs meet the sphere at right angles, the red lines stay clear of the plane and the blue ones reach it only on the sphere.",
+   "tags": [
+    "hyperbolic",
+    "Poincaré ball",
+    "parallel postulate",
+    "geodesics"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/poincare-ball-geodesics.webp"
   }
  ]
 }

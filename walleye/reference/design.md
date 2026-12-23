@@ -31,34 +31,15 @@ gallery returns focus to the card that was opened, centred.
 
 ## Folder layout
 
-```
-walleye/
-  index.html            landing page                       (pages agent)
-  viewer/index.html     the viewer                         (viewer agent)
-  setup/index.html      the setup tool                     (viewer agent)
-  how-to/index.html     how to make and view stereo images (pages agent)
-  examples/index.html   the gallery                        (examples agent)
-  examples/manifest.json  list of examples                 (examples agent)
-  examples/scenes/*.json  one scene per example            (examples agent; atlas-*.json from the converter)
-  examples/pairs/       image pairs (side-by-side JPEG/PNG), if any
-  lib/walleye.js        the library                        (viewer agent)
-  lib/walleye.css       shared style for every page        (viewer agent)
-  tools/                command-line helpers (Python 3, standard library only)
-  tests/                smoke.js (Playwright), fixtures/, screenshots/  (viewer agent)
-  docs/                 design.md (this), scene-format.md, api.md, contributing.md
-  README.md             what it is, how to use it, how to embed it
-```
-
-Each agent writes only in its own files.
+See the README. `docs/catalog.json` is the one list of items, read by the viewer and by the library page.
 
 ## Look
 
-Calm and neutral, because texture and noise behind a stereo pair fight
-fusion. Tokens on `:root`, light and dark (`prefers-color-scheme`, plus a
-`data-theme` override stored under `walleye-theme`), a plain system serif
-for prose and system sans for controls. The stage background is flat. One
-accent colour. Contrast at least 4.5:1 for text and 3:1 for controls. Links
-in the header to the Atlas (`/atlas/`) and the Wending House (`/palace/`).
+Tokens and type are in `lib/theme.css` and nowhere else (`walleye.css` repeats the values under `--wy-` names, so that an
+embedding page's own variables are left alone). The two accents mean something: `--near` (vermilion) comes toward you,
+`--far` (teal) sinks away, as on the test sphere. Everything round a pair is flat and quiet, because texture fights fusion.
+The library's cards are stereograph cards: two windows on a plain mount that really fuse, and that swap sides for
+cross-eyed readers. Contrast at least 4.5:1 for text and 3:1 for controls.
 
 ## Viewing modes
 
@@ -177,46 +158,28 @@ Auto-mount: any element with `data-walleye` and either a child
 
 ## Viewer page
 
-Since 2026-12-03 the gallery opens examples in `view.html`, the one viewer; the page below is kept as the library's demo, for embedding.
+`view.html` is the one viewer; the README says what it does. Rules it keeps: the pair never moves while you work;
+everything needed while looking is drawn inside both pictures, level with the eyes, because looking down at a control
+makes the eyes let go; those controls stand as near as the nearest part of the shape, never inside it; messages are drawn
+in both pictures too; one toolbar, once; names are never cut off with dots; the item's address is `#<id>`, and a copied link also carries the view.
+`viewer/` shows one embedded view, for page authors.
 
-`/walleye/viewer/?scene=examples/scenes/<id>.json&mode=parallel`. Shows the
-title, stage, toolbar (mode, Home, named views, Spin, guides), caption,
-credit, a "Set up your eyes" link, and Back to the gallery (returns focus to
-the card that opened it). Keyboard: arrows turn, `+`/`-` zoom, `0` home,
-`S` swap, `M` cycle mode, space spin, `?` shows the key list (also `1`-`3`
-named views, `G` guides, `W` other eye in still wiggle, `Esc`). A live region
-announces view changes at most once a second. The wheel zooms only when the
-stage has focus or Ctrl is held (trackpad pinch); otherwise it scrolls the
-page and the coach line says how to zoom, so the page never traps scrolling.
+## Set-up page
 
-## Setup page
+Four steps, one at a time (`?all` shows them together): how you look, the screen, practice, save. Asking how you look
+comes first so that red-cyan and wiggle can skip the measurement. A bank card (85.60 mm by 53.98 mm, ISO/IEC 7810 ID-1)
+gives the pixels in a millimetre. Saves `walleye-settings`, which the viewer and every embedded view read.
+Red-cyan and wiggle are first-class, for readers who cannot or would rather not free-view.
 
-Four steps, one per screen section, each with a check the reader confirms:
-1. Size: hold a bank card (85.60 mm by 53.98 mm, ISO/IEC 7810 ID-1) to the
-   screen and drag until the outline matches: gives px per mm.
-2. Eyes: choose parallel, cross-eyed, anaglyph or wiggle (a one-line
-   description of each); enter or accept 63 mm as eye separation
-   (`eyeMm`). `separationMm` starts 3 mm under it (60 mm by default).
-3. Practise: fusion dots and a simple 3D test (a cube in front of a
-   plane); the reader confirms they see three dots and the cube in front.
-   Controls to shrink or grow the pair until it fuses comfortably
-   (`separationMm` in parallel, `crossMaxMm` in cross-eyed).
-4. Save: writes `walleye-settings`; links to the gallery.
-Accessibility: anaglyph and wiggle are offered as first-class alternatives
-for readers without stereo vision or who find free-viewing uncomfortable.
+## Library
 
-## Example library
-
-Categories: historical, educational, mathematics, science, new, seeds.
-Each example has a manifest entry:
-`{id, title, category, scene, blurb, credit, tags, level: "intro"|"intermediate"|"advanced", seed?}`.
-Historical examples are reconstructions drawn from the published figure,
-with the source cited, or public-domain images with their catalogue record.
-No image is added without a clear licence.
+Groups are by subject and listed in `tools/build_library.py`. An item has a title, a short title that fits under a
+picture, a note, a `look` line, a credit, tags and a level. Historical figures drawn here are reconstructions and say so.
+No picture is added without a clear licence or public-domain status.
 
 ## Non-goals for version 1
 
-WebGL, VR headsets, autostereograms (single-image random-dot) beyond a
+VR headsets, autostereograms (single-image random-dot) beyond a
 static example, user uploads to a server.
 
 ## Changes to this contract
@@ -229,3 +192,6 @@ static example, user uploads to a server.
   not). Wheel zoom needs focus or Ctrl. Pair paths are relative to the scene
   file. Tokens `plain` and `faint` added. The scene format and the API names
   above are unchanged; everything new is an addition.
+- 2026-12-22 (Claude): rebuilt at Woden's request. One catalog, one settings store, one set of tokens; the viewer uses
+  off-axis cameras like the library; scenes may carry a `slider`; modes are called parallel, cross-eyed, red-cyan, wiggle
+  and one picture everywhere; `/walleye/` is a home page (item addresses under it still open the viewer).
