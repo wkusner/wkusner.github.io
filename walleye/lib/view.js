@@ -1,4 +1,4 @@
-/* Walleye: the viewer page (view.html). One item at a time, two pictures, everything needed to move around drawn under both.
+/* Walleye: the viewer page (view.html). One item at a time, two pictures, everything needed to move around drawn inside both.
  *
  *   1  helpers, settings            4  photographs, test card         7  gestures, fused cursor
  *   2  colours and materials        5  layout and painting            8  panels: list, library, fit, about, keys, menus
@@ -63,7 +63,7 @@ const isPairMode = m => m === 'parallel' || m === 'cross';
 
 const seen = parse(disk.get('walleye-view')),
   old = parse(disk.get('walleye'));
-const mine = Object.assign({ sizes: {}, gap: 12, nudge: {}, glass: false, sides: false, fused: true, about: null, met: false }, seen || {});
+const mine = Object.assign({ sizes: {}, gap: 12, nudge: {}, glass: false, sides: false, fused: true, about: null, met: false, ringed: false }, seen || {});
 if (!seen && old)
   Object.assign(mine, {
     nudge: old.nudge || {},
@@ -981,7 +981,9 @@ const stage = $('stage'),
     const el = $('eye' + i);
     return { el, cv: el.querySelector('canvas'), msg: el.querySelector('.msg'), menu: el.querySelector('.menu') };
   });
-const huds = [$('hud0'), $('hud1')],
+const huds = [$('hud0'), $('hud1')], // the name, over each picture
+  overs = [$('over0'), $('over1')], // the controls, inside each picture
+  slides = [$('slide0'), $('slide1')], // the slider, under each picture
   fcur = all('.fcur');
 let items = [],
   cur = -1,
@@ -999,7 +1001,8 @@ function layout() {
     Wd = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
     Hd = stage.clientHeight;
   fuse.classList.toggle('one', !two);
-  const hudH = huds[0].offsetHeight || 76,
+  slides[0].parentNode.hidden = low.matches && !now?.slider; // elsewhere its room is kept, so that the pair stays put from item to item
+  const hudH = huds[0].offsetHeight + slides[0].offsetHeight, // the name above and the slider below
     dots = two ? 20 : 6,
     edge = low.matches || flow.matches ? 4 : 14,
     strip = flow.matches ? 0 : $('strip').offsetHeight || (low.matches ? 44 : 56);
@@ -1052,6 +1055,8 @@ function layout() {
     }
   });
   titles();
+  lean();
+  dial.hide();
   paint();
   if (!$('fit').hidden) fitSync();
 }
@@ -1239,6 +1244,7 @@ const halt = () => {
 };
 function moved() {
   redraw();
+  lean();
   zoomText();
   chipsMark();
   announce();
@@ -1357,11 +1363,12 @@ let playing = false,
 function play(on = !playing) {
   if (!now?.slider) on = false;
   playing = on;
-  const b = $('slide-play');
-  b.innerHTML = icon(on ? 'pause' : 'play');
-  b.setAttribute('aria-pressed', on);
-  b.setAttribute('aria-label', on ? 'Pause' : 'Play');
-  b.title = (on ? 'Pause' : 'Play') + ' (Space)';
+  all('[data-do="play"]', fuse).forEach(b => {
+    b.innerHTML = icon(on ? 'pause' : 'play');
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    b.title = (on ? 'Pause' : 'Play') + ' (Space)';
+  });
   if (on) {
     played = performance.now();
     requestAnimationFrame(playStep);
@@ -1393,14 +1400,17 @@ function slideTo(v, smooth) {
   v = clamp(v, s.min, s.max);
   if (v === now.t && smooth !== 'force') return;
   reshape(now, +v.toFixed(6));
-  $('slide-in').value = v;
   slideText();
   redraw();
 }
 function slideText() {
   const s = now.slider,
     d = Math.min(3, (String(s.step).split('.')[1] || '').length);
-  $('slide-out').textContent = now.t.toFixed(d).replace('-', '\u2212') + (s.unit ? (/^[°%]/.test(s.unit) ? '' : ' ') + s.unit : '');
+  const v = now.t.toFixed(d).replace('-', '\u2212') + (s.unit ? (/^[°%]/.test(s.unit) ? '' : ' ') + s.unit : '');
+  slides.forEach(el => {
+    el.querySelector('input').value = now.t;
+    el.querySelector('output').textContent = v;
+  });
 }
 const slideBy = d => {
   if (!now?.slider) return;
@@ -1427,12 +1437,22 @@ function announce() {
 }
 let toastT = 0;
 function toast(t) {
-  const el = $('toast');
-  el.textContent = t;
-  el.hidden = false;
+  // over a pair the message is drawn in both pictures, so that reading it does not pull the eyes away
+  const both = isPairMode(mode) && !testing && !list.open && !document.querySelector('dialog[open]'),
+    els = all('.fnote', fuse),
+    show = both ? els : [$('toast')];
+  [...els, $('toast')].forEach(el => {
+    el.hidden = !show.includes(el);
+  });
+  show.forEach(el => {
+    el.textContent = t;
+  });
+  if (both) say(t);
   clearTimeout(toastT);
   toastT = setTimeout(() => {
-    el.hidden = true;
+    show.forEach(el => {
+      el.hidden = true;
+    });
   }, 3200 + 40 * Math.max(0, t.length - 30));
 }
 
@@ -1466,6 +1486,7 @@ eyes.forEach(E => {
       pinch = span();
       drag = null;
       tap = null;
+      dial.hide();
     }
     fuse.classList.add('held');
   });
@@ -1485,6 +1506,7 @@ eyes.forEach(E => {
       dy = ev.clientY - drag.y;
     if (!drag.on && Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) < (drag.touch ? 6 : 3)) return;
     drag.on = true;
+    dial.hide();
     drag.x = ev.clientX;
     drag.y = ev.clientY;
     const S = Math.min(PW, PH);
@@ -1511,11 +1533,15 @@ eyes.forEach(E => {
     const t = performance.now();
     if (tap && t - tap.t < 350 && Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) < 26) {
       tap = null;
+      dial.hide();
       reset();
       return;
     }
     tap = { t, x: ev.clientX, y: ev.clientY };
-    if (mode === 'wiggle' && still.matches) otherEye();
+    if (mode === 'wiggle' && still.matches) return otherEye();
+    if (dial.open) return dial.hide();
+    const b = el.getBoundingClientRect();
+    dial.show(ev.clientX - b.left, ev.clientY - b.top);
   };
   ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, up));
   el.addEventListener(
@@ -1534,12 +1560,21 @@ function span() {
   const [a, b] = [...ptr.values()];
   return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
 }
+overs[0].parentNode.addEventListener(
+  'wheel',
+  ev => {
+    // the wheel zooms over the controls too
+    ev.preventDefault();
+    if (now && !testing) zoomBy(Math.exp(-clamp(ev.deltaY * (ev.deltaMode === 1 ? 16 : 1), -240, 240) * (ev.ctrlKey ? 0.01 : 0.0016)));
+  },
+  { passive: false },
+);
 let rolled = 0,
   rollT = 0;
 $('hud0').parentNode.addEventListener(
   'wheel',
   ev => {
-    // over the strip under the pictures the wheel goes from item to item
+    // over the name the wheel goes from item to item
     ev.preventDefault();
     const t = performance.now();
     if (t - rollT > 400) rolled = 0;
@@ -1556,7 +1591,7 @@ $('hud0').parentNode.addEventListener(
 const fusing = () => mine.fused && isPairMode(mode);
 let twins = [];
 fuse.addEventListener('pointermove', ev => {
-  const on = fusing() && ev.pointerType === 'mouse',
+  const on = fusing() && ev.pointerType === 'mouse' && !ev.target.closest('.over button'), // a control lights up instead
     r = eyes.map(E => E.el.getBoundingClientRect()),
     b = fuse.getBoundingClientRect();
   const i = isPairMode(mode) && ev.clientX > (r[0].right + r[1].left) / 2 ? 1 : 0,
@@ -1568,12 +1603,13 @@ fuse.addEventListener('pointermove', ev => {
       f.style.top = ev.clientY - b.top + 'px';
     }
   });
-  const h = ev.target.closest('.hud button'),
-    hot = h ? huds.map(x => x.querySelector(`[data-do="${h.dataset.do}"]`)) : []; // a button lights up in both strips
+  const h = ev.target.closest('.over button, .slide button'),
+    hot = h ? (h.closest('.over') ? overs : slides).map(x => x.querySelector(`[data-do="${h.dataset.do}"]`)) : []; // a button lights up in both pictures
   if (hot[0] !== twins[0]) {
     twins.forEach(x => x?.classList.remove('hot'));
     twins = hot;
     hot.forEach(x => x?.classList.add('hot'));
+    dial.name(h);
   }
 });
 fuse.addEventListener('pointerleave', () => {
@@ -1592,38 +1628,164 @@ const fusedClass = () => {
 };
 
 /* ------------------------------------------------------------------ 8. panels */
-// ---- under the pictures: the same buttons twice
-function hud() {
-  const it = items[cur];
-  if (!it) return;
-  const one = items.length < 2,
-    b = (d, i, l, p) =>
-      `<button type="button" data-do="${d}" aria-label="${l}" title="${l}"${p === undefined ? '' : ` aria-pressed="${p}"`}${one && /prev|next/.test(d) ? ' disabled' : ''}>${icon(i)}</button>`;
-  const extra = now?.photo
-    ? [b('list', 'list', 'List in the pictures'), b('reset', 'reset', 'Reset view'), b('fit', 'fit', 'Fit to your eyes', !$('fit').hidden)]
-    : [
-        b('list', 'list', 'List in the pictures'),
-        b('reset', 'reset', 'Reset view'),
-        b('spin', 'spin', 'Spin', spinning),
-        ...(it.kind === 'sphere' ? [] : [b('sides', 'sides', 'Sides', mine.sides)]), // it has marks of its own
-      ];
-  if (mode === 'wiggle' && still.matches) extra.push(b('eye', 'swap', flip < 0 ? 'Left eye; show the right' : 'Right eye; show the left'));
-  const had = huds[0].contains(document.activeElement) && document.activeElement.dataset.do,
-    hot = twins[0]?.dataset.do;
-  huds.forEach((h, i) => {
-    h.innerHTML = `<div class="r">${b('prev', 'prev', 'Previous')}<div class="t"><span></span></div>${b('next', 'next', 'Next')}</div><div class="r2">${extra.join('')}</div>`;
+// ---- the controls, twice: arrows at the sides of each picture, and a ring that opens where you click. Reading or reaching for
+// anything below the pictures makes the eyes let go, so nothing that is needed while looking is down there.
+let leaning = 0; // how far the controls in the first picture are moved sideways, in px; those in the second go the other way
+function lean() {
+  // as near as the nearest part of the shape: drawn over it at the depth of the frame, they would seem to be inside it
+  let d = 0;
+  if (isPairMode(mode) && now && !testing) {
+    const S = Math.min(PW, PH),
+      D = now.dist;
+    d = now.photo ? 0.03 * S : FILL * S * Math.sqrt(D * D - 1) * view.zoom * baseline(now, S, opts()) * (1 / (D - 1) - 1 / D);
+    d = Math.round(Math.min(d, 0.08 * S) / 2);
+  }
+  leaning = mode === 'cross' ? -d : d;
+  overs.forEach((o, i) => {
+    o.style.setProperty('--lean', (i ? -leaning : leaning) + 'px');
+    o.style.setProperty('--in', Math.abs(leaning) + 'px');
+  });
+}
+const twinned = (els, html) =>
+  els.forEach((el, i) => {
+    el.innerHTML = html;
     if (i)
-      all('button', h).forEach(x => {
+      all('button, input', el).forEach(x => {
         x.tabIndex = -1;
       });
   });
-  if (had) huds[0].querySelector(`[data-do="${had}"]`)?.focus({ preventScroll: true });
-  if (hot) {
-    twins = huds.map(h => h.querySelector(`[data-do="${hot}"]`));
-    twins.forEach(x => x?.classList.add('hot'));
-  }
+twinned(
+  overs,
+  `<button type="button" class="go-prev" data-do="prev" aria-label="Previous" title="Previous (P)">${icon('prev')}</button>
+  <button type="button" class="go-next" data-do="next" aria-label="Next" title="Next (N)">${icon('next')}</button>
+  <div class="ring" role="group" aria-label="Controls" hidden></div><p class="fnote" hidden></p>`,
+);
+twinned(
+  slides,
+  `<button type="button" class="ib" data-do="play" aria-pressed="false">${icon('play')}</button><input type="range"><p><span></span> <output></output></p>`,
+);
+slides.forEach(el => {
+  el.querySelector('input').addEventListener('input', ev => {
+    play(false);
+    slideTo(+ev.target.value);
+  });
+});
+function hud() {
+  const one = items.length < 2;
+  all('.go-prev, .go-next', fuse).forEach(b => {
+    b.hidden = one;
+  });
+  dial.hide();
   titles();
 }
+const dial = {
+  open: false,
+  t: 0, // when it opened
+  pressed: false, // whether a press has begun on it since
+  // [what it does, icon, name, on or off, where: degrees clockwise from the top]
+  parts() {
+    if (now.photo)
+      return [
+        ['up', 'up', 'Right picture up', , 0],
+        ['fit', 'fit', 'Fit to your eyes', !$('fit').hidden, 45],
+        ['farther', 'farther', 'Push back', , 90],
+        ['down', 'dn', 'Right picture down', , 180],
+        ['nearer', 'nearer', 'Bring forward', , 270],
+        ['list', 'list', 'List', , 315],
+      ];
+    const ball = now.it.kind === 'sphere'; // it has marks of its own
+    return [
+      ['views', 'views', 'Next view', , 30],
+      ball ? null : ['sides', 'sides', 'Sides', mine.sides, 90],
+      now.slider && now.slider.play !== false ? ['play', playing ? 'pause' : 'play', playing ? 'Pause' : 'Play', playing, 150] : ['fit', 'fit', 'Fit to your eyes', !$('fit').hidden, 150],
+      ['spin', 'spin', 'Spin', spinning, 210],
+      gl ? ['glass', 'glass', 'See-through', mine.glass, 270] : null,
+      ['list', 'list', 'List', , 330],
+    ].filter(Boolean);
+  },
+  show(x = PW / 2, y = PH / 2) {
+    if (!now || testing || list.open) return;
+    lean();
+    const S = Math.min(PW, PH),
+      b = S < 160 ? 32 : coarse.matches ? 44 : 38,
+      r = Math.min(58, (S - b) / 2 - Math.abs(leaning) - 3),
+      m = r + b / 2 + Math.abs(leaning) + 2,
+      cy = clamp(y, m, PH - m);
+    const one = ([d, i, l, p, a]) =>
+      `<button type="button" data-do="${d}" aria-label="${l}"${p === undefined ? '' : ` aria-pressed="${p}"`} style="--x:${Math.round(r * Math.sin((a * Math.PI) / 180))}px;--y:${Math.round(-r * Math.cos((a * Math.PI) / 180))}px">${icon(i)}</button>`;
+    all('.ring', fuse).forEach((el, i) => {
+      el.innerHTML = one(['reset', 'reset', 'Reset', , 0]).replace(/--x.*px/, '--x:0px;--y:0px') + this.parts().map(one).join('') + '<span class="lbl" hidden></span>';
+      el.style.cssText = `left:${Math.round(clamp(x, m, PW - m))}px;top:${Math.round(cy)}px;--b:${b}px;--l:${cy + m + 26 < PH || cy < PH / 2 ? m + 2 : -m - 26}px`;
+      el.hidden = false;
+      if (i)
+        all('button', el).forEach(q => {
+          q.tabIndex = -1;
+        });
+    });
+    fcur.forEach(f => {
+      f.hidden = true;
+    });
+    this.open = true;
+    this.t = performance.now();
+    this.pressed = false;
+    fuse.classList.add('ringing');
+    if (!mine.ringed) {
+      mine.ringed = true;
+      keep();
+      all('.fnote', fuse).forEach(el => {
+        el.hidden = true;
+      });
+    }
+  },
+  hide() {
+    if (!this.open) return;
+    const had = overs[0].querySelector('.ring').contains(document.activeElement);
+    this.open = false;
+    all('.ring', fuse).forEach(el => {
+      el.hidden = true;
+    });
+    fuse.classList.remove('ringing');
+    if (had) stage.focus({ preventScroll: true });
+  },
+  name(b) {
+    // what the button under the pointer is called, or what it just did
+    const t = typeof b === 'string' ? b : b?.closest('.ring') ? b.getAttribute('aria-label') : '';
+    all('.lbl', fuse).forEach(el => {
+      el.textContent = t;
+      el.hidden = !t;
+    });
+  },
+  stays: /^(views|up|down|nearer|farther|prev|next)$/, // these are pressed several times running
+  key(k) {
+    const bs = all('.ring button', overs[0]),
+      i = bs.indexOf(document.activeElement),
+      d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[k];
+    if (k === 'Escape') return (this.hide(), true);
+    if (!d || i < 0) return false;
+    const b = bs[(i + d + bs.length) % bs.length];
+    b.focus({ preventScroll: true });
+    this.name(b);
+    return true;
+  },
+};
+// a second click on the same spot goes back to the start, whichever button the ring has put there; and the click that
+// a touch screen sends after the tap that opened the ring is not a press of the button now under the finger
+overs[0].parentNode.addEventListener('pointerdown', () => {
+  dial.pressed = true;
+});
+overs[0].parentNode.addEventListener(
+  'click',
+  ev => {
+    if (!dial.open || !ev.detail || !ev.target.closest('.ring')) return;
+    const quick = performance.now() - dial.t < 350;
+    if (dial.pressed && !quick) return;
+    ev.stopPropagation();
+    if (!dial.pressed) return;
+    dial.hide();
+    reset();
+  },
+  true,
+);
 const ruler = document.createElement('canvas').getContext('2d');
 // the name on one line: the full title if it fits, else the short one, in a letter a little smaller if need be, else the
 // title on two lines. Never cut off with dots.
@@ -1641,13 +1803,12 @@ function titles() {
   const it = items[cur];
   if (!it) return;
   huds.forEach(h => {
-    const el = h.querySelector('.t span');
-    if (!el) return;
-    const [s, p, two] = named(it, h.clientWidth - 2 * h.querySelector('button').offsetWidth - 6, 15);
+    const el = h.firstChild;
+    const [s, p, two] = named(it, h.clientWidth - 6, 16);
     el.textContent = s;
     el.style.fontSize = p + 'px';
     el.classList.toggle('two', two);
-    for (let q = p; two && q > 10.5 && el.offsetHeight > el.parentNode.clientHeight + 1; ) el.style.fontSize = (q -= 0.5) + 'px';
+    for (let q = p; two && q > 10.5 && el.offsetHeight > h.clientHeight + 1; ) el.style.fontSize = (q -= 0.5) + 'px';
   });
 }
 function marks() {
@@ -1683,6 +1844,7 @@ const list = {
   rows: [],
   show() {
     if (testing) test(false);
+    dial.hide();
     this.open = true;
     this.q = '';
     this.sel = cur;
@@ -1966,7 +2128,7 @@ function side(which, on) {
   }
   if (which === 'fit' && !show && testing) test(false);
   if (!show && held)
-    all(`.tools [data-do="${which}"], .hud [data-do="${which}"], #about-btn-rail`)
+    all(`.tools [data-do="${which}"], #about-btn-rail`)
       .find(b => b.offsetParent && b.dataset.do === which)
       ?.focus({ preventScroll: true });
   marks();
@@ -2027,7 +2189,7 @@ const FIT = [
 const chosen = o => ({ mode, ...o });
 function biggest() {
   const Wd = stage.clientWidth - 32,
-    tall = stage.clientHeight - (huds[0].offsetHeight || 76) - (flow.matches ? 28 : 100);
+    tall = stage.clientHeight - huds[0].offsetHeight - slides[0].offsetHeight - (flow.matches ? 28 : 100);
   return mode === 'parallel'
     ? Math.min((Wd - mine.gap) / 2, tall, W.settings.separationMm * pxmm() - Math.min(mine.gap, 0.25 * W.settings.separationMm * pxmm()))
     : mode === 'cross'
@@ -2125,7 +2287,8 @@ function coach(step) {
     mine.met = true;
     keep();
     document.body.classList.remove('coached');
-    return layout();
+    layout();
+    return hint();
   }
   el.hidden = false;
   document.body.classList.add('coached');
@@ -2161,7 +2324,9 @@ const KEYS = [
       ['Drag, or \u2190 \u2192 \u2191 \u2193', 'Turn. Shift with an arrow turns faster'],
       ['Wheel, pinch, or + \u2212', 'Zoom, toward the pointer'],
       ['Shift and drag, or two fingers', 'Slide the picture'],
+      ['Click or tap, or R', 'The controls, where you are looking'],
       ['C, 0 or double-click', 'Back to the start'],
+      ['V', 'Next view'],
       ['1 2 3', 'From the front, the top, the side'],
       ['4 to 9', 'The picture\u2019s own views'],
       [', .', 'Move its slider'],
@@ -2172,7 +2337,7 @@ const KEYS = [
     'Go',
     [
       ['N P, or Page Down and Up', 'Next, previous'],
-      ['Wheel under the pictures', 'Next, previous'],
+      ['The arrows in the pictures', 'Next, previous. So does the wheel over the name'],
       ['G or /', 'The list inside the pictures: type, \u2191 \u2193, Enter'],
       ['L', 'The library'],
     ],
@@ -2361,21 +2526,33 @@ function namedView(k) {
   const v = VIEWS[k] || now.views[k - 4];
   if (v) easeTo({ zoom: k < 4 ? view.zoom : 1, ...v });
 }
+function nextView() {
+  // the picture's own views, then front, top and side, in turn
+  if (!solid()) return;
+  const all = [...now.views.map((v, i) => [i + 4, v.name || 'View ' + (i + 1)]), [1, 'Front'], [2, 'Top'], [3, 'Side']];
+  now.nth = ((now.nth ?? -1) + 1) % all.length;
+  namedView(all[now.nth][0]);
+  dial.open ? dial.name(all[now.nth][1]) : toast(all[now.nth][1]);
+  say(all[now.nth][1]);
+}
 function strip() {
   const s = now?.slider,
     v = now?.photo ? [] : now?.views || [];
-  $('slide').hidden = !s;
+  slides.forEach(el => el.classList.toggle('none', !s));
   $('chips').hidden = !v.length;
-  $('strip').hidden = !s && !v.length;
+  $('strip').hidden = !v.length;
+  if (now) now.nth = -1;
   if (s) {
     s.step = num(s.step, (s.max - s.min) / 100);
-    const el = $('slide-in');
-    el.min = s.min;
-    el.max = s.max;
-    el.step = 'any';
-    el.value = now.t;
-    $('slide-label').textContent = s.label;
-    $('slide-play').hidden = s.play === false;
+    slides.forEach(el => {
+      const r = el.querySelector('input');
+      r.min = s.min;
+      r.max = s.max;
+      r.step = 'any';
+      r.setAttribute('aria-label', s.label);
+      el.querySelector('span').textContent = s.label;
+      el.querySelector('button').hidden = s.play === false;
+    });
     way = 1;
     play(false);
     slideText();
@@ -2395,11 +2572,6 @@ function chipsMark() {
     b.classList.toggle('on', Math.abs(wrap(view.yaw - num(v.yaw, view.yaw))) < 0.6 && Math.abs(view.pitch - num(v.pitch, view.pitch)) < 0.6);
   });
 }
-$('slide-in').addEventListener('input', ev => {
-  play(false);
-  slideTo(+ev.target.value);
-});
-$('slide-play').addEventListener('click', () => play());
 $('chips').addEventListener('click', ev => {
   const b = ev.target.closest('[data-view]');
   if (b) namedView(+b.dataset.view);
@@ -2486,6 +2658,7 @@ async function go(i, first) {
     layout();
     eyes[0].el.setAttribute('aria-label', e.alt || it.title);
     if (!first) say(it.title);
+    else hint();
     const nx = items[(i + 1) % items.length];
     if (nx !== it)
       setTimeout(() => {
@@ -2510,6 +2683,9 @@ async function go(i, first) {
     say('This picture did not load.');
     return false;
   }
+}
+function hint() {
+  if (!mine.ringed && $('coach').hidden && !(mode === 'wiggle' && still.matches)) toast(`${coarse.matches ? 'Tap' : 'Click'} the picture for its controls`);
 }
 const step = d => {
   if (items.length > 1) go(cur + d);
@@ -2618,6 +2794,12 @@ const DO = {
   list: () => (list.open ? list.hide() : list.show()),
   reset,
   spin: () => spin(),
+  play: () => play(),
+  views: nextView,
+  nearer: () => nudge(-2, 0),
+  farther: () => nudge(2, 0),
+  up: () => nudge(0, -2),
+  down: () => nudge(0, 2),
   eye: otherEye,
   sides: () => {
     mine.sides = !mine.sides;
@@ -2653,7 +2835,10 @@ const DO = {
 };
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-do]');
-  if (b && DO[b.dataset.do]) DO[b.dataset.do]();
+  if (b && DO[b.dataset.do]) {
+    if (b.closest('.ring') && !dial.stays.test(b.dataset.do)) dial.hide();
+    DO[b.dataset.do]();
+  } else if (dial.open && !ev.target.closest('.fuse')) dial.hide();
   const m = ev.target.closest('[data-mode]');
   if (m) setMode(m.dataset.mode);
 });
@@ -2681,6 +2866,10 @@ document.addEventListener('keydown', ev => {
     return;
   }
   if (list.open && list.key(ev)) {
+    ev.preventDefault();
+    return;
+  }
+  if (dial.open && dial.key(k)) {
     ev.preventDefault();
     return;
   }
@@ -2712,6 +2901,12 @@ document.addEventListener('keydown', ev => {
         x: () => setMode(mode === 'parallel' ? 'cross' : 'parallel'),
         s: DO.fit,
         i: DO.about,
+        r: () => {
+          if (dial.open) return dial.hide();
+          dial.show();
+          overs[0].querySelector('.ring button')?.focus({ preventScroll: true });
+        },
+        v: nextView,
         a: DO.spin,
         t: DO.glass,
         o: DO.sides,

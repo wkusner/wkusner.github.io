@@ -159,8 +159,9 @@ Auto-mount: any element with `data-walleye` and either a child
 ## Viewer page
 
 `view.html` is the one viewer; the README says what it does. Rules it keeps: the pair never moves while you work;
-everything needed to move about is also drawn under both pictures, so it can be used without losing fusion; one toolbar,
-once; names are never cut off with dots; the item's address is `#<id>`, and a copied link also carries the view.
+everything needed while looking is drawn inside both pictures, level with the eyes, because looking down at a control
+makes the eyes let go; those controls stand as near as the nearest part of the shape, never inside it; messages are drawn
+in both pictures too; one toolbar, once; names are never cut off with dots; the item's address is `#<id>`, and a copied link also carries the view.
 `viewer/` shows one embedded view, for page authors.
 
 ## Set-up page

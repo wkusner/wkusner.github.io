@@ -3,6 +3,7 @@
  *  - every item of catalog.json opens, draws two different pictures, and has a thumbnail;
  *  - the pair does not move when the mode, the view or the zoom changes, and parallel centres stay within the eyes;
  *  - drag, wheel, pinch, keys, slider, search, copied links and old addresses work;
+ *  - the controls open where you click, at the same place in both pictures and in front of the shape, and the pair stays put;
  *  - what set-up saves reaches the viewer;
  *  - no sideways scroll and no cut-off names at phone, sideways and laptop sizes; no errors.
  */
@@ -83,6 +84,42 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 850 } }, phone: { vie
     check('N steps on, and the list in the pictures finds by typing', next !== 'catenoid-to-helicoid' && (await p.evaluate(() => walleyeView.item().id)) === 'costa', next);
   };
 
+  // the ring in each picture: middle of it from the picture's middle, whether it is all inside, how many buttons
+  const rings = p => p.evaluate(() => [0, 1].map(i => {
+    const e = document.getElementById('eye' + i).getBoundingClientRect(), g = document.querySelector('#over' + i + ' .ring');
+    if (g.hidden) return null;
+    const b = [...g.querySelectorAll('button')].map(x => x.getBoundingClientRect()), c = b[0];
+    return { x: c.x + c.width / 2 - e.x, y: c.y + c.height / 2 - e.y, in: b.every(q => q.left >= e.left && q.right <= e.right && q.top >= e.top && q.bottom <= e.bottom), n: b.length };
+  }));
+  const controls = async () => {
+    for (const mode of ['parallel', 'cross']) {
+      const p = await open('laptop', 'view.html#catenoid-to-helicoid', { mode }), e = await eyes(p), at = (i, x, y) => [e[i][0] + e[i][2] * x, e[i][1] + e[i][3] * y];
+      await p.mouse.click(...at(0, 0.5, 0.45)); await p.waitForTimeout(200);
+      let r = await rings(p); const near = (r[0].x - r[1].x) * (mode === 'cross' ? -1 : 1);
+      check(`${mode}: a click opens the controls there, in both pictures, in front of the shape`, r[0].in && r[1].in && r[0].n === 7 && r[1].n === 7 && r[0].y === r[1].y && Math.abs(r[0].y - e[0][3] * 0.45) < 3 && near > 0 && near <= 0.08 * e[0][2] + 2, `${near} px nearer`);
+      await p.mouse.move(...at(0, 0.5, 0.45)); await p.waitForTimeout(300); await p.click('#over1 .ring [data-do="glass"]');
+      check(`${mode}: a button in the second picture works, and the ring closes`, (await p.getAttribute('.tools [data-do="glass"]', 'aria-pressed')) === 'true' && !(await rings(p))[0]);
+      await p.evaluate(() => walleyeView.setView({ yaw: 77, zoom: 2 })); await p.waitForTimeout(400);
+      await p.mouse.dblclick(...at(1, 0.96, 0.95)); await p.waitForTimeout(700); const v = await view(p);
+      check(`${mode}: a double click in the corner still only resets`, Math.abs(v.yaw - 77) > 1 && v.zoom < 1.5 && !(await rings(p))[0] && (await p.evaluate(() => walleyeView.item().id)) === 'catenoid-to-helicoid');
+      await p.fill('#slide1 input', '30'); const s = await p.evaluate(() => [...document.querySelectorAll('.slide')].map(x => x.querySelector('input').value + x.querySelector('output').textContent));
+      check(`${mode}: the two sliders are one`, s[0] === s[1] && (await view(p)).at === 30, s.join(' '));
+      await p.click('#over1 .go-next'); await p.waitForFunction(() => walleyeView.item().id !== 'catenoid-to-helicoid'); const all = [];
+      for (const id of ['borromean-rings', 'moon-1871', 'test-sphere']) { await p.evaluate(id => walleyeView.go(id), id); all.push(JSON.stringify(await eyes(p))); }
+      check(`${mode}: the arrow steps on, and the pair stays put from item to item`, all.every(x => x === JSON.stringify(e)));
+      await p.evaluate(() => walleyeView.go('borromean-rings')); const y0 = (await view(p)).yaw + ',' + (await view(p)).pitch;
+      await p.keyboard.press('r'); await p.keyboard.press('ArrowRight'); const f = await p.evaluate(() => document.activeElement.dataset.do); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
+      const y1 = (await view(p)).yaw + ',' + (await view(p)).pitch; await p.keyboard.press('Escape');
+      check(`${mode}: the ring works from the keyboard`, f === 'views' && y1 !== y0 && !(await rings(p))[0]);
+      await p.context().close();
+    }
+    for (const size of ['phone', 'narrow', 'sideways']) {
+      const p = await open(size, 'view.html#catenoid-to-helicoid'), e = await eyes(p);
+      await p.touchscreen.tap(e[0][0] + e[0][2] * 0.5, e[0][1] + e[0][3] * 0.8); await p.waitForTimeout(500); const r = await rings(p);
+      check(`${size}: a tap opens the controls, whole, and they stay`, !!r[0] && r[0].in && r[1].in); await p.context().close();
+    }
+  };
+
   const phone = async () => {
     const p = await open('phone', 'view.html#hopf-link'), cdp = await p.context().newCDPSession(p), e = await eyes(p), z = (await view(p)).zoom;
     const x = e[0][0] + e[0][2] / 2, y = e[0][1] + e[0][3] / 2, two = d => [{ x: x - d, y, id: 1 }, { x: x + d, y, id: 2 }];
@@ -113,7 +150,7 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 850 } }, phone: { vie
       const out = [];
       for (const url of ['', 'examples/', 'setup/', 'how-to/', 'viewer/', 'view.html#twelve-spheres-moving', 'view.html#moon-1871']) {
         const p = await open(size, url); await p.waitForTimeout(400);
-        const r = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('.hud *, .now, .chips button')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').length]);
+        const r = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('.hud *, .slide p, .now, .chips button')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').length]);
         if (r[0] > 0) out.push(`${url || 'home'} scrolls sideways by ${r[0]}`); if (r[1]) out.push(`${url} cuts ${r[1]} names`);
         await p.context().close();
       }
@@ -128,8 +165,8 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 850 } }, phone: { vie
     check('the library searches', some > 1 && some < total, `${some} of ${total}`);
   };
 
-  const parts = [everyItem, laptop, phone, addresses, setup, fits, library];
-  await Promise.all([parts.slice(0, 1), parts.slice(1, 5), parts.slice(5)].map(async l => { for (const f of l) try { await f(); } catch (e) { check(f.name, false, e.message.split('\n')[0]); } }));
+  const parts = [everyItem, laptop, phone, addresses, setup, fits, library, controls];
+  await Promise.all([parts.slice(0, 1), parts.slice(1, 5), parts.slice(5, 7), parts.slice(7)].map(async l => { for (const f of l) try { await f(); } catch (e) { check(f.name, false, e.message.split('\n')[0]); } }));
   check('no errors in the console', !errors.length, [...new Set(errors)].slice(0, 5).join(' | '));
   await browser.close(); server.close();
   console.log(`\n${n - bad} of ${n} checks passed.`); process.exit(bad ? 1 : 0);

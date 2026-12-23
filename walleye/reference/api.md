@@ -276,6 +276,8 @@ first-visit note has been seen.
 | Alt + arrows | slide the picture |
 | `+` `-` | zoom, 0.5 to 12 times |
 | `C`, `0`, Home | start view; twice undoes a photograph's nudge |
+| click, tap, `R` | the ring of controls, where you are looking; arrows and Enter use it, Esc closes it |
+| `V` | next view: the scene's own, then front, top, side |
 | `1` `2` `3`, `4` to `9` | front, top, side; the scene's own `views` |
 | `,` `.` | move the slider (`<` `>`: five times as far) |
 | Space | play the slider, or spin if there is none |
@@ -290,7 +292,7 @@ first-visit note has been seen.
 | `I`, `?`, Esc | about, keys, close or stop |
 
 The wheel zooms toward the pointer over a picture and steps through the items
-over the strips beneath. Two fingers pinch and slide; a double tap goes back
+over the names above. Two fingers pinch and slide; a double tap goes back
 to the start.
 
 ### How it differs from the embedded viewer
