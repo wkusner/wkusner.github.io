@@ -23,7 +23,7 @@ export default host => {
 | `scene()` | a scene, as in [scene-format.md](scene-format.md). Give it `bounds: { center, radius }`, so that the frame does not jump as the shape changes. |
 | `photo()` | instead of `scene`: `{ L, R, shift, dy, aspect }`, where L and R are `{ im, x, y, w, h }` and `im` is a canvas or an image |
 | `view`, `views`, `distance`, `baseline`, `alt` | as in a scene |
-| `knobs` | up to two sliders, drawn under both pictures: `{ label, min, max, step, unit, get, set, text, play, seconds, loop }`. The first with `play` gets a play button. `loop` is `'wrap'` (round and round) or `'once'`; otherwise it goes to and fro. |
+| `knobs` | up to two sliders, drawn under both pictures: `{ label, min, max, step, unit, get, set, text, play, seconds, loop }`. The first with `play` gets a play button. `seconds` (once through) may be a function. `hide()` returns true while a slider has nothing to do; keep the number of sliders shown the same, so that the pictures stay where they are. `loop` is `'wrap'` (round and round) or `'once'`; otherwise it goes to and fro. |
 | `line()` | the caption, drawn under both pictures. Keep it under 90 letters. |
 | `step(d)`, `count()` | the arrows beside the caption: d is -1 or 1; `count` gives `[at, of]` and turns an arrow off at the ends |
 | `buttons()` | words for those two buttons instead of arrows, such as `['No', 'Yes']`; `null` hides one |

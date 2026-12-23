@@ -70,6 +70,9 @@ export function h(tag, props = {}, ...kids) {
 export const into = (el, ...kids) => el.append(...kids.filter(k => k != null));
 export const button = (text, onclick, props = {}) => h('button', { type: 'button', class: 'b', onclick, ...props }, text);
 export const buttons = (...b) => h('div', { class: 'btns' }, ...b);
+// a longer explanation that opens on a click, and stays as the reader left it when the panel is filled again
+const unfolded = new Set();
+export const fold = (title, ...kids) => h('details', { open: unfolded.has(title), ontoggle: e => unfolded[e.target.open ? 'add' : 'delete'](title) }, h('summary', {}, title), ...kids);
 // the same dice for the same seed, so that a link shows the same puzzle
 export function dice(seed) {
   let a = seed >>> 0;
