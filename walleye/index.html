@@ -9,7 +9,7 @@
   try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not an address of ours */ }
   function go() { location.replace('/walleye/view.html' + q + location.hash); }
   if (/[?&](scene|catalog)=/.test(q)) { go(); return; }
-  if (!id || /^(main|pair|start|look|more)$/.test(id)) return;
+  if (!id || /^(main|pair|start|try|look|more)$/.test(id)) return;
   var root = document.documentElement;
   root.style.visibility = 'hidden';
   function stay() { root.style.visibility = ''; }
@@ -49,9 +49,10 @@
   .hm-row { margin-top: 3.5rem; }
   .hm-rowhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 1rem; }
   .hm-rowhead h2, .hm-row > h2 { margin: 0; }
-  #picks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; min-height: 9rem; }
-  #picks .wy-stereo-note { display: none; }
-  #picks .wy-stereo-title { font-size: 0.9375rem; }
+  #picks, #tries { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; min-height: 9rem; }
+  #tries { margin-top: 1rem; }
+  #picks .wy-stereo-note, #tries .wy-stereo-note { display: none; }
+  #picks .wy-stereo-title, #tries .wy-stereo-title { font-size: 0.9375rem; }
 
   .hm-look { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
   .hm-look svg { display: block; width: 100%; max-width: 21rem; margin-bottom: 0.75rem; }
@@ -67,7 +68,7 @@
   .hm-more dt { font-weight: 650; } .hm-more dd { margin: 0.2rem 0 0; }
 
   @media (max-height: 30rem) and (min-width: 44.01rem) { .hm-top { align-items: start; } .hm-top h1 { margin-bottom: 0.6rem; } .hm-words .wy-lede { margin-bottom: 0.9rem; } }
-  @media (max-width: 60rem) { .hm-top { grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.35fr); gap: 1.25rem 1.75rem; } .hm-top h1 { font-size: 2.1rem; } #picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hm-how { min-height: 8em; } }
+  @media (max-width: 60rem) { .hm-top { grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.35fr); gap: 1.25rem 1.75rem; } .hm-top h1 { font-size: 2.1rem; } #picks, #tries { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hm-how { min-height: 8em; } }
   @media (max-width: 44rem) {
     .hm-top { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
     .hm-words { display: contents; }
@@ -79,7 +80,7 @@
     .hm-ways .wy-btn { flex: 1 1 100%; }
     .hm-switch .wy-seg { width: 100%; } .hm-switch .wy-seg button { padding-inline: 0.35rem; }
     .hm-row { margin-top: 2.75rem; }
-    #picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #picks, #tries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hm-look, .hm-more { grid-template-columns: 1fr; }
     .hm-look li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: center; } .hm-look svg { margin: 0; }
   }
@@ -132,6 +133,12 @@
     <ul class="wy-stereos" id="picks"></ul>
   </section>
 
+  <section class="hm-row" aria-labelledby="try">
+    <div class="hm-rowhead"><h2 id="try">Things to try</h2><a href="/walleye/examples/#group-things-to-try">All of them</a></div>
+    <p>Drag, tap, type, or open a file of your own. There is also a <a href="/walleye/magic/">maker of hidden pictures</a>: a page of dots with your word in it.</p>
+    <ul class="wy-stereos" id="tries"></ul>
+  </section>
+
   <section class="hm-row" aria-labelledby="look">
     <h2 id="look">How to look</h2>
     <ol class="hm-look">
@@ -158,7 +165,7 @@
   <section class="hm-row" aria-labelledby="more">
     <h2 id="more">Where else it is used</h2>
     <dl class="hm-more">
-      <div><dt><a href="/sliderulers/stereonet/">Stereonet trainer</a></dt><dd>Each plane it asks about is drawn in stereo as a card through the centre of a bowl, with a pencil for its normal.</dd></div>
+      <div><dt><a href="/sliderulers/stereonet/">Stereonet trainer</a></dt><dd>Drills for reading and plotting planes and lines. New to it? Start with <a href="/walleye/view.html#stereonet">how a stereonet works</a>.</dd></div>
       <div><dt><a href="/atlas/">Atlas</a></dt><dd>Configurations and surfaces from the Atlas open in Walleye, and several of them are in the library.</dd></div>
       <div><dt><a href="/walleye/viewer/">Your own page</a></dt><dd>One stylesheet, one script and one <code>div</code> put a viewer on any page.</dd></div>
     </dl>
@@ -200,10 +207,11 @@
     version: 1, id: 'home', title: 'Five linked rings', alt: 'Five interlocked rings of equal size, each passing through all of the others.',
     view: { yaw: 14, pitch: 16, zoom: 1.04 }, guides: { axes: false, floor: false, sphere: false }, lines: rings()
   }, { mode: P.mode(), controls: false, caption: false, coach: false });
-  P.bindLook($('switch'), $('picks'), function (m) { viewer.setMode(m); $('how').textContent = HOW[m]; });
+  P.bindLook($('switch'), $('picks'), function (m) { viewer.setMode(m); $('tries').setAttribute('data-look', P.look()); $('how').textContent = HOW[m]; });
 
   /* a short row from the library */
   var PICKS = ['twelve-spheres', 'catenoid-to-helicoid', 'five-tetrahedra', 'trefoil-tube', 'diamond', 'lorenz-attractor', 'villarceau-circles', 'double-helix', 'cat1'];
+  var TRIES = ['stereonet', 'plot-your-own', 'four-in-a-row', 'draw-in-space', 'knotted-or-not', 'impossible-triangle'];
   P.catalog().then(function (c) {
     var by = {}, list = [];
     c.items.forEach(function (it) { by[it.id] = it; });
@@ -212,8 +220,9 @@
     c.items.forEach(function (it) { if (list.length < 6 && !used[it.group] && list.indexOf(it) < 0) { used[it.group] = 1; list.push(it); } });
     list.sort(function (a, b) { return !!b.thumb - !!a.thumb; });
     list.slice(0, 6).forEach(function (it) { $('picks').appendChild(P.card(it)); });
+    TRIES.forEach(function (id) { if (by[id]) $('tries').appendChild(P.card(by[id])); });
     $('all').textContent = 'All ' + c.items.length + ' in the library';
-  }).catch(function () { $('picks').parentNode.hidden = true; });
+  }).catch(function () { $('picks').parentNode.hidden = $('tries').parentNode.hidden = true; });
 })();
 </script>
 </body>

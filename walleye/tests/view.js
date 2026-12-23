@@ -51,7 +51,7 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 850 } }, phone: { vie
         const it = items[k++];
         const r = await p.evaluate(async id => {
           if (!(await walleyeView.go(id))) return 'did not open';
-          const px = eye => { const c = walleyeView.snapshot({ width: 80, height: 80, eye }); return c.getContext('2d').getImageData(0, 0, 80, 80).data; };
+          const N = walleyeView.live()?.photo ? 480 : 80, px = eye => { const c = walleyeView.snapshot({ width: N, height: N, eye }); return c.getContext('2d').getImageData(0, 0, N, N).data; }; // a demo with two pages may differ in one star
           const a = px('left'), b = px('right'); let ink = 0, diff = 0;
           for (let i = 0; i < a.length; i += 4) { if (a[i] < 225) ink++; if (Math.abs(a[i] - b[i]) > 12) diff++; }
           return ink < 40 ? 'nearly empty' : diff < 10 ? 'both eyes the same' : '';
