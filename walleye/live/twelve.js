@@ -1,5 +1,5 @@
 /* Twelve balls touch one of the same size, with room to spare. Push them about: is there ever room for a thirteenth? */
-import { plain, h, fmt, sub, add, mul, dot, cross, unit, len, sqrt, max, cos, sin, acos, clamp, hitBall, awayFrom, circle, button, fold, DEG } from './kit.js';
+import { plain, h, fmt, sub, add, mul, dot, cross, unit, len, sqrt, max, cos, sin, acos, clamp, hitBall, awayFrom, circle, button, fold, DEG, PI } from './kit.js';
 import { MOVES, moveAt, turned } from './moves.js';
 
 const G = (1 + sqrt(5)) / 2;
@@ -54,6 +54,13 @@ export function hole(q) {
     for (const s of [1, -1]) { const d = mul(unit(n), s), c = dot(d, q[i]); if (c > best + 1e-7 || (c > best - 1e-7 && at && dot(d, FRONT) <= dot(at, FRONT))) continue; let ok = true; for (const p of q) if (dot(p, d) > c + 1e-9) { ok = false; break; } if (ok) { best = Math.min(best, c); at = d; } }
   }
   return { at, size: best <= 0 ? 9 : 1 / best - 1 };
+}
+// a belt round a ball, for telling it from a plain one of the same color
+function belt(c) {
+  const n = 40, v = [], f = [];
+  for (const t of [-0.2, 0, 0.2]) for (let i = 0; i < n; i++) v.push(add(c, [1.02 * cos(t) * cos((2 * PI * i) / n), 1.02 * sin(t), 1.02 * cos(t) * sin((2 * PI * i) / n)]));
+  for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n; f.push([k * n + i, (k + 1) * n + i, (k + 1) * n + j, k * n + j]); }
+  return { vertices: v, faces: f, color: '#fbf8f0', back: '#fbf8f0' };
 }
 export default host => {
   const S = { q: ICO, hold: new Set(), tie: [], turn: 0, move: -1, t: 0, next: 0 };
@@ -193,10 +200,11 @@ export default host => {
       S.hold = new Set(some(o.hold)); S.tie = some(o.tie).filter(i => !S.hold.has(i));
     },
     scene() {
-      const P = [{ at: [0, 0, 0], radius: ball(1), color: 'up' }], L = [], m = S.move >= 0 ? MOVES[S.move] : null, s = m ? {} : hole(S.q), q = S.q;
-      q.forEach((p, i) => { P.push({ at: mul(p, 2), radius: ball(1), color: m?.paint ? m.paint[i] || 'muted' : COLORS[i] }); });
+      const P = [{ at: [0, 0, 0], radius: ball(1), color: 'up' }], L = [], M = [], m = S.move >= 0 ? MOVES[S.move] : null, s = m ? {} : hole(S.q), q = S.q;
+      q.forEach((p, i) => { P.push({ at: mul(p, 2), radius: ball(1), color: m?.paint ? m.paint[i] || 'muted' : COLORS[i] }); if (m?.belt?.includes(i)) M.push(belt(mul(p, 2))); });
       for (let i = 0; i < 12; i++) for (let j = 0; j < i; j++) if (dot(q[i], q[j]) > 0.5 - 2e-4) P.push({ at: add(q[i], q[j]), radius: ball(0.09), color: 'ink' }); // where two of them touch
       const cap = (p, a, r = 1.015) => circle(mul(p, 2 + r * cos(a)), p, r * sin(a), 48);
+      if (m?.rings && moveAt(m, S.t).step === m.times.length - 1) ICO.forEach((p, i) => L.push({ pts: cap(p, 0.62, 1.03), closed: true, tube: 0.055, sides: 8, color: m.paint[i] }));
       for (const i of S.hold) for (const a of [0.55, 0.68]) L.push({ pts: cap(q[i], a), color: 'ink', width: 3.2 }); // held: a double ring
       for (const i of S.tie) L.push({ pts: cap(q[i], 0.62), closed: true, tube: 0.05, sides: 8, color: 'up' });
       // tied: a bar from ring to ring, from each ball to the nearest one already in the group
@@ -210,7 +218,7 @@ export default host => {
         P.push({ at: c, radius: ball(s.size), color: '#ffffff', hollow: true });
         for (const n of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) L.push({ pts: circle(c, n, s.size, 40), color: 'ink', width: 1.4 });
       }
-      return plain(P, L, [], R);
+      return plain(P, L, M, R);
     },
     panel(el) {
       const s = hole(S.q).size, on = S.move, row = (...b) => h('div', { class: 'btns even' }, ...b);
@@ -224,7 +232,8 @@ export default host => {
         h('div', { class: 'btns even two' }, button('Spread evenly', put(ICO)), button('Pile of oranges', put(FCC))),
         fold('More about the moves',
           h('p', {}, 'No two balls overlap at any moment, and all twelve keep touching the red one.'),
-          h('p', {}, 'Any two neighbors can be swapped like this, so the twelve can be put in any order. John Conway and Neil Sloane sketched why; a full proof is in \u201cThe twelve spheres problem\u201d by Kusner, Kusner, Lagarias and Shlosman. The five steps shown here were found by a computer search for this page.')),
+          h('p', {}, 'Any two neighbors can be swapped like this, so the twelve can be put in any order. John Conway and Neil Sloane proved it in ', h('a', { href: 'https://doi.org/10.1007/978-1-4757-6568-7' }, 'Sphere Packings, Lattices and Groups'), ' (3rd edition, appendix to chapter 1, pages 29\u201330).'),
+          h('p', {}, 'The motions are described in detail in ', h('a', { href: 'https://doi.org/10.1007/978-3-662-57413-3_10' }, '\u201cThe twelve spheres problem\u201d'), ' by Kusner, Kusner, Lagarias and Shlosman (2018). The five steps shown here were found by a computer search for this page.')),
         fold('More about the thirteenth ball',
           h('p', {}, 'Isaac Newton and David Gregory talked about it in 1694. The first full proof that it never fits came in 1953, from Kurt Sch\u00fctte and Bartel van der Waerden.'),
           h('p', {}, '\u201cWiden\u201d only pushes from where things stand, so a better start may end wider. A search from many random starts found nothing wider than 48.5%.')));
