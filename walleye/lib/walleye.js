@@ -312,10 +312,10 @@
     if (this.styleIx[key] == null) { this.styleIx[key] = this.styles.length; this.styles.push({ color: color, width: width, alpha: alpha, guide: !!guide }); }
     return this.styleIx[key];
   };
-  Builder.prototype.faceStyle = function (color, alpha, grid, back) {
+  Builder.prototype.faceStyle = function (color, alpha, grid, back, flat) {
     color = color || 'surface'; alpha = clamp(num(alpha, 1), 0, 1);
-    var key = color + '|' + alpha + '|' + (grid ? 1 : 0) + '|' + (back || '');
-    if (this.faceIx[key] == null) { this.faceIx[key] = this.faceStyles.length; this.faceStyles.push({ color: color, alpha: alpha, grid: !!grid, back: back || null }); }
+    var key = color + '|' + alpha + '|' + (grid ? 1 : 0) + '|' + (back || '') + '|' + (flat ? 1 : 0);
+    if (this.faceIx[key] == null) { this.faceIx[key] = this.faceStyles.length; this.faceStyles.push({ color: color, alpha: alpha, grid: !!grid, back: back || null, flat: !!flat }); }
     return this.faceIx[key];
   };
   Builder.prototype.vert = function (p) { var n = this.V.length / 3; this.V.push(+p[0], +p[1], +p[2]); return n; };
@@ -444,7 +444,7 @@
     if (m.grid) B.nets.push({ at: B.net.length, keep: true });   // asked for by name, so kept however small
     var verts = m.vertices || [], map = [];
     verts.forEach(function (p) { map.push(okPoint(p) ? B.vert(p) : -1); });
-    var wire = m.wire, fs = B.faceStyle(m.color || 'surface', m.alpha, !!m.grid, m.back);
+    var wire = m.wire, fs = B.faceStyle(m.color || 'surface', m.alpha, !!m.grid, m.back, m.flat);
     var st = wire ? B.style(wire === 'only' ? (m.color || 'ink') : (m.edgeColor || 'muted'), num(m.edgeWidth, wire === 'only' ? 1.2 : 0.9), wire === 'only' ? 1 : 0.85) : -1;
     var seen = {};
     var fnorm = m.faceNormals;            // optional smoothed normal for each face: shade by it, so that brightness runs on across faces
@@ -565,6 +565,7 @@
     if (A) atlasInto(B, A);
     var ps = scene.pointStyle || {}, labels = ps.labels;
     asList(scene.points).forEach(function (p, i) {
+      if (p && !Array.isArray(p) && p.at) return B.point(p.at, { color: p.color || ps.color, radius: num(p.radius, ps.radius), label: p.label, hollow: !!p.hollow });
       B.point(p, { color: ps.color, radius: ps.radius, label: labels === true ? i : Array.isArray(labels) ? labels[i] : null });
     });
     asList(scene.lines).forEach(function (l) {

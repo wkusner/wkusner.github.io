@@ -173,10 +173,10 @@ function segs(pts, mat, order = 3) {
   return l;
 }
 // back faces first, then front faces, so that see-through surfaces look right
-function surfaceMats(role, { alpha = 1, back = null } = {}) {
+function surfaceMats(role, { alpha = 1, back = null, flat = false } = {}) {
   const opt = { shininess: 16, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
   return [THREE.BackSide, THREE.FrontSide].map((side, k) => {
-    const m = tint(new THREE.MeshPhongMaterial({ side, ...opt }), k ? role : back || role, false, k || back ? 1 : 0.86);
+    const m = tint(flat ? new THREE.MeshBasicMaterial({ side, fog: false }) : new THREE.MeshPhongMaterial({ side, ...opt }), k ? role : back || role, false, k || back || flat ? 1 : 0.86);
     m.userData.surf = true;
     m.userData.alpha = alpha;
     return m;
@@ -271,6 +271,7 @@ function remember(id, e) {
   }
 }
 function letGo(e) {
+  e.live?.leave?.();
   [e.obj, e.old].forEach(x =>
     x?.traverse(o => {
       o.geometry?.dispose();
@@ -718,7 +719,7 @@ function sceneObj(s, mats) {
     g.add(
       skin(
         facesGeo(B, list),
-        mat(`f${f.color}|${f.alpha}|${f.back}`, () => surfaceMats(f.color, f)),
+        mat(`f${f.color}|${f.alpha}|${f.back}|${f.flat}`, () => surfaceMats(f.color, f)),
       ),
     );
   });
@@ -770,16 +771,128 @@ function startOf(it, s) {
     zoom: clamp(num(v.zoom, 1), 0.5, 12),
   };
 }
-async function build(it) {
+// ---- demos and tools: what a module may ask of the viewer
+const hostFor = e => ({
+  refresh: () => refresh(e),
+  say: t => now === e && toast(t),
+  steps: () => now === e && capText(),
+  panel: () => now === e && about(),
+  ease: v => now === e && easeTo({ yaw: view.yaw, pitch: view.pitch, zoom: view.zoom, pan: [0, 0], ...v }),
+  spin: on => now === e && spin(on),
+  play: on => now === e && play(on),
+  view: () => ({ ...view }),
+  mode: () => mode,
+  mm: () => pxmm(), // CSS px in a millimetre
+  size: () => Math.min(PW, PH),
+  colour,
+  still: () => still.matches,
+  open: addItem,
+  icon,
+  esc,
+});
+const pack = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function load(L, t) {
+  try {
+    L.load?.(JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))))));
+  } catch (e) {
+    /* not one of ours */
+  }
+}
+let queued = null;
+function refresh(e) {
+  // the state of a demo has changed: draw it again, once a frame however often it is asked
+  if (queued) return;
+  queued = requestAnimationFrame(() => {
+    queued = null;
+    if (now !== e) return;
+    remake(e);
+    if (e.slider) e.t = e.slider.knob.get();
+    slideText();
+    capText();
+    paint();
+  });
+}
+function remake(e) {
+  if (e.live.photo) e.photo = e.live.photo();
+  else {
+    e.scene = e.live.scene();
+    remesh(e);
+  }
+}
+// the line through a place in a picture (x, y from its middle, in px), in the demo's own measure
+function rayAt(E, ev) {
+  const r = E.el.getBoundingClientRect(),
+    e = now,
+    S = Math.min(PW, PH),
+    i = eyes.indexOf(E),
+    eye = !isPairMode(mode) ? 0 : (mode === 'cross' ? 1 : -1) * (i ? -1 : 1),
+    x = ev.clientX - r.left - r.width / 2,
+    y = ev.clientY - r.top - r.height / 2,
+    at = { u: x / PW + 0.5, v: y / PH + 0.5, eye };
+  if (e.photo) {
+    // a place on the picture itself, 0 to 1 each way, however it is zoomed
+    const w = Math.min(PW, PH * e.photo.aspect) * view.zoom;
+    at.u = (x - view.pan[0] * S) / w + 0.5;
+    at.v = ((y - view.pan[1] * S) * e.photo.aspect) / w + 0.5;
+    return at;
+  }
+  const D = e.dist,
+    f = FILL * S * Math.sqrt(D * D - 1) * view.zoom,
+    ex = (eye * baseline(e, S, opts())) / 2,
+    a = (view.yaw * Math.PI) / 180,
+    b = (view.pitch * Math.PI) / 180,
+    back = [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)],
+    right = [Math.cos(a), 0, -Math.sin(a)],
+    up = [back[1] * right[2] - back[2] * right[1], back[2] * right[0] - back[0] * right[2], back[0] * right[1] - back[1] * right[0]],
+    cx = (x - (f * ex) / D - view.pan[0] * S) / f,
+    cy = (-y + view.pan[1] * S) / f,
+    B = e.scene.bounds || { center: [0, 0, 0], radius: 1 },
+    d = [0, 1, 2].map(k => cx * right[k] + cy * up[k] - back[k]),
+    l = Math.hypot(...d);
+  at.o = [0, 1, 2].map(k => B.center[k] + B.radius * (back[k] * D + right[k] * ex));
+  at.d = d.map(v => v / l);
+  at.back = back;
+  at.right = right;
+  at.up = up;
+  return at;
+}
+let mineNo = 0;
+function addItem(it) {
+  // a file of the reader's own: an item like any other, for this visit only
+  const x = { group: 'Your files', level: 'intro', temp: true, note: '', ...it, id: 'your-file-' + ++mineNo };
+  items.push(x);
+  return go(items.length - 1);
+}
+async function build(it, first) {
   const e = { it, dist: DIST, base: 1, start: startOf(it), views: [], alt: it.title };
   if (it.kind === 'pair') {
-    e.photo = await photoOf({ left: it.L, right: it.R }, document.baseURI);
+    e.photo = await photoOf(it.src ? { src: it.src, layout: it.layout } : { left: it.L, right: it.R }, document.baseURI);
     return e;
   }
   let s = null,
     d = null;
-  if (it.kind === 'scene') {
-    s = await fetchJSON(it.src);
+  if (it.kind === 'live') {
+    // a demo or a tool: a module that makes its scene as it goes (reference/live.md)
+    const L = (e.live = (await import(new URL(it.src, document.baseURI))).default(hostFor(e)));
+    if (first && QS.has('state')) load(L, QS.get('state'));
+    e.start = startOf(it, { view: L.view });
+    e.alt = L.alt || it.title;
+    e.base = num(L.baseline, 1);
+    if (L.distance) e.dist = L.distance;
+    e.views = L.views || [];
+    e.knobs = L.knobs || [];
+    const k = e.knobs.find(x => x.play);
+    if (k) {
+      e.slider = Object.assign({ unit: '' }, k, { knob: k, value: k.get() });
+      e.t = e.slider.value;
+    }
+    if (L.photo) {
+      e.photo = L.photo();
+      return e;
+    }
+    s = e.scene = L.scene();
+  } else if (it.kind === 'scene') {
+    s = it.data || (await fetchJSON(it.src));
     if (!it.title) it.title = s.title || it.id;
     if (!it.note && s.caption) it.note = s.caption;
     if (!it.credit && s.credit) it.credit = s.credit;
@@ -817,7 +930,16 @@ async function build(it) {
 function reshape(e, value) {
   // the slider moved: new geometry, same camera, same framing
   e.t = value;
+  if (e.live) {
+    e.slider.knob.set(value);
+    remake(e);
+    if (e === now) capText();
+    return;
+  }
   W.applySlider(e.scene, value);
+  remesh(e);
+}
+function remesh(e) {
   if (e.flat) {
     e.flat = W._buildScene(e.scene);
     return;
@@ -983,7 +1105,8 @@ const stage = $('stage'),
   });
 const huds = [$('hud0'), $('hud1')], // the name, over each picture
   overs = [$('over0'), $('over1')], // the controls, inside each picture
-  slides = [$('slide0'), $('slide1')], // the slider, under each picture
+  caps = [$('cap0'), $('cap1')], // what a demo says, with its steps, under each picture
+  slides = [$('slide0'), $('slide1')], // the sliders, under that
   fcur = all('.fcur');
 let items = [],
   cur = -1,
@@ -1001,11 +1124,11 @@ function layout() {
     Wd = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
     Hd = stage.clientHeight;
   fuse.classList.toggle('one', !two);
-  slides[0].parentNode.hidden = low.matches && !now?.slider; // elsewhere its room is kept, so that the pair stays put from item to item
-  const hudH = huds[0].offsetHeight + slides[0].offsetHeight, // the name above and the slider below
+  slides[0].parentNode.hidden = (low.matches || !!now?.live) && !rows.length; // elsewhere its room is kept, so that the pair stays put from item to item
+  const hudH = huds[0].offsetHeight + caps[0].offsetHeight + slides[0].offsetHeight, // the name above, the words and the sliders below
     dots = two ? 20 : 6,
     edge = low.matches || flow.matches ? 4 : 14,
-    strip = flow.matches ? 0 : $('strip').offsetHeight || (low.matches ? 44 : 56);
+    strip = flow.matches || (low.matches && now?.live) ? 0 : $('strip').offsetHeight || (low.matches ? 44 : 56);
   const coachH = !flow.matches && !low.matches && !$('coach').hidden ? $('coach').offsetHeight + 12 : 0,
     room = Hd - dots - hudH - strip - 2 * edge,
     side = flow.matches ? 8 : 16;
@@ -1055,6 +1178,7 @@ function layout() {
     }
   });
   titles();
+  capText(); // the size of its letters depends on the width
   lean();
   dial.hide();
   paint();
@@ -1370,6 +1494,10 @@ function play(on = !playing) {
     b.title = (on ? 'Pause' : 'Play') + ' (Space)';
   });
   if (on) {
+    if (now.slider.loop === 'once') {
+      way = 1;
+      if (now.t >= now.slider.max) slideTo(now.slider.min, true);
+    }
     played = performance.now();
     requestAnimationFrame(playStep);
   }
@@ -1383,6 +1511,9 @@ function playStep(t) {
   let v = now.t + (way * span * dt) / num(s.seconds, 6);
   if (s.loop === 'wrap') {
     if (v > s.max) v = s.min + ((v - s.min) % span);
+  } else if (v >= s.max && s.loop === 'once') {
+    slideTo(s.max, true);
+    return play(false);
   } else if (v >= s.max) {
     v = s.max;
     way = -1;
@@ -1403,13 +1534,19 @@ function slideTo(v, smooth) {
   slideText();
   redraw();
 }
+const printed = (v, r) => {
+  if (r.text) return r.text(v);
+  const d = Math.min(3, (String(r.step).split('.')[1] || '').length);
+  return v.toFixed(d).replace('-', '\u2212') + (r.unit ? (/^[°%]/.test(r.unit) ? '' : ' ') + r.unit : '');
+};
 function slideText() {
-  const s = now.slider,
-    d = Math.min(3, (String(s.step).split('.')[1] || '').length);
-  const v = now.t.toFixed(d).replace('-', '\u2212') + (s.unit ? (/^[°%]/.test(s.unit) ? '' : ' ') + s.unit : '');
-  slides.forEach(el => {
-    el.querySelector('input').value = now.t;
-    el.querySelector('output').textContent = v;
+  rows.forEach((r, k) => {
+    const v = r.knob || !r.get ? now.t : r.get();
+    slides.forEach(el => {
+      const q = el.children[k];
+      q.querySelector('input').value = v;
+      q.querySelector('output').textContent = printed(v, r);
+    });
   });
 }
 const slideBy = d => {
@@ -1480,10 +1617,14 @@ eyes.forEach(E => {
     halt();
     closePops();
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    const hold = ptr.size === 1 && now.live?.grab?.(rayAt(E, ev));
+    if (hold) refresh(now);
     if (ptr.size === 1)
-      drag = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, on: false, pan: ev.shiftKey, touch: ev.pointerType !== 'mouse' };
+      drag = {
+        hold, x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, on: false, pan: ev.shiftKey, touch: ev.pointerType !== 'mouse' };
     if (ptr.size === 2) {
       pinch = span();
+      if (drag?.hold) now.live.drop?.(true);
       drag = null;
       tap = null;
       dial.hide();
@@ -1491,6 +1632,7 @@ eyes.forEach(E => {
     fuse.classList.add('held');
   });
   el.addEventListener('pointermove', ev => {
+    if (!ptr.size && now?.live?.hover && !testing && ev.pointerType === 'mouse' && now.live.hover(rayAt(E, ev))) refresh(now);
     if (!ptr.has(ev.pointerId)) return;
     ptr.set(ev.pointerId, [ev.clientX, ev.clientY]);
     if (pinch && ptr.size >= 2) {
@@ -1507,6 +1649,10 @@ eyes.forEach(E => {
     if (!drag.on && Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) < (drag.touch ? 6 : 3)) return;
     drag.on = true;
     dial.hide();
+    if (drag.hold) {
+      now.live.drag(rayAt(E, ev));
+      return refresh(now);
+    }
     drag.x = ev.clientX;
     drag.y = ev.clientY;
     const S = Math.min(PW, PH);
@@ -1526,9 +1672,18 @@ eyes.forEach(E => {
     drag = null;
     pinch = null;
     fuse.classList.remove('held');
+    if (was?.hold) {
+      now.live?.drop?.(was.on);
+      refresh(now);
+      if (was.on || was.hold === 'only') return;
+    }
     if (ev.type !== 'pointerup' || !was || was.on) {
       tap = null;
       return;
+    }
+    if (!dial.open && now.live?.press?.(rayAt(E, ev), ev.pointerType)) {
+      tap = null;
+      return refresh(now);
     }
     const t = performance.now();
     if (tap && t - tap.t < 350 && Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) < 26) {
@@ -1591,7 +1746,7 @@ $('hud0').parentNode.addEventListener(
 const fusing = () => mine.fused && isPairMode(mode);
 let twins = [];
 fuse.addEventListener('pointermove', ev => {
-  const on = fusing() && ev.pointerType === 'mouse' && !ev.target.closest('.over button'), // a control lights up instead
+  const on = fusing() && ev.pointerType === 'mouse' && !ev.target.closest('.over button, .cap button'), // a control lights up instead
     r = eyes.map(E => E.el.getBoundingClientRect()),
     b = fuse.getBoundingClientRect();
   const i = isPairMode(mode) && ev.clientX > (r[0].right + r[1].left) / 2 ? 1 : 0,
@@ -1603,8 +1758,8 @@ fuse.addEventListener('pointermove', ev => {
       f.style.top = ev.clientY - b.top + 'px';
     }
   });
-  const h = ev.target.closest('.over button, .slide button'),
-    hot = h ? (h.closest('.over') ? overs : slides).map(x => x.querySelector(`[data-do="${h.dataset.do}"]`)) : []; // a button lights up in both pictures
+  const h = ev.target.closest('.over button, .slide button, .cap button'),
+    hot = h ? (h.closest('.over') ? overs : h.closest('.cap') ? caps : slides).map(x => x.querySelector(`[data-do="${h.dataset.do}"]`)) : []; // a button lights up in both pictures
   if (hot[0] !== twins[0]) {
     twins.forEach(x => x?.classList.remove('hot'));
     twins = hot;
@@ -1660,16 +1815,73 @@ twinned(
   <button type="button" class="go-next" data-do="next" aria-label="Next" title="Next (N)">${icon('next')}</button>
   <div class="ring" role="group" aria-label="Controls" hidden></div><p class="fnote" hidden></p>`,
 );
-twinned(
-  slides,
-  `<button type="button" class="ib" data-do="play" aria-pressed="false">${icon('play')}</button><input type="range"><p><span></span> <output></output></p>`,
-);
+let rows = []; // the sliders under the pictures: a scene's own, or the knobs of a demo
 slides.forEach(el => {
-  el.querySelector('input').addEventListener('input', ev => {
+  el.addEventListener('input', ev => {
+    const r = rows[+ev.target.closest('.row').dataset.k],
+      v = +ev.target.value;
     play(false);
-    slideTo(+ev.target.value);
+    if (r.knob || !r.get) return slideTo(v);
+    r.set(clamp(Math.round((v - r.min) / r.step) * r.step + r.min, r.min, r.max));
+    refresh(now);
   });
 });
+function setRows() {
+  const s = now?.slider;
+  rows = !now ? [] : now.live ? now.knobs.map(k => (s && k === s.knob ? s : k)) : s ? [s] : [];
+  slides.forEach(el => {
+    el.className = 'slide' + (now?.live ? ' tight' : rows.length ? '' : ' none');
+  });
+  twinned(
+    slides,
+    rows
+      .map(
+        (r, k) =>
+          `<div class="row" data-k="${k}">${(r.knob || !r.get) && r.play !== false ? `<button type="button" class="ib" data-do="play" aria-pressed="false">${icon('play')}</button>` : ''}<input type="range" min="${r.min}" max="${r.max}" step="any" aria-label="${esc(r.label)}"><p><span>${esc(r.label)}</span> <output></output></p></div>`,
+      )
+      .join('') || '<div class="row"></div>',
+  );
+  const L = now?.live,
+    cap = !!L?.line;
+  caps[0].parentNode.hidden = !cap;
+  caps.forEach(el => el.classList.toggle('stack', !!L?.buttons));
+  document.body.classList.toggle('demo', !!L);
+  if (cap)
+    twinned(
+      caps,
+      `${L.step ? '<button type="button" data-do="back"></button>' : ''}<p></p>${L.step ? '<button type="button" data-do="on"></button>' : ''}`,
+    );
+  capText();
+}
+function capText() {
+  const L = now?.live;
+  if (!L?.line) return;
+  const t = L.line(),
+    c = L.count?.(),
+    words = L.buttons?.(); // what the two buttons say, where they are not just arrows
+  caps.forEach(el => {
+    if (L.step)
+      ['back', 'on'].forEach((d, k) => {
+        const b = el.querySelector(`[data-do="${d}"]`),
+          t = words ? words[k] : '';
+        if (b.dataset.t === String(t)) return;
+        b.dataset.t = t;
+        b.hidden = t === null;
+        b.classList.toggle('txt', !!t);
+        b.innerHTML = t ? `<span>${esc(t)}</span>` : icon(k ? 'next' : 'prev');
+        b.title = t || (k ? 'Next step' : 'Step back');
+        b.setAttribute('aria-label', b.title);
+      });
+    const p = el.querySelector('p');
+    if (p.textContent !== t) p.textContent = t;
+    p.style.fontSize = '';
+    const room = Math.min(el.clientHeight, parseFloat(getComputedStyle(p).maxHeight) || 1e3) + 1;
+    for (let q = 15; q > 11 && p.scrollHeight > room; ) p.style.fontSize = (q -= 0.5) + 'px';
+    if (!c || words) return;
+    el.querySelector('[data-do="back"]').disabled = c[0] === 0;
+    el.querySelector('[data-do="on"]').disabled = c[0] === c[1] - 1;
+  });
+}
 function hud() {
   const one = items.length < 2;
   all('.go-prev, .go-next', fuse).forEach(b => {
@@ -2090,15 +2302,17 @@ function about() {
   el.innerHTML = [
     `<header><h1>${esc(it.title || it.id)}</h1>${close}</header>`,
     `<p class="meta">${esc(it.group || '')}${place}</p>`,
+    now?.it === it && now.live?.panel && '<div class="live" id="demo"></div>',
     it.look && `<div class="look"><h2>Look for</h2><p>${esc(it.look)}</p></div>`,
     it.note && `<p class="note">${esc(it.note)}</p>`,
     links.length && `<ul class="links">${links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label || l.url)}</a></li>`).join('')}</ul>`,
-    `<div class="how"><h2>${esc(modeName(mode))}</h2><p>${esc(how)}${isPairMode(mode) ? ' <a href="setup/">Practise</a>' : ''}</p></div>`,
+    `<div class="how"><h2>${esc(modeName(mode))}</h2><p>${esc(how)}${isPairMode(mode) ? ' <a href="setup/">Practice</a>' : ''}</p></div>`,
     it.credit && `<p class="credit">${esc(it.credit)}</p>`,
     lined && `<p class="credit">${lined}</p>`,
   ]
     .filter(Boolean)
     .join('');
+  if ($('demo')) now.live.panel($('demo'));
 }
 function side(which, on) {
   // About and Fit share one place beside the pictures; neither ever covers them
@@ -2114,8 +2328,11 @@ function side(which, on) {
     show = on ?? el.hidden,
     held = el.contains(document.activeElement);
   if (which === 'about') {
-    mine.about = show;
-    keep();
+    if (now?.live?.panel) now.shut = !show;
+    else {
+      mine.about = show;
+      keep();
+    }
   }
   F.hidden = !(which === 'fit' && show);
   A.hidden = flow.matches ? false : which === 'fit' ? show || !wantAbout() : !show;
@@ -2135,7 +2352,7 @@ function side(which, on) {
   hud();
   layout();
 }
-const wantAbout = () => mine.about ?? (!low.matches && innerWidth >= 1100);
+const wantAbout = () => !!(now?.live?.panel && !low.matches && !now.shut) || (mine.about ?? (!low.matches && innerWidth >= 1100)); // the panel of a demo holds its controls
 
 // ---- fit to your eyes
 const FIT = [
@@ -2189,7 +2406,7 @@ const FIT = [
 const chosen = o => ({ mode, ...o });
 function biggest() {
   const Wd = stage.clientWidth - 32,
-    tall = stage.clientHeight - huds[0].offsetHeight - slides[0].offsetHeight - (flow.matches ? 28 : 100);
+    tall = stage.clientHeight - huds[0].offsetHeight - caps[0].offsetHeight - slides[0].offsetHeight - (flow.matches ? 28 : 100);
   return mode === 'parallel'
     ? Math.min((Wd - mine.gap) / 2, tall, W.settings.separationMm * pxmm() - Math.min(mine.gap, 0.25 * W.settings.separationMm * pxmm()))
     : mode === 'cross'
@@ -2295,7 +2512,7 @@ function coach(step) {
   const other = step === 'cross' ? 'parallel' : 'cross';
   const next = isPairMode(step)
     ? `If near and far look swapped, <button type="button" class="ln" data-c="${other}">try ${modeName(other).toLowerCase()}</button>.
-      <a href="setup/">Practise in Set up</a>`
+      <a href="setup/">Practice in Set up</a>`
     : 'You can change this at any time below.';
   el.innerHTML = step
     ? `<p><b>${esc(modeName(step))}.</b> ${esc(HOW[step])} ${next}</p><button type="button" class="b go" data-c="off">Got it</button>`
@@ -2538,25 +2755,16 @@ function nextView() {
 function strip() {
   const s = now?.slider,
     v = now?.photo ? [] : now?.views || [];
-  slides.forEach(el => el.classList.toggle('none', !s));
   $('chips').hidden = !v.length;
   $('strip').hidden = !v.length;
   if (now) now.nth = -1;
   if (s) {
     s.step = num(s.step, (s.max - s.min) / 100);
-    slides.forEach(el => {
-      const r = el.querySelector('input');
-      r.min = s.min;
-      r.max = s.max;
-      r.step = 'any';
-      r.setAttribute('aria-label', s.label);
-      el.querySelector('span').textContent = s.label;
-      el.querySelector('button').hidden = s.play === false;
-    });
     way = 1;
-    play(false);
-    slideText();
   }
+  setRows();
+  play(false);
+  slideText();
   $('chips').innerHTML = v
     .map(
       (x, i) =>
@@ -2588,7 +2796,7 @@ function message(html) {
   });
 }
 const building = new Map();
-function built(it) {
+function built(it, first) {
   const c = cache.get(it.id);
   if (c) {
     remember(it.id, c);
@@ -2597,7 +2805,7 @@ function built(it) {
   if (!building.has(it.id))
     building.set(
       it.id,
-      build(it)
+      build(it, first)
         .then(e => {
           remember(it.id, e);
           return e;
@@ -2606,7 +2814,7 @@ function built(it) {
     );
   return building.get(it.id);
 }
-const PLACE = ['yaw', 'pitch', 'zoom', 'pan', 'at']; // the part of an address that says how a picture is held
+const PLACE = ['yaw', 'pitch', 'zoom', 'pan', 'at', 'state']; // the part of an address that says how a picture is held
 let turnNo = 0;
 async function go(i, first) {
   if (!items.length) return false;
@@ -2618,8 +2826,9 @@ async function go(i, first) {
   play(false);
   if (spinning) spin(false);
   halt();
+  now?.live?.pause?.();
   if (!first) PLACE.forEach(k => QS.delete(k));
-  if (!ONE || items.length > 1) address('#' + encodeURIComponent(it.id));
+  if ((!ONE || items.length > 1) && !it.temp) address('#' + encodeURIComponent(it.id));
   const title = () => {
     document.title = `${it.title || it.id} · Walleye`;
     const name = it.short && (it.title || '').length > (flow.matches ? 22 : 60) ? it.short : it.title || it.id;
@@ -2634,7 +2843,7 @@ async function go(i, first) {
     if (my === turnNo) message('<p>Loading</p>');
   }, 200);
   try {
-    const e = await built(it);
+    const e = await built(it, first);
     if (my !== turnNo) return false;
     clearTimeout(wait);
     now = e;
@@ -2651,9 +2860,12 @@ async function go(i, first) {
     } else if (e.slider && e.t !== e.slider.value) reshape(e, e.slider.value);
     strip();
     hud();
+    $('about').hidden = flow.matches ? false : !$('fit').hidden || !wantAbout();
+    document.body.classList.toggle('sided', !$('fit').hidden || !$('about').hidden);
     marks();
     about();
     zoomText();
+    e.live?.enter?.();
     if (flow.matches === false) $('about').scrollTop = 0;
     layout();
     eyes[0].el.setAttribute('aria-label', e.alt || it.title);
@@ -2701,7 +2913,8 @@ function linkHere() {
   }
   if (Math.abs(view.zoom - (now?.start.zoom ?? 1)) > 0.01) q.set('zoom', view.zoom.toFixed(2));
   if (Math.hypot(...view.pan) > 0.005) q.set('pan', view.pan.map(v => v.toFixed(3)).join(','));
-  if (now?.slider) q.set('at', String(+now.t.toFixed(4)));
+  if (now?.live?.save) q.set('state', pack(now.live.save()));
+  else if (now?.slider) q.set('at', String(+now.t.toFixed(4)));
   return location.origin + location.pathname + '?' + q.toString().replace(/%2F/g, '/') + (ONE ? '' : '#' + encodeURIComponent(items[cur].id));
 }
 async function copyLink() {
@@ -2788,6 +3001,12 @@ function resize(d) {
   layout();
   toast(`Pictures ${Math.round(PW / pxmm())} mm wide`);
 }
+const stepTo = d => {
+  if (!now?.live?.step) return;
+  now.live.step(d);
+  refresh(now);
+  requestAnimationFrame(() => say(now.live.line()));
+};
 const DO = {
   prev: () => step(-1),
   next: () => step(1),
@@ -2798,6 +3017,8 @@ const DO = {
   views: nextView,
   nearer: () => nudge(-2, 0),
   farther: () => nudge(2, 0),
+  back: () => stepTo(-1),
+  on: () => stepTo(1),
   up: () => nudge(0, -2),
   down: () => nudge(0, 2),
   eye: otherEye,
@@ -2868,6 +3089,10 @@ document.addEventListener('keydown', ev => {
   if (list.open && list.key(ev)) {
     ev.preventDefault();
     return;
+  }
+  if (now?.live?.key && !ev.altKey && now.live.key(k, ev)) {
+    ev.preventDefault();
+    return refresh(now);
   }
   if (dial.open && dial.key(k)) {
     ev.preventDefault();
@@ -3069,6 +3294,12 @@ window.walleyeView = {
     await ready;
     const i = items.findIndex(x => x.id === id);
     return i < 0 ? false : i === cur && now ? true : go(i);
+  },
+  live: () => now?.live,
+  refresh: () => refresh(now), // after its state was changed from outside
+  ray: (i, x, y) => {
+    const r = eyes[i].el.getBoundingClientRect();
+    return rayAt(eyes[i], { clientX: r.left + r.width * x, clientY: r.top + r.height * y });
   },
   item: () => items[cur],
   items: () => items.slice(),

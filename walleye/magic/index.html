@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a hidden picture · Walleye</title>
+<meta name="description" content="Hide a word, a shape or a picture of your own in a page of dots that only depth can show, and save it as an image.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/walleye/lib/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/walleye/lib/theme.css">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
+<style>
+  .mg { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem 2.5rem; align-items: start; }
+  .mg-pic { margin: 0; }
+  .mg-pic canvas { display: block; width: 100%; border: 1px solid var(--line-strong); border-radius: 4px; }
+  .mg-dots { height: 26px; position: relative; }
+  .mg-dots i { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); }
+  .mg-pic p { margin: 0.75rem 0 0; }
+  .mg-side { display: grid; gap: 1.1rem; }
+  .mg-side fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .mg-side legend, .mg-side label > span { font-weight: 650; padding: 0; margin-bottom: 0.4rem; display: block; }
+  .mg-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .mg-pick .wy-btn { padding-inline: 0.7rem; }
+  .mg-side input[type="text"] { width: 100%; min-height: 2.6rem; }
+  .mg-side label { display: block; }
+  .mg-side [hidden] { display: none; }
+  .mg-out { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  @media (max-width: 60rem) { .mg { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#main">Skip to the content</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/walleye/"><svg viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="var(--wy-near)"/><circle cx="20" cy="8" r="2.4" fill="var(--wy-near)"/></svg>Walleye</a>
+  <nav class="wy-nav" aria-label="Walleye">
+    <a href="/walleye/examples/">Library</a>
+    <a href="/walleye/view.html">Viewer</a>
+    <a href="/walleye/setup/">Set up</a>
+    <a href="/walleye/how-to/">Guide</a>
+  </nav>
+  <nav class="wy-elsewhere" aria-label="Elsewhere on the site">
+    <a href="/atlas/">Atlas</a>
+    <a href="/palace/">Wending House</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="main" class="wy-main" tabindex="-1">
+  <h1>Make a hidden picture</h1>
+  <p class="wy-lede">A page of dots with a word or a shape inside that only depth can show. Pick what to hide, look for it yourself, then save the picture and send it to someone.</p>
+  <div class="mg">
+    <figure class="mg-pic">
+      <div class="mg-dots" id="dots" aria-hidden="true"><i></i><i></i></div>
+      <canvas id="pic" role="img" aria-label="A pattern of dots with something hidden in its depth."></canvas>
+      <figcaption>
+        <p id="how"></p>
+        <p class="mg-out"><button type="button" class="wy-btn wy-btn--primary" id="save">Save the picture</button> <button type="button" class="wy-btn" id="tell" aria-pressed="false">Show what is hidden</button></p>
+      </figcaption>
+    </figure>
+    <form class="mg-side" id="form" onsubmit="return false">
+      <fieldset><legend>Hide</legend><div class="mg-pick" id="what"></div></fieldset>
+      <label id="f-text"><span>Your word</span><input type="text" id="text" maxlength="40" value="HELLO" autocomplete="off" spellcheck="false"></label>
+      <div id="f-pic" hidden><button type="button" class="wy-btn" id="choose">Choose a picture</button><input type="file" id="file" accept="image/*" hidden><p class="wy-small" id="f-note">Light parts come forward. Drawings with soft shades work best. The picture stays on your device.</p><label><input type="checkbox" id="flip"> Dark parts come forward instead</label></div>
+      <fieldset><legend>Pattern</legend><div class="mg-pick" id="pattern"></div><input type="file" id="tile" accept="image/*" hidden></fieldset>
+      <fieldset><legend>Made for</legend><div class="wy-seg" id="eyes"><button type="button" data-v="parallel">Parallel eyes</button><button type="button" data-v="cross">Crossed eyes</button></div></fieldset>
+      <label><span>Depth</span><input type="range" id="depth" min="0.3" max="1" step="0.05" value="0.7"></label>
+    </form>
+  </div>
+  <h2>How it works</h2>
+  <p>The pattern repeats from left to right. Your two eyes settle on neighboring repeats and take them for one thing. Where the repeats stand a little closer together, that thing seems nearer; where they stand farther apart, it seems farther away. With crossed eyes it is the other way round.</p>
+  <p>So the maker goes along every row and ties pairs of dots together, each pair as far apart as the hidden shape asks for. Christopher Tyler and Maureen Clarke made the first pictures of this kind in 1979. The way of tying the dots used here follows Harold Thimbleby, Stuart Inglis and Ian Witten (1994).</p>
+  <p>For words hidden in a pair of pictures instead of one, see <a href="/walleye/view.html#hidden-word">A word hidden in depth</a>.</p>
+</main>
+
+<footer class="wy-footer">
+  <p>For makers: <a href="/walleye/viewer/">embed a viewer</a>, <a href="/walleye/reference/scene-format.md">scene format</a>, <a href="/walleye/reference/api.md">API</a>, <a href="/walleye/reference/design.md">design notes</a>, <a href="/walleye/reference/contributing.md">contributing</a>.</p>
+  <p class="wy-foot-elsewhere">Elsewhere on the site: <a href="/atlas/">Atlas</a>, <a href="/palace/">Wending House</a>.</p>
+</footer>
+<script src="/walleye/lib/walleye.js"></script>
+<script type="module" src="/walleye/magic/magic.js"></script>
+</body>
+</html>
