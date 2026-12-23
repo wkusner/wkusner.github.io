@@ -187,7 +187,7 @@ export default host => {
           h('li', {}, 'The dot is the pole. It sits on the other side, 90\u00b0 from the layer.')),
         buttons(
           ...[['Nearly flat', 40, 8], ['Gentle, east', 0, 30], ['Steep, south', 90, 75], ['Upright', 40, 90]].map(([t, s, d]) => button(t, () => { S.strike = s; S.dip = d; me.check(); host.refresh(); }))),
-        h('p', { class: 'muted' }, 'Ready to practise? The ', h('a', { href: '/sliderulers/stereonet/' }, 'stereonet trainer'), ' has drills with a turning overlay, as with tracing paper.'),
+        h('p', { class: 'muted' }, 'Ready to practice? The ', h('a', { href: '/sliderulers/stereonet/' }, 'stereonet trainer'), ' has drills with a turning overlay, as with tracing paper.'),
       );
     },
   };

@@ -1,5 +1,5 @@
 /* Small helpers shared by the demos: vectors, circles, discs, boxes, balls and buttons for a panel. y is up. */
-export const { PI, sin, cos, tan, sqrt, abs, min, max, atan2, acos, asin, hypot, floor, round } = Math;
+export const { PI, sin, cos, tan, sinh, cosh, tanh, exp, log, sqrt, abs, min, max, atan2, acos, asin, hypot, floor, round } = Math;
 export const TAU = 2 * PI, DEG = PI / 180;
 export const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]];
 export const sub = (a, b) => add(a, b, -1);

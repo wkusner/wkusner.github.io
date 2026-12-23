@@ -886,6 +886,7 @@ async function build(it, first) {
       e.slider = Object.assign({ unit: '' }, k, { knob: k, value: k.get() });
       e.t = e.slider.value;
     }
+    if (L.ready) await L.ready;
     if (L.photo) {
       e.photo = L.photo();
       return e;
@@ -3328,7 +3329,7 @@ window.walleyeView = {
     big.height = height * k;
     out.width = width;
     out.height = height;
-    if (now.slider && now.t !== now.slider.value) reshape(now, now.slider.value);
+    if (now.slider && !now.live && now.t !== now.slider.value) reshape(now, now.slider.value);
     dark = false;
     try {
       drawEye(big, now, n, width, height, k, {

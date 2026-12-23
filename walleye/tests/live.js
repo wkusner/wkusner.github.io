@@ -3,7 +3,8 @@
  *  - each one opens, and every slider end, step, button of the panel and a link copied from it works, without an error;
  *  - captions and sliders are the same in both pictures, fit, and stay clear of the pictures, on a laptop, a phone and a phone held sideways;
  *  - dragging a corner, tapping a peg, drawing a line and answering a question do what they should;
- *  - what the demos claim is true: 35 pieces and 11 cubes, 76 lines, one solid for three letters, equal dots at the right distance apart.
+ *  - what the demos claim is true: 35 pieces and 11 cubes, 76 lines, one solid for three letters, equal dots at the right distance apart;
+ *    the film and the ball at a right angle when it breaks, equal slices, one linked pair, one way through the maze, two crooked photographs put level.
  */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -70,6 +71,7 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 800 } }, phone: { vie
           for (const v of [k.min, k.max, was]) { k.set(v); if (L.scene) L.scene(); else L.photo(); L.line?.(); }
         }
         if (L.step) for (let i = 0; i < 9; i++) { const b = document.querySelector('#cap0 [data-do="on"]'); if (b.disabled || b.hidden) break; b.click(); await wait(25); fits('step ' + i); }
+        if (L.count) { const [at, of] = L.count(); if (of <= 10 && at !== of - 1) out.push(`the arrow stops at ${at + 1} of ${of}`); const was = JSON.stringify(L.save()); L.step(1); if (L.count()[0] !== at || JSON.stringify(L.save()) !== was) out.push('there is more past the last step'); }
         // every button of the panel, one after the other
         const count = document.querySelectorAll('#demo .btns button, #demo .pick button').length;
         for (let i = 0; i < count; i++) {
@@ -234,6 +236,141 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 800 } }, phone: { vie
       const p = await open('laptop', 'view.html#three-shadows');
       const t = await p.evaluate(() => { const L = walleyeView.live(), o = {}; for (const w of ['GEB', 'RED', 'CAT']) { L.load({ t: w }); o[w] = L.line().split(/[:.]/)[0]; } return o; });
       check('three letters: RED fits exactly, CAT does not, and it says so', /^One solid/.test(t.RED) && /^These three spoil/.test(t.CAT), JSON.stringify(t));
+      await p.context().close();
+    },
+    async 'soap-film'() {
+      const p = await open('laptop', 'view.html#soap-film');
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/soap.js'), L = walleyeView.live(), k = L.knobs[0], f = m.film(m.LAST), out = [];
+        // area of the film as drawn, against the formula
+        k.set(0.5); const M = L.scene().mesh[0], g = m.film(0.5); let A = 0;
+        for (const q of M.faces) for (const t of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { const [a, b, c] = t.map(i => M.vertices[i]), u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); A += Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2; }
+        if (Math.abs(A / m.area(g) - 1) > 0.003) out.push('area ' + A + ' ' + m.area(g));
+        if (Math.abs(2 * m.LAST - 1.32549) > 1e-4) out.push('last gap');
+        if (m.meets(m.LAST, f) > 0.001 || m.meets(m.LAST - 0.01, m.film(m.LAST - 0.01)) < 1) out.push('right angle');
+        k.set(m.LAST - 0.001); const a = /let go/.test(L.line()) && !/It let go/.test(L.line()); k.set(m.LAST + 0.001); const b = /It let go/.test(L.line()); k.set(0.4); const c = /It let go/.test(L.line()); k.set(0.06); const d = !/It let go/.test(L.line());
+        if (!b || !c || !d) out.push('break and join ' + [a, b, c, d]);
+        return out;
+      });
+      check('soap film: breaks at 1.3255 radii, there it meets the ball squarely, and it joins again only when pushed together', !r.length, r.join('; '));
+      await p.context().close();
+    },
+    async 'push-the-balls'() {
+      const p = await open('laptop', 'view.html#push-the-balls');
+      const b = await p.locator('.eye').first().boundingBox();
+      let worst = -1, n = 0;
+      for (const [x, y, u, v] of [[0.63, 0.55, 0.45, 0.5], [0.42, 0.4, 0.7, 0.75], [0.3, 0.55, 0.6, 0.2], [0.5, 0.8, 0.5, 0.4]]) {
+        const was = await p.evaluate(() => JSON.stringify(walleyeView.live().save()));
+        await p.mouse.move(b.x + x * b.width, b.y + y * b.height); await p.mouse.down(); await p.mouse.move(b.x + u * b.width, b.y + v * b.height, { steps: 14 }); await p.mouse.up(); await p.waitForTimeout(60);
+        const [now, t] = await p.evaluate(async () => { const s = walleyeView.live().save(), m = await import('/walleye/live/twelve.js'); return [JSON.stringify(s), m.tightest(s.q)]; });
+        if (now !== was) n++;
+        worst = Math.max(worst, t);
+      }
+      check('twelve balls: they can be dragged, and never overlap', n >= 3 && worst < 0.5002, `${n} of 4 drags moved, cosine at most ${worst.toFixed(4)}`);
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/twelve.js'), L = walleyeView.live(); L.step(-1); for (let i = 0; i < 4; i++) L.step(1); const q = L.save().q; return [m.hole(m.FCC).size, m.hole(m.ICO).size, m.hole(q).size, m.tightest(q)]; });
+      check('twelve balls: the gaps are 41.4% in a pile of oranges and 25.8% spread evenly; pushing opens one without overlap', Math.abs(r[0] - (Math.SQRT2 - 1)) < 1e-9 && Math.abs(r[1] - 0.2584) < 1e-3 && r[2] > 0.41 && r[2] < 0.49 && r[3] < 0.5002, r.map(v => v.toFixed(4)).join());
+      await p.context().close();
+    },
+    async 'equal-slices'() {
+      const p = await open('laptop', 'view.html#equal-slices');
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/slices.js'); let off = 0; for (const q of m.PAIRS) for (let k = 1; k < 50; k++) { const y = q.lo + ((q.hi - q.lo) * k) / 50; off = Math.max(off, Math.abs(m.at(q, 'a', y).area - m.at(q, 'b', y).area)); } const v = m.volume(m.PAIRS[2], 'a'), w = m.volume(m.PAIRS[0], 'a'); return [off, v, w]; });
+      check('equal slices: every pair agrees at every height, with the volumes in the books', r[0] < 1e-9 && Math.abs(r[1] - 16 / 3) < 1e-4 && Math.abs(r[2] - (2 * Math.PI) / 3) < 0.005, r.join());
+      await p.context().close();
+    },
+    async hillside() {
+      const p = await open('laptop', 'view.html#hillside');
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/hill.js'), out = [], e = 1e-5;
+        for (const [x, z] of [[0.3, 0.1], [-0.5, 0.2], [0.8, -0.6]]) { const g = m.slope(x, z); if (Math.abs((m.up(x + e, z) - m.up(x - e, z)) / 2 / e - g[0]) > 1e-6 || Math.abs((m.up(x, z + e) - m.up(x, z - e)) / 2 / e - g[1]) > 1e-6) out.push('slope'); }
+        const L = walleyeView.live();
+        L.load({ x: m.TOP[0], z: m.TOP[1], a: 0 }); if (!/very top/.test(L.line())) out.push(L.line());
+        L.load({ x: m.PASS[0], z: m.PASS[1], a: 0 }); if (!/pass/.test(L.line())) out.push(L.line());
+        return out;
+      });
+      check('hillside: the slopes are right, the top is a top and the pass a pass', !r.length, r.join());
+      const b = await p.locator('.eye').first().boundingBox();
+      await p.mouse.click(b.x + b.width * 0.35, b.y + b.height * 0.6); await p.waitForTimeout(100);
+      const s = await p.evaluate(() => walleyeView.live().save());
+      check('hillside: a click on the ground takes you there', s.x < 0 && s.z > 0, JSON.stringify(s));
+      await p.context().close();
+    },
+    async 'crystal-planes'() {
+      const p = await open('laptop', 'view.html#crystal-planes');
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/crystal.js'), c = (k, q) => m.layers(k, q).crowd; const L = walleyeView.live(); L.load({ p: [2, 1, 0], kind: 'simple', t: 1 }); const a = L.line(); L.load({ p: [1, -1, 0], kind: 'simple', t: 1 }); return [c('face-centered', [1, 1, 1]) - 4 / Math.sqrt(3), c('body-centered', [1, 1, 0]) - Math.SQRT2, c('simple', [1, 1, 1]) - 1 / Math.sqrt(3), c('face-centered', [1, 0, 0]) - 2, a, L.line()]; });
+      check('crystal planes: crowding as in the books, and the cuts read right', r.slice(0, 4).every(v => Math.abs(v) < 1e-9) && /x at 1\/2 and y at 1, and misses/.test(r[4]) && /x at 1 and y at \u22121/.test(r[5]), r.slice(4).join(' | '));
+      await p.context().close();
+    },
+    async 'moon-phases'() {
+      const p = await open('laptop', 'view.html#moon-phases');
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/moon.js'), L = walleyeView.live(), side = t => { L.load({ t }); const M = L.scene().mesh.filter(q => q.color === '#e3c56a'), b = M[M.length - 1].vertices; return b.reduce((s, v) => s + v[0], 0) / b.length; }; return [m.phase(0.25), m.phase(0.5), m.phase(0.75), m.lit(0.5), m.lit(0.25), side(0.25) > 0.1, side(0.75) < -0.1, m.high(0.5), m.high(0.25)].join(); });
+      check('Moon: the light grows from the right and fades from the right; the full moon is high at midnight', r === 'First quarter,Full moon,Last quarter,1,0.5,true,true,midnight,6 in the evening' || /^First quarter,Full moon,Last quarter,1,0\.(5|49999)\d*,true,true,midnight,6 in the evening$/.test(r), r);
+      await p.context().close();
+    },
+    async 'butterfly-swarm'() {
+      const p = await open('laptop', 'view.html#butterfly-swarm');
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/swarm.js'); return m.FIRST.map((_, k) => m.swarm(k)).map((s, k) => [s.lost, s.wide[0] / m.FIRST[k]]); });
+      check('two hundred twins: the closer they start, the longer they stay together', r.every((v, k) => v[0] > 0 && v[1] <= 1 && (!k || v[0] >= r[k - 1][0])), r.map(v => v[0].toFixed(1)).join());
+      await p.context().close();
+    },
+    async 'passing-through'() {
+      const p = await open('laptop', 'view.html#passing-through');
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/visitor.js'), L = walleyeView.live(), n = ['five', 'eight', 'sixteen', 'twentyfour', 'six'].map(k => m.solid(k).cells.length), open = [];
+        const shape = o => { L.load(o); return L.scene().lines.map(l => l.pts); };
+        for (let k = 0; k < 5; k++) for (const [, how] of m.HEADS) for (const t of [0.13, 0.37, 0.61, 0.88]) { // each edge of the slice belongs to two of its sides
+          const seen = {}, key = q => q.map(v => Math.round(v * 1e5) + 0).join(); for (const f of shape({ k, how, t })) f.forEach((a, i) => { const s = [key(a), key(f[(i + 1) % f.length])].sort().join('|'); seen[s] = (seen[s] || 0) + 1; });
+          if (Object.values(seen).some(v => v !== 2)) open.push([k, how, t].join());
+        }
+        const mid = shape({ k: 1, how: 'corner', t: 0.5 }), side = shape({ k: 1, how: 'cell', t: 0.3 });
+        return [n.join(), open.join(' '), mid.length, side.length + ':' + side[0].length];
+      });
+      check('4D visitor: 5, 8, 16, 24 and 600 cells, every slice closed, a cube when the tesseract comes cell first', r[0] === '5,8,16,24,600' && !r[1] && r[2] === 8 && r[3] === '6:4', r.join(' | '));
+      await p.context().close();
+    },
+    async 'linked-rings'() {
+      const p = await open('laptop', 'view.html?state=' + Buffer.from('{"n":7}').toString('base64url') + '#linked-rings');
+      const r = await p.evaluate(async () => { // against the linking number of Gauss, added up along both rings
+        const m = await import('/walleye/live/linked.js'), { frame, add, sub, cross, dot, len } = await import('/walleye/live/kit.js'), T = 2 * Math.PI, N = 90; let wrong = 0, tight = 9;
+        const ring = r => { const [u, v] = frame(r.n); return Array.from({ length: N }, (_, i) => { const t = (T * i) / N; return [add(add(r.c, u, r.r * Math.cos(t)), v, r.r * Math.sin(t)), add(u.map(x => -x * r.r * Math.sin(t)), v, r.r * Math.cos(t))]; }); };
+        for (let s = 1; s <= 14; s++) { const q = m.puzzle(s), R = q.rings.map(ring); tight = Math.min(tight, q.d); for (let i = 0; i < 5; i++) for (let j = 0; j < i; j++) { let g = 0; for (const [a, da] of R[i]) for (const [b, db] of R[j]) { const d = sub(a, b); g += dot(d, cross(da, db)) / len(d) ** 3; } g = Math.abs((g * (T / N) ** 2) / (4 * Math.PI)); const is = q.pair.join() === [j, i].join(); if (Math.abs(g - (is ? 1 : 0)) > 0.25) wrong++; } }
+        return [wrong, tight];
+      });
+      check('linked rings: just one pair is linked, by the linking number', r[0] === 0 && r[1] > 0.041, `${r[0]} wrong, nearest ${r[1].toFixed(3)}`);
+      for (const k of [0, 1]) { // tap a place on each ring that no other ring is near
+        const at = await p.evaluate(async k => { const { puzzle } = await import('/walleye/live/linked.js'), q = puzzle(7), L = walleyeView.live().scene().lines, me = q.pair[k], v = walleyeView.ray(0, 0.5, 0.5).back; let best = [0]; L[me].pts.forEach(a => { let d = 9; L.forEach((l, i) => { if (i !== me) l.pts.forEach(b => { const w = b.map((x, j) => x - a[j]), t = w[0] * v[0] + w[1] * v[1] + w[2] * v[2]; d = Math.min(d, Math.hypot(...w.map((x, j) => x - t * v[j]))); }); }); if (d > best[0]) best = [d, a]; }); return best[1]; }, k);
+        await p.mouse.click(...(await seat(p, 0, at))); await p.waitForTimeout(80);
+      }
+      check('linked rings: tapping the two is right', /^Right/.test(await cap(p)), await cap(p));
+      await p.context().close();
+    },
+    async 'glass-maze'() {
+      const p = await open('laptop', 'view.html?state=' + Buffer.from('{"s":4,"n":3,"p":[0]}').toString('base64url') + '#glass-maze');
+      const r = await p.evaluate(async () => { const m = await import('/walleye/live/maze.js'); let bad = 0; for (const n of [3, 4, 5]) for (let s = 1; s < 9; s++) { const z = m.maze(s, n), seen = new Set([0]), q = [0]; while (q.length) for (const b of z.to[q.pop()]) if (!seen.has(b)) { seen.add(b); q.push(b); } if (seen.size !== n ** 3 || z.to.reduce((a, l) => a + l.length, 0) !== 2 * (n ** 3 - 1)) bad++; } return [bad, m.way(m.maze(4, 3), 0, 26)]; });
+      check('maze: every room can be reached, by one way only', r[0] === 0, r[0]);
+      const spot = i => [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)].map((v, k) => ((k === 2 ? -1 : 1) * (v - 1)) / 2);
+      for (const i of r[1].slice(1)) { await p.mouse.click(...(await seat(p, 0, spot(i)))); await p.waitForTimeout(30); }
+      check('maze: taps along the way lead out', /^Out, in/.test(await cap(p)), await cap(p));
+      await p.context().close();
+    },
+    async 'line-up-photos'() {
+      const p = await open('laptop', 'view.html#line-up-photos');
+      await p.click('#cap0 [data-do="on"]');
+      await p.waitForFunction(() => /^Lined up/.test(document.querySelector('#cap0 p').textContent), null, { timeout: 8000 }).catch(() => 0);
+      const r = (await cap(p)).match(/turned ([\d.]+)\u00b0, sized by ([\d.]+)%, moved ([\d.]+)%/) || [];
+      check('two photos: the crooked example is put level', Math.abs(r[1] - 2.6) < 0.15 && Math.abs(r[2] - 2.9) < 0.3 && r[3] > 1.5, await cap(p));
+      const q = await p.evaluate(async () => { const m = await import('/walleye/live/lineup.js'), e = walleyeView.live().photo(), cut = s => { const c = document.createElement('canvas'); c.width = s.w; c.height = s.h; c.getContext('2d').drawImage(s.im, -s.x, -s.y); return { im: c, w: s.w, h: s.h }; }, f = m.lineUp(cut(e.L), cut(e.R)); const d = cut(e.R).im.getContext('2d').getImageData(0, 0, e.R.w, e.R.h).data; let black = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) black++; return [f.turn, f.size - 1, f.ty, black]; });
+      check('two photos: matched again, nothing is left to put right, and no empty edge shows', Math.abs(q[0]) < 0.15 && Math.abs(q[1]) < 0.002 && Math.abs(q[2]) < 0.001 && q[3] === 0, q.map(v => +v.toFixed(5)).join());
+      for (const [t, end] of [['parallel eyes', 'parallel'], ['crossed eyes', 'crossed'], ['red-cyan', 'red-cyan']]) {
+        const [d] = await Promise.all([p.waitForEvent('download'), p.click(`#demo button:has-text("${t}")`)]);
+        check('two photos: saved for ' + t, d.suggestedFilename() === `stereo-${end}.jpg` && fs.statSync(await d.path()).size > 20000, d.suggestedFilename());
+      }
+      const pic = s => ({ name: s, mimeType: 'image/jpeg', buffer: fs.readFileSync(path.join(DOCS, 'items', s)) });
+      await p.setInputFiles('#demo input[type=file]', [pic('test-ball-L.jpg'), pic('test-ball-R.jpg')]);
+      await p.waitForFunction(() => /turned 0\.0/.test(document.querySelector('#cap0 p').textContent), null, { timeout: 8000 }).catch(() => 0);
+      check('two photos: two files of your own are lined up at once', /turned 0\.0/.test(await cap(p)), await cap(p));
+      await p.setInputFiles('#demo input[type=file]', [pic('test-ball-L.jpg'), pic('lineup-R.jpg')]);
+      await p.waitForFunction(() => /could not match/.test(document.querySelector('#cap0 p').textContent), null, { timeout: 8000 }).catch(() => 0);
+      check('two photos: two that do not belong together are refused', /could not match/.test(await cap(p)), await cap(p));
       await p.context().close();
     },
     async magic() {

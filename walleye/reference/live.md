@@ -33,6 +33,7 @@ export default host => {
 | `grab(ray)`, `drag(ray)`, `drop(moved)` | return true from `grab` to take the drag away from turning, or `'only'` to take the tap too |
 | `key(k)` | return true if the key was used |
 | `save()`, `load(state)` | what goes into a copied link, as a small object, and back. Expect anything in `load`. |
+| `ready` | a promise to wait for before the first picture, when something has to be loaded |
 | `enter()`, `pause()`, `leave()` | the item is shown; something else is on top; the item is left. Undo listeners and timers in `leave`. |
 
 `ray` is `{ o, d, back, right, up, u, v, eye }`: the line of sight through the pointer in the units of the scene, from the eye whose picture the pointer is in, and the directions of the view. For a `photo` only `u` and `v` (0 to 1 across the picture) and `eye`.

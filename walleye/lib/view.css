@@ -109,7 +109,7 @@ button:disabled { opacity: .38; cursor: default; }
 .tight { height: auto; padding-top: 0; }
 .tight .row { grid-template: "play text range" 30px / auto auto minmax(0, 1fr); column-gap: 6px; }
 .tight .row p { min-width: 6.6em; text-align: left; }
-.tight .row p output { float: right; }
+.tight .row p output { float: right; margin-left: .5em; }
 
 /* what a demo says, and its steps */
 .cap { width: var(--hw); height: 66px; display: flex; align-items: center; justify-content: center; gap: 2px; padding-top: 4px; }
@@ -127,7 +127,8 @@ button:disabled { opacity: .38; cursor: default; }
 .live .big { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
 .live svg:not(.i), .live canvas { display: block; width: 100%; height: auto; }
 .live label { display: grid; gap: .2rem; font-size: .9375rem; font-weight: 500; }
-.live input[type="text"], .live textarea, .live select { width: 100%; min-height: 38px; padding: .4rem .6rem; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--plate); color: var(--ink); font: inherit; font-weight: 400; }
+.live .check { display: flex; gap: .5rem; align-items: baseline; font-weight: 400; }
+.live input[type="text"], .live input[type="number"], .live textarea, .live select { width: 100%; min-height: 38px; padding: .4rem .6rem; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--plate); color: var(--ink); font: inherit; font-weight: 400; }
 .live textarea { min-height: 6.5rem; resize: vertical; line-height: 1.4; }
 .live .bad { color: var(--near); }
 .live .btns { margin: 0; }
@@ -137,7 +138,7 @@ button:disabled { opacity: .38; cursor: default; }
 .live .pick { display: flex; flex-wrap: wrap; gap: 6px; }
 .live .sw { width: 34px; height: 34px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--c); background-clip: content-box; }
 .live .sw[aria-pressed="true"] { border-color: var(--ink); padding: 2px; }
-@media (pointer: coarse) { .live .sw { width: 44px; height: 44px; } .live input[type="text"], .live textarea, .live select { min-height: 44px; font-size: 1rem; } }
+@media (pointer: coarse) { .live .sw { width: 44px; height: 44px; } .live .check { min-height: 44px; align-items: center; } .live input[type="text"], .live input[type="number"], .live textarea, .live select { min-height: 44px; font-size: 1rem; } }
 
 .fcur { position: absolute; width: 17px; height: 17px; margin: -8px 0 0 -8px; pointer-events: none; z-index: 5; }
 .fcur::before, .fcur::after { content: ""; position: absolute; background: var(--ink); box-shadow: 0 0 0 1px var(--plate); }
