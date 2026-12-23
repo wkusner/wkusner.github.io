@@ -317,8 +317,10 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 800 } }, phone: { vie
       });
       const by = Object.fromEntries(r.map(v => [v.id, v]));
       check('twelve balls: no two overlap in any move, and none jumps', r.every(v => v.worst < 0.5001 && v.step > Math.cos(0.03) && v.five && !v.long.length), JSON.stringify(r.map(v => [v.id, v.worst, v.step, v.long])));
-      check('twelve balls: after the swap only 1 and 9 have changed places', by.swap.to === '9,2,3,4,5,6,7,8,1,10,11,12' && by.swap.off > 1 - 1e-6, by.swap.to);
+      check('twelve balls: after the swap only gold and teal (balls 1 and 9) have changed places', by.swap.to === '9,2,3,4,5,6,7,8,1,10,11,12' && by.swap.off > 1 - 1e-6, by.swap.to);
       check('twelve balls: passing a neighbor moves six others on by one', by.past.to === '9,7,3,4,6,10,11,8,1,2,5,12', by.past.to);
+      const wrong = await p.evaluate(async to => { const { MOVES } = await import('/walleye/live/moves.js'); return MOVES.filter(m => m.paint && to[m.id].split(',').some((x, i) => (+x !== i + 1) !== !!m.paint[i] && !(m.id === 'twist' && i === 0))).map(m => m.id); }, Object.fromEntries(r.map(v => [v.id, v.to])));
+      check('twelve balls: the colored balls are the ones that move', !wrong.length, wrong.join());
       check('twelve balls: the twist moves the five round 1, and the squash goes through the pile of oranges', by.twist.to === '1,9,3,4,6,10,7,8,5,2,11,12' && by.squash.touch === '444444444444' && by.squash.lost === '111111111111', by.twist.to + ' ' + by.squash.lost);
       // the slider under the pictures plays a move, "Stop" leaves the balls where they are
       await p.locator('.slide [data-do="play"]').first().click(); await p.waitForTimeout(700);

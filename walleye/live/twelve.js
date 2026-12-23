@@ -55,16 +55,6 @@ export function hole(q) {
   }
   return { at, size: best <= 0 ? 9 : 1 / best - 1 };
 }
-// numbers as strokes in a box one wide and one high, painted on the outside of the balls
-const DIGITS = ['.5 1 .22 .86 .12 .5 .22 .14 .5 0 .78 .14 .88 .5 .78 .86 .5 1', '.25 .8 .55 1 .55 0', '.15 .75 .3 .95 .6 .98 .8 .78 .72 .55 .15 0 .87 0', '.15 .87 .4 1 .7 .95 .8 .75 .68 .57 .42 .52 .7 .47 .85 .25 .7 .05 .4 0 .12 .15',
-  '.65 0 .65 1 .1 .3 .9 .3', '.8 1 .25 1 .2 .55 .5 .62 .78 .5 .85 .28 .7 .06 .4 0 .13 .13', '.75 .92 .5 1 .25 .8 .15 .4 .22 .12 .5 0 .78 .12 .84 .33 .7 .55 .45 .6 .17 .38', '.12 1 .88 1 .4 0',
-  '.5 .53 .2 .7 .25 .92 .5 1 .75 .92 .8 .7 .5 .53 .15 .32 .2 .08 .5 0 .8 .08 .85 .32 .5 .53', '.25 .08 .5 0 .75 .2 .85 .6 .78 .88 .5 1 .22 .88 .16 .67 .3 .45 .55 .4 .83 .62']
-  .map(t => { const v = t.split(' ').map(Number); return v.filter((_, i) => i % 2 === 0).map((x, i) => [x - 0.5, v[2 * i + 1] - 0.5]); });
-// on three sides of each ball, so that one of them always faces you more or less
-const SIDES = [20, 140, 260].map(a => [[sin(a * DEG), 0, cos(a * DEG)], [cos(a * DEG), 0, -sin(a * DEG)]]);
-const fine = l => l.flatMap((p, i) => (i ? [0.25, 0.5, 0.75, 1].map(t => [l[i - 1][0] + (p[0] - l[i - 1][0]) * t, l[i - 1][1] + (p[1] - l[i - 1][1]) * t]) : [p]));
-const NUMBERS = Array.from({ length: 12 }, (_, i) => { const t = String(i + 1); return SIDES.map(([out, x]) => [...t].flatMap((d, k) => [...(k ? [null] : []), ...fine(DIGITS[+d]).map(([a, b]) => { const u = 0.42 * a + (k - (t.length - 1) / 2) * 0.46, v = 0.66 * b; return add(add(mul(out, 1.025 * sqrt(1 - u * u - v * v)), x, 1.025 * u), [0, 1, 0], 1.025 * v); })])); });
-const number = (p, i) => NUMBERS[i].map(pts => ({ pts: pts.map(v => v && add(v, p, 2)), color: 'ink', width: 2.4 }));
 export default host => {
   const S = { q: ICO, hold: new Set(), tie: [], turn: 0, move: -1, t: 0, next: 0 };
   let held = -1, most = hole(ICO).size, stuck = false, hint = '', past = [], axis = null, asked = null;
@@ -75,15 +65,14 @@ export default host => {
   const put = q => () => { remember(); S.q = q; S.hold = new Set(); S.tie = []; S.turn = 0; S.move = -1; calm(); show(); };
   const undo = () => { const o = past.pop(); if (!o) return; Object.assign(S, o, { move: -1 }); calm(); show(); };
   const R = 3.08, ball = r => (r / R / 2.47) * 300;
-  const names = l => l.map(i => i + 1).sort((a, b) => a - b).join(', ').replace(/, (\d+)$/, ' and $1');
   const mean = l => { const m = l.reduce((s, i) => add(s, S.q[i]), [0, 0, 0]); return len(m) > 0.15 ? unit(m) : null; };
 
   // which balls the slider turns, and about what
   function turning() {
     const h = [...S.hold];
-    if (S.tie.length > 1 && h.length !== 1) return { who: S.tie, about: mean(S.tie), words: `Turning ${names(S.tie)}.` };
-    if (S.tie.length && h.length) return { who: S.tie, about: mean(h), words: `Turning ${names(S.tie)} round ${names(h)}.` };
-    if (!S.tie.length && h.length === 1) return { who: S.q.map((_, i) => i).filter(i => i !== h[0] && dot(S.q[i], S.q[h[0]]) > 0.2), about: S.q[h[0]], words: `Turning the neighbors of ${h[0] + 1}.` };
+    if (S.tie.length > 1 && h.length !== 1) return { who: S.tie, about: mean(S.tie), words: 'Turning the tied balls.' };
+    if (S.tie.length && h.length) return { who: S.tie, about: mean(h), words: 'Turning what is tied round what is held.' };
+    if (!S.tie.length && h.length === 1) return { who: S.q.map((_, i) => i).filter(i => i !== h[0] && dot(S.q[i], S.q[h[0]]) > 0.2), about: S.q[h[0]], words: 'Turning the neighbors of the held ball.' };
     return null;
   }
   // draw a group in towards its middle, as far as the balls let it, but no more than a few degrees: a tight group turns more easily
@@ -99,7 +88,7 @@ export default host => {
   function turnBy(v) {
     leave();
     const g = turning();
-    if (g && !g.about) { hint = `${names(S.tie)} have no middle to turn about.`; return; }
+    if (g && !g.about) { hint = 'The tied balls have no middle to turn about.'; return; }
     if (!g?.who.length) { hint = 'Tap a ball to hold it, twice to tie it.'; return; }
     if (!axis) { remember(); snug(g.who, g.about); axis = g.about; }
     const still = new Set([...g.who, ...S.hold]);
@@ -133,7 +122,7 @@ export default host => {
   // a tap goes round: free, held still, tied, free
   function tap(i) {
     remember(); calm(); S.turn = 0;
-    if (S.hold.has(i)) { S.hold.delete(i); S.tie.push(i); hint = S.tie.length > 1 ? `${names(S.tie)} are tied. The slider turns them.` : `Now tap another ball twice, to tie it to ${i + 1}.`; } else if (S.tie.includes(i)) { S.tie = S.tie.filter(k => k !== i); hint = `${i + 1} is free again.`; } else { S.hold.add(i); hint = `${i + 1} is held. Tap it again to tie it instead.`; }
+    if (S.hold.has(i)) { S.hold.delete(i); S.tie.push(i); hint = S.tie.length > 1 ? `${['Two', 'Three', 'Four', 'Five', 'Six'][S.tie.length - 2] || S.tie.length} balls are tied. The slider turns them.` : 'Now tap another ball twice, to tie it to this one.'; } else if (S.tie.includes(i)) { S.tie = S.tie.filter(k => k !== i); hint = 'That ball is free again.'; } else { S.hold.add(i); hint = 'That ball is held. Tap it again to tie it instead.'; }
     show();
   }
   const ready = (hold, tie, words) => () => { remember(); S.q = ICO; S.move = -1; S.turn = 0; S.hold = new Set(hold); S.tie = tie; calm(); hint = words; show(); };
@@ -146,7 +135,7 @@ export default host => {
   const me = {
     view: { yaw: 20, pitch: 16 },
     baseline: 1.1,
-    alt: 'Twelve numbered balls around a red one, with a pale ball in the widest gap between them.',
+    alt: 'Twelve balls around a red one, with a pale ball in the widest gap between them.',
     knobs: [
       { label: 'Move', min: 0, max: 1, step: 0.005, play: true, loop: 'once', hide: () => S.move < 0 && S.hold.size + S.tie.length > 0, seconds: () => MOVES[S.next].seconds, get: () => (S.move < 0 ? 0 : S.t),
         set(v) { if (S.move < 0) { if (v <= 0) return; start(S.next, v); host.panel(); host.steps(); } else { S.t = v; S.q = moveAt(MOVES[S.move], v).q; } },
@@ -205,7 +194,7 @@ export default host => {
     },
     scene() {
       const P = [{ at: [0, 0, 0], radius: ball(1), color: 'up' }], L = [], m = S.move >= 0 ? MOVES[S.move] : null, s = m ? {} : hole(S.q), q = S.q;
-      q.forEach((p, i) => { P.push({ at: mul(p, 2), radius: ball(1), color: m?.movers.length ? (m.movers.includes(i) ? (i ? 'accent' : '#d8a13a') : 'muted') : COLORS[i] }); L.push(...number(p, i)); });
+      q.forEach((p, i) => { P.push({ at: mul(p, 2), radius: ball(1), color: m?.paint ? m.paint[i] || 'muted' : COLORS[i] }); });
       for (let i = 0; i < 12; i++) for (let j = 0; j < i; j++) if (dot(q[i], q[j]) > 0.5 - 2e-4) P.push({ at: add(q[i], q[j]), radius: ball(0.09), color: 'ink' }); // where two of them touch
       const cap = (p, a, r = 1.015) => circle(mul(p, 2 + r * cos(a)), p, r * sin(a), 48);
       for (const i of S.hold) for (const a of [0.55, 0.68]) L.push({ pts: cap(q[i], a), color: 'ink', width: 3.2 }); // held: a double ring
@@ -226,7 +215,7 @@ export default host => {
     panel(el) {
       const s = hole(S.q).size, on = S.move, row = (...b) => h('div', { class: 'btns even' }, ...b);
       el.append(h('p', {}, 'Tap a ball to hold it, twice to tie it to others, three times to let it go. The slider turns what is tied, or the neighbors of a ball you hold.'),
-        row(button('Tie two', ready([], [0, 8], 'A half turn makes 1 and 9 change places.')), button('Tie three', ready([], [0, 8, 1], 'A third of a turn moves each on by one.')), button('Turn five', ready([0], [], '1 is held. Turn its five neighbors.')),
+        row(button('Tie two', ready([], [0, 8], 'A half turn makes the two change places.')), button('Tie three', ready([], [0, 8, 1], 'A third of a turn moves each on by one.')), button('Turn five', ready([0], [], 'One is held. Turn its five neighbors.')),
           button('Let go', () => { remember(); S.hold = new Set(); S.tie = []; S.turn = 0; calm(); show(); }), button('Undo', undo)),
         h('h2', {}, 'Moves'),
         h('div', { class: 'btns even two' }, ...MOVES.map((m, k) => button(m.title, () => { start(k); show(); host.play(true); }, { 'aria-pressed': String(on === k) }))),

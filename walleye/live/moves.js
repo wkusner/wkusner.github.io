@@ -80,14 +80,16 @@ function chain(word, last) {
 }
 function asInverse(go) { const e = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(go); return p => e.map(v => dot(v, p)); }
 
+const GOLD = '#d8a13a', paint = (blue, ...more) => Object.fromEntries([...blue.map(i => [i, 'low']), ...more]);
+// paint: the color of each ball that matters; the others are gray
 export const MOVES = [
-  { id: 'past', title: 'Past a neighbor', seconds: 9, movers: [0, 8], word: [['past', 0, 8]], times: [1],
-    says: ['1 and 9 turn half way round each other.'], end: '1 and 9 have swapped. Six others moved on one place.' },
-  { id: 'swap', title: 'Swap just two', seconds: 26, movers: [0, 8], word: [['twist', 0, 4], ['untwist', 10, 4], ['squash', 0, 5], ['pastBack', 0, 8]], times: [1, 1, 1, 1.7, 0.9],
-    says: ['Step 1 of 5: twist a ring of five.', 'Step 2 of 5: twist another ring.', 'Step 3 of 5: squash and out again.', 'Step 4 of 5: two balls pass each other.', 'Step 5 of 5: turn the whole cluster back.'], end: 'Only 1 and 9 have changed places.' },
-  { id: 'twist', title: 'Twist five', seconds: 6, movers: [], word: [['twist', 0, 4]], times: [1],
-    says: ['The five round 1 draw in, then turn.'], end: 'The five have each moved on one place.' },
-  { id: 'squash', title: 'Squash', seconds: 6, movers: [], word: [['squash', 0, 4]], times: [1],
+  { id: 'past', title: 'Past a neighbor', seconds: 9, paint: paint([1, 4, 5, 6, 9, 10], [0, GOLD], [8, 'accent']), word: [['past', 0, 8]], times: [1],
+    says: ['Gold and teal turn half way round each other.'], end: 'Gold and teal have swapped. The blue ones moved on one place.' },
+  { id: 'swap', title: 'Swap just two', seconds: 26, paint: paint([], [0, GOLD], [8, 'accent']), word: [['twist', 0, 4], ['untwist', 10, 4], ['squash', 0, 5], ['pastBack', 0, 8]], times: [1, 1, 1, 1.7, 0.9],
+    says: ['Step 1 of 5: twist a ring of five.', 'Step 2 of 5: twist another ring.', 'Step 3 of 5: squash and out again.', 'Step 4 of 5: gold and teal pass each other.', 'Step 5 of 5: turn the whole cluster back.'], end: 'Only gold and teal have changed places.' },
+  { id: 'twist', title: 'Twist five', seconds: 6, paint: paint([1, 4, 5, 9], [0, GOLD], [8, 'accent']), word: [['twist', 0, 4]], times: [1],
+    says: ['The five round the gold ball draw in, then turn.'], end: 'The five have each moved on one place.' },
+  { id: 'squash', title: 'Squash', seconds: 6, paint: null, word: [['squash', 0, 4]], times: [1],
     says: ['Half way, it is a pile of oranges.'], end: 'Spread out again, each with one new neighbor.' },
 ];
 // the balls of a move at t from 0 to 1, and which step of it that is
