@@ -340,7 +340,7 @@
    "src": "live/twelve.js",
    "note": "Twelve balls sit round one of the same size, and rattle. Drag them, tie some together, or play a move. A thirteenth never fits.",
    "look": "The pale ball shows the widest gap. Push its neighbors away from it.",
-   "credit": "Drawn for Walleye. No two balls ever overlap, in any move. That a thirteenth cannot fit was proved by Schütte and van der Waerden (1953).",
+   "credit": "Drawn for Walleye. No two balls ever overlap, in any move. That a thirteenth cannot fit was proved by Schütte and van der Waerden (1953), and that the twelve can be put in any order by Conway and Sloane (1988).",
    "tags": [
     "kissing number",
     "packing",

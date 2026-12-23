@@ -319,9 +319,19 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 800 } }, phone: { vie
       check('twelve balls: no two overlap in any move, and none jumps', r.every(v => v.worst < 0.5001 && v.step > Math.cos(0.03) && v.five && !v.long.length), JSON.stringify(r.map(v => [v.id, v.worst, v.step, v.long])));
       check('twelve balls: after the swap only gold and teal (balls 1 and 9) have changed places', by.swap.to === '9,2,3,4,5,6,7,8,1,10,11,12' && by.swap.off > 1 - 1e-6, by.swap.to);
       check('twelve balls: passing a neighbor moves six others on by one', by.past.to === '9,7,3,4,6,10,11,8,1,2,5,12', by.past.to);
-      const wrong = await p.evaluate(async to => { const { MOVES } = await import('/walleye/live/moves.js'); return MOVES.filter(m => m.paint && to[m.id].split(',').some((x, i) => (+x !== i + 1) !== !!m.paint[i] && !(m.id === 'twist' && i === 0))).map(m => m.id); }, Object.fromEntries(r.map(v => [v.id, v.to])));
+      const wrong = await p.evaluate(async to => { const { MOVES } = await import('/walleye/live/moves.js'); return MOVES.filter(m => m.paint && !m.rings && to[m.id].split(',').some((x, i) => (+x !== i + 1) !== !!m.paint[i] && !(m.id === 'twist' && i === 0))).map(m => m.id); }, Object.fromEntries(r.map(v => [v.id, v.to])));
       check('twelve balls: the colored balls are the ones that move', !wrong.length, wrong.join());
       check('twelve balls: the twist moves the five round 1, and the squash goes through the pile of oranges', by.twist.to === '1,9,3,4,6,10,7,8,5,2,11,12' && by.squash.touch === '444444444444' && by.squash.lost === '111111111111', by.twist.to + ' ' + by.squash.lost);
+      const told = await p.evaluate(async () => {
+        const { MOVES } = await import('/walleye/live/moves.js'), { len, sub, unit } = await import('/walleye/live/kit.js'), L = walleyeView.live(), m = MOVES.find(v => v.rings), look = i => m.paint[i] + m.belt.includes(i);
+        const mean = l => l.reduce((a, b) => a.map((x, j) => x + b[j] / l.length), [0, 0, 0]);
+        L.load({ move: 'swap', t: 0.5 }); const early = L.scene().lines.filter(l => l.tube).length;
+        L.load({ move: 'swap', t: 1 }); const s = L.scene(), balls = s.points.slice(1, 13), rings = s.lines.filter(l => l.tube);
+        const off = rings.map((r, i) => { const c = unit(mean(r.pts)), b = balls.reduce((a, q) => (len(sub(unit(q.at), c)) < len(sub(unit(a.at), c)) ? q : a)); return b.color === r.color ? '' : i + 1; }).filter(Boolean).join();
+        L.load({ move: 'past', t: 0 }); L.step(-1); L.step(-1);
+        return [new Set([...Array(12).keys()].map(look)).size, early, rings.length, off, s.mesh.length].join(' ');
+      });
+      check('twelve balls: in the swap all twelve look different, and at the end only two sit in a ring of another color', told === '12 0 12 1,9 5', told);
       // the slider under the pictures plays a move, "Stop" leaves the balls where they are
       await p.locator('.slide [data-do="play"]').first().click(); await p.waitForTimeout(700);
       const mid = await p.evaluate(() => walleyeView.live().save()); await p.locator('[data-do="back"]').first().click(); await p.waitForTimeout(120);
