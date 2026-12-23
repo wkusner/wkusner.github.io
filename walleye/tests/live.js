@@ -271,6 +271,83 @@ const SIZES = { laptop: { viewport: { width: 1366, height: 800 } }, phone: { vie
       check('twelve balls: the gaps are 41.4% in a pile of oranges and 25.8% spread evenly; pushing opens one without overlap', Math.abs(r[0] - (Math.SQRT2 - 1)) < 1e-9 && Math.abs(r[1] - 0.2584) < 1e-3 && r[2] > 0.41 && r[2] < 0.49 && r[3] < 0.5002, r.map(v => v.toFixed(4)).join());
       await p.context().close();
     },
+    async 'push-the-balls, held and tied'() {
+      const p = await open('laptop', 'view.html#push-the-balls');
+      const b = await p.locator('.eye').first().boundingBox(), tap = (x, y) => p.mouse.click(b.x + x * b.width, b.y + y * b.height), save = () => p.evaluate(() => walleyeView.live().save());
+      await tap(0.4, 0.42); await p.waitForTimeout(80);
+      const a1 = await save();
+      await tap(0.4, 0.42); await tap(0.68, 0.55); await tap(0.68, 0.55); await p.waitForTimeout(80);
+      const a2 = await save(), words = await p.locator('.cap p').first().textContent().catch(() => '');
+      check('twelve balls: one tap holds a ball, two tie it', a1.hold?.join() === '0' && a2.tie?.join() === '0,8' && !a2.hold, JSON.stringify([a1.hold, a2.tie, words]));
+      const shown = () => p.evaluate(() => [[...document.querySelectorAll('#slide0 .row')].map(r => +!r.hidden).join(''), Math.round(document.querySelector('.eye').getBoundingClientRect().top)].join());
+      const tied = await shown(); await p.keyboard.press('.'); await p.waitForTimeout(80);
+      const byKey = await p.evaluate(() => [walleyeView.live().knobs[1].get(), walleyeView.live().save().move ?? null].join());
+      await p.locator('[data-do="back"]').first().click(); await p.waitForTimeout(80);
+      const loose = await shown();
+      check('twelve balls: one slider at a time, the pictures stay put, and the keys move the one that shows', tied.startsWith('01,') && loose.startsWith('10,') && tied.slice(2) === loose.slice(2) && byKey === '9,', [tied, loose, byKey].join(' '));
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/twelve.js'), k = await import('/walleye/live/kit.js'), L = walleyeView.live(), ang = (u, v) => Math.acos(Math.min(1, k.dot(u, v))) / k.DEG, out = {};
+        const from = o => { L.load({ q: m.ICO, hold: [], tie: [], ...o }); }, all = [];
+        // two tied balls go half way round, so each ends where the other was
+        from({ tie: [0, 8] }); L.knobs[1].set(1); const s = L.save().q; L.knobs[1].set(180); let e = L.save().q; all.push(m.tightest(e));
+        out.turn = [L.knobs[1].get(), ang(k.unit(e[0]), k.unit(k.add(k.mul(m.ICO[8], 1), [0, 0, 0]))), ang(k.unit(e[8]), m.ICO[0]), ang(k.unit(s[0]), k.unit(s[8]))];
+        // one held, its neighbors go round it, and the held one has not moved
+        from({ hold: [0] }); L.knobs[1].set(72); e = L.save().q; all.push(m.tightest(e)); out.round = [L.knobs[1].get(), ang(k.unit(e[0]), m.ICO[0])];
+        // dragging a tied ball takes the group along unchanged, and held balls stay through it
+        from({ tie: [0, 8], hold: [3] }); const eye = [0.3, 0.2, 40], ray = q => { const d = k.unit(k.sub(k.mul(q, 2.5), eye)); return { o: eye, d }; };
+        out.grab = L.grab(ray(m.ICO[0])); const g = k.unit([-0.5, 0.2, 0.85]); for (let i = 0; i < 12; i++) L.drag(ray(g)); L.drop(true); e = L.save().q; all.push(m.tightest(e));
+        out.drag = [ang(k.unit(e[0]), m.ICO[0]), Math.abs(ang(k.unit(e[0]), k.unit(e[8])) - ang(m.ICO[0], m.ICO[8])), ang(k.unit(e[3]), m.ICO[3])];
+        // pushing another ball into a tied pair moves it as one
+        let q = m.ICO.slice(); q[1] = k.unit(k.add(m.ICO[1], m.ICO[0], 0.12)); const w = m.settle(q, 1, 0.5, 2000, null, 1, [0, 8]); out.pushed = [Math.abs(ang(w[0], w[8]) - ang(m.ICO[0], m.ICO[8])), ang(w[0], m.ICO[0]), m.tightest(w)];
+        out.tight = Math.max(...all);
+        return out;
+      });
+      check('twelve balls: a tied pair turns half way round and has changed places', Math.abs(r.turn[0] - 180) < 1e-6 && r.turn[1] < 3 && r.turn[2] < 3, r.turn.map(v => v.toFixed(2)).join());
+      check('twelve balls: five neighbors go round a held ball, which stays', Math.abs(r.round[0] - 72) < 1e-6 && r.round[1] < 0.01, r.round.join());
+      check('twelve balls: a tied group keeps its shape when it is dragged or pushed, and held balls stay', r.grab && r.drag[0] > 5 && r.drag[1] < 0.02 && r.drag[2] < 0.01 && r.pushed[0] < 1e-3 && r.pushed[1] > 0.5 && r.pushed[2] < 0.5002 && r.tight < 0.5002, JSON.stringify(r));
+      await p.context().close();
+    },
+    async 'push-the-balls, moves'() {
+      const p = await open('laptop', 'view.html#push-the-balls');
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/twelve.js'), { MOVES, moveAt } = await import('/walleye/live/moves.js'), { dot } = await import('/walleye/live/kit.js');
+        const near = q => q.map(v => { let b = -2, k; m.ICO.forEach((s, i) => { const d = dot(s, v); if (d > b) { b = d; k = i; } }); return [k, b]; }), close = q => q.map((v, i) => q.map((_, j) => j).filter(j => j !== i && dot(v, q[j]) > 0.3)), A = close(m.ICO);
+        return MOVES.map(v => { let worst = -1, step = 1, was = m.ICO; for (let i = 0; i <= 800; i++) { const { q } = moveAt(v, i / 800); worst = Math.max(worst, m.tightest(q)); q.forEach((x, k) => (step = Math.min(step, dot(x, was[k])))); was = q; } const e = near(was), B = close(was), half = moveAt(v, 0.5).q;
+          return { id: v.id, worst, step, to: e.map(x => x[0] + 1).join(), off: Math.min(...e.map(x => x[1])), lost: A.map((l, i) => l.filter(j => !B[i].includes(j)).length).join(''), five: B.every(l => l.length === 5), touch: half.map((x, i) => half.filter((y, j) => j !== i && dot(x, y) > 0.4999).length).join(''), long: [...v.says, v.end].filter(t => t.length > 90) }; });
+      });
+      const by = Object.fromEntries(r.map(v => [v.id, v]));
+      check('twelve balls: no two overlap in any move, and none jumps', r.every(v => v.worst < 0.5001 && v.step > Math.cos(0.03) && v.five && !v.long.length), JSON.stringify(r.map(v => [v.id, v.worst, v.step, v.long])));
+      check('twelve balls: after the swap only 1 and 9 have changed places', by.swap.to === '9,2,3,4,5,6,7,8,1,10,11,12' && by.swap.off > 1 - 1e-6, by.swap.to);
+      check('twelve balls: passing a neighbor moves six others on by one', by.past.to === '9,7,3,4,6,10,11,8,1,2,5,12', by.past.to);
+      check('twelve balls: the twist moves the five round 1, and the squash goes through the pile of oranges', by.twist.to === '1,9,3,4,6,10,7,8,5,2,11,12' && by.squash.touch === '444444444444' && by.squash.lost === '111111111111', by.twist.to + ' ' + by.squash.lost);
+      // the slider under the pictures plays a move, "Stop" leaves the balls where they are
+      await p.locator('.slide [data-do="play"]').first().click(); await p.waitForTimeout(700);
+      const mid = await p.evaluate(() => walleyeView.live().save()); await p.locator('[data-do="back"]').first().click(); await p.waitForTimeout(120);
+      const end = await p.evaluate(() => walleyeView.live().save());
+      check('twelve balls: a move plays from under the pictures and can be stopped half way', mid.move === 'past' && mid.t > 0 && mid.t < 1 && !end.move && end.q.some((v, i) => v.some((x, k) => Math.abs(x - mid.q[i][k]) < 0.2)), JSON.stringify([mid.move, mid.t, end.move]));
+      await p.context().close();
+    },
+    async 'tetrahedra-gap'() {
+      const p = await open('laptop', 'view.html#tetrahedra-gap');
+      const r = await p.evaluate(async () => {
+        const m = await import('/walleye/live/tetra.js'), { dot, cross, sub, len } = await import('/walleye/live/kit.js'), O = [0, 0, 0], N = [0, 1, 0], S = [0, -1, 0], d = (a, b) => len(sub(a, b));
+        const edges = [...m.TWENTY, ...m.FIVE].flatMap(t => [d(t[0], t[1]), d(t[1], t[2]), d(t[0], t[2]), ...t.map(v => d(v, O))]);
+        // two tetrahedra with a common corner are apart when some plane through it has one on either side
+        const apart = (a, b) => [...a, ...b].some((_, i, all) => all.some((__, j) => { if (j <= i) return false; const n = cross(all[i], all[j]); if (len(n) < 1e-9) return false; const u = a.map(v => dot(n, v)), w = b.map(v => dot(n, v)); return (Math.min(...u) >= -1e-9 && Math.max(...w) <= 1e-9) || (Math.max(...u) <= 1e-9 && Math.min(...w) >= -1e-9); }));
+        let clash = 0; for (const l of [m.TWENTY, m.FIVE]) l.forEach((a, i) => l.slice(0, i).forEach(b => { if (!apart(a, b)) clash++; }));
+        const ring = Math.max(...[0, 1, 2, 3, 4].flatMap(k => [d(m.upper(k), N), d(m.lower(k, 17), S), len(m.upper(k)), len(m.lower(k, 17))].map(v => Math.abs(v - 1))));
+        const red = [], blue = []; for (let t = 0; t <= 36; t++) { const [a, b] = m.reds(t); red.push(a); blue.push(b); }
+        const L = walleyeView.live(), long = []; for (let n = 0; n < L.count()[1]; n++) { L.load({ n }); const t = L.line(); if (t.length > 90) long.push(t); }
+        return { edges: Math.max(...edges.map(v => Math.abs(v - 1))), n: m.TWENTY.length, clash, ring, start: [red[0], blue[0]], end: [red[36], blue[36]], mono: red.every((v, i) => !i || v < red[i - 1]) && blue.every((v, i) => !i || v > blue[i - 1]), side: d(m.upper(0), m.upper(1)), long };
+      });
+      check('tetrahedra: twenty regular ones, none overlapping, and five round an edge', r.n === 20 && r.edges < 1e-9 && r.clash === 0, JSON.stringify([r.n, r.edges, r.clash]));
+      check('tetrahedra: both rings keep touching, red goes from 1.134 to 1 and blue from 1.134 to 1.427, all the way in one direction', r.ring < 1e-9 && r.mono && Math.abs(r.start[0] - Math.sqrt(1 + 1.5 * (1 - Math.cos(Math.PI / 5)))) < 1e-9 && Math.abs(r.start[0] - r.start[1]) < 1e-9 && Math.abs(r.end[0] - 1) < 1e-9 && Math.abs(r.end[1] ** 2 - 1 - r.side ** 2) < 1e-9 && Math.abs(r.side - 1.018) < 5e-4, JSON.stringify(r));
+      check('tetrahedra: every caption is short enough', !r.long.length, r.long.join(' | '));
+      await p.evaluate(() => walleyeView.live().load({ n: 0 }));
+      for (let i = 0; i < 7; i++) { await p.locator('[data-do="on"]').first().click(); await p.waitForTimeout(60); }
+      check('tetrahedra: the arrow reaches the last step', (await p.evaluate(() => walleyeView.live().save().n)) === 7);
+      await p.context().close();
+    },
     async 'equal-slices'() {
       const p = await open('laptop', 'view.html#equal-slices');
       const r = await p.evaluate(async () => { const m = await import('/walleye/live/slices.js'); let off = 0; for (const q of m.PAIRS) for (let k = 1; k < 50; k++) { const y = q.lo + ((q.hi - q.lo) * k) / 50; off = Math.max(off, Math.abs(m.at(q, 'a', y).area - m.at(q, 'b', y).area)); } const v = m.volume(m.PAIRS[2], 'a'), w = m.volume(m.PAIRS[0], 'a'); return [off, v, w]; });

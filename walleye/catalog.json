@@ -338,9 +338,9 @@
    "group": "Things to try",
    "kind": "live",
    "src": "live/twelve.js",
-   "note": "Twelve balls sit round one of the same size, and rattle. Drag them about and see how wide a gap you can open. A thirteenth never fits, but it took until 1953 to prove it.",
+   "note": "Twelve balls sit round one of the same size, and rattle. Drag them, tie some together, or play a move. A thirteenth never fits.",
    "look": "The pale ball shows the widest gap. Push its neighbors away from it.",
-   "credit": "Drawn for Walleye. No two balls ever overlap; the proof is by Schütte and van der Waerden (1953).",
+   "credit": "Drawn for Walleye. No two balls ever overlap, in any move. That a thirteenth cannot fit was proved by Schütte and van der Waerden (1953).",
    "tags": [
     "kissing number",
     "packing",
@@ -349,6 +349,26 @@
    ],
    "level": "intro",
    "thumb": "examples/thumbs/push-the-balls.webp"
+  },
+  {
+   "id": "tetrahedra-gap",
+   "title": "Why twenty tetrahedra leave gaps",
+   "short": "Tetrahedra leave gaps",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/tetra.js",
+   "note": "Suppose twenty do fit, put balls on the corners, and turn one ring of five against the other. The diagonal of a square would have to equal its side.",
+   "look": "Go through the steps with the arrows.",
+   "credit": "The argument came from a conversation with T. C. Hales. Drawn for Walleye to true measure.",
+   "tags": [
+    "tetrahedron",
+    "icosahedron",
+    "packing",
+    "proof",
+    "Aristotle"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/tetrahedra-gap.webp"
   },
   {
    "id": "equal-slices",

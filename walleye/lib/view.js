@@ -1486,7 +1486,7 @@ let playing = false,
   way = 1,
   played = 0;
 function play(on = !playing) {
-  if (!now?.slider) on = false;
+  if (!now?.slider || now.slider.hide?.()) on = false;
   playing = on;
   all('[data-do="play"]', fuse).forEach(b => {
     b.innerHTML = icon(on ? 'pause' : 'play');
@@ -1509,7 +1509,7 @@ function playStep(t) {
     dt = Math.min(0.1, (t - played) / 1000),
     span = s.max - s.min;
   played = t;
-  let v = now.t + (way * span * dt) / num(s.seconds, 6);
+  let v = now.t + (way * span * dt) / num(s.knob?.seconds?.call ? s.knob.seconds() : s.seconds, 6);
   if (s.loop === 'wrap') {
     if (v > s.max) v = s.min + ((v - s.min) % span);
   } else if (v >= s.max && s.loop === 'once') {
@@ -1545,6 +1545,7 @@ function slideText() {
     const v = r.knob || !r.get ? now.t : r.get();
     slides.forEach(el => {
       const q = el.children[k];
+      q.hidden = !!r.hide?.(); // a demo may show one slider at a time
       q.querySelector('input').value = v;
       q.querySelector('output').textContent = printed(v, r);
     });
@@ -1554,6 +1555,14 @@ const slideBy = d => {
   if (!now?.slider) return;
   play(false);
   const s = now.slider;
+  if (s.hide?.()) { // the slider that shows is another one
+    const r = rows.find(r => r !== s && !r.hide?.());
+    if (r) {
+      r.set(clamp(r.get() + d * Math.max(r.step, (r.max - r.min) / 40), r.min, r.max));
+      refresh(now);
+    }
+    return;
+  }
   slideTo(now.t + d * Math.max(s.step, (s.max - s.min) / 40));
 };
 
@@ -1838,7 +1847,7 @@ function setRows() {
     rows
       .map(
         (r, k) =>
-          `<div class="row" data-k="${k}">${(r.knob || !r.get) && r.play !== false ? `<button type="button" class="ib" data-do="play" aria-pressed="false">${icon('play')}</button>` : ''}<input type="range" min="${r.min}" max="${r.max}" step="any" aria-label="${esc(r.label)}"><p><span>${esc(r.label)}</span> <output></output></p></div>`,
+          `<div class="row" data-k="${k}"${r.hide?.() ? ' hidden' : ''}>${(r.knob || !r.get) && r.play !== false ? `<button type="button" class="ib" data-do="play" aria-pressed="false">${icon('play')}</button>` : ''}<input type="range" min="${r.min}" max="${r.max}" step="any" aria-label="${esc(r.label)}"><p><span>${esc(r.label)}</span> <output></output></p></div>`,
       )
       .join('') || '<div class="row"></div>',
   );
