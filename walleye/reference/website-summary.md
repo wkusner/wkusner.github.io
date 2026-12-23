@@ -8,7 +8,7 @@ does not load anything from third-party hosts.
 | Home | `/walleye/` | A pair to try straight away, a few examples, and how to look. |
 | Viewer | `/walleye/view.html` | The one viewer: parallel, cross-eyed, red-cyan, wiggle or one picture. Opens every item; takes `?catalog=...` or `?scene=...`. |
 | Library demo | `/walleye/viewer/` | One embedded view from `lib/walleye.js`, in mono, parallel, cross-eyed, anaglyph or wiggle: how the library looks inside another page. |
-| Library | `/walleye/examples/` | 160 items in 13 groups; every card is a small stereo pair. |
+| Library | `/walleye/examples/` | 190 items in 16 groups; every card is a small stereo pair. |
 | Setup | `/walleye/setup/` | Four steps: screen size (bank card), parallel or cross-eyed, a practice pair, and saving the settings in the browser. |
 | How to | `/walleye/how-to/` | A guide to how depth works, free-viewing, photographing, aligning, rendering and drawing pairs, with a short history, a checklist and sources. |
 

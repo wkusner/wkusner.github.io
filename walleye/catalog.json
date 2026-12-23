@@ -7,7 +7,15 @@
   },
   {
    "name": "Things to try",
-   "blurb": "Demos, tools and games: drag, tap, type or open your own file. Depth does some of the work."
+   "blurb": "Demos that move: drag, slide and take them apart. Each one says what it is about as you go."
+  },
+  {
+   "name": "Games and puzzles",
+   "blurb": "Small games in which seeing depth helps you win."
+  },
+  {
+   "name": "Make your own",
+   "blurb": "Tools: line up two photographs, plot a formula, draw in the air, or open a file of your own."
   },
   {
    "name": "Photographs and history",
@@ -176,181 +184,6 @@
    "thumb": "examples/thumbs/rock-layers.webp"
   },
   {
-   "id": "plot-your-own",
-   "title": "Plot your own",
-   "short": "Plot your own",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/plot.js",
-   "note": "Type a formula for a surface or a curve, or paste a table of numbers, and see it in depth. The link keeps your plot, so you can send it.",
-   "look": "Move the a slider, or press play, and watch the shape change.",
-   "credit": "Drawn for Walleye. Formulas are read by a small parser and never run as program code.",
-   "tags": [
-    "tool",
-    "plot",
-    "formula",
-    "data",
-    "surface",
-    "curve"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/plot-your-own.webp"
-  },
-  {
-   "id": "open-your-own",
-   "title": "Open your own file",
-   "short": "Open your own file",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/open.js",
-   "note": "See your own 3D model, molecule, points or stereo photographs in depth. The file is read on your device and sent nowhere.",
-   "look": "Models for 3D printing, scans and molecules all gain from this.",
-   "credit": "Drawn for Walleye.",
-   "tags": [
-    "tool",
-    "file",
-    "model",
-    "molecule",
-    "STL",
-    "PDB",
-    "photo"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/open-your-own.webp"
-  },
-  {
-   "id": "draw-in-space",
-   "title": "Draw in the air",
-   "short": "Draw in the air",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/draw.js",
-   "note": "A pen that works in depth. Draw on a sheet of glass, push it nearer or farther, and let the copies turn your line into something.",
-   "look": "Draw one short curve, move Depth, and carry on from where it ended.",
-   "credit": "Drawn for Walleye.",
-   "tags": [
-    "drawing",
-    "symmetry",
-    "art",
-    "tool"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/draw-in-space.webp"
-  },
-  {
-   "id": "four-in-a-row",
-   "title": "Four in a row, in space",
-   "short": "Four in a row",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/four.js",
-   "note": "Sixteen pegs, four balls high, you against the computer. Lines count in every direction, which is where seeing depth helps.",
-   "look": "Before each move, look along the slanting lines from a bottom corner to the opposite top corner.",
-   "credit": "Drawn for Walleye. An old game sold under many names, Score Four among them.",
-   "tags": [
-    "game",
-    "puzzle",
-    "cube"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/four-in-a-row.webp"
-  },
-  {
-   "id": "knotted-or-not",
-   "title": "Knotted, or just a tangle?",
-   "short": "Knotted or not?",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/knots.js",
-   "note": "A tangled loop. Say whether it is really knotted, then watch it come undone, or fail to.",
-   "look": "At each crossing, see which strand is in front. Flat pictures need a gap for that; here you just look.",
-   "credit": "Drawn for Walleye. Loops bent by movements of all of space, which cannot make or undo a knot.",
-   "tags": [
-    "knot",
-    "puzzle",
-    "game",
-    "topology"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/knotted-or-not.webp"
-  },
-  {
-   "id": "cube-nets",
-   "title": "Will it fold into a cube?",
-   "short": "Will it fold?",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/nets.js",
-   "note": "Thirty-five flat pieces of six squares. Only some of them close up into a cube. Guess, then fold.",
-   "look": "Halfway through, see which two sides are heading for the same place.",
-   "credit": "Drawn for Walleye. All 35 pieces are generated and folded here.",
-   "tags": [
-    "puzzle",
-    "folding",
-    "cube",
-    "game"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/cube-nets.webp"
-  },
-  {
-   "id": "spot-the-change",
-   "title": "Spot the change",
-   "short": "Spot the change",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/spot.js",
-   "note": "Two pages that are almost the same. Fused into one, whatever changed floats or shimmers. Try the stars, a doctored letter, or two texts of your own.",
-   "look": "Do not search. Look at the whole page calmly and wait for something to stand out.",
-   "credit": "Drawn for Walleye.",
-   "tags": [
-    "game",
-    "tool",
-    "compare",
-    "stars",
-    "text"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/spot-the-change.webp"
-  },
-  {
-   "id": "hidden-word",
-   "title": "A word hidden in depth",
-   "short": "Hidden word",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/hidden-word.js",
-   "note": "Thousands of dots, all alike. A word floats among them, and only two eyes can read it. Hide one of your own and send the link.",
-   "look": "Look for a flat sheet of dots halfway back. The letters are that sheet.",
-   "credit": "Drawn for Walleye. After the random-dot pictures of Bela Julesz.",
-   "tags": [
-    "random dots",
-    "illusion",
-    "word",
-    "game"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/hidden-word.webp"
-  },
-  {
-   "id": "fine-depth",
-   "title": "How fine is your depth?",
-   "short": "How fine is your depth?",
-   "group": "Things to try",
-   "kind": "live",
-   "src": "live/fine-depth.js",
-   "note": "Four rings, one of them slightly nearer. Each time you get two right, the difference shrinks. A game, not an eye test.",
-   "look": "Look at the small cross in the middle and let the four rings come to you.",
-   "credit": "Drawn for Walleye. Each step is one and a half times finer.",
-   "tags": [
-    "game",
-    "test",
-    "disparity"
-   ],
-   "level": "intro",
-   "thumb": "examples/thumbs/fine-depth.webp"
-  },
-  {
    "id": "ball-triangle",
    "title": "A triangle on a ball",
    "short": "Triangle on a ball",
@@ -478,6 +311,409 @@
    ],
    "level": "intermediate",
    "thumb": "examples/thumbs/hilbert-curve.webp"
+  },
+  {
+   "id": "soap-film",
+   "title": "A soap film lets go",
+   "short": "A soap film lets go",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/soap.js",
+   "note": "Pull two rings apart and the soap film between them narrows. At one exact gap it snaps. At that very moment it meets a ball at a right angle, which makes it the critical catenoid.",
+   "look": "Turn on the ball in the panel, then go to the last moment before the film breaks.",
+   "credit": "Drawn for Walleye from the exact catenoid. The breaking itself is only sketched.",
+   "tags": [
+    "soap film",
+    "catenoid",
+    "minimal surface",
+    "free boundary"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/soap-film.webp"
+  },
+  {
+   "id": "push-the-balls",
+   "title": "Room for a thirteenth ball?",
+   "short": "A thirteenth ball?",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/twelve.js",
+   "note": "Twelve balls sit round one of the same size, and rattle. Drag them about and see how wide a gap you can open. A thirteenth never fits, but it took until 1953 to prove it.",
+   "look": "The pale ball shows the widest gap. Push its neighbors away from it.",
+   "credit": "Drawn for Walleye. No two balls ever overlap; the proof is by Schütte and van der Waerden (1953).",
+   "tags": [
+    "kissing number",
+    "packing",
+    "sphere",
+    "Newton"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/push-the-balls.webp"
+  },
+  {
+   "id": "equal-slices",
+   "title": "Same slices, same volume",
+   "short": "Same slices, same volume",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/slices.js",
+   "note": "Two solids that look nothing alike, sliced at the same height. The two slices always have the same area, so the solids hold the same amount. Four pairs, half a ball first.",
+   "look": "Compare the two red faces as the cut goes up: a shrinking disc and a widening ring.",
+   "credit": "Drawn for Walleye. The areas in the caption are measured from the slices as drawn.",
+   "tags": [
+    "volume",
+    "Cavalieri",
+    "calculus",
+    "slices",
+    "sphere"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/equal-slices.webp"
+  },
+  {
+   "id": "hillside",
+   "title": "Which way is up the hill?",
+   "short": "Up the hill",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/hill.js",
+   "note": "Stand anywhere on a hilly patch of ground and turn on the spot. How steep is it that way? Which way is steepest, and which way keeps you level?",
+   "look": "Red points straight uphill. The blue line, on which you stay level, always crosses it squarely.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "gradient",
+    "slope",
+    "contour",
+    "tangent plane",
+    "calculus"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/hillside.webp"
+  },
+  {
+   "id": "crystal-planes",
+   "title": "Planes in a crystal",
+   "short": "Planes in a crystal",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/crystal.js",
+   "note": "Three small numbers name every flat layer in a crystal. See where they come from, slide the plane through the atoms, and find the most crowded layer.",
+   "look": "In (1 1 1) of a face-centered crystal, turn until you look straight at the plane: its atoms sit in triangles.",
+   "credit": "Drawn for Walleye. Spacing and crowding are counted from the lattice.",
+   "tags": [
+    "crystal",
+    "Miller indices",
+    "lattice",
+    "chemistry"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/crystal-planes.webp"
+  },
+  {
+   "id": "moon-phases",
+   "title": "Why the Moon changes shape",
+   "short": "Phases of the Moon",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/moon.js",
+   "note": "The Moon goes round, half of it always in sunlight. Watch how much of the lit half faces us, and what that looks like from here.",
+   "look": "The red ring is the edge of what we can see from the Earth. Compare it with the edge of the light.",
+   "credit": "Drawn for Walleye, for the northern half of the Earth. Not to scale; the path is drawn round and level.",
+   "tags": [
+    "Moon",
+    "astronomy",
+    "phases"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/moon-phases.webp"
+  },
+  {
+   "id": "butterfly-swarm",
+   "title": "Two hundred twins",
+   "short": "Two hundred twins",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/swarm.js",
+   "note": "Two hundred dots start so close that you see one. All follow the same three rules, with no chance in them. After a while they are everywhere.",
+   "look": "Watch the dots reach the place where the two wings part. That is where they lose each other.",
+   "credit": "Computed in your browser from the equations of Edward Lorenz (1963).",
+   "tags": [
+    "chaos",
+    "Lorenz",
+    "weather",
+    "prediction"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/butterfly-swarm.webp"
+  },
+  {
+   "id": "passing-through",
+   "title": "A visitor from the fourth dimension",
+   "short": "A visitor from 4D",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/visitor.js",
+   "note": "A solid of four dimensions passes through our space, and we see one slice at a time. Choose the visitor and which way it comes.",
+   "look": "Try the 24-cell cell first, then corner first. It is the same solid.",
+   "credit": "Computed in your browser from the corners of the five solids.",
+   "tags": [
+    "fourth dimension",
+    "polytope",
+    "slice",
+    "tesseract"
+   ],
+   "level": "intermediate",
+   "thumb": "examples/thumbs/passing-through.webp"
+  },
+  {
+   "id": "three-swings",
+   "title": "Three swings at once",
+   "short": "Three swings at once",
+   "group": "Things to try",
+   "kind": "live",
+   "src": "live/swings.js",
+   "note": "Across, up and down, to and fro: three plain swings make one curve. Its shadows on the walls are the figures from old oscilloscopes, but in depth it is a loop, often a knot.",
+   "look": "Follow one strand and see which others it passes in front of. None of the shadows can tell you.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "Lissajous",
+    "curve",
+    "knot",
+    "waves"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/three-swings.webp"
+  },
+  {
+   "id": "four-in-a-row",
+   "title": "Four in a row, in space",
+   "short": "Four in a row",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/four.js",
+   "note": "Sixteen pegs, four balls high, you against the computer. Lines count in every direction, which is where seeing depth helps.",
+   "look": "Before each move, look along the slanting lines from a bottom corner to the opposite top corner.",
+   "credit": "Drawn for Walleye. An old game sold under many names, Score Four among them.",
+   "tags": [
+    "game",
+    "puzzle",
+    "cube"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/four-in-a-row.webp"
+  },
+  {
+   "id": "knotted-or-not",
+   "title": "Knotted, or just a tangle?",
+   "short": "Knotted or not?",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/knots.js",
+   "note": "A tangled loop. Say whether it is really knotted, then watch it come undone, or fail to.",
+   "look": "At each crossing, see which strand is in front. Flat pictures need a gap for that; here you just look.",
+   "credit": "Drawn for Walleye. Loops bent by movements of all of space, which cannot make or undo a knot.",
+   "tags": [
+    "knot",
+    "puzzle",
+    "game",
+    "topology"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/knotted-or-not.webp"
+  },
+  {
+   "id": "cube-nets",
+   "title": "Will it fold into a cube?",
+   "short": "Will it fold?",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/nets.js",
+   "note": "Thirty-five flat pieces of six squares. Only some of them close up into a cube. Guess, then fold.",
+   "look": "Halfway through, see which two sides are heading for the same place.",
+   "credit": "Drawn for Walleye. All 35 pieces are generated and folded here.",
+   "tags": [
+    "puzzle",
+    "folding",
+    "cube",
+    "game"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/cube-nets.webp"
+  },
+  {
+   "id": "spot-the-change",
+   "title": "Spot the change",
+   "short": "Spot the change",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/spot.js",
+   "note": "Two pages that are almost the same. Fused into one, whatever changed floats or shimmers. Try the stars, a doctored letter, or two texts of your own.",
+   "look": "Do not search. Look at the whole page calmly and wait for something to stand out.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "game",
+    "tool",
+    "compare",
+    "stars",
+    "text"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/spot-the-change.webp"
+  },
+  {
+   "id": "hidden-word",
+   "title": "A word hidden in depth",
+   "short": "Hidden word",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/hidden-word.js",
+   "note": "Thousands of dots, all alike. A word floats among them, and only two eyes can read it. Hide one of your own and send the link.",
+   "look": "Look for a flat sheet of dots halfway back. The letters are that sheet.",
+   "credit": "Drawn for Walleye. After the random-dot pictures of Bela Julesz.",
+   "tags": [
+    "random dots",
+    "illusion",
+    "word",
+    "game"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/hidden-word.webp"
+  },
+  {
+   "id": "fine-depth",
+   "title": "How fine is your depth?",
+   "short": "How fine is your depth?",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/fine-depth.js",
+   "note": "Four rings, one of them slightly nearer. Each time you get two right, the difference shrinks. A game, not an eye test.",
+   "look": "Look at the small cross in the middle and let the four rings come to you.",
+   "credit": "Drawn for Walleye. Each step is one and a half times finer.",
+   "tags": [
+    "game",
+    "test",
+    "disparity"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/fine-depth.webp"
+  },
+  {
+   "id": "linked-rings",
+   "title": "Which two are linked?",
+   "short": "Which two are linked?",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/linked.js",
+   "note": "Five rings that all seem to go through one another. Only two of them are really linked. Which?",
+   "look": "Take one ring and look only at what passes through its middle.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "game",
+    "rings",
+    "link",
+    "topology"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/linked-rings.webp"
+  },
+  {
+   "id": "glass-maze",
+   "title": "A maze in a glass cube",
+   "short": "A maze in a glass cube",
+   "group": "Games and puzzles",
+   "kind": "live",
+   "src": "live/maze.js",
+   "note": "Rooms joined by tubes, in three layers or five. Bring the red ball to the far corner. On a flat picture you cannot tell which tubes meet.",
+   "look": "Trace the way back from the ring first. There are fewer choices that way.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "game",
+    "maze",
+    "puzzle"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/glass-maze.webp"
+  },
+  {
+   "id": "plot-your-own",
+   "title": "Plot your own",
+   "short": "Plot your own",
+   "group": "Make your own",
+   "kind": "live",
+   "src": "live/plot.js",
+   "note": "Type a formula for a surface or a curve, or paste a table of numbers, and see it in depth. The link keeps your plot, so you can send it.",
+   "look": "Move the a slider, or press play, and watch the shape change.",
+   "credit": "Drawn for Walleye. Formulas are read by a small parser and never run as program code.",
+   "tags": [
+    "tool",
+    "plot",
+    "formula",
+    "data",
+    "surface",
+    "curve"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/plot-your-own.webp"
+  },
+  {
+   "id": "open-your-own",
+   "title": "Open your own file",
+   "short": "Open your own file",
+   "group": "Make your own",
+   "kind": "live",
+   "src": "live/open.js",
+   "note": "See your own 3D model, molecule, points or stereo photographs in depth. The file is read on your device and sent nowhere.",
+   "look": "Models for 3D printing, scans and molecules all gain from this.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "tool",
+    "file",
+    "model",
+    "molecule",
+    "STL",
+    "PDB",
+    "photo"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/open-your-own.webp"
+  },
+  {
+   "id": "draw-in-space",
+   "title": "Draw in the air",
+   "short": "Draw in the air",
+   "group": "Make your own",
+   "kind": "live",
+   "src": "live/draw.js",
+   "note": "A pen that works in depth. Draw on a sheet of glass, push it nearer or farther, and let the copies turn your line into something.",
+   "look": "Draw one short curve, move Depth, and carry on from where it ended.",
+   "credit": "Drawn for Walleye.",
+   "tags": [
+    "drawing",
+    "symmetry",
+    "art",
+    "tool"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/draw-in-space.webp"
+  },
+  {
+   "id": "line-up-photos",
+   "title": "Make a pair from two photos",
+   "short": "Line up two photos",
+   "group": "Make your own",
+   "kind": "live",
+   "src": "live/lineup.js",
+   "note": "Take two pictures with a phone, a step apart. This turns, sizes and shifts one until your eyes can hold them together, and saves the result as a card.",
+   "look": "Try it on the crooked example first: press the button under the picture.",
+   "credit": "Example: \"The Flying Studio\", no. 114. Eadweard Muybridge, 1868. National Museum of American History, Smithsonian Institution, 1988.0542.06. CC0 (Smithsonian Open Access).",
+   "tags": [
+    "tool",
+    "photo",
+    "phone",
+    "make your own"
+   ],
+   "level": "intro",
+   "thumb": "examples/thumbs/line-up-photos.webp"
   },
   {
    "id": "moon-1871",

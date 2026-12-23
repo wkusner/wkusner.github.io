@@ -1,4 +1,4 @@
 # Generated copy
 
-This folder is copied from github.com/wkusner/walleye at commit ee2c342 by
+This folder is copied from github.com/wkusner/walleye at commit 899f7eb by
 tools/sync_to_site.py. Edit the walleye repository, not this folder.
