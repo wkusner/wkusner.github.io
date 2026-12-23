@@ -1,4 +1,4 @@
-# Courses and teaching roles by institution, newest first. Used by _includes/course-list.html
+# Courses and teaching roles by institution. Institutions newest first; courses in the order to show. Used by _includes/course-list.html
 # and the pages in /teaching/. Sources: the Fall 2025 CV (course list and dates), and the
 # syllabi in the course files (summaries). A course with no `summary` has no syllabus or
 # description on file yet; add one here and it will appear on the page.
@@ -92,15 +92,6 @@ vanderbilt:
     - {title: "Assistant Professor (non-tenure track), Department of Mathematics; Data Science Institute faculty affiliate", dates: "2017 to 2020"}
     - {title: "Postdoctoral Associate, Center for Constructive Approximation", dates: "2017 to 2020"}
   courses:
-    - code: MATH 2300
-      title: Multivariable Calculus
-      terms: [Fall 2018, Fall 2019 (2 sections), Spring 2020]
-      summary: >-
-        Extends single-variable calculus to higher dimensions. It starts with vectors, curves
-        and surfaces, moves on to multivariable differential and integral calculus, and ends
-        with generalizations of the Fundamental Theorem of Calculus. Taught from Stewart's
-        Calculus, with weekly homework (collaboration encouraged, write-ups individual),
-        three midterms and a final.
     - code: MATH 3641 / 5641
       title: Mathematical Statistics (undergraduate and graduate sections)
       terms: [Spring 2018, Spring 2019]
@@ -112,6 +103,15 @@ vanderbilt:
         material, and together produced a coherent set of course notes. The graduate section
         had additional material and participation. The main text was DeGroot and Schervish,
         Probability and Statistics.
+    - code: MATH 2300
+      title: Multivariable Calculus
+      terms: [Fall 2018, Fall 2019 (2 sections), Spring 2020]
+      summary: >-
+        Extends single-variable calculus to higher dimensions. It starts with vectors, curves
+        and surfaces, moves on to multivariable differential and integral calculus, and ends
+        with generalizations of the Fundamental Theorem of Calculus. Taught from Stewart's
+        Calculus, with weekly homework (collaboration encouraged, write-ups individual),
+        three midterms and a final.
     - code: MATH 1010
       title: Probability and Statistical Inference I
       terms: [Fall 2017, Fall 2018]
@@ -168,6 +168,23 @@ pittsburgh:
     - {title: "Teaching Fellow, Department of Mathematics", dates: "September 2010 to December 2011"}
     - {title: "Teaching Assistant, Department of Mathematics", dates: "September 2009 to August 2010"}
   courses:
+    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: 'Assistant, in a course taught by P. Gartside'}
+    - {code: Math 1700, title: Introduction to Topology, terms: [Spring 2011], role: 'Assistant, in a course taught by Bogdan Ion, from Armstrong, Basic Topology'}
+    - code: Math 1410
+      title: Foundations of Mathematics
+      terms: [Spring 2011]
+      role: Assistant, in a course taught by Thomas Hales
+      summary: >-
+        An introduction to the foundations of mathematics for juniors and seniors who have
+        written proofs before, taught from Machover, Set Theory, Logic and Their Limitations.
+        It covers induction and recursion, the axioms of set theory, ordinals and cardinals,
+        the axiom of choice and the construction of the number systems, then propositional
+        and first-order logic, recursive relations and arithmetic, and the limitative
+        theorems of the twentieth century: Tarski's undefinability of truth, undecidability
+        and Gödel's incompleteness theorems.
+    - {code: Math 1250, title: Abstract Algebra II, terms: [Spring 2011], role: Assistant}
+    - {code: Math 0230, title: Calculus II, terms: [Fall 2010], role: Assistant}
+    - {code: Math 0220, title: Calculus I, terms: [Fall 2010 (2 sections), Fall 2011 (2 sections)], role: Assistant}
     - code: Math 0120
       title: Business Calculus
       terms: [Summer 2010]
@@ -181,20 +198,3 @@ pittsburgh:
         with weekly homework and quizzes, three exams and a departmental final.
     - {code: Math 0120, title: Business Calculus, terms: [Spring 2010 (3 sections)], role: Assistant}
     - {code: Math 0240, title: Calculus III, terms: [Fall 2009 (3 sections)], role: Assistant}
-    - {code: Math 0220, title: Calculus I, terms: [Fall 2010 (2 sections), Fall 2011 (2 sections)], role: Assistant}
-    - {code: Math 0230, title: Calculus II, terms: [Fall 2010], role: Assistant}
-    - {code: Math 1250, title: Abstract Algebra II, terms: [Spring 2011], role: Assistant}
-    - code: Math 1410
-      title: Foundations of Mathematics
-      terms: [Spring 2011]
-      role: Assistant, in a course taught by Thomas Hales
-      summary: >-
-        An introduction to the foundations of mathematics for juniors and seniors who have
-        written proofs before, taught from Machover, Set Theory, Logic and Their Limitations.
-        It covers induction and recursion, the axioms of set theory, ordinals and cardinals,
-        the axiom of choice and the construction of the number systems, then propositional
-        and first-order logic, recursive relations and arithmetic, and the limitative
-        theorems of the twentieth century: Tarski's undefinability of truth, undecidability
-        and Gödel's incompleteness theorems.
-    - {code: Math 1700, title: Introduction to Topology, terms: [Spring 2011], role: 'Assistant, in a course taught by Bogdan Ion, from Armstrong, Basic Topology'}
-    - {code: Math 2700, title: Graduate Topology, terms: [Fall 2011], role: 'Assistant, in a course taught by P. Gartside'}

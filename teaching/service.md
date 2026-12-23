@@ -6,7 +6,9 @@ crumb: {title: Teaching, url: /teaching/}
 shorttitle:
 ---
 
-Teaching-related roles and honors, as on my CV.
+### Mentoring and supervision
+
+I have supervised summer research projects, undergraduate theses and graduate research at Lawrence, Vanderbilt and TU Graz, and served on an honors thesis committee and a dissertation committee at Vanderbilt. I have also written letters of recommendation for more than 20 students since 2018, for graduate and medical school, summer research, internships and jobs.
 
 ### Honors
 
@@ -25,7 +27,3 @@ Teaching-related roles and honors, as on my CV.
 * UGA Calculus Exam Committee, 2021.
 * Mentor in LS-PAC MODELS, a national mentoring program for students from groups historically underrepresented in STEM, 2021 to 2023.
 * Supervisor of undergraduate teaching assistants in MATH 1010 and 1011 at Vanderbilt, 2017 to 2018.
-
-### Supervision
-
-I have supervised summer research projects, undergraduate theses and graduate research at Lawrence, Vanderbilt and TU Graz, and served on an honors thesis committee and a dissertation committee at Vanderbilt.
