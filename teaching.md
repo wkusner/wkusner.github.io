@@ -15,7 +15,7 @@ I mostly teach the courses that lead up to and through calculus, and have taught
 * [University of Georgia]({{ site.baseurl }}/teaching/georgia/), 2020 to 2021: Calculus I and II for science and engineering.
 * [Vanderbilt University]({{ site.baseurl }}/teaching/vanderbilt/), 2017 to 2020: probability and statistical inference, mathematical statistics, and multivariable calculus.
 * [Graz University of Technology]({{ site.baseurl }}/teaching/graz/), 2014 to 2016: a master's course on packings, lattices and configurations, and a course assistantship in advanced analysis.
-* [University of Pittsburgh]({{ site.baseurl }}/teaching/pittsburgh/), 2009 to 2011: teaching assistant and teaching fellow, mostly in calculus.
+* [University of Pittsburgh]({{ site.baseurl }}/teaching/pittsburgh/), 2009 to 2011: teaching assistant and then teaching fellow, for calculus, abstract algebra, foundations of mathematics, and undergraduate and graduate topology.
 
 ### Beyond courses
 
