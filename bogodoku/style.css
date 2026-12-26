@@ -94,11 +94,11 @@ a { color: var(--sel); }
 .missed span { opacity: .6; font-size: .8rem; }
 
 /* the middle four, where a cube's face hides */
-.board .cube.mid { outline: 3px dashed #59c3b8aa; outline-offset: 2px; }
-.board .cube.mid.out { opacity: .55; }
-.board .cube.mid.out::after { content: ""; position: absolute; inset: 18%; background: linear-gradient(45deg, transparent 46%, var(--bad) 46% 54%, transparent 54%); }
+
+
+
 .board .cube.shown { outline: 3px solid var(--teal); }
-.nest .mini span.mid { box-shadow: 0 0 0 1px #59c3b8; }
+
 .nest .mini span.out { opacity: .35; }
 .nest .mini span.shown { background: var(--teal); }
 .nest .face.q { color: #ffffff55; font-size: calc(min(100vw, 560px) / var(--n) * .36); }
@@ -107,3 +107,24 @@ a { color: var(--sel); }
 .pick:disabled { opacity: .35; text-decoration: line-through; }
 .nest .q { position: absolute; right: 4%; top: 1%; font-weight: 800; font-size: .8rem; color: #ffffff88; }
 .nest.has.late { background: #8a7aa8; box-shadow: 0 .35em 0 #5e507a; }
+
+/* dice view: every die at once, a gutter between cubes */
+.board.flat { --gut: 3.2%; gap: .7%; padding: 2.5%; }
+.board.flat .die { border-radius: 16%; box-shadow: 0 .2em 0 var(--die-side); }
+.board.flat .die .face { font-size: calc(min(100vw, 560px) / var(--n) * .5); }
+.board.flat .die.sel { box-shadow: 0 .2em 0 var(--sel-side) !important; }
+.die.hub::before { content: ""; position: absolute; inset: 7%; border: 2px dotted #3a447999; border-radius: 18%; }
+.die.out .face { opacity: .35; }
+.die.out::after { content: "×"; position: absolute; right: 8%; top: 0; font-size: .7em; color: var(--bad); font-weight: 800; }
+.die.shown { background: var(--teal); box-shadow: 0 .2em 0 #2f8a80; }
+.die.shown.late { background: #b6a6d6; }
+.die.blank { background: #ffffff14; box-shadow: none; outline: 1px dashed #ffffff40; }
+.die.blank.pending { outline: 2px solid var(--sel); background: #f2b54433; }
+.board.guessing .die { cursor: help; }
+.board.guessing { box-shadow: 0 0 0 3px var(--sel); }
+#swap { margin-left: auto; background: var(--teal); color: #10202a; border: 0; border-radius: 8px; padding: 4px 12px; font-weight: 700; }
+#guess { margin-top: 8px; background: none; border: 1px solid #59c3b8; border-radius: 10px; padding: 6px 12px; color: var(--ink); }
+#guess.on { background: var(--sel); color: var(--die-ink); border-color: var(--sel); }
+.chip.jump { border-color: var(--sel); }
+.chip.jump::after { content: " ↷"; color: var(--sel); }
+#face .tile { margin: 0 2px; }

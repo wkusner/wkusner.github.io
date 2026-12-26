@@ -22,11 +22,13 @@
   <nav class="where">
     <button id="out" type="button" hidden aria-label="Back out to the board around this one">‹ Out</button>
     <span id="crumbs"></span>
+    <button id="swap" type="button" hidden>Faces ›</button>
   </nav>
   <p id="hint"></p>
   <div class="wrap"><div id="board" class="board" aria-label="board"></div></div>
   <div class="line"><span id="word"></span><span id="msg" role="status"></span></div>
   <p id="face" hidden></p>
+  <button id="guess" type="button" hidden>Guess a face</button>
   <h2 id="found-head">Nothing found here yet</h2>
   <div id="found"></div>
   <div class="buttons">
@@ -36,11 +38,13 @@
   </div>
   <details class="rules">
     <summary>How to play</summary>
-    <p>Every cube on the big board is itself a board of letter dice. Its own letter, its face, is a mystery: it is one of the four middle dice inside it, but which one is hidden.</p>
-    <p>Tap a cube to open it. Spell words by dragging across touching dice (sideways or diagonal), or by tapping them one by one and tapping the last again. Words have three or more letters and use each die once.</p>
-    <p>A word that starts on the hidden die reveals the cube's face. A word that starts on one of the other middle dice crosses that one out. You can also guess outright: right is a bonus, wrong costs a little.</p>
-    <p>Back out on the big board, the revealed faces are letters too, and you hunt words across them the same way. Each level up is worth three times as much.</p>
-    <p><b>Doku rule</b> (optional, in New game): the hidden faces never repeat a letter in any row or column of the big board, so the faces you have found help you work out the rest, sudoku-style.</p>
+    <p>Every cube on the big board is itself a small board of letter dice. Its own letter, its face, is one of its dice, but which one is hidden.</p>
+    <p>Spell words by dragging across touching dice (sideways or diagonal), or by tapping them one by one and tapping the last again. Words have three or more letters and use each die once.</p>
+    <p>A word that starts on a cube's hidden die reveals the cube's face. A word that starts on any other die of that cube crosses that die out. Or press “Guess a face” and tap a die: right is a bonus, wrong costs a little.</p>
+    <p>Jumps: the middle die of each cube (dotted) touches the middle dice of the cubes around it, so a word can run from one cube into the next. Jumping words count double.</p>
+    <p>“Faces ›” shows the big board. The faces you have found are letters there, and you hunt words across them the same way, at three times the points.</p>
+    <p><b>Doku rule</b> (optional, in New game): the hidden faces never repeat a letter in any row or column of the big board, so the faces you have found help you work out the rest.</p>
+    <p><b>Full sudoku</b>: nine different letters, each once in every cube, row and column of the 9×9. Some dice start blank: tap one and pick its letter, sudoku-style (+3, wrong −2, +50 for the whole grid). Blank dice can't be used in words until filled.</p>
     <p>Points: 3 letters 1, 4 letters 2, 5 letters 3, 6 letters 5, 7 letters 8, longer 13. On a keyboard you can also type a word and press Enter; Escape backs out.</p>
     <p class="small">Word list: ENABLE (public domain). <a href="words-LICENSE.txt">About the list</a>.</p>
   </details>
@@ -51,9 +55,11 @@
 <div id="menu" class="sheet" hidden>
   <div class="card">
     <h2>New game</h2>
-    <button type="button" data-mode="shallow"><b>Shallow</b><span>One tray of sixteen dice · 3 min</span></button>
-    <button type="button" data-mode="nested"><b>Nested</b><span>Sixteen cubes, each hiding a board of sixteen dice · 10 min</span></button>
-    <button type="button" data-mode="deep"><b>Deep</b><span>Nine cubes of sixteen cubes of sixteen dice · 20 min</span></button>
+    <button type="button" data-mode="doku"><b>3×3 in 3×3</b><span>Nine cubes of nine dice, 81 in all · 6 min</span></button>
+    <button type="button" data-mode="sudoku"><b>Full sudoku</b><span>Nine letters, once in every cube, row and column; fill the blanks · 15 min</span></button>
+    <button type="button" data-mode="nested"><b>3×3 in 4×4</b><span>Sixteen cubes of nine dice · 10 min</span></button>
+    <button type="button" data-mode="deep"><b>Deep</b><span>Cubes in cubes in cubes, zoom in and out · 15 min</span></button>
+    <button type="button" data-mode="shallow"><b>Shallow</b><span>One plain tray of sixteen dice · 3 min</span></button>
     <label><input id="timed" type="checkbox" checked> Timed</label>
     <label><input id="doku" type="checkbox"> Doku rule: hidden faces never repeat in a row or column</label>
     <button id="menu-close" type="button" class="plain">Cancel</button>

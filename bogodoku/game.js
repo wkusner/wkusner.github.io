@@ -114,7 +114,9 @@ function rollTray(n, r) {
     const starts = new Set([...words.keys()].map(firstTile));
     const mid = centre(n).map(i => letters[i]);
     const midOk = mid.some(t => t in VOWELS) && mid.some(t => !(t in VOWELS));
-    const enough = n === 3 ? (words.size >= 6 && starts.size >= 3) : (words.size >= 30 && midOk);
+    const hub = letters[centre(n)[0]];      // the middle die is where words jump, so keep it friendly
+    const hubOk = hub in VOWELS || 'rstlnd'.includes(hub);
+    const enough = n === 3 ? (words.size >= 6 && starts.size >= 3 && hubOk) : (words.size >= 30 && midOk);
     const score = words.size + 4 * starts.size;
     if (score > bestScore) { best = letters; bestScore = score; }
     if (enough) return letters;
@@ -153,14 +155,14 @@ function makeCube(sizes, depth, r, parent, index) {
 }
 
 // The letter a cube will show once its face is found.
-function secretLetter(c) { return c.die ? c.letter : secretLetter(c.children[c.secret]); }
+function secretLetter(c) { return c.die ? (c.letter || c.truth) : secretLetter(c.children[c.secret]); }
 
 // Each cube on this board hides its face behind one of its middle four.
 // With the doku rule, the hidden faces never repeat a letter in a row or
 // column, so found faces help you work out the rest.
 function hideFaces(board, sizes, r) {
   const kids = board.children, n = board.n;
-  const options = () => kids.map(c => shuffle(centre(c.n).slice(), r));
+  const options = () => kids.map(c => shuffle(faceCells(c.n), r));
   if (!G.doku) { options().forEach((o, j) => { kids[j].secret = o[0]; }); return; }
   for (let attempt = 0; attempt < 60; attempt++) {
     const opts = options(), pick = new Array(kids.length).fill(-1);
@@ -179,12 +181,16 @@ function hideFaces(board, sizes, r) {
       return false;
     };
     if (go(0)) { pick.forEach((o, j) => { kids[j].secret = o; }); return; }
+    if (board.sudoku) continue;
     // no way to hide them: roll one cube again and retry
     const j = Math.floor(r() * kids.length);
     kids[j] = makeCube(sizes, board.depth + 1, r, board, j);
   }
-  kids.forEach(c => { c.secret = centre(c.n)[0]; });   // give up on the rule (never seen)
+  kids.forEach(c => { c.secret = 0; });   // give up on the rule (never seen)
 }
+
+// any die of a cube may hide its face
+function faceCells(n) { return [...Array(n * n).keys()]; }
 
 function shuffle(a, r) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -193,13 +199,16 @@ function shuffle(a, r) {
 
 const MODES = {
   shallow: { sizes: [4], label: 'Shallow', minutes: 3 },
-  nested: { sizes: [4, 4], label: 'Nested', minutes: 10 },
-  deep: { sizes: [3, 4, 4], label: 'Deep', minutes: 20 },
+  doku: { sizes: [3, 3], label: '3×3 in 3×3', minutes: 6, flat: true },
+  sudoku: { sizes: [3, 3], label: 'Full sudoku', minutes: 15, flat: true, sudoku: true },
+  nested: { sizes: [4, 3], label: '3×3 in 4×4', minutes: 10, flat: true },
+  deep: { sizes: [3, 3, 3], label: 'Deep', minutes: 15 },
 };
 
 const G = {
   mode: 'nested', seed: 0, root: null, view: null, score: 0,
   endsAt: 0, timed: true, doku: false, over: false, sel: [], tapMode: false, timer: null,
+  flat: false, guessing: false, log: [], jumps: new Set(),
 };
 
 function heightOf(board) {           // levels above the dice
@@ -222,17 +231,177 @@ function allBoards(c = G.root, out = []) {
   return out;
 }
 
+
+/* ---------- full sudoku ---------- */
+
+// Nine different letters, each once in every cube, row and column of the
+// 9×9. Some dice start hidden; work them out like a sudoku to use them.
+function makeSudoku(r) {
+  const pool = WORDS.filter(w => w.length === 9 && new Set(w).size === 9 && !/[jqxz]/.test(w) &&
+    (w.match(/[aeiou]/g) || []).length >= 3);
+  const key = pool[Math.floor(r() * pool.length)];
+  const letters = shuffle(key.split(''), r);
+  // a solved grid: the standard pattern, shuffled within its symmetries
+  const bands = shuffle([0, 1, 2], r), stacks = shuffle([0, 1, 2], r);
+  const rows = [], cols = [];
+  for (const b of bands) for (const k of shuffle([0, 1, 2], r)) rows.push(b * 3 + k);
+  for (const s of stacks) for (const k of shuffle([0, 1, 2], r)) cols.push(s * 3 + k);
+  const grid = [];
+  for (let R = 0; R < 9; R++) for (let C = 0; C < 9; C++) {
+    const rr = rows[R], cc = cols[C];
+    grid.push((rr * 3 + Math.floor(rr / 3) + cc) % 9);
+  }
+  // hide dice while the answer stays the only one
+  const shown = new Array(81).fill(true);
+  for (const f of shuffle([...Array(81).keys()], r)) {
+    shown[f] = false;
+    if (countSolutions(grid.map((v, i) => shown[i] ? v : -1), 2) !== 1) shown[f] = true;
+    if (shown.filter(x => !x).length >= 30) break;
+  }
+  const root = { parent: null, index: 0, depth: 0, letter: null, found: new Map(), secret: -1, out: [], n: 3, children: [], sudoku: true, key };
+  for (let box = 0; box < 9; box++) {
+    const cube = { parent: root, index: box, depth: 1, letter: null, found: new Map(), secret: -1, out: [], n: 3, children: [] };
+    for (let local = 0; local < 9; local++) {
+      const R = Math.floor(box / 3) * 3 + Math.floor(local / 3), C = (box % 3) * 3 + local % 3;
+      const t = letters[grid[R * 9 + C]];
+      cube.children.push({ parent: cube, index: local, die: true, truth: t, letter: shown[R * 9 + C] ? t : null, wrong: [] });
+    }
+    root.children.push(cube);
+  }
+  hideFaces(root, [3, 3], r);
+  return root;
+}
+
+// number of ways to finish a 9×9 sudoku (values 0..8, -1 empty), up to limit
+function countSolutions(g, limit) {
+  g = g.slice();
+  let count = 0;
+  const ok = (f, v) => {
+    const R = Math.floor(f / 9), C = f % 9, bR = R - R % 3, bC = C - C % 3;
+    for (let k = 0; k < 9; k++) {
+      if (g[R * 9 + k] === v || g[k * 9 + C] === v) return false;
+      if (g[(bR + Math.floor(k / 3)) * 9 + bC + k % 3] === v) return false;
+    }
+    return true;
+  };
+  (function go() {
+    if (count >= limit) return;
+    let best = -1, bestOpts = null;
+    for (let f = 0; f < 81; f++) if (g[f] < 0) {
+      const opts = [];
+      for (let v = 0; v < 9; v++) if (ok(f, v)) opts.push(v);
+      if (!bestOpts || opts.length < bestOpts.length) { best = f; bestOpts = opts; if (!opts.length) break; }
+    }
+    if (best < 0) { count++; return; }
+    for (const v of bestOpts) { g[best] = v; go(); g[best] = -1; if (count >= limit) return; }
+  })();
+  return count;
+}
+
+// fill in a hidden die
+function fillIn(f, t) {
+  const S = surface(), c = S.cells[f], die = c.board.children[c.local];
+  if (G.over || die.letter) return;
+  if (t === die.truth) {
+    die.letter = t;
+    G.score += 3;
+    let msg = show(t) + ' it is. +3';
+    if (allBoards().every(b => b === G.root || b.children.every(d => d.letter))) { G.score += 50; msg += ' · the sudoku is solved! +50'; }
+    G.pending = -1;
+    say(msg, 'good');
+  } else {
+    if (!die.wrong.includes(t)) die.wrong.push(t);
+    G.score = Math.max(0, G.score - 2);
+    say('Not ' + show(t) + '. −2', 'bad');
+  }
+  render(null, t === die.truth ? [f] : null);
+}
+
+/* ---------- surfaces: what is on screen to spell on ---------- */
+
+// A surface is the grid on screen: either one board of cubes (zoomed
+// view), or every die of a two-level game laid out at once (dice view),
+// where a word may jump from the middle die of a cube to the middle die
+// of a cube touching it.
+function surface() {
+  if (G.flat) {
+    const root = G.root, O = root.n, I = root.children[0].n, N = O * I;
+    const hub = centre(I)[0];
+    const cells = [], letters = [];
+    for (let f = 0; f < N * N; f++) {
+      const R = Math.floor(Math.floor(f / N) / I), C = Math.floor((f % N) / I);
+      const r = Math.floor(f / N) % I, c = (f % N) % I;
+      const board = root.children[R * O + C], local = r * I + c;
+      cells.push({ board, local, box: R * O + C, row: Math.floor(f / N), col: f % N });
+      letters.push(board.children[local].letter);
+    }
+    const flatOf = (box, local) => {
+      const R = Math.floor(box / O), C = box % O, r = Math.floor(local / I), c = local % I;
+      return (R * I + r) * N + (C * I + c);
+    };
+    const adj = f => {
+      const { box, local } = cells[f];
+      const out = neighbours(local, I).map(l => flatOf(box, l));
+      if (local === hub) for (const b of neighbours(box, O)) out.push(flatOf(b, hub));
+      return out;
+    };
+    return { flat: true, n: N, O, I, cells, letters, adj, hub };
+  }
+  const b = G.view;
+  return { flat: false, n: b.n, cells: b.children.map((k, i) => ({ board: b, local: i })),
+    letters: lettersOf(b), adj: i => neighbours(i, b.n) };
+}
+
+// every word on a surface, jumps included: Map word -> path
+function solveSurface(S) {
+  const found = new Map(), used = new Set(), path = [];
+  function go(i, w) {
+    const t = S.letters[i];
+    if (!t) return;
+    w += t;
+    if (!hasPrefix(w)) return;
+    used.add(i); path.push(i);
+    if (w.length >= 3 && WSET.has(w) && !found.has(w)) found.set(w, path.slice());
+    for (const j of S.adj(i)) if (!used.has(j)) go(j, w);
+    used.delete(i); path.pop();
+  }
+  for (let i = 0; i < S.letters.length; i++) go(i, '');
+  return found;
+}
+
+// find a path on the surface that spells word (typed input); null if none
+function pathFor(word, S) {
+  const used = new Set(), path = [];
+  function go(i, k) {
+    const t = S.letters[i];
+    if (!t || used.has(i) || !word.startsWith(t, k)) return false;
+    used.add(i); path.push(i);
+    const k2 = k + t.length;
+    if (k2 === word.length) return true;
+    for (const j of S.adj(i)) if (go(j, k2)) return true;
+    used.delete(i); path.pop();
+    return false;
+  }
+  for (let i = 0; i < S.letters.length; i++) if (go(i, 0)) return path;
+  return null;
+}
+
 /* ---------- game flow ---------- */
 
 function newGame(mode, seed) {
   G.mode = mode;
   G.seed = seed >>> 0;
-  const r = rng(G.seed ^ (Object.keys(MODES).indexOf(mode) * 0x9E3779B9));
-  G.root = makeCube(MODES[mode].sizes, 0, r, null, 0);
+  const r = rng(G.seed ^ (Object.keys(MODES).indexOf(mode) * 0x9E3779B9) ^ (G.doku ? 0x5bd1e995 : 0));
+  G.root = MODES[mode].sudoku ? makeSudoku(r) : makeCube(MODES[mode].sizes, 0, r, null, 0);
+  G.pending = -1;
   G.view = G.root;
+  G.flat = !!MODES[mode].flat;
   G.score = 0;
   G.over = false;
   G.sel = [];
+  G.log = [];
+  G.jumps = new Set();
+  G.guessing = false;
   G.endsAt = Date.now() + MODES[mode].minutes * 60000;
   const u = new URL(location.href);
   u.searchParams.set('mode', mode); u.searchParams.set('seed', G.seed.toString(36));
@@ -243,32 +412,48 @@ function newGame(mode, seed) {
   tick();
 }
 
-// try the word on the current board; returns a short message
+// try the selected path on the current surface
 function submit(path) {
-  const board = G.view;
-  const letters = lettersOf(board);
-  const word = path.map(i => letters[i]).join('');
-  if (word.replace('qu', 'qq').length < 3 && word.length < 3) return say('Too short', 'bad');
+  const S = surface();
+  const cells = path.map(i => S.cells[i]);
+  const word = path.map(i => S.letters[i]).join('');
   if (word.length < 3) return say('Too short', 'bad');
   if (!WSET.has(word)) return say(show(word[0]) + word.slice(1) + ' is not in the list', 'bad');
-  if (board.found.has(word)) return say('Already found', 'old');
-  const h = heightOf(board);
-  const p = points(word) * weight(h);
-  board.found.set(word, path.slice());
-  G.score += p;
-  let msg = word.toUpperCase() + ' +' + p;
-  if (board.parent && board.letter === null) {
-    // only a word that starts on a middle die tests it
-    const first = path[0];
-    if (first === board.secret) { reveal(board); msg += ' · the face is ' + show(board.letter) + '!'; }
-    else if (centre(board.n).includes(first) && !board.out.includes(first)) {
-      board.out.push(first); msg += ' · the face is not ' + show(board.children[first].letter);
-    }
+  const boards = new Set(cells.map(c => c.board));
+  let msg;
+  if (boards.size === 1) {
+    const board = cells[0].board;
+    if (board.found.has(word)) return say('Already found', 'old');
+    const p = points(word) * weight(heightOf(board));
+    board.found.set(word, cells.map(c => c.local));
+    G.score += p;
+    msg = word.toUpperCase() + ' +' + p;
+    msg += probe(board, cells[0].local);
+  } else {
+    // a word that jumps between cubes counts double
+    if (G.jumps.has(word)) return say('Already found', 'old');
+    G.jumps.add(word);
+    const p = 2 * points(word) * weight(heightOf(cells[0].board));
+    G.score += p;
+    msg = word.toUpperCase() + ' jumps ' + boards.size + ' cubes +' + p;
+    msg += probe(cells[0].board, cells[0].local);
   }
+  G.log.push(word);
   say(msg, 'good');
   render(null, path);
   return true;
 }
+
+// a word that starts on a cube's hidden die reveals its face;
+// starting anywhere else crosses that die out
+function probe(board, first) {
+  if (!board.parent || board.letter !== null) return '';
+  if (first === board.secret) { reveal(board); return ' · ' + where(board) + ' shows ' + show(board.letter) + '!'; }
+  if (!board.out.includes(first)) board.out.push(first);
+  return '';
+}
+
+function where(board) { return 'cube ' + pathName(board).join('›'); }
 
 function reveal(board) {
   board.letter = board.children[board.secret].letter;
@@ -276,12 +461,15 @@ function reveal(board) {
 
 // guess a hidden face: right earns a bonus, wrong costs a little
 function guess(board, i) {
-  if (G.over || board.letter !== null || board.out.includes(i)) return;
+  if (G.over || !board.parent) return;
+  if (board.letter !== null) return say(where(board) + ' already shows ' + show(board.letter), 'old');
+  if (board.out.includes(i)) return say('That one is crossed out', 'old');
+  if (!board.children[i].letter) return say('That cube has no face yet', 'old');
   const h = heightOf(board) + 1;
   if (i === board.secret) {
     reveal(board);
     G.score += 5 * weight(h);
-    say('Right, the face is ' + show(board.letter) + '. +' + 5 * weight(h), 'good');
+    say('Right: ' + where(board) + ' shows ' + show(board.letter) + '. +' + 5 * weight(h), 'good');
   } else {
     board.out.push(i);
     G.score = Math.max(0, G.score - 2 * weight(h));
@@ -293,7 +481,7 @@ function guess(board, i) {
 function zoomIn(i) {
   const cube = G.view.children[i];
   if (cube.die) return;
-  const cell = $('#board').children[i];
+  const cell = cellEls()[i];
   G.view = cube;
   G.sel = [];
   render(cell.getBoundingClientRect());
@@ -307,14 +495,27 @@ function zoomOut() {
   render('out', null, from);
 }
 
+// two-level games: switch between all the dice and the faces
+function toggleView(box) {
+  G.sel = []; G.tapMode = false;
+  G.flat = !G.flat;
+  G.view = G.root;
+  render(null);
+  if (G.flat && box !== undefined) {
+    const S = surface();
+    const els = cellEls();
+    S.cells.forEach((c, f) => { if (c.box === box) els[f].classList.add('flash'); });
+  }
+}
+
 function endGame() {
   if (G.over) return;
   G.over = true;
+  G.guessing = false;
   clearTimeout(G.timer);
   const boards = allBoards();
-  let foundN = 0, missed = [];
+  let missed = [];
   for (const b of boards) {
-    foundN += b.found.size;
     const all = solve(lettersOf(b), b.n);
     for (const [w] of all) if (!b.found.has(w)) missed.push({ w, b });
   }
@@ -323,28 +524,34 @@ function endGame() {
   const topAll = solve(lettersOf(top), top.n);
   const res = $('#results-body');
   res.innerHTML = '';
-  const best = Number(localStorage.getItem('bogodoku-best-' + G.mode) || 0);
-  if (G.score > best) localStorage.setItem('bogodoku-best-' + G.mode, G.score);
+  let best = 0;
+  try { best = Number(localStorage.getItem('bogodoku-best-' + G.mode) || 0);
+    if (G.score > best) localStorage.setItem('bogodoku-best-' + G.mode, G.score); } catch (e) { /* no storage */ }
   res.append(
     el('p', { class: 'big' }, G.score + ' points'),
-    el('p', {}, `${foundN} words found` + (G.score > best ? ' · a new best' : ` · best ${best}`)),
+    el('p', {}, `${G.log.length} words found` + (G.jumps.size ? `, ${G.jumps.size} of them jumping` : '') +
+      (G.score > best ? ' · a new best' : ` · best ${best}`)),
   );
-
-  if (top.children[0].die === undefined || !top.children[0].die) {
+  if (top.sudoku) res.append(el('p', {}, 'The nine letters spell ' + top.key.toUpperCase() + '.'));
+  if (!top.children[0].die) {
     const faces = top.children.filter(c => c.letter).length;
-    res.append(el('p', {}, `${faces} of ${top.children.length} outer cubes had a face. With those faces the outer board held ${topAll.size} words; you found ${top.found.size}.`));
+    res.append(el('p', {}, `${faces} of ${top.children.length} cubes had their face found. With those faces the big board held ${topAll.size} words; you found ${top.found.size}.`));
   }
   if (missed.length) {
     res.append(el('h3', {}, 'Longest words you passed by'));
     const ul = el('ul', { class: 'missed' });
     for (const m of missed.slice(0, 24)) {
-      const where = pathName(m.b).join(' › ') || 'outer board';
-      ul.append(el('li', {}, el('b', {}, m.w), ' ', el('span', {}, where)));
+      const nm = pathName(m.b).join(' › ') || 'big board';
+      ul.append(el('li', {}, el('b', {}, m.w), ' ', el('span', {}, nm)));
     }
     res.append(ul);
   }
   // show every hidden face now
-  for (const b of boards) if (b.parent && b.letter === null) { b.letter = b.children[b.secret].letter || secretLetter(b.children[b.secret]); b.late = true; }
+  for (const b of boards) {
+    if (b.parent && b.letter === null) { b.letter = secretLetter(b.children[b.secret]); b.late = true; }
+    if (top.sudoku && b.parent) for (const d of b.children) if (!d.letter) { d.letter = d.truth; d.late = true; }
+  }
+  G.pending = -1;
   $('#results').hidden = false;
   render(null);
 }
@@ -371,6 +578,7 @@ function el(tag, attrs, ...kids) {
   for (const k of kids) e.append(k);
   return e;
 }
+function cellEls() { return $('#board').querySelectorAll('.cube'); }
 
 let sayTimer = null;
 function say(text, kind) {
@@ -378,27 +586,25 @@ function say(text, kind) {
   m.textContent = text;
   m.className = kind || '';
   clearTimeout(sayTimer);
-  sayTimer = setTimeout(() => { m.textContent = ''; m.className = ''; }, 2600);
+  sayTimer = setTimeout(() => { m.textContent = ''; m.className = ''; }, 2800);
   return false;
 }
 
-function cubeEl(c, i, n) {
-  const d = el('div', { class: 'cube', 'data-i': i, role: 'button' });
-  if (c.die) {
-    d.classList.add('die');
-    d.append(el('span', { class: 'face' }, show(c.letter)));
-    d.setAttribute('aria-label', 'die ' + show(c.letter));
-    return d;
-  }
-  d.classList.add('nest');
+function dieEl(letter) {
+  const d = el('div', { class: 'cube die', role: 'button' });
+  d.append(el('span', { class: 'face' }, show(letter)));
+  d.setAttribute('aria-label', 'die ' + show(letter));
+  return d;
+}
+
+function nestEl(c) {
+  const d = el('div', { class: 'cube nest', role: 'button' });
   const mini = el('div', { class: 'mini', style: `--m:${c.n}` });
-  const mids = centre(c.n);
   for (const [j, k] of c.children.entries()) {
     const s = el('span', {}, k.letter ? show(k.letter) : '');
-    if (mids.includes(j)) s.classList.add('mid');
+    if (!k.die) s.classList.add(k.letter ? 'set' : 'unset');
     if (c.out.includes(j)) s.classList.add('out');
     if (c.letter && j === c.secret) s.classList.add('shown');
-    if (!k.die) s.classList.add(k.letter ? 'set' : 'unset');
     mini.append(s);
   }
   d.append(mini);
@@ -406,94 +612,132 @@ function cubeEl(c, i, n) {
     d.classList.add('has');
     if (c.late) d.classList.add('late');
     d.append(el('span', { class: 'face' }, show(c.letter)));
-    d.setAttribute('aria-label', 'cube showing ' + show(c.letter) + ', ' + c.found.size + ' words inside; tap to open');
+    d.setAttribute('aria-label', 'cube showing ' + show(c.letter) + '; tap to open');
   } else {
     d.append(el('span', { class: 'q' }, '?'));
     d.setAttribute('aria-label', 'cube with a hidden face; tap to open');
   }
-  if (c.found.size) d.append(el('span', { class: 'count' }, String(c.found.size)));
   return d;
 }
 
 function render(anim, flash, fromIndex) {
+  const S = surface();
   const b = G.view;
   const board = $('#board');
-  board.style.setProperty('--n', b.n);
-  board.className = 'board' + (b.children[0].die ? ' dice' : ' nests');
   board.innerHTML = '';
-  b.children.forEach((c, i) => board.append(cubeEl(c, i, b.n)));
-  if (b.parent) for (const i of centre(b.n)) {
-    board.children[i].classList.add('mid');
-    if (b.out.includes(i)) board.children[i].classList.add('out');
-    if (b.letter && b.secret === i) board.children[i].classList.add('shown');
+  board.style.gridTemplateColumns = '';
+  board.style.gridTemplateRows = '';
+  if (S.flat) {
+    // every die at once, with a gutter between cubes
+    board.className = 'board flat';
+    board.style.setProperty('--n', S.n);
+    const track = Array.from({ length: S.O }, () => `repeat(${S.I}, minmax(0, 1fr))`).join(' var(--gut) ');
+    board.style.gridTemplateColumns = track;
+    board.style.gridTemplateRows = track;
+    S.cells.forEach((c, f) => {
+      const d = S.letters[f] ? dieEl(S.letters[f]) : el('div', { class: 'cube die blank', role: 'button', 'aria-label': 'hidden die; tap to fill in' });
+      if (!S.letters[f] && G.pending === f) d.classList.add('pending');
+      d.style.gridColumn = String(c.col + Math.floor(c.col / S.I) + 1);
+      d.style.gridRow = String(c.row + Math.floor(c.row / S.I) + 1);
+      if (c.local === S.hub) d.classList.add('hub');
+      if (c.board.out.includes(c.local)) d.classList.add('out');
+      if (c.board.letter && c.board.secret === c.local) d.classList.add(c.board.late ? 'shown late' : 'shown');
+      board.append(d);
+    });
+  } else {
+    board.className = 'board' + (b.children[0].die ? ' dice' : ' nests');
+    board.style.setProperty('--n', b.n);
+    b.children.forEach((c, i) => {
+      const d = c.die ? dieEl(c.letter) : nestEl(c);
+      if (c.die && b.parent) {
+        if (b.out.includes(i)) d.classList.add('out');
+        if (b.letter && b.secret === i) d.classList.add('shown');
+        if (i === centre(b.n)[0]) d.classList.add('hub');
+      }
+      board.append(d);
+    });
   }
-  if (flash) for (const i of flash) board.children[i].classList.add('flash');
+  const els = cellEls();
+  if (flash) for (const i of flash) els[i] && els[i].classList.add('flash');
+  board.classList.toggle('guessing', G.guessing);
 
   // where am I
   const crumbs = $('#crumbs');
   crumbs.innerHTML = '';
-  const names = pathName(b);
-  crumbs.append(el('span', {}, 'Outer board'));
-  names.forEach(nm => crumbs.append(' › ', el('span', {}, 'cube ' + nm)));
-  $('#out').hidden = !b.parent;
+  if (S.flat) crumbs.append(el('span', {}, 'All the dice'));
+  else {
+    crumbs.append(el('span', {}, MODES[G.mode].flat ? 'Faces (big board)' : 'Big board'));
+    pathName(b).forEach(nm => crumbs.append(' › ', el('span', {}, 'cube ' + nm)));
+  }
+  $('#out').hidden = S.flat || !b.parent;
+  const two = !!MODES[G.mode].flat;
+  $('#swap').hidden = !two;
+  $('#swap').textContent = S.flat ? 'Faces ›' : '‹ Dice';
+  const canGuess = S.flat || (b.parent && b.children[0].die) || (b.parent && !G.root.children[0].die && b !== G.root);
+  $('#guess').hidden = !canGuess || G.over;
+  $('#guess').classList.toggle('on', G.guessing);
+  $('#guess').textContent = G.guessing ? 'Guessing: tap a die' : 'Guess a face';
 
-  const h = heightOf(b);
   const hint = $('#hint');
   if (G.over) hint.textContent = 'Game over. You can still look around.';
-  else if (b.children[0].die && !b.parent) hint.textContent = 'Drag across neighbouring dice to spell words, or tap them one by one and tap the last again.';
-  else if (b.children[0].die) hint.textContent = 'This cube\'s face is one of the four ringed middle dice. Start a word on the right one to reveal it.';
+  else if (G.guessing) hint.textContent = 'Tap the die you think is its cube\'s hidden face. Right +, wrong −.';
+  else if (S.flat) hint.textContent = 'Spell words in a cube. Each cube\'s face is one of its dice, hidden: start a word on it to find it. Middle dice (dotted) let a word jump to a touching cube.';
+  else if (b.children[0].die && !b.parent) hint.textContent = 'Drag across touching dice to spell words, or tap them one by one and tap the last again.';
+  else if (b.children[0].die) hint.textContent = 'This cube\'s face is one of its dice, hidden. Start a word on it to reveal it.';
   else {
     const set = b.children.filter(c => c.letter).length;
-    hint.textContent = (b.parent ? 'This cube\'s face is one of the ringed middle cubes. ' : '') +
-      `Tap a cube to open it; drag across faces to spell words worth ×${weight(h)}. ${set} of ${b.children.length} have faces.`;
+    hint.textContent = (two ? '' : 'Tap a cube to open it. ') + `Drag across found faces to spell words worth ×${weight(heightOf(b))}. ${set} of ${b.children.length} found.`;
   }
 
-  // face line (inside a cube)
+  // face line (zoomed into a cube)
   const face = $('#face');
-  if (b.parent) {
+  if (S.flat && G.root.sudoku) {
+    face.hidden = false;
+    face.innerHTML = '';
+    const letters = [...new Set(G.root.children[0].children.map(d => d.truth))].sort();
+    if (G.pending >= 0) {
+      const c = S.cells[G.pending], die = c.board.children[c.local];
+      face.append('Which letter? ');
+      for (const t of letters) {
+        const btn = el('button', { class: 'pick', type: 'button' }, show(t));
+        if (die.wrong.includes(t)) btn.disabled = true;
+        btn.onclick = () => fillIn(G.pending, t);
+        face.append(btn, ' ');
+      }
+    } else {
+      face.append('Letters: ', ...letters.map(t => el('b', { class: 'tile' }, show(t))), ' · tap a blank die to fill it in');
+    }
+  } else if (!S.flat && b.parent) {
     face.hidden = false;
     face.innerHTML = '';
     face.append('This cube shows ', el('b', { class: 'tile' }, b.letter ? show(b.letter) : '?'));
-    if (!b.letter) {
-      face.append(' · guess: ');
-      for (const i of centre(b.n)) {
-        const t = b.children[i].letter;
-        const btn = el('button', { class: 'pick', type: 'button' }, t ? show(t) : '?');
-        if (b.out.includes(i) || !t) btn.disabled = true;
-        btn.onclick = () => guess(b, i);
-        face.append(btn, ' ');
-      }
-    }
   } else face.hidden = true;
 
-  // words found here
+  // words found
   const list = $('#found');
   list.innerHTML = '';
-  const words = [...b.found.keys()];
-  $('#found-head').textContent = words.length ? `Found here (${words.length})` : 'Nothing found here yet';
-  for (const w of words.reverse()) {
-    const chip = el('button', { class: 'chip', type: 'button' }, w.toUpperCase());
-    chip.onclick = () => { G.sel = b.found.get(w).slice(); showSelection(); setTimeout(() => { G.sel = []; showSelection(); }, 900); };
+  const words = S.flat ? G.log : [...b.found.keys()];
+  $('#found-head').textContent = words.length ? `Found (${words.length})` : 'Nothing found here yet';
+  for (const w of words.slice().reverse()) {
+    const chip = el('span', { class: 'chip' }, w.toUpperCase());
+    if (G.jumps.has(w)) chip.classList.add('jump');
     list.append(chip);
   }
   $('#score').textContent = G.score;
 
   // zoom
-  board.classList.remove('zoom');
   if (anim && anim !== 'out' && anim.width) {
     const to = board.getBoundingClientRect();
-    const sx = anim.width / to.width;
     board.style.transition = 'none';
     board.style.transformOrigin = '0 0';
-    board.style.transform = `translate(${anim.left - to.left}px, ${anim.top - to.top}px) scale(${sx})`;
+    board.style.transform = `translate(${anim.left - to.left}px, ${anim.top - to.top}px) scale(${anim.width / to.width})`;
     board.style.opacity = '0.4';
     board.getBoundingClientRect();
     board.style.transition = '';
     board.style.transform = '';
     board.style.opacity = '';
   } else if (anim === 'out') {
-    const n = b.n;
-    const i = fromIndex;
+    const n = b.n, i = fromIndex;
     board.style.transition = 'none';
     board.style.transformOrigin = `${(i % n + 0.5) / n * 100}% ${(Math.floor(i / n) + 0.5) / n * 100}%`;
     board.style.transform = `scale(${n})`;
@@ -503,40 +747,43 @@ function render(anim, flash, fromIndex) {
     board.style.transform = '';
     board.style.opacity = '';
   }
+  showSelection();
 }
 
 function showSelection() {
-  const cells = $('#board').children;
-  for (const c of cells) c.classList.remove('sel', 'last');
-  G.sel.forEach((i, k) => cells[i].classList.add('sel'));
-  if (G.sel.length) cells[G.sel[G.sel.length - 1]].classList.add('last');
-  const letters = lettersOf(G.view);
-  $('#word').textContent = G.sel.map(i => show(letters[i])).join('');
+  const els = cellEls();
+  for (const c of els) c.classList.remove('sel', 'last');
+  G.sel.forEach(i => els[i].classList.add('sel'));
+  if (G.sel.length) els[G.sel[G.sel.length - 1]].classList.add('last');
+  const S = surface();
+  $('#word').textContent = G.sel.map(i => show(S.letters[i])).join('');
 }
 
 /* ---------- input ---------- */
 
+// which cell is under the point; strict: only near the middle of a cell,
+// so diagonals are easy to drag through
 function cellAt(x, y, strict) {
-  const board = $('#board');
-  const r = board.getBoundingClientRect();
-  const n = G.view.n;
-  const cw = r.width / n;
-  const cx = (x - r.left) / cw, cy = (y - r.top) / cw;
-  if (cx < 0 || cy < 0 || cx >= n || cy >= n) return -1;
-  const c = Math.floor(cx), rr = Math.floor(cy);
-  if (strict) {   // only the middle of a cell counts, so diagonals are easy
-    const dx = cx - c - 0.5, dy = cy - rr - 0.5;
-    if (dx * dx + dy * dy > 0.36 * 0.36 * 2) return -2;
-  }
-  return rr * n + c;
+  const els = cellEls();
+  let best = -1, bestD = Infinity;
+  els.forEach((e, i) => {
+    const r = e.getBoundingClientRect();
+    const dx = (x - (r.left + r.width / 2)) / r.width, dy = (y - (r.top + r.height / 2)) / r.height;
+    const d = dx * dx + dy * dy;
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  if (best < 0) return -1;
+  if (bestD > (strict ? 0.42 * 0.42 : 0.75 * 0.75)) return -2;
+  return best;
 }
 
-function canAdd(i) {
-  const letters = lettersOf(G.view);
-  if (i < 0 || !letters[i] || G.sel.includes(i)) return false;
+function canAdd(i, S) {
+  if (i < 0 || !S.letters[i] || G.sel.includes(i)) return false;
   if (!G.sel.length) return true;
-  return neighbours(G.sel[G.sel.length - 1], G.view.n).includes(i);
+  return S.adj(G.sel[G.sel.length - 1]).includes(i);
 }
+
+function clearSel() { G.sel = []; G.tapMode = false; showSelection(); }
 
 let drag = null;   // {start, moved, x, y}
 
@@ -545,71 +792,99 @@ function onDown(e) {
   const i = cellAt(e.clientX, e.clientY, false);
   if (i < 0) return;
   e.preventDefault();
-  $('#board').setPointerCapture(e.pointerId);
+  try { $('#board').setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
   drag = { start: i, moved: false, x: e.clientX, y: e.clientY, wasTap: G.tapMode };
-  const letters = lettersOf(G.view);
-  if (G.tapMode) return;               // decided on pointer up
-  if (letters[i]) { G.sel = [i]; showSelection(); }
+  if (G.tapMode || G.guessing) return;               // decided on pointer up
+  if (surface().letters[i]) { G.sel = [i]; showSelection(); }
 }
 
 function onMove(e) {
-  if (!drag) return;
+  if (!drag || G.guessing) return;
+  const S = surface();
   if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
     drag.moved = true;
-    if (drag.wasTap) { G.tapMode = false; G.sel = []; if (lettersOf(G.view)[drag.start]) G.sel = [drag.start]; }
+    if (drag.wasTap) { G.tapMode = false; G.sel = S.letters[drag.start] ? [drag.start] : []; }
   }
   if (!drag.moved) return;
   const i = cellAt(e.clientX, e.clientY, true);
   if (i < 0) return;
   // dragging back onto the previous cube undoes one step
   if (G.sel.length > 1 && i === G.sel[G.sel.length - 2]) { G.sel.pop(); showSelection(); return; }
-  if (canAdd(i)) { G.sel.push(i); showSelection(); }
+  if (canAdd(i, S)) { G.sel.push(i); showSelection(); return; }
+  // a jump drags over the dice between two middles: if one of them got
+  // picked up on the way, drop it in favour of the jump
+  if (S.flat && G.sel.length >= 2 && !G.sel.includes(i)) {
+    const prev = G.sel[G.sel.length - 2];
+    if (S.cells[prev].box !== S.cells[i].box && S.adj(prev).includes(i) && S.letters[i]) {
+      G.sel[G.sel.length - 1] = i; showSelection();
+    }
+  }
 }
 
 function onUp(e) {
   if (!drag) return;
   const d = drag; drag = null;
   const i = d.start;
-  const cube = G.view.children[i];
-  if (d.moved) {
-    if (G.sel.length) submit(G.sel);
-    G.sel = []; G.tapMode = false; showSelection();
+  const S = surface();
+  const cell = S.cells[i];
+  if (G.guessing) {
+    G.guessing = false;
+    if (S.flat || cell.board.parent) guess(cell.board, cell.local); else render(null);
     return;
   }
+  if (d.moved) {
+    if (G.sel.length) submit(G.sel);
+    clearSel();
+    return;
+  }
+  if (G.root.sudoku && S.flat && !S.letters[i]) {
+    G.pending = G.pending === i ? -1 : i; clearSel(); render(null); return;
+  }
+  if (G.pending >= 0) { G.pending = -1; render(null); }
+  const cube = S.flat ? null : G.view.children[i];
+  const isNest = cube && !cube.die;
   // a tap
   if (G.tapMode) {
     const last = G.sel[G.sel.length - 1];
-    if (i === last) { submit(G.sel); G.sel = []; G.tapMode = false; }
-    else if (canAdd(i)) G.sel.push(i);
-    else if (!cube.die && !G.sel.length) { G.tapMode = false; zoomIn(i); return; }
-    else { G.sel = cube.letter ? [i] : []; if (!G.sel.length) G.tapMode = false; }
+    if (i === last) { submit(G.sel); clearSel(); return; }
+    if (canAdd(i, S)) G.sel.push(i);
+    else if (isNest && !G.sel.length) { G.tapMode = false; openCube(i); return; }
+    else { G.sel = S.letters[i] ? [i] : []; if (!G.sel.length) G.tapMode = false; }
     showSelection();
     return;
   }
-  if (!cube.die) { G.sel = []; showSelection(); zoomIn(i); return; }
-  // start tapping out a word on dice
+  if (isNest) { clearSel(); openCube(i); return; }
+  // start tapping out a word
   G.tapMode = true;
   G.sel = [i];
   showSelection();
 }
 
+function openCube(i) {
+  if (MODES[G.mode].flat && G.view === G.root) toggleView(i);
+  else zoomIn(i);
+}
+
+let typed = '';
 function onKey(e) {
   if (e.target.tagName === 'INPUT' || G.over || !$('#results').hidden) return;
-  if (e.key === 'Escape' || e.key === 'Backspace' && !typed) { if (G.sel.length) { G.sel = []; G.tapMode = false; showSelection(); } else zoomOut(); return; }
+  if (e.key === 'Escape' || (e.key === 'Backspace' && !typed)) {
+    if (G.sel.length) clearSel(); else if (G.guessing) { G.guessing = false; render(null); } else zoomOut();
+    return;
+  }
   if (e.key === 'Backspace') { typed = typed.slice(0, -1); return typedShow(); }
   if (e.key === 'Enter') {
     if (typed) {
-      const p = pathFor(typed, lettersOf(G.view), G.view.n);
-      if (p) submit(p); else say(typed.toUpperCase() + ' is not on this board', 'bad');
-      typed = ''; typedShow();
-    } else if (G.sel.length) { submit(G.sel); G.sel = []; G.tapMode = false; showSelection(); }
+      const p = pathFor(typed, surface());
+      if (p) submit(p); else say(typed.toUpperCase() + ' is not on the board', 'bad');
+      typed = ''; clearSel();
+    } else if (G.sel.length) { submit(G.sel); clearSel(); }
     return;
   }
   if (/^[a-zA-Z]$/.test(e.key) && !e.metaKey && !e.ctrlKey) { typed += e.key.toLowerCase(); typedShow(); }
 }
-let typed = '';
 function typedShow() {
-  const p = typed ? pathFor(typed, lettersOf(G.view), G.view.n) : null;
+  const p = typed ? pathFor(typed, surface()) : null;
   G.sel = p || [];
   showSelection();
   if (typed && !p) $('#word').textContent = typed.toUpperCase() + ' ?';
@@ -622,9 +897,11 @@ function wire() {
   board.addEventListener('pointerdown', onDown);
   board.addEventListener('pointermove', onMove);
   board.addEventListener('pointerup', onUp);
-  board.addEventListener('pointercancel', () => { drag = null; G.sel = []; showSelection(); });
+  board.addEventListener('pointercancel', () => { drag = null; clearSel(); });
   document.addEventListener('keydown', onKey);
   $('#out').onclick = zoomOut;
+  $('#swap').onclick = () => toggleView();
+  $('#guess').onclick = () => { if (G.over) return; G.guessing = !G.guessing; clearSel(); render(null); };
   $('#new').onclick = () => { $('#menu').hidden = false; };
   $('#menu-close').onclick = () => { $('#menu').hidden = true; };
   $('#stop').onclick = () => { if (!G.over && confirmStop()) endGame(); };
@@ -640,7 +917,7 @@ function wire() {
   }
   $('#share').onclick = async () => {
     try { await navigator.clipboard.writeText(location.href); say('Link to this exact game copied', 'good'); }
-    catch { say(location.href, 'old'); }
+    catch (e) { say(location.href, 'old'); }
   };
 }
 
@@ -657,15 +934,18 @@ async function start() {
   const res = await fetch('words.txt');
   loadWords(await res.text());
   const q = new URLSearchParams(location.search);
-  const mode = MODES[q.get('mode')] ? q.get('mode') : 'nested';
+  const mode = MODES[q.get('mode')] ? q.get('mode') : 'doku';
   const seed = q.get('seed') ? parseInt(q.get('seed'), 36) : (Math.random() * 2 ** 32) >>> 0;
   if (q.get('untimed') !== null) G.timed = false;
   if (q.get('doku') !== null) G.doku = true;
+  $('#timed').checked = G.timed;
+  $('#doku').checked = G.doku;
   $('#loading').hidden = true;
   newGame(mode, seed);
 }
 
 if (typeof window !== 'undefined') {
-  window.Bogodoku = { G, centre, guess, reveal, secretLetter, solve, pathFor, submit, zoomIn, zoomOut, newGame, endGame, MODES, lettersOf };
+  window.Bogodoku = { G, solveSurface, centre, fillIn, countSolutions, guess, reveal, secretLetter, solve, surface, pathFor, submit,
+    zoomIn, zoomOut, toggleView, newGame, endGame, MODES, lettersOf };
   window.addEventListener('DOMContentLoaded', start);
 }
