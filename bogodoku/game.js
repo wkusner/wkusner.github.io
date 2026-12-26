@@ -206,12 +206,14 @@ const MODES = {
   sudoku: { sizes: [3, 3], label: 'Full sudoku', minutes: 15, flat: true, sudoku: true },
   nested: { sizes: [4, 3], label: '3×3 in 4×4', minutes: 10, flat: true },
   deep: { sizes: [3, 3, 3], label: 'Deep', minutes: 15 },
+  // new modes go last: a mode's place in this list seeds its boards, so shared links keep working
+  corner: { shape: 'corner', label: 'Corner cube', minutes: 6 },
 };
 
 const G = {
   mode: 'nested', seed: 0, root: null, view: null, score: 0,
   endsAt: 0, timed: true, doku: false, over: false, sel: [], tapMode: false, timer: null,
-  flat: false, guessing: false, autoTurn: true, log: [], jumps: new Set(),
+  flat: false, guessing: false, autoTurn: true, stereo: '', log: [], jumps: new Set(),
 };
 
 function heightOf(board) {           // levels above the dice
@@ -346,7 +348,7 @@ function makeShape(kind, r) {
     };
     sh.place = d => ({ row: d.p[3] * 4 + d.p[1], col: d.p[2] * 4 + d.p[0] });
     sh.rows = 11; sh.cols = 11;
-  } else {                                     // twisty cube: 54 stickers
+  } else {                                     // twisty cube (flat or from a corner): 54 stickers
     const axes = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     for (const n of axes) {
       const k = n.findIndex(v => v), o = [0, 1, 2].filter(j => j !== k);
@@ -390,7 +392,16 @@ function twist(axis, side, times = 1) {
   render(null, [...moved]);
 }
 
-function turnFace(sh, axis, side) {
+// turn the whole cube a quarter turn about an axis
+function spin(axis, side) {
+  const sh = G.shape;
+  const moved = turnFace(sh, axis, side, true);
+  linkShape(sh);
+  G.sel = [];
+  render(null, moved);
+}
+
+function turnFace(sh, axis, side, whole) {
   const turn = v => {          // a quarter turn about +axis, right-handed, then flipped for clockwise
     const [x, y, z] = v, s = -side;
     if (axis === 0) return [x, -s * z, s * y];
@@ -399,7 +410,7 @@ function turnFace(sh, axis, side) {
   };
   const moved = [];
   sh.dice.forEach((d, i) => {
-    if (side * d.p[axis] > 0.5) { d.p = turn(d.p); d.n = turn(d.n); moved.push(i); }
+    if (whole || side * d.p[axis] > 0.5) { d.p = turn(d.p); d.n = turn(d.n); moved.push(i); }
   });
   return moved;
 }
@@ -410,7 +421,8 @@ function wordTurn(path, word) {
   const d = G.shape.dice[path[path.length - 1]];
   const axis = d.n.findIndex(v => v), side = Math.sign(d.n[axis]);
   const times = ((word.length - 3) % 3) + 1;
-  const names = { '1,1': 'top', '1,-1': 'bottom', '2,1': 'front', '2,-1': 'back', '0,1': 'right', '0,-1': 'left' };
+  const names = G.shape.kind === 'corner' ? { '1,1': 'top', '2,1': 'left face', '0,1': 'right face' } :
+    { '1,1': 'top', '1,-1': 'bottom', '2,1': 'front', '2,-1': 'back', '0,1': 'right', '0,-1': 'left' };
   twist(axis, side, times);
   return ' · the ' + names[axis + ',' + side] + ' turns ' + ['a quarter', 'a half', 'three quarters'][times - 1];
 }
@@ -422,6 +434,14 @@ function wordTurn(path, word) {
 // where a word may jump from the middle die of a cube to the middle die
 // of a cube touching it.
 function surface() {
+  if (G.shape && G.shape.kind === 'corner') {
+    // only the three faces seen from the (+,+,+) corner can be used
+    const sh = G.shape;
+    const vis = sh.dice.map((d, i) => i).filter(i => { const n = sh.dice[i].n; return n[0] + n[1] + n[2] > 0; });
+    const at = new Map(vis.map((j, k) => [j, k]));
+    return { shape: true, corner: true, n: vis.length, vis, letters: vis.map(j => sh.dice[j].letter),
+      cells: vis.map(j => ({ board: sh.root, local: j })), adj: k => sh.adj[vis[k]].filter(j => at.has(j)).map(j => at.get(j)) };
+  }
   if (G.shape) {
     const sh = G.shape;
     return { shape: true, n: sh.dice.length, letters: sh.dice.map(d => d.letter),
@@ -534,7 +554,7 @@ function submit(path) {
     G.score += p;
     msg = word.toUpperCase() + ' +' + p;
     msg += probe(board, cells[0].local);
-    if (G.shape && G.shape.kind === 'twisty' && G.autoTurn) {
+    if (G.shape && (G.shape.kind === 'twisty' || G.shape.kind === 'corner') && G.autoTurn) {
       G.log.push(word);
       msg += wordTurn(path, word);
       say(msg, 'good');
@@ -614,8 +634,7 @@ function toggleView(box) {
   render(null);
   if (G.flat && box !== undefined) {
     const S = surface();
-    const els = cellEls();
-    S.cells.forEach((c, f) => { if (c.box === box) els[f].classList.add('flash'); });
+    S.cells.forEach((c, f) => { if (c.box === box) cellsOf(f).forEach(e => e.classList.add('flash')); });
   }
 }
 
@@ -692,6 +711,40 @@ function el(tag, attrs, ...kids) {
   return e;
 }
 function cellEls() { return $('#board').querySelectorAll('.cube'); }
+function cellsOf(i) { return $('#board').querySelectorAll(`[data-i="${i}"]`); }
+
+// the corner cube, drawn in SVG from the (+,+,+) corner; yaw turns it a
+// little for one eye of a stereo pair
+function cornerSvg(S, yaw) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '-3.1 -3.3 6.2 6.6');
+  svg.setAttribute('class', 'cornerpic');
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const proj = ([x, y, z]) => {
+    const X = x * cy + z * sy, Z = -x * sy + z * cy;        // turn about the vertical
+    return [(X - Z) * 0.866, -y + (X + Z) * 0.5];
+  };
+  const sh = G.shape;
+  S.vis.forEach((j, k) => {
+    const d = sh.dice[j], ax = d.n.findIndex(v => v);
+    const [u, w] = [0, 1, 2].filter(a => a !== ax);
+    const corner = (a, b) => { const p = d.p.slice(); p[u] += a * 0.45; p[w] += b * 0.45; return proj(p); };
+    const pts = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'cube st f' + ax);
+    g.setAttribute('data-i', k);
+    const poly = document.createElementNS(NS, 'polygon');
+    poly.setAttribute('points', pts.map(p => p.map(v => v.toFixed(3)).join(',')).join(' '));
+    const c = proj(d.p);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', c[0].toFixed(3)); t.setAttribute('y', (c[1] + 0.2).toFixed(3));
+    t.textContent = show(d.letter);
+    g.append(poly, t);
+    svg.append(g);
+  });
+  return svg;
+}
 
 let sayTimer = null;
 function say(text, kind) {
@@ -741,7 +794,13 @@ function render(anim, flash, fromIndex) {
   board.style.gridTemplateColumns = '';
   board.style.gridTemplateRows = '';
   board.style.aspectRatio = '';
-  if (S.shape) {
+  if (S.corner) {
+    board.className = 'board corner' + (G.stereo ? ' stereo' : '');
+    board.style.aspectRatio = G.stereo ? '2 / 1' : '1 / 1';
+    // cross-eyed: the left picture is what the right eye sees
+    const eyes = !G.stereo ? [0] : G.stereo === 'cross' ? [1, -1] : [-1, 1];
+    for (const eye of eyes) board.append(cornerSvg(S, eye * 0.07));
+  } else if (S.shape) {
     const sh = G.shape;
     board.className = 'board shape k-' + sh.kind;
     board.style.setProperty('--n', Math.max(sh.rows, sh.cols) * 0.8);
@@ -785,8 +844,11 @@ function render(anim, flash, fromIndex) {
       board.append(d);
     });
   }
-  const els = cellEls();
-  if (flash) for (const i of flash) els[i] && els[i].classList.add('flash');
+  if (!S.corner) cellEls().forEach((e, i) => { e.dataset.i = i; });
+  if (flash) {
+    const idx = S.corner ? flash.map(j => S.vis.indexOf(j)).filter(k => k >= 0) : flash;
+    for (const i of idx) cellsOf(i).forEach(e => e.classList.add('flash'));
+  }
   board.classList.toggle('guessing', G.guessing);
 
   // where am I
@@ -803,6 +865,8 @@ function render(anim, flash, fromIndex) {
   $('#swap').hidden = !two;
   $('#swap').textContent = S.flat ? 'Faces ›' : '‹ Dice';
   $('#twists').hidden = !(G.shape && G.shape.kind === 'twisty');
+  $('#cornerctl').hidden = !(G.shape && G.shape.kind === 'corner');
+  $('#stereo').textContent = 'Stereo: ' + (G.stereo === 'parallel' ? 'parallel' : G.stereo === 'cross' ? 'cross-eyed' : 'off');
   const canGuess = S.shape ? false : S.flat || (b.parent && b.children[0].die) || (b.parent && !G.root.children[0].die && b !== G.root);
   $('#guess').hidden = !canGuess || G.over;
   $('#guess').classList.toggle('on', G.guessing);
@@ -813,6 +877,7 @@ function render(anim, flash, fromIndex) {
   else if (G.guessing) hint.textContent = 'Tap the die you think is its cube\'s hidden face. Right +, wrong −.';
   else if (S.shape && G.shape.kind === 'cube') hint.textContent = 'A 3×3×3 cube of dice, shown as its three layers. A die touches every die around it in space, including the layers above and below, straight or diagonal.';
   else if (S.shape && G.shape.kind === 'hyper') hint.textContent = 'A 3×3×3×3 hypercube: nine slices. A die touches its neighbours in its slice, and the die in the same spot of the slice next to it (left, right, up or down).';
+  else if (S.corner) hint.textContent = 'The twisty cube seen from a corner: three faces show, and words wrap round the edges between them. Each word turns the face of its last letter. Turn the cube to bring other faces round.';
   else if (S.shape) hint.textContent = 'Letters on the six faces of a cube, unfolded. Words wrap round the edges. Each word you find turns the face of its last letter: longer words turn it further.';
   else if (S.flat) hint.textContent = 'Spell words in a cube. Each cube\'s face is one of its dice, hidden: start a word on it to find it. Middle dice (dotted) let a word jump to a touching cube.';
   else if (b.children[0].die && !b.parent) hint.textContent = 'Drag across touching dice to spell words, or tap them one by one and tap the last again.';
@@ -884,10 +949,9 @@ function render(anim, flash, fromIndex) {
 }
 
 function showSelection() {
-  const els = cellEls();
-  for (const c of els) c.classList.remove('sel', 'last');
-  G.sel.forEach(i => els[i].classList.add('sel'));
-  if (G.sel.length) els[G.sel[G.sel.length - 1]].classList.add('last');
+  for (const c of $('#board').querySelectorAll('[data-i]')) c.classList.remove('sel', 'last');
+  G.sel.forEach(i => cellsOf(i).forEach(e => e.classList.add('sel')));
+  if (G.sel.length) cellsOf(G.sel[G.sel.length - 1]).forEach(e => e.classList.add('last'));
   const S = surface();
   $('#word').textContent = G.sel.map(i => show(S.letters[i])).join('');
 }
@@ -897,13 +961,12 @@ function showSelection() {
 // which cell is under the point; strict: only near the middle of a cell,
 // so diagonals are easy to drag through
 function cellAt(x, y, strict) {
-  const els = cellEls();
   let best = -1, bestD = Infinity;
-  els.forEach((e, i) => {
+  $('#board').querySelectorAll('[data-i]').forEach(e => {
     const r = e.getBoundingClientRect();
     const dx = (x - (r.left + r.width / 2)) / r.width, dy = (y - (r.top + r.height / 2)) / r.height;
     const d = dx * dx + dy * dy;
-    if (d < bestD) { bestD = d; best = i; }
+    if (d < bestD) { bestD = d; best = Number(e.dataset.i); }
   });
   if (best < 0) return -1;
   if (bestD > (strict ? 0.42 * 0.42 : 0.75 * 0.75)) return -2;
@@ -1085,6 +1148,14 @@ function wire() {
       newGame(b.dataset.mode, (Math.random() * 2 ** 32) >>> 0);
     };
   }
+  for (const b of document.querySelectorAll('[data-spin]')) {
+    b.onclick = () => { if (G.over) return; const [ax, sd] = b.dataset.spin.split(',').map(Number); spin(ax, sd); };
+  }
+  $('#stereo').onclick = () => {
+    G.stereo = G.stereo === '' ? 'parallel' : G.stereo === 'parallel' ? 'cross' : '';
+    try { localStorage.setItem('bogodoku-stereo', G.stereo); } catch (e) { /* fine */ }
+    render(null);
+  };
   for (const b of document.querySelectorAll('[data-twist]')) {
     b.onclick = () => { if (G.over) return; const [ax, sd] = b.dataset.twist.split(',').map(Number); twist(ax, sd); };
   }
@@ -1113,12 +1184,13 @@ async function start() {
   if (q.get('doku') !== null) G.doku = true;
   $('#timed').checked = G.timed;
   $('#doku').checked = G.doku;
+  try { G.stereo = localStorage.getItem('bogodoku-stereo') || ''; } catch (e) { /* fine */ }
   $('#loading').hidden = true;
   newGame(mode, seed);
 }
 
 if (typeof window !== 'undefined') {
-  window.Bogodoku = { G, twist, makeShape, solveSurface, centre, fillIn, countSolutions, guess, reveal, secretLetter, solve, surface, pathFor, submit,
+  window.Bogodoku = { G, twist, spin, makeShape, solveSurface, centre, fillIn, countSolutions, guess, reveal, secretLetter, solve, surface, pathFor, submit,
     zoomIn, zoomOut, toggleView, newGame, endGame, MODES, lettersOf };
   window.addEventListener('DOMContentLoaded', start);
 }

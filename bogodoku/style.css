@@ -135,6 +135,22 @@ a { color: var(--sel); }
 .board.shape .die .face { font-size: calc(min(100vw, 560px) / 15 * .62); }
 .board.shape.k-cube .die .face { font-size: calc(min(100vw, 560px) / 11 * .55); }
 .board.shape.k-hyper .die .face { font-size: calc(min(100vw, 560px) / 11 * .55); }
-#twists { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: .9rem; }
-#twists[hidden] { display: none; }
-#twists button { background: var(--bg2); border: 1px solid #59c3b8; border-radius: 8px; padding: 6px 10px; min-height: 36px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: .9rem; }
+.ctl[hidden] { display: none; }
+.ctl button { background: var(--bg2); border: 1px solid #59c3b8; border-radius: 8px; padding: 6px 10px; min-height: 36px; }
+.ctl span { width: 100%; opacity: .8; margin-top: 4px; }
+
+/* corner cube, drawn in SVG */
+.board.corner { display: flex; gap: 2%; padding: 2%; width: min(100%, calc(100vh - 300px)); }
+.board.corner.stereo { width: 100%; }
+.cornerpic { flex: 1 1 0; min-width: 0; height: 100%; overflow: visible; }
+.corner g.cube { transform: none !important; outline: none !important; box-shadow: none !important; background: none !important; cursor: pointer; }
+.corner g.cube polygon { fill: var(--die); stroke: var(--die-side); stroke-width: .05; stroke-linejoin: round; }
+.corner g.f1 polygon { fill: #fbf6ea; }
+.corner g.f0 polygon { fill: #eadfc4; }
+.corner g.f2 polygon { fill: #dccfae; }
+.corner g text { font-weight: 800; font-size: .55px; text-anchor: middle; fill: var(--die-ink); pointer-events: none; font-family: inherit; }
+.corner g.sel polygon { fill: var(--sel); }
+.corner g.last polygon { stroke: #fff; stroke-width: .08; }
+.corner g.flash polygon { animation: flashf .6s; }
+@keyframes flashf { 30% { fill: var(--good); } }
