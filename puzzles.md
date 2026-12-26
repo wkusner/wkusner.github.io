@@ -12,6 +12,7 @@ shorttitle:
 
 - [Defectsweeper](/defectsweeper/): find the dislocations hidden in a hexagonal crystal by walking Burgers circuits.
 - [Fifteen and the Parity Dial](/fifteen/): the 15 puzzle with its permutation, parity invariant, and commutators shown live.
+- [Bogodoku](/bogodoku/): a word hunt in letter cubes nested inside letter cubes; each cube's own letter is a mystery you uncover, with an optional sudoku-style rule.
 **[Of Instruments](/folio/)**: the cabinet of instrument folios, each drawn as plates in a manuscript, in ink on vellum, with exercises that tick themselves.
 
 - [The Sector](/sector/): Galileo's compass of proportion: the lines of lines, planes, and solids, the dividers, and the proportional compass.

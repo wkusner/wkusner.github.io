@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bogodoku</title>
+<meta name="claude:search" content="A word-search game of letter cubes nested inside letter cubes. Open a cube to spell words on its tray of dice, reveal its hidden face letter, then hunt words across the faces on the big board. Dark blue board with ivory dice and teal faces; like a nested word hunt with an optional sudoku-style rule.">
+<meta name="description" content="A word game of letter cubes inside letter cubes.">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Bogodoku</h1>
+  <div class="stats">
+    <span title="time left" id="clock">–:––</span>
+    <span title="score"><b id="score">0</b> pts</span>
+  </div>
+</header>
+
+<main>
+  <nav class="where">
+    <button id="out" type="button" hidden aria-label="Back out to the board around this one">‹ Out</button>
+    <span id="crumbs"></span>
+  </nav>
+  <p id="hint"></p>
+  <div class="wrap"><div id="board" class="board" aria-label="board"></div></div>
+  <div class="line"><span id="word"></span><span id="msg" role="status"></span></div>
+  <p id="face" hidden></p>
+  <h2 id="found-head">Nothing found here yet</h2>
+  <div id="found"></div>
+  <div class="buttons">
+    <button id="new" type="button">New game</button>
+    <button id="share" type="button">Copy link</button>
+    <button id="stop" type="button">Finish</button>
+  </div>
+  <details class="rules">
+    <summary>How to play</summary>
+    <p>Every cube on the big board is itself a board of letter dice. Its own letter, its face, is a mystery: it is one of the four middle dice inside it, but which one is hidden.</p>
+    <p>Tap a cube to open it. Spell words by dragging across touching dice (sideways or diagonal), or by tapping them one by one and tapping the last again. Words have three or more letters and use each die once.</p>
+    <p>A word that starts on the hidden die reveals the cube's face. A word that starts on one of the other middle dice crosses that one out. You can also guess outright: right is a bonus, wrong costs a little.</p>
+    <p>Back out on the big board, the revealed faces are letters too, and you hunt words across them the same way. Each level up is worth three times as much.</p>
+    <p><b>Doku rule</b> (optional, in New game): the hidden faces never repeat a letter in any row or column of the big board, so the faces you have found help you work out the rest, sudoku-style.</p>
+    <p>Points: 3 letters 1, 4 letters 2, 5 letters 3, 6 letters 5, 7 letters 8, longer 13. On a keyboard you can also type a word and press Enter; Escape backs out.</p>
+    <p class="small">Word list: ENABLE (public domain). <a href="words-LICENSE.txt">About the list</a>.</p>
+  </details>
+</main>
+
+<div id="loading" class="sheet"><div class="card"><p>Rolling dice…</p></div></div>
+
+<div id="menu" class="sheet" hidden>
+  <div class="card">
+    <h2>New game</h2>
+    <button type="button" data-mode="shallow"><b>Shallow</b><span>One tray of sixteen dice · 3 min</span></button>
+    <button type="button" data-mode="nested"><b>Nested</b><span>Sixteen cubes, each hiding a board of sixteen dice · 10 min</span></button>
+    <button type="button" data-mode="deep"><b>Deep</b><span>Nine cubes of sixteen cubes of sixteen dice · 20 min</span></button>
+    <label><input id="timed" type="checkbox" checked> Timed</label>
+    <label><input id="doku" type="checkbox"> Doku rule: hidden faces never repeat in a row or column</label>
+    <button id="menu-close" type="button" class="plain">Cancel</button>
+  </div>
+</div>
+
+<div id="results" class="sheet" hidden>
+  <div class="card">
+    <h2>Game over</h2>
+    <div id="results-body"></div>
+    <button id="again" type="button">New game</button>
+    <button id="look" type="button" class="plain">Look at the board</button>
+  </div>
+</div>
+</body>
+</html>
