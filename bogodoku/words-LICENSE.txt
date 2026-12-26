@@ -1,0 +1,4 @@
+words.txt is the ENABLE word list (Enhanced North American Benchmark
+LEXicon), which its authors placed in the public domain. This copy keeps
+the words of 3 to 16 letters. Source used: enable1.txt from
+https://github.com/dolph/dictionary
