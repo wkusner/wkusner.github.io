@@ -59,3 +59,13 @@
     which numbers of ends occur on spheres, projective planes, tori and Klein
     bottles, from the literature, and projective planes with six, eight, ten
     and twelve ends computed here, each with a 3D view.
+- key: genus_zero
+  title: Genus zero, many boundary curves
+  url: /atlas/genus-zero/
+  image: /assets/atlas/genus-zero-b11.png
+  alt: A free boundary minimal surface of genus zero in the unit ball with eleven boundary curves on the sphere
+  blurb: >-
+    Free boundary minimal surfaces of genus zero in the unit ball, by the
+    number of boundary curves: the spectral zoo of Chen and Osting from the
+    literature, and further surfaces with eleven boundary curves computed
+    here, each with a 3D view.

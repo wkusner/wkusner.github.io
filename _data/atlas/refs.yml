@@ -266,3 +266,15 @@
 - key: HKM24
   text: "J. Hirsch, R. Kusner, E. Mäder-Baumdicker, Geometry of complete minimal surfaces at infinity and the Willmore index of their inversions, Calc. Var. Partial Differential Equations 63 (2024), 190."
   doi: "10.1007/s00526-024-02792-8"
+- key: CO26
+  text: "H. Chen, B. Osting, A spectral zoo of genus-zero free boundary minimal surfaces with many boundary components (2026). Data: the repository braxtonosting/genus0-fbms-zoo on GitHub, licensed CC BY 4.0."
+  arxiv: "2611.31936"
+- key: KOO21
+  text: "C.-Y. Kao, B. Osting, É. Oudet, Computation of free boundary minimal surfaces via extremal Steklov eigenvalue problems, ESAIM Control Optim. Calc. Var. 27 (2021), 34."
+  arxiv: "2007.15033"
+- key: GL21
+  text: "A. Girouard, J. Lagacé, Large Steklov eigenvalues via homogenisation on manifolds, Invent. Math. (2021)."
+  arxiv: "2004.04044"
+- key: KS24
+  text: "M. Karpukhin, D. Stern, From Steklov to Laplace: free boundary minimal surfaces with many boundary components, Duke Math. J. 173 (2024)."
+  arxiv: "2109.11029"

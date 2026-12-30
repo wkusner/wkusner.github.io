@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free boundary minimal surfaces of genus zero with eleven boundary curves · Atlas</title>
+<meta name="description" content="A stereo model of free boundary minimal surfaces of genus zero in the unit ball with eleven boundary curves: the maximiser of the spectral zoo of Chen and Osting, recomputed here, and further surfaces computed here. Pending: computed, not proved, not sealed.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/walleye/lib/walleye.css">
+<script>try{var t=localStorage.getItem('walleye-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="/ga.js" async></script>
+<style>
+  .gz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .gz-head h1 { margin-bottom: 0.25rem; }
+  .gz-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
+  .gz-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.75rem; align-items: center; gap: 0.5rem; }
+  .gz-controls label { font-weight: 600; }
+  .gz-controls input[type="range"] { min-width: 0; width: 100%; }
+  .gz-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+  .gz-controls select { width: 100%; min-width: 0; font: inherit; }
+  .gz-bar { display: inline-block; width: 9rem; height: 0.8rem; vertical-align: middle; border-radius: 2px; border: 1px solid var(--wy-line); }
+  .gz-where { font-family: var(--wy-sans); font-size: 0.95rem; color: var(--wy-muted); min-height: 1.5em; margin: 0.25rem 0 0; }
+  .gz-status { font-family: var(--wy-sans); font-size: 0.95rem; }
+  .gz-table { border-collapse: collapse; font-family: var(--wy-sans); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .gz-table th, .gz-table td { padding: 0.3rem 0.7rem 0.3rem 0; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--wy-line); }
+  .gz-table th:first-child, .gz-table td:first-child { text-align: left; }
+  .gz-table tr[aria-current="true"] td { font-weight: 700; }
+  .gz-table button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+  .gz-scroll { overflow-x: auto; }
+  .gz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gz-refs { font-family: var(--wy-sans); font-size: 0.92rem; }
+</style>
+</head>
+<body class="wy-page">
+<a class="wy-skip" href="#viewer">Skip to the viewer</a>
+<header class="wy-header">
+  <a class="wy-brand" href="/atlas/">Atlas</a>
+  <nav class="wy-nav" aria-label="Atlas">
+    <a href="/atlas/genus-zero/">Genus zero</a>
+    <a href="/walleye/start.html">Walleye</a>
+    <a href="/walleye/setup/">Set up your eyes</a>
+  </nav>
+  <button type="button" class="wy-btn wy-theme-toggle" data-walleye-theme-toggle aria-pressed="false">Dark theme</button>
+</header>
+
+<main id="main" class="wy-main">
+  <p class="wy-crumb"><a href="/atlas/genus-zero/">&larr; Genus zero, many boundary curves</a></p>
+  <div class="gz-head">
+    <h1>Genus zero with eleven boundary curves</h1>
+    <span class="wy-badge wy-badge--new">pending</span>
+  </div>
+  <p class="wy-lede">Free boundary minimal surfaces in the unit ball: spheres with eleven holes that meet the unit sphere at a right angle along each boundary curve, drawn in red.</p>
+  <p class="wy-note gz-status"><strong>Pending: computed on 22 and 23 December 2026.</strong> The surfaces marked “here” are not in a report and not sealed, and they may change or be withdrawn. They are computed in floating point (level 0); nothing about them is proved, and no one else has checked them. The surfaces marked “zoo” are from the spectral zoo of Chen and Osting <a href="#ref-CO26">[CO26]</a>; the first of them was recomputed here for this view, and the others open in their viewer.</p>
+
+  <div id="viewer" class="wy-reserve"><div class="wy-stage"></div></div>
+
+  <div class="gz-controls" role="group" aria-label="The surfaces">
+    <div class="wy-field">
+      <label for="which">Surface</label>
+      <input type="range" id="which" min="0" max="0" step="1" value="0">
+      <output id="which-out" for="which"></output>
+    </div>
+    <div class="wy-field">
+      <label for="alpha">Opacity</label>
+      <input type="range" id="alpha" min="0.25" max="1" step="0.05" value="1">
+      <output id="alpha-out" for="alpha">1.00</output>
+    </div>
+    <div class="wy-field">
+      <label for="colour">Colour</label>
+      <select id="colour">
+        <option value="plain" selected>Plain</option>
+        <option value="dist">By distance from the centre</option>
+        <option value="height">By height</option>
+      </select>
+      <span></span>
+    </div>
+    <div class="wy-field">
+      <label for="pal">Palette</label>
+      <select id="pal">
+        <option value="ember" selected>Ember</option>
+        <option value="viridis">Viridis</option>
+        <option value="spectrum">Spectrum</option>
+      </select>
+      <span></span>
+    </div>
+    <div class="wy-field">
+      <label for="smooth">Smooth</label>
+      <input type="checkbox" id="smooth" checked>
+      <span>no mesh lines</span>
+    </div>
+  </div>
+  <p class="gz-where" id="where" aria-live="polite">Loading the surfaces…</p>
+  <p class="gz-where" id="legend" aria-live="polite"></p>
+
+  <h2>What you are looking at</h2>
+  <p>A minimal surface of genus zero inside the unit ball. Its eleven boundary curves lie on the unit sphere, and the surface meets the sphere at a right angle along them. Seen from the centre, each surface drawn here covers the sphere once, except for the eleven regions inside the boundary curves (computed for the surfaces marked “here”). The sphere itself is not drawn.</p>
+  <p>The total length of the boundary curves is twice the area. Each surface is a critical point of the first Steklov eigenvalue normalised by boundary length, and the boundary length is the critical value <a href="#ref-CO26">[CO26]</a>. The surface of greatest length found so far with eleven boundary curves is the first one in the list, from the zoo.</p>
+  <p>The viewer draws faces back to front, without a depth buffer. Through a hole you see the inside of the far wall.</p>
+
+  <h2>The surfaces</h2>
+  <div class="gz-scroll">
+  <table class="gz-table" id="table">
+    <caption class="gz-sr">The surfaces with eleven boundary curves</caption>
+    <thead><tr><th scope="col">surface</th><th scope="col">from</th><th scope="col">boundary length</th><th scope="col">symmetry order</th><th scope="col">index</th><th scope="col">view</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p>Index is the Morse index as a critical point of σ₁L: for the zoo's rows as given in <a href="#ref-CO26">[CO26]</a>; for the rows computed here it was computed for seventeen configurations and is blank otherwise. The symmetry order of a row computed here is the order of the symmetry group found by a numerical test. Configurations with equal length to seven digits have not been compared and may be the same surface. Four configurations computed here have no view yet.</p>
+
+  <h2>What was computed</h2>
+  <ul>
+    <li>Each surface drawn here satisfies the free boundary conditions to the residual of its solve, between 10⁻¹² and 2·10⁻⁷ (level 0).</li>
+    <li>The mesh is for viewing: about five thousand vertices, stored to four decimal places.</li>
+    <li>None of the configurations computed here is in the catalogue of <a href="#ref-CO26">[CO26]</a> as it stood on 22 December 2026: the nearest pair differs in length by 3.5·10⁻⁵ and in symmetry.</li>
+  </ul>
+
+  <h2>References</h2>
+  <ol class="gz-refs">
+    <li id="ref-CO26">[CO26] H. Chen, B. Osting, A spectral zoo of genus-zero free boundary minimal surfaces with many boundary components (2026), <a href="https://arxiv.org/abs/2611.31936">arXiv:2611.31936</a>. Data: <a href="https://github.com/braxtonosting/genus0-fbms-zoo">braxtonosting/genus0-fbms-zoo</a>, licensed CC BY 4.0; names, lengths, symmetry and index of the zoo's rows are copied from its catalogue.</li>
+  </ol>
+  <p class="wy-credit">Computed here in floating point (level 0). Viewer: <a href="/walleye/start.html">Walleye</a>.</p>
+</main>
+
+<script src="/walleye/lib/walleye.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SCALE = 32000, recs = null, shown = [], viewer = null, pending = false;
+  var el = function (id) { return document.getElementById(id); };
+  var whichIn = el('which'), alphaIn = el('alpha'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), where = el('where');
+
+  function bytes(b64) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+  var PAL = {
+    ember:    ['#a3321a', '#e0782a', '#e8b84a', '#5fa8c4', '#2d6fb0', '#1b3a75'],
+    viridis:  ['#440154', '#3b528b', '#21908d', '#5dc863', '#fde725'],
+    spectrum: ['#7b2fa6', '#2f5fd0', '#1aa3b8', '#37b24d', '#e0b81a', '#e8590c', '#c92a2a']
+  };
+  function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function ramp(name, t) {
+    var st = PAL[name], x = Math.min(0.999999, Math.max(0, t)) * (st.length - 1), i = Math.floor(x), f = x - i, a = hex(st[i]), b = hex(st[i + 1]), o = '#';
+    for (var k = 0; k < 3; k++) { var h = Math.round(a[k] + (b[k] - a[k]) * f).toString(16); o += (h.length < 2 ? '0' : '') + h; }
+    return o;
+  }
+  function unpack(r) {
+    if (r.V) return;
+    var v = new Int16Array(bytes(r.v)), f = new Uint16Array(bytes(r.f)), l = new Int16Array(bytes(r.loops)), i, j;
+    if (v.length !== 3 * r.nv || f.length !== 3 * r.nf) throw new Error('unexpected mesh size');
+    r.V = []; for (i = 0; i < r.nv; i++) r.V.push([v[3 * i] / SCALE, v[3 * i + 1] / SCALE, v[3 * i + 2] / SCALE]);
+    r.F = []; for (i = 0; i < r.nf; i++) r.F.push([f[3 * i], f[3 * i + 1], f[3 * i + 2]]);
+    r.loopsP = []; var nl = l.length / (3 * r.nloop);
+    for (i = 0; i < nl; i++) { var p = []; for (j = 0; j <= r.nloop; j++) { var o = 3 * (i * r.nloop + (j % r.nloop)); p.push([l[o] / SCALE, l[o + 1] / SCALE, l[o + 2] / SCALE]); } r.loopsP.push(p); }
+    // vertex normals: the sum of the normals of the faces around a vertex; a face is shaded by the sum over its corners
+    var vn = new Float64Array(3 * r.nv);
+    r.F.forEach(function (t) {
+      var a = r.V[t[0]], b = r.V[t[1]], c = r.V[t[2]], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
+      var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      for (var q = 0; q < 3; q++) { vn[3 * t[q]] += nx; vn[3 * t[q] + 1] += ny; vn[3 * t[q] + 2] += nz; }
+    });
+    r.FN = r.F.map(function (t) { return [vn[3 * t[0]] + vn[3 * t[1]] + vn[3 * t[2]], vn[3 * t[0] + 1] + vn[3 * t[1] + 1] + vn[3 * t[2] + 1], vn[3 * t[0] + 2] + vn[3 * t[1] + 2] + vn[3 * t[2] + 2]]; });
+  }
+  function meshes(r, alpha) {
+    var cm = colourIn.value, smooth = smoothIn.checked, base = { grid: !smooth, alpha: alpha };
+    if (cm === 'plain') { var one = { vertices: r.V, faces: r.F, color: 'surface', grid: base.grid, alpha: alpha }; if (smooth) one.faceNormals = r.FN; return [one]; }
+    var vals = r.F.map(function (t) {
+      var x = (r.V[t[0]][0] + r.V[t[1]][0] + r.V[t[2]][0]) / 3, y = (r.V[t[0]][1] + r.V[t[1]][1] + r.V[t[2]][1]) / 3, z = (r.V[t[0]][2] + r.V[t[1]][2] + r.V[t[2]][2]) / 3;
+      return cm === 'height' ? z : Math.sqrt(x * x + y * y + z * z);
+    });
+    var order = vals.map(function (x, i) { return i; }).sort(function (i, j) { return vals[i] - vals[j]; }), nbin = 24, groups = [], out = [], k;
+    for (k = 0; k < nbin; k++) groups.push([]);
+    order.forEach(function (i, rk) { groups[Math.min(nbin - 1, Math.floor(nbin * rk / order.length))].push(i); });   // equal numbers of faces in every colour
+    groups.forEach(function (ids, b) {
+      if (!ids.length) return;
+      var map = {}, vs = [], fn = [];
+      var nf = ids.map(function (fi) { if (smooth) fn.push(r.FN[fi]); return r.F[fi].map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(r.V[i]); } return map[i]; }); });
+      var m = { vertices: vs, faces: nf, color: ramp(palIn.value, (b + 0.5) / nbin), grid: base.grid, alpha: alpha };
+      if (smooth) m.faceNormals = fn;
+      out.push(m);
+    });
+    return out;
+  }
+  function name(r) { return r.src === 'zoo' ? r.label + ' (zoo)' : 'Configuration ' + r.id.substr(2).replace(/^0/, '') + ' (here)'; }
+  function scene(k, alpha) {
+    var r = shown[k]; unpack(r);
+    return {
+      version: 1, title: 'Free boundary minimal surface of genus zero with eleven boundary curves: ' + name(r),
+      alt: 'A sphere with eleven holes inside the unit ball, a minimal surface; its eleven boundary curves are drawn in red. Drag to rotate.',
+      view: { yaw: 20, pitch: 20, zoom: 1.15 },
+      atlas: { sphere: false },
+      mesh: meshes(r, alpha),
+      lines: r.loopsP.map(function (p) { return { pts: p, color: 'up', width: 2 }; })
+    };
+  }
+  function legend() {
+    var L = el('legend'), cm = colourIn.value, st = [], i;
+    if (cm === 'plain') { L.textContent = ''; return; }
+    for (i = 0; i <= 8; i++) st.push(ramp(palIn.value, i / 8));
+    var bar = '<span class="gz-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span>';
+    L.innerHTML = (cm === 'height' ? 'Colour: height, equal numbers of faces in each colour. low ' : 'Colour: distance from the centre of the ball, equal numbers of faces in each colour. near ') + bar + (cm === 'height' ? ' high' : ' far');
+  }
+  function values() { return { k: Math.round(+whichIn.value), alpha: +alphaIn.value }; }
+  function labels(v) {
+    var r = shown[v.k];
+    el('which-out').textContent = (v.k + 1) + ' of ' + shown.length;
+    el('alpha-out').textContent = v.alpha.toFixed(2);
+    palIn.disabled = colourIn.value === 'plain';
+    legend();
+    where.textContent = name(r) + ': boundary length ' + r.L.toFixed(7) + ', area ' + (r.L / 2).toFixed(7) + ', symmetry order ' + r.order + (r.index === null || r.index === undefined ? '' : ', index ' + r.index) + '.';
+    Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr) {
+      if (tr.getAttribute('data-id') === r.id) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
+    });
+    try { history.replaceState(null, '', '#s=' + r.id); } catch (e) {}
+  }
+  function redraw() {
+    pending = false;
+    if (!recs || !viewer || viewer.state !== 'ready') return;
+    var v = values(), sc = scene(v.k, v.alpha);
+    viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
+  }
+  function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
+  [whichIn, alphaIn, colourIn, palIn, smoothIn].forEach(function (i) { i.addEventListener('input', changed); });
+
+  function table() {
+    var tb = document.querySelector('#table tbody');
+    recs.forEach(function (r) {
+      var tr = document.createElement('tr'), td = document.createElement('td'), k = shown.indexOf(r);
+      tr.setAttribute('data-id', r.id);
+      if (k >= 0) {
+        var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = r.src === 'zoo' ? r.label : 'configuration ' + r.id.substr(2).replace(/^0/, '');
+        btn.setAttribute('aria-label', 'Show ' + name(r));
+        btn.addEventListener('click', function () { whichIn.value = k; changed(); el('viewer').scrollIntoView({ block: 'nearest' }); });
+        td.appendChild(btn);
+      } else if (r.url) { var a = document.createElement('a'); a.href = r.url; a.textContent = r.label; td.appendChild(a); }
+      else td.textContent = 'configuration ' + r.id.substr(2).replace(/^0/, '');
+      tr.appendChild(td);
+      [r.src === 'zoo' ? 'zoo [CO26]' : 'here', r.L.toFixed(10), String(r.order), r.index === null || r.index === undefined ? '' : String(r.index), k >= 0 ? 'here' : (r.url ? 'their viewer' : 'none yet')].forEach(function (s) {
+        var c = document.createElement('td'); c.textContent = s; tr.appendChild(c);
+      });
+      tb.appendChild(tr);
+    });
+  }
+
+  fetch('b11.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (data) {
+    recs = data; shown = recs.filter(function (r) { return !!r.v; });
+    if (!shown.length) throw new Error('no meshes');
+    whichIn.max = shown.length - 1;
+    table();
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var t = kv.split('=');
+      if (t[0] === 's') shown.forEach(function (r, k) { if (r.id === t[1]) whichIn.value = k; });
+      if (t[0] === 'color' && ['plain', 'dist', 'height'].indexOf(t[1]) >= 0) colourIn.value = t[1];
+      if (t[0] === 'pal' && PAL[t[1]]) palIn.value = t[1];
+    });
+    var v = values();
+    viewer = Walleye.mount('#viewer', scene(v.k, v.alpha), { caption: false });
+    labels(v);
+    viewer.ready.then(function () { redraw(); });
+  }).catch(function (err) {
+    where.textContent = 'The surfaces did not load (' + err.message + '). Reload the page to try again.';
+  });
+})();
+</script>
+</body>
+</html>

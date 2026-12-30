@@ -1,0 +1,38 @@
+id,b,name,length,area,symmetry,index,sigma1,view,status,level,source,url
+zoo-c2v_17p6912,11,C_2v: 4 + 3 x 2 + 1,17.6911533293,8.8455766647,C2v (order 4),0,1 (their certificate),3D here,cited,,[CO26],/atlas/genus-zero/b11/#s=zoo-c2v_17p6912
+zoo-cs_17p6897,11,C_s: 4 x 2 + 3 x 1,17.6897052943,8.8448526472,Cs (order 2),1,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/cs_17p6897/
+k-04,11,configuration 04,17.6750147622,8.8375073811,order 4 (tested),2,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-04
+zoo-three_stacked_triangles_plus_2pc,11,three stacked triangles + 2PC,17.6749800397,8.8374900198,D3h (order 12),2,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/three_stacked_triangles_plus_2pc/
+zoo-pentagonal_antiprism_plus_1pc,11,pentagonal antiprism + 1PC,17.6748175068,8.8374087534,C5v (order 10),2,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/pentagonal_antiprism_plus_1pc/
+k-05,11,configuration 05,17.6714076542,8.8357038271,order 4 (tested),2,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-05
+k-06,11,configuration 06,17.6702283014,8.8351141507,order 4 (tested),3,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-06
+zoo-pentagonal_prism_plus_1pc,11,pentagonal prism + 1PC,17.6415974479,8.8207987240,C5v (order 10),3,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/pentagonal_prism_plus_1pc/
+k-08,11,configuration 08,17.5174109678,8.7587054839,order 6 (tested),3,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-08
+k-09,11,configuration 09,17.4962636467,8.7481318234,order 4 (tested),4,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-09
+k-10,11,configuration 10,17.4900067672,8.7450033836,order 4 (tested),3,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-10
+k-15,11,configuration 15,17.4870024578,8.7435012289,order 2 (tested),4,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-15
+k-16,11,configuration 16,17.4867996713,8.7433998356,order 2 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-16
+k-11,11,configuration 11,17.4491100406,8.7245550203,order 4 (tested),3,,no mesh yet,pending,0,computed here,
+k-12,11,configuration 12,17.4488322267,8.7244161133,order 4 (tested),4,,no mesh yet,pending,0,computed here,
+k-13,11,configuration 13,17.3997711425,8.6998855713,order 2 (tested),,,no mesh yet,pending,0,computed here,
+k-14,11,configuration 14,17.3997710606,8.6998855303,order 2 (tested),,,no mesh yet,pending,0,computed here,
+k-19,11,configuration 19,17.3915186763,8.6957593381,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-19
+k-18,11,configuration 18,17.3915171779,8.6957585889,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-18
+k-17,11,configuration 17,17.3915171779,8.6957585889,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-17
+k-20,11,configuration 20,17.3695607425,8.6847803712,order 4 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-20
+k-22,11,configuration 22,17.2228441641,8.6114220820,order 1 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-22
+k-21,11,configuration 21,17.2228441426,8.6114220713,order 1 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-21
+k-25,11,configuration 25,17.0484602353,8.5242301176,order 4 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-25
+k-23,11,configuration 23,17.0000204588,8.5000102294,order 1 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-23
+k-24,11,configuration 24,16.9999671010,8.4999835505,order 2 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-24
+k-26,11,configuration 26,16.9997003881,8.4998501940,order 1 (tested),6,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-26
+k-27,11,configuration 27,16.8172840194,8.4086420097,order 1 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-27
+k-28,11,configuration 28,16.8172838677,8.4086419338,order 1 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-28
+zoo-9_gonal_bipyramid,11,9-gonal bipyramid,16.7625717599,8.3812858799,D9h (order 36),6,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/9_gonal_bipyramid/
+k-29,11,configuration 29,16.2049037398,8.1024518699,order 4 (tested),6,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-29
+k-31,11,configuration 31,16.1804419677,8.0902209838,order 12 (tested),8,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-31
+k-30,11,configuration 30,16.1804419671,8.0902209835,order 12 (tested),8,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-30
+k-33,11,configuration 33,16.0583362656,8.0291681328,order 2 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-33
+k-34,11,configuration 34,16.0583188128,8.0291594064,order 2 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-34
+zoo-10_gonal_pyramid,11,10-gonal pyramid,15.4047763473,7.7023881737,C10v (order 20),7,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/10_gonal_pyramid/
+zoo-equatorial_11_gon,11,equatorial 11-gon,12.5663443227,6.2831721613,D11h (order 44),8,1 (their certificate),their viewer,cited,,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/equatorial_11_gon/
