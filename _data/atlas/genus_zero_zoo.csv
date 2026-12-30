@@ -1,0 +1,269 @@
+name,b,length,symmetry,index,family,status,source,url
+antipodal pair,2,10.4747806560,D\infty h (order inf),0,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0002/antipodal_pair/
+equatorial 3-gon,3,12.0119892225,D3h (order 12),0,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0003/equatorial_3_gon/
+tetrahedron,4,13.6676148431,Td (order 24),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0004/tetrahedron/
+equatorial 4-gon,4,12.4299041264,D4h (order 16),1,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0004/equatorial_4_gon/
+triangular bipyramid,5,14.4686659720,D3h (order 12),0,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0005/triangular_bipyramid/
+square pyramid,5,14.4316340093,C4v (order 8),1,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0005/square_pyramid/
+equatorial 5-gon,5,12.5313972711,D5h (order 20),2,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0005/equatorial_5_gon/
+octahedron,6,15.4249204547,Oh (order 48),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0006/octahedron/
+triangular prism,6,15.1259874214,D3h (order 12),1,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0006/triangular_prism/
+pentagonal pyramid,6,14.8189424279,C5v (order 10),2,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0006/pentagonal_pyramid/
+equatorial 6-gon,6,12.5568196755,D6h (order 24),3,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0006/equatorial_6_gon/
+pentagonal bipyramid,7,15.9521319915,D5h (order 20),0,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/pentagonal_bipyramid/
+quadruple + pair + 1PC,7,15.9181968913,C2v (order 4),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/quadruple_plus_pair_plus_1pc/
+triangular antiprism + 1PC,7,15.9157761421,C3v (order 6),2,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/triangular_antiprism_plus_1pc/
+"quadruple + pair + 1PC, pair near the pole",7,15.4603204583,C2v (order 4),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/quadruple_plus_pair_plus_1pc_pair_near_the_pole/
+triangular prism + 1PC,7,15.4511515249,C3v (order 6),3,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/triangular_prism_plus_1pc/
+hexagonal pyramid,7,15.0416066544,C6v (order 12),3,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/hexagonal_pyramid/
+equatorial 7-gon,7,12.5636168006,D7h (order 28),4,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0007/equatorial_7_gon/
+square antiprism,8,16.4954095218,D4d (order 16),0,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/square_antiprism/
+four stacked pairs,8,16.4905135098,D2d (order 8),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/four_stacked_pairs/
+cube,8,16.4248542316,Oh (order 48),2,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/cube/
+three pairs + 2PC,8,16.2900976069,D2d (order 8),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/three_pairs_plus_2pc/
+quadruple + pair + 2PC,8,16.2857563731,C2v (order 4),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/quadruple_plus_pair_plus_2pc/
+C_s: 3 x 2 + 2 x 1 (16.2814),8,16.2814168859,Cs (order 2),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/cs_16p2814/
+C_s: 3 x 2 + 2 x 1 (16.2812),8,16.2812365373,Cs (order 2),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/cs_16p2812/
+hexagonal bipyramid,8,16.2761758260,D6h (order 24),3,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/hexagonal_bipyramid/
+"quadruple + two pairs, staggered",8,15.7115057539,C2v (order 4),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/quadruple_plus_two_pairs_staggered/
+triangular prism + 2PC,8,15.6832156023,D3h (order 12),3,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/triangular_prism_plus_2pc/
+quadruple + two pairs,8,15.6832140995,C2v (order 4),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/quadruple_plus_two_pairs/
+heptagonal pyramid,8,15.1833850241,C7v (order 14),4,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/heptagonal_pyramid/
+equatorial 8-gon,8,12.5655431181,D8h (order 32),5,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0008/equatorial_8_gon/
+three stacked triangles,9,16.9706906568,D3h (order 12),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/three_stacked_triangles/
+square antiprism + 1PC,9,16.9687413462,C4v (order 8),1,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/square_antiprism_plus_1pc/
+square prism + 1PC,9,16.8459927678,C4v (order 8),1,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/square_prism_plus_1pc/
+C_2v: 4 + 2 x 2 + 1,9,16.8408198933,C2v (order 4),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/c2v_16p8408/
+C_s: 3 x 2 + 3 x 1 (16.8224),9,16.8224053989,Cs (order 2),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/cs_16p8224/
+C_s: 4 x 2 + 1 (16.8224),9,16.8223866898,Cs (order 2),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/cs_16p82239/
+C_3v: 3 x 3 (16.6111),9,16.6111018167,C3v (order 6),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/c3v_16p6111/
+C_3v: 6 + 3,9,16.5361066251,C3v (order 6),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/c3v_16p5361/
+C_3v: 3 x 3 (16.5230),9,16.5229578265,C3v (order 6),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/c3v_16p5230/
+heptagonal bipyramid,9,16.4929378400,D7h (order 28),4,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/heptagonal_bipyramid/
+D_3h: 6 + 3,9,15.9546500878,D3h (order 12),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/d3h_15p9547/
+C_s: 4 x 2 + 1 (15.8633),9,15.8633253756,Cs (order 2),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/cs_15p8633/
+C_s: 3 x 2 + 3 x 1 (15.8629),9,15.8629401719,Cs (order 2),5,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/cs_15p8629/
+octagonal pyramid,9,15.2807073901,C8v (order 16),5,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/octagonal_pyramid/
+equatorial 9-gon,9,12.5661141468,D9h (order 36),6,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0009/equatorial_9_gon/
+square antiprism + 2PC,10,17.3720302985,D4d (order 16),0,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/square_antiprism_plus_2pc/
+C_2v: 4 + 3 x 2 (17.3680),10,17.3679754496,C2v (order 4),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_17p3680/
+three stacked triangles + 1PC,10,17.3676380541,C3v (order 6),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/three_stacked_triangles_plus_1pc/
+C_3v: 6 + 3 + 1 (17.2779),10,17.2778622977,C3v (order 6),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c3v_17p2779/
+C_2v: 4 + 3 x 2 (17.2769),10,17.2768657174,C2v (order 4),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_17p2769/
+C_s: 4 x 2 + 2 x 1 (17.2350),10,17.2349517093,Cs (order 2),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/cs_17p23495/
+C_s: 3 x 2 + 4 x 1,10,17.2349507991,Cs (order 2),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/cs_17p2350/
+pentagonal antiprism,10,17.1757114670,D5d (order 20),2,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/pentagonal_antiprism/
+D_2h: 2 x 4 + 2,10,17.1680283485,D2h (order 8),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/d2h_17p1680/
+square prism + 2PC,10,17.1612517503,D4h (order 16),3,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/square_prism_plus_2pc/
+pentagonal prism,10,17.1592775883,D5h (order 20),3,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/pentagonal_prism/
+C_2v: 4 + 3 x 2 (17.0583),10,17.0583470403,C2v (order 4),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_17p0583/
+C_2v: 2 x 4 + 2 (17.0578),10,17.0577751636,C2v (order 4),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_17p0578/
+C_3v: 6 + 3 + 1 (16.8513),10,16.8513068721,C3v (order 6),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c3v_16p8513/
+C_s: 4 x 2 + 2 x 1 (16.8512),10,16.8512356208,Cs (order 2),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/cs_16p8512/
+C_3v: 3 x 3 + 1 (16.8041),10,16.8040584680,C3v (order 6),5,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c3v_16p8041/
+T_d: 6 + 4,10,16.8034651487,Td (order 24),6,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/td_16p8035/
+C_s: 4 x 2 + 2 x 1 (16.697419),10,16.6974189911,Cs (order 2),4,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/cs_16p69742/
+C_s: 4 x 2 + 2 x 1 (16.697416),10,16.6974164440,Cs (order 2),5,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/cs_16p6974/
+octagonal bipyramid,10,16.6473227122,D8h (order 32),5,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/octagonal_bipyramid/
+C_2v: 4 + 3 x 2 (16.0880),10,16.0880075870,C2v (order 4),5,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_16p0880/
+C_3v: 3 x 3 + 1 (16.0791),10,16.0790657195,C3v (order 6),6,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c3v_16p0791/
+C_2v: 2 x 4 + 2 (15.9769),10,15.9769092486,C2v (order 4),5,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_15p9769/
+C_2v: 4 + 3 x 2 (15.9742),10,15.9741607957,C2v (order 4),6,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/c2v_15p9742/
+9-gonal pyramid,10,15.3513287238,C9v (order 18),6,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/9_gonal_pyramid/
+equatorial 10-gon,10,12.5662892407,D10h (order 40),7,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0010/equatorial_10_gon/
+C_2v: 4 + 3 x 2 + 1,11,17.6911533293,C2v (order 4),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/c2v_17p6912/
+C_s: 4 x 2 + 3 x 1,11,17.6897052943,Cs (order 2),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/cs_17p6897/
+three stacked triangles + 2PC,11,17.6749800397,D3h (order 12),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/three_stacked_triangles_plus_2pc/
+pentagonal antiprism + 1PC,11,17.6748175068,C5v (order 10),2,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/pentagonal_antiprism_plus_1pc/
+pentagonal prism + 1PC,11,17.6415974479,C5v (order 10),3,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/pentagonal_prism_plus_1pc/
+9-gonal bipyramid,11,16.7625717599,D9h (order 36),6,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/9_gonal_bipyramid/
+10-gonal pyramid,11,15.4047763473,C10v (order 20),7,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/10_gonal_pyramid/
+equatorial 11-gon,11,12.5663443227,D11h (order 44),8,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0011/equatorial_11_gon/
+icosahedron,12,18.0687193944,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/icosahedron/
+pentagonal prism + 2PC,12,18.0047519984,D5h (order 20),1,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/pentagonal_prism_plus_2pc/
+D_3h: 2 x 6,12,17.9943659534,D3h (order 12),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/d3h_17p9944/
+C_2v: 2 x 4 + 2 + 2 x 1,12,17.9751134245,C2v (order 4),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/c2v_17p9751/
+three stacked squares,12,17.9750620114,Oh (order 48),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/three_stacked_squares/
+C_s: 5 x 2 + 2 x 1,12,17.9518069557,Cs (order 2),2,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/cs_17p9518/
+C_s: 4 x 2 + 4 x 1,12,17.9262859494,Cs (order 2),3,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/cs_17p9263/
+hexagonal antiprism,12,17.6306684704,D6d (order 24),6,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/hexagonal_antiprism/
+hexagonal prism,12,17.6268062738,D6h (order 24),5,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/hexagonal_prism/
+10-gonal bipyramid,12,16.8517671079,D10h (order 40),7,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/10_gonal_bipyramid/
+11-gonal pyramid,12,15.4465718858,C11v (order 22),8,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/11_gonal_pyramid/
+equatorial 12-gon,12,12.5663619967,D12h (order 48),9,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0012/equatorial_12_gon/
+C_2v: 4 + 4 x 2 + 1,13,18.3063894473,C2v (order 4),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/c2v_18p3064/
+three stacked squares + 1PC,13,18.2810551579,C4v (order 8),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/three_stacked_squares_plus_1pc/
+hexagonal antiprism + 1PC,13,18.1610692627,C6v (order 12),3,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/hexagonal_antiprism_plus_1pc/
+hexagonal prism + 1PC,13,18.1518772000,C6v (order 12),4,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/hexagonal_prism_plus_1pc/
+12-gonal pyramid,13,15.4801186595,C12v (order 24),9,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/12_gonal_pyramid/
+equatorial 13-gon,13,12.5663677566,D13h (order 52),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0013/equatorial_13_gon/
+hexagonal antiprism + 2PC,14,18.5654431485,D6d (order 24),0,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/hexagonal_antiprism_plus_2pc/
+three stacked squares + 2PC,14,18.5511727880,Oh (order 48),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/three_stacked_squares_plus_2pc/
+hexagonal prism + 2PC,14,18.5453711007,D6h (order 24),2,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/hexagonal_prism_plus_2pc/
+heptagonal antiprism,14,17.9507606188,D7d (order 28),8,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/heptagonal_antiprism/
+heptagonal prism,14,17.9498394007,D7h (order 28),9,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/heptagonal_prism/
+13-gonal pyramid,14,15.5076215194,C13v (order 26),10,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/13_gonal_pyramid/
+equatorial 14-gon,14,12.5663696578,D14h (order 56),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0014/equatorial_14_gon/
+five stacked triangles,15,18.7933951250,D3h (order 12),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/five_stacked_triangles/
+three stacked pentagons,15,18.7048500402,D5h (order 20),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/three_stacked_pentagons/
+heptagonal antiprism + 1PC,15,18.5099587568,C7v (order 14),6,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/heptagonal_antiprism_plus_1pc/
+heptagonal prism + 1PC,15,18.5073633313,C7v (order 14),7,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/heptagonal_prism_plus_1pc/
+14-gonal pyramid,15,15.5305685661,C14v (order 28),11,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/14_gonal_pyramid/
+equatorial 15-gon,15,12.5663702916,D15h (order 60),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0015/equatorial_15_gon/
+T_d: 12 + 4,16,19.0088525250,Td (order 24),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/td_19p0089/
+four stacked squares,16,19.0029700770,D4d (order 16),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/four_stacked_squares/
+three stacked pentagons + 1PC,16,18.9667660260,C5v (order 10),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/three_stacked_pentagons_plus_1pc/
+heptagonal antiprism + 2PC,16,18.9286808067,D7d (order 28),4,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/heptagonal_antiprism_plus_2pc/
+heptagonal prism + 2PC,16,18.9222289043,D7h (order 28),5,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/heptagonal_prism_plus_2pc/
+octagonal antiprism,16,18.1862019243,D8d (order 32),10,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/octagonal_antiprism/
+octagonal prism,16,18.1859788780,D8h (order 32),11,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/octagonal_prism/
+15-gonal pyramid,16,15.5499990072,C15v (order 30),12,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/15_gonal_pyramid/
+equatorial 16-gon,16,12.5663705047,D16h (order 64),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0016/equatorial_16_gon/
+C_2v: 2 x 4 + 4 x 2 + 1,17,19.2012192424,C2v (order 4),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0017/c2v_19p2012/
+three stacked pentagons + 2PC,17,19.2009519739,D5h (order 20),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0017/three_stacked_pentagons_plus_2pc/
+octagonal antiprism + 1PC,17,18.7702394255,C8v (order 16),8,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0017/octagonal_antiprism_plus_1pc/
+octagonal prism + 1PC,17,18.7694937410,C8v (order 16),9,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0017/octagonal_prism_plus_1pc/
+16-gonal pyramid,17,15.5666597847,C16v (order 32),13,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0017/16_gonal_pyramid/
+four stacked squares + 2PC,18,19.3853945327,D4d (order 16),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/four_stacked_squares_plus_2pc/
+six stacked triangles,18,19.3370971491,D3d (order 12),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/six_stacked_triangles/
+three stacked hexagons,18,19.2466652422,D6h (order 24),6,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/three_stacked_hexagons/
+octagonal antiprism + 2PC,18,19.2028865800,D8d (order 32),8,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/octagonal_antiprism_plus_2pc/
+octagonal prism + 2PC,18,19.2007728366,D8h (order 32),7,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/octagonal_prism_plus_2pc/
+9-gonal antiprism,18,18.3658719211,D9d (order 36),12,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/9_gonal_antiprism/
+9-gonal prism,18,18.3658171823,D9h (order 36),13,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/9_gonal_prism/
+16-gonal bipyramid,18,17.1336831862,D16h (order 64),13,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/16_gonal_bipyramid/
+equatorial 18-gon,18,12.5663706014,D18h (order 72),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0018/equatorial_18_gon/
+Fekete class (19.5446),19,19.5445945934,C2v (order 4),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/fekete_class_19p5446/
+C_2: 9 x 2 + 1,19,19.5432880560,C2 (order 2),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/c2_19p5433/
+C_2v: 2 x 4 + 5 x 2 + 1,19,19.5421873214,C2v (order 4),1,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/c2v_19p5422/
+Fekete class (19.5362),19,19.5361676217,C2v (order 4),2,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/fekete_class_19p5362/
+three stacked hexagons + 1PC,19,19.4902970242,C6v (order 12),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/three_stacked_hexagons_plus_1pc/
+9-gonal antiprism + 1PC,19,18.9710213751,C9v (order 18),10,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/9_gonal_antiprism_plus_1pc/
+9-gonal prism + 1PC,19,18.9708039824,C9v (order 18),11,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0019/9_gonal_prism_plus_1pc/
+Fekete class,20,19.7077068224,D3h (order 12),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/fekete_class/
+three stacked hexagons + 2PC,20,19.7041887554,D6h (order 24),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/three_stacked_hexagons_plus_2pc/
+five stacked squares,20,19.7037402512,D4h (order 16),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/five_stacked_squares/
+four stacked pentagons,20,19.6522183592,D5d (order 20),6,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/four_stacked_pentagons/
+"six stacked triangles + 2PC, alternating",20,19.6097686648,D6h (order 24),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/six_stacked_triangles_plus_2pc_alternating/
+dodecahedron,20,19.5726749913,Ih (order 120),8,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/dodecahedron/
+six stacked triangles + 2PC,20,19.5083843068,D3h (order 12),9,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/six_stacked_triangles_plus_2pc/
+9-gonal antiprism + 2PC,20,19.4160983124,D9d (order 36),10,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/9_gonal_antiprism_plus_2pc/
+9-gonal prism + 2PC,20,19.4153950518,D9h (order 36),11,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/9_gonal_prism_plus_2pc/
+10-gonal antiprism,20,18.5071541479,D10d (order 40),14,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/10_gonal_antiprism/
+18-gonal bipyramid,20,17.1827653064,D18h (order 72),15,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/18_gonal_bipyramid/
+equatorial 20-gon,20,12.5663706120,D20h (order 80),,equatorial,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0020/equatorial_20_gon/
+Fekete class,21,19.8547317764,C2v (order 4),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0021/fekete_class/
+three stacked heptagons,21,19.6548070828,D7h (order 28),8,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0021/three_stacked_heptagons/
+10-gonal antiprism + 1PC,21,19.1302754424,C10v (order 20),12,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0021/10_gonal_antiprism_plus_1pc/
+10-gonal prism + 1PC,21,19.1302112857,C10v (order 20),13,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0021/10_gonal_prism_plus_1pc/
+20-gonal pyramid,21,15.6147931050,C20v (order 40),17,pyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0021/20_gonal_pyramid/
+Fekete class (19.9935),22,19.9935438534,Td (order 24),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/fekete_class_19p9935/
+four stacked pentagons + 2PC,22,19.9920547907,D5d (order 20),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/four_stacked_pentagons_plus_2pc/
+three stacked 7-gons + 1PC,22,19.8922804212,C7v (order 14),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/three_stacked_7_gons_plus_1pc/
+Fekete class (19.7018),22,19.7017884829,Td (order 24),10,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/fekete_class_19p7018/
+10-gonal antiprism + 2PC,22,19.5861832548,D10d (order 40),12,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/10_gonal_antiprism_plus_2pc/
+11-gonal antiprism,22,18.6210029250,D11d (order 44),16,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0022/11_gonal_antiprism/
+Fekete class,23,20.1163504933,D3 (order 6),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0023/fekete_class/
+three stacked heptagons + 2PC,23,20.0972447349,D7h (order 28),2,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0023/three_stacked_heptagons_plus_2pc/
+11-gonal antiprism + 1PC,23,19.2595300687,C11v (order 22),14,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0023/11_gonal_antiprism_plus_1pc/
+11-gonal prism + 1PC,23,19.2595109395,C11v (order 22),15,prism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0023/11_gonal_prism_plus_1pc/
+Fekete class,24,20.2432242528,O (order 24),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0024/fekete_class/
+six stacked squares,24,20.2429171805,D4d (order 16),1,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0024/six_stacked_squares/
+four stacked hexagons,24,20.1514293045,D6d (order 24),8,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0024/four_stacked_hexagons/
+11-gonal antiprism + 2PC,24,19.7248366529,D11d (order 44),14,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0024/11_gonal_antiprism_plus_2pc/
+12-gonal antiprism,24,18.7146159553,D12d (order 48),18,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0024/12_gonal_antiprism/
+C_1 (20.3531),25,20.3531117646,C1 (order 1),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0025/c1_20p3531/
+Fekete class,25,20.3531112454,Cs (order 2),1,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0025/fekete_class/
+five stacked pentagons,25,20.3214111166,D5h (order 20),6,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0025/five_stacked_pentagons/
+three stacked 8-gons + 1PC,25,20.2053835241,C8v (order 16),8,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0025/three_stacked_8_gons_plus_1pc/
+Fekete class,26,20.4617282600,C2 (order 2),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/fekete_class/
+four stacked hexagons + 2PC,26,20.4539041511,D6d (order 24),6,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/four_stacked_hexagons_plus_2pc/
+six stacked squares + 2PC (20.4521),26,20.4521165949,D4d (order 16),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/six_stacked_squares_plus_2pc_20p4521/
+six stacked squares + 2PC (20.4122),26,20.4121951719,D4h (order 16),6,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/six_stacked_squares_plus_2pc_20p4122/
+12-gonal antiprism + 2PC,26,19.8399500122,D12d (order 48),16,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/12_gonal_antiprism_plus_2pc/
+13-gonal antiprism,26,18.7928989598,D13d (order 52),20,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/13_gonal_antiprism/
+24-gonal bipyramid,26,17.2781271271,D24h (order 96),21,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0026/24_gonal_bipyramid/
+Fekete class,27,20.5691173257,D5h (order 20),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0027/fekete_class/
+three stacked 9-gons,27,20.2166851223,D9h (order 36),12,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0027/three_stacked_9_gons/
+13-gonal antiprism + 1PC,27,19.4563537976,C13v (order 26),18,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0027/13_gonal_antiprism_plus_1pc/
+Fekete class,28,20.6648763212,T (order 12),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/fekete_class/
+four stacked heptagons (20.5476),28,20.5475746262,D7d (order 28),8,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/four_stacked_heptagons_20p5476/
+four stacked heptagons (20.4947),28,20.4946689245,D7h (order 28),11,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/four_stacked_heptagons_20p4947/
+three stacked 9-gons + 1PC,28,20.4539328874,C9v (order 18),10,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/three_stacked_9_gons_plus_1pc/
+13-gonal antiprism + 2PC,28,19.9370082161,D13d (order 52),18,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/13_gonal_antiprism_plus_2pc/
+14-gonal antiprism,28,18.8593027834,D14d (order 56),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0028/14_gonal_antiprism/
+Fekete class,29,20.7536431820,D3 (order 6),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0029/fekete_class/
+three stacked 9-gons + 2PC,29,20.6547891262,D9h (order 36),10,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0029/three_stacked_9_gons_plus_2pc/
+14-gonal antiprism + 1PC,29,19.5329585567,C14v (order 28),20,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0029/14_gonal_antiprism_plus_1pc/
+Fekete class,30,20.8434080393,D2 (order 4),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/fekete_class/
+six stacked pentagons,30,20.8275260563,D5d (order 20),4,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/six_stacked_pentagons/
+icosidodecahedron,30,20.7317182230,Ih (order 120),11,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/icosidodecahedron/
+five stacked hexagons,30,20.5169691246,D6h (order 24),15,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/five_stacked_hexagons/
+14-gonal antiprism + 2PC,30,20.0199286872,D14d (order 56),20,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/14_gonal_antiprism_plus_2pc/
+15-gonal antiprism,30,18.9163217499,D15d (order 60),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0030/15_gonal_antiprism/
+Fekete class (20.9278),31,20.9277788873,C3v (order 6),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0031/fekete_class_20p9278/
+Fekete class (20.9163),31,20.9162829903,C3v (order 6),4,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0031/fekete_class_20p9163/
+Fekete class (20.9024),31,20.9024410587,C3v (order 6),8,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0031/fekete_class_20p9024/
+15-gonal antiprism + 1PC,31,19.5990054622,C15v (order 30),22,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0031/15_gonal_antiprism_plus_1pc/
+icosahedron + dodecahedron,32,21.0140076424,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0032/icosahedron_plus_dodecahedron/
+six stacked pentagons + 2PC,32,20.9844668978,D5h (order 20),3,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0032/six_stacked_pentagons_plus_2pc/
+15-gonal antiprism + 2PC,32,20.0915784607,D15d (order 60),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0032/15_gonal_antiprism_plus_2pc/
+16-gonal antiprism,32,18.9658016570,D16d (order 64),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0032/16_gonal_antiprism/
+30-gonal bipyramid,32,17.3335946710,D30h (order 120),,bipyramid,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0032/30_gonal_bipyramid/
+C_1 (21.0835),33,21.0835379648,C1 (order 1),0,unrestricted,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0033/c1_21p0835/
+Fekete class,33,21.0835367570,Cs (order 2),1,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0033/fekete_class/
+three stacked 11-gons,33,20.5801452960,D11h (order 44),20,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0033/three_stacked_11_gons/
+16-gonal antiprism + 1PC,33,19.6565278604,C16v (order 32),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0033/16_gonal_antiprism_plus_1pc/
+Fekete class,34,21.1572559587,D2 (order 4),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0034/fekete_class/
+four stacked octagons + 2PC,34,21.1230889748,D8d (order 32),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0034/four_stacked_octagons_plus_2pc/
+three stacked 11-gons + 1PC,34,20.8208307715,C11v (order 22),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0034/three_stacked_11_gons_plus_1pc/
+16-gonal antiprism + 2PC,34,20.1541017160,D16d (order 64),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0034/16_gonal_antiprism_plus_2pc/
+Fekete class,35,21.2264524383,C2 (order 2),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0035/fekete_class/
+three stacked 11-gons + 2PC,35,21.0227126074,D11h (order 44),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0035/three_stacked_11_gons_plus_2pc/
+five stacked heptagons,35,20.9993671264,D7h (order 28),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0035/five_stacked_heptagons/
+17-gonal antiprism + 1PC,35,19.7070703140,C17v (order 34),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0035/17_gonal_antiprism_plus_1pc/
+Fekete class,36,21.2945111069,D2 (order 4),1,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0036/fekete_class/
+six stacked hexagons,36,21.2560821858,D6d (order 24),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0036/six_stacked_hexagons/
+Fekete class (21.3600),37,21.3599844794,D5h (order 20),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0037/fekete_class_21p3600/
+Fekete class (21.1917),37,21.1916686475,D5h (order 20),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0037/fekete_class_21p1917/
+18-gonal antiprism + 1PC,37,19.7518266547,C18v (order 36),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0037/18_gonal_antiprism_plus_1pc/
+six stacked hexagons + 2PC (21.4221),38,21.4221353798,D6d (order 24),0,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0038/six_stacked_hexagons_plus_2pc_21p4221/
+six stacked hexagons + 2PC (20.9935),38,20.9934687938,D6h (order 24),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0038/six_stacked_hexagons_plus_2pc_20p9935/
+Fekete class (21.4831),39,21.4830801812,D3h (order 12),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/fekete_class_21p4831/
+Fekete class (21.4727),39,21.4727175133,D3h (order 12),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/fekete_class_21p4727/
+Fekete class (21.4257),39,21.4257342915,D3h (order 12),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/fekete_class_21p4257/
+Fekete class (21.3318),39,21.3318299462,D3h (order 12),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/fekete_class_21p3318/
+three stacked 13-gons,39,20.8331152657,D13h (order 52),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/three_stacked_13_gons/
+19-gonal antiprism + 1PC,39,19.7917339018,C19v (order 38),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0039/19_gonal_antiprism_plus_1pc/
+Fekete class (21.5411),40,21.5411337322,Td (order 24),0,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/fekete_class_21p5411/
+Fekete class (21.4941),40,21.4940607364,Td (order 24),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/fekete_class_21p4941/
+Fekete class (21.4122),40,21.4121584482,Td (order 24),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/fekete_class_21p4122/
+five stacked octagons,40,21.3619095094,D8h (order 32),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/five_stacked_octagons/
+four stacked 10-gons (21.3336),40,21.3335600744,D10d (order 40),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/four_stacked_10_gons_21p3336/
+four stacked 10-gons (21.3274),40,21.3273771738,D10h (order 40),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/four_stacked_10_gons_21p3274/
+Fekete class (21.2717),40,21.2717050463,Td (order 24),,fekete,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/fekete_class_21p2717/
+three stacked 13-gons + 1PC,40,21.0773275326,C13v (order 26),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/three_stacked_13_gons_plus_1pc/
+19-gonal antiprism + 2PC,40,20.3015185974,D19d (order 76),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/19_gonal_antiprism_plus_2pc/
+20-gonal antiprism,40,19.1118792665,D20d (order 80),,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0040/20_gonal_antiprism/
+geodesic icosahedron ν = 2,42,21.6456572533,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0042/geodesic_icosahedron_nu2/
+20-gonal antiprism + 2PC,42,20.3406658384,D20d (order 80),32,antiprism,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0042/20_gonal_antiprism_plus_2pc/
+three stacked 16-gons + 1PC,49,21.3432730031,C16v (order 32),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0049/three_stacked_16_gons_plus_1pc/
+60-orbit on the vertex-to-vertex arcs,60,22.2835633869,Ih (order 120),28,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0060/60_orbit_on_the_vertex_to_vertex_arcs/
+three stacked 20-gons + 1PC,61,21.5746686295,C20v (order 40),,stacked,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0061/three_stacked_20_gons_plus_1pc/
+icosahedron + generic 60-orbit,72,22.6960912349,I (order 60),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0072/icosahedron_plus_generic_60_orbit/
+icosahedron + 60-orbit on the mirror arcs,72,22.5775455724,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0072/icosahedron_plus_60_orbit_on_the_mirror_arcs/
+geodesic icosahedron ν = 3,92,23.0768641893,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0092/geodesic_icosahedron_nu3/
+"icosahedral, ν = 3",92,22.9963809949,Ih (order 120),50,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0092/icosahedral_nu3/
+geodesic icosahedron ν = 4,162,23.7722178909,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0162/geodesic_icosahedron_nu4/
+"icosahedral, ν = 4",162,23.7516373700,Ih (order 120),52,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0162/icosahedral_nu4/
+geodesic icosahedron ν = 5,252,24.1617324913,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0252/geodesic_icosahedron_nu5/
+geodesic icosahedron ν = 6,362,24.4022858221,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0362/geodesic_icosahedron_nu6/
+geodesic icosahedron ν = 7,492,24.5616311139,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0492/geodesic_icosahedron_nu7/
+geodesic icosahedron ν = 8,642,24.6728774120,Ih (order 120),0,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0642/geodesic_icosahedron_nu8/
+geodesic icosahedron ν = 9,812,24.7537746572,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b0812/geodesic_icosahedron_nu9/
+geodesic icosahedron ν = 10,1002,24.8145459007,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b1002/geodesic_icosahedron_nu10/
+geodesic icosahedron ν = 11,1212,24.8614245007,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b1212/geodesic_icosahedron_nu11/
+geodesic icosahedron ν = 12,1442,24.8983915660,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b1442/geodesic_icosahedron_nu12/
+geodesic icosahedron ν = 13,1692,24.9280893988,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b1692/geodesic_icosahedron_nu13/
+geodesic icosahedron ν = 14,1962,24.9523294364,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b1962/geodesic_icosahedron_nu14/
+geodesic icosahedron ν = 15,2252,24.9723883189,Ih (order 120),,polyhedral,cited,[CO26],https://braxtonosting.github.io/genus0-fbms-zoo/surfaces/b2252/geodesic_icosahedron_nu15/
