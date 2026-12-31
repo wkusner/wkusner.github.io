@@ -15,6 +15,7 @@
   .gz-head h1 { margin-bottom: 0.25rem; }
   .gz-controls { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin: 1rem 0 0; }
   .gz-controls .wy-field { margin: 0.35rem 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.75rem; align-items: center; gap: 0.5rem; }
+  .gz-controls .wy-field > .wy-group { grid-column: 1 / -1; }
   .gz-controls label { font-weight: 600; }
   .gz-controls input[type="range"] { min-width: 0; width: 100%; }
   .gz-controls output { text-align: right; font-variant-numeric: tabular-nums; }
@@ -89,6 +90,17 @@
       <input type="checkbox" id="smooth" checked>
       <span>no mesh lines</span>
     </div>
+    <div class="wy-field">
+      <label for="ball">Unit sphere</label>
+      <input type="checkbox" id="ball">
+      <span>the sphere the boundary curves lie on</span>
+    </div>
+    <div class="wy-field">
+      <div class="wy-group" role="group" aria-label="What to show">
+        <button type="button" class="wy-btn" data-show="0" aria-pressed="true">The surface</button>
+        <button type="button" class="wy-btn" data-show="1" aria-pressed="false">Its torque body</button>
+      </div>
+    </div>
   </div>
   <p class="gz-where" id="where" aria-live="polite">Loading the surfaces…</p>
   <p class="gz-where" id="legend" aria-live="polite"></p>
@@ -96,6 +108,7 @@
   <h2>What you are looking at</h2>
   <p>A minimal surface of genus zero inside the unit ball. Its eleven boundary curves lie on the unit sphere, and the surface meets the sphere at a right angle along them. Seen from the centre, each surface drawn here covers the sphere once, except for the eleven regions inside the boundary curves (computed for the surfaces marked “here”). The sphere itself is not drawn.</p>
   <p>The total length of the boundary curves is twice the area. Each surface is a critical point of the first Steklov eigenvalue normalised by boundary length, and the boundary length is the critical value <a href="#ref-CO26">[CO26]</a>. The surface of greatest length found so far with eleven boundary curves is the first one in the list, from the zoo.</p>
+  <p>The torque body. On a free boundary minimal surface of genus zero there is a map y into space with dy = x × ⋆dx, the torque about the centre of the tension across a curve. It is constant on each boundary curve. Its image is drawn with the same triangles as the surface: computed here, it is the boundary of a convex body with one corner, marked by a red point, for each boundary curve, and the surface is recovered from it as x = r·n, where n is the outer normal of the body and r⁴ is the product of its two radii of curvature. The body is drawn centred at the mean of its corners, in the units of the ball. See the card <a href="/atlas/minimal-annuli/#torque-body">The torque form and the torque body</a>.</p>
   <p>The viewer draws faces back to front, without a depth buffer. Through a hole you see the inside of the far wall.</p>
 
   <h2>The surfaces</h2>
@@ -126,9 +139,9 @@
 <script>
 (function () {
   'use strict';
-  var SCALE = 32000, recs = null, shown = [], viewer = null, pending = false;
+  var SCALE = 32000, recs = null, shown = [], viewer = null, pending = false, body = 0;
   var el = function (id) { return document.getElementById(id); };
-  var whichIn = el('which'), alphaIn = el('alpha'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), where = el('where');
+  var whichIn = el('which'), alphaIn = el('alpha'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), ballIn = el('ball'), where = el('where');
 
   function bytes(b64) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
   var PAL = {
@@ -150,20 +163,29 @@
     r.F = []; for (i = 0; i < r.nf; i++) r.F.push([f[3 * i], f[3 * i + 1], f[3 * i + 2]]);
     r.loopsP = []; var nl = l.length / (3 * r.nloop);
     for (i = 0; i < nl; i++) { var p = []; for (j = 0; j <= r.nloop; j++) { var o = 3 * (i * r.nloop + (j % r.nloop)); p.push([l[o] / SCALE, l[o + 1] / SCALE, l[o + 2] / SCALE]); } r.loopsP.push(p); }
-    // vertex normals: the sum of the normals of the faces around a vertex; a face is shaded by the sum over its corners
-    var vn = new Float64Array(3 * r.nv);
-    r.F.forEach(function (t) {
-      var a = r.V[t[0]], b = r.V[t[1]], c = r.V[t[2]], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
+    r.FN = fnormals(r.V, r.F);
+    if (r.y) {
+      var w = new Int16Array(bytes(r.y));
+      if (w.length !== 3 * r.nv) throw new Error('unexpected body size');
+      r.Y = []; for (i = 0; i < r.nv; i++) r.Y.push([w[3 * i] / SCALE, w[3 * i + 1] / SCALE, w[3 * i + 2] / SCALE]);
+      r.YN = fnormals(r.Y, r.F);
+    }
+  }
+  // vertex normals: the sum of the normals of the faces around a vertex; a face is shaded by the sum over its corners
+  function fnormals(V, F) {
+    var vn = new Float64Array(3 * V.length);
+    F.forEach(function (t) {
+      var a = V[t[0]], b = V[t[1]], c = V[t[2]], ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
       var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
       for (var q = 0; q < 3; q++) { vn[3 * t[q]] += nx; vn[3 * t[q] + 1] += ny; vn[3 * t[q] + 2] += nz; }
     });
-    r.FN = r.F.map(function (t) { return [vn[3 * t[0]] + vn[3 * t[1]] + vn[3 * t[2]], vn[3 * t[0] + 1] + vn[3 * t[1] + 1] + vn[3 * t[2] + 1], vn[3 * t[0] + 2] + vn[3 * t[1] + 2] + vn[3 * t[2] + 2]]; });
+    return F.map(function (t) { return [vn[3 * t[0]] + vn[3 * t[1]] + vn[3 * t[2]], vn[3 * t[0] + 1] + vn[3 * t[1] + 1] + vn[3 * t[2] + 1], vn[3 * t[0] + 2] + vn[3 * t[1] + 2] + vn[3 * t[2] + 2]]; });
   }
   function meshes(r, alpha) {
-    var cm = colourIn.value, smooth = smoothIn.checked, base = { grid: !smooth, alpha: alpha };
-    if (cm === 'plain') { var one = { vertices: r.V, faces: r.F, color: 'surface', grid: base.grid, alpha: alpha }; if (smooth) one.faceNormals = r.FN; return [one]; }
+    var cm = colourIn.value, smooth = smoothIn.checked, base = { grid: !smooth, alpha: alpha }, V = body && r.Y ? r.Y : r.V, FN = body && r.Y ? r.YN : r.FN;
+    if (cm === 'plain') { var one = { vertices: V, faces: r.F, color: 'surface', grid: base.grid, alpha: alpha }; if (smooth) one.faceNormals = FN; if (body && r.Y) one.back = 'surface'; return [one]; }   // the body is convex: both sides of a face in one colour
     var vals = r.F.map(function (t) {
-      var x = (r.V[t[0]][0] + r.V[t[1]][0] + r.V[t[2]][0]) / 3, y = (r.V[t[0]][1] + r.V[t[1]][1] + r.V[t[2]][1]) / 3, z = (r.V[t[0]][2] + r.V[t[1]][2] + r.V[t[2]][2]) / 3;
+      var x = (V[t[0]][0] + V[t[1]][0] + V[t[2]][0]) / 3, y = (V[t[0]][1] + V[t[1]][1] + V[t[2]][1]) / 3, z = (V[t[0]][2] + V[t[1]][2] + V[t[2]][2]) / 3;
       return cm === 'height' ? z : Math.sqrt(x * x + y * y + z * z);
     });
     var order = vals.map(function (x, i) { return i; }).sort(function (i, j) { return vals[i] - vals[j]; }), nbin = 24, groups = [], out = [], k;
@@ -172,9 +194,10 @@
     groups.forEach(function (ids, b) {
       if (!ids.length) return;
       var map = {}, vs = [], fn = [];
-      var nf = ids.map(function (fi) { if (smooth) fn.push(r.FN[fi]); return r.F[fi].map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(r.V[i]); } return map[i]; }); });
+      var nf = ids.map(function (fi) { if (smooth) fn.push(FN[fi]); return r.F[fi].map(function (i) { if (map[i] === undefined) { map[i] = vs.length; vs.push(V[i]); } return map[i]; }); });
       var m = { vertices: vs, faces: nf, color: ramp(palIn.value, (b + 0.5) / nbin), grid: base.grid, alpha: alpha };
       if (smooth) m.faceNormals = fn;
+      if (body && r.Y) m.back = m.color;
       out.push(m);
     });
     return out;
@@ -182,21 +205,24 @@
   function name(r) { return r.src === 'zoo' ? r.label + ' (zoo)' : 'Configuration ' + r.id.substr(2).replace(/^0/, '') + ' (here)'; }
   function scene(k, alpha) {
     var r = shown[k]; unpack(r);
-    return {
-      version: 1, title: 'Free boundary minimal surface of genus zero with eleven boundary curves: ' + name(r),
-      alt: 'A sphere with eleven holes inside the unit ball, a minimal surface; its eleven boundary curves are drawn in red. Drag to rotate.',
+    var isBody = !!(body && r.Y), sc = {
+      version: 1, title: (isBody ? 'Torque body of the free boundary minimal surface: ' : 'Free boundary minimal surface of genus zero: ') + name(r),
+      alt: isBody ? 'A convex body with one corner for each boundary curve of the surface; the corners are marked by red points. Drag to rotate.'
+                  : 'A sphere with holes inside the unit ball, a minimal surface; its boundary curves are drawn in red. Drag to rotate.',
       view: { yaw: 20, pitch: 20, zoom: 1.15 },
-      atlas: { sphere: false },
-      mesh: meshes(r, alpha),
-      lines: r.loopsP.map(function (p) { return { pts: p, color: 'up', width: 2 }; })
+      atlas: { sphere: false }, guides: { sphere: ballIn.checked ? 1 : false },
+      mesh: meshes(r, alpha)
     };
+    if (isBody) sc.points = (r.corners || []).map(function (c) { return { at: c, color: 'up' }; });
+    else sc.lines = r.loopsP.map(function (p) { return { pts: p, color: 'up', width: 2 }; });
+    return sc;
   }
   function legend() {
     var L = el('legend'), cm = colourIn.value, st = [], i;
     if (cm === 'plain') { L.textContent = ''; return; }
     for (i = 0; i <= 8; i++) st.push(ramp(palIn.value, i / 8));
     var bar = '<span class="gz-bar" style="background:linear-gradient(to right,' + st.join(',') + ')"></span>';
-    L.innerHTML = (cm === 'height' ? 'Colour: height, equal numbers of faces in each colour. low ' : 'Colour: distance from the centre of the ball, equal numbers of faces in each colour. near ') + bar + (cm === 'height' ? ' high' : ' far');
+    L.innerHTML = (cm === 'height' ? 'Colour: height, equal numbers of faces in each colour. low ' : 'Colour: distance from the centre' + (body ? ' of the body' : ' of the ball') + ', equal numbers of faces in each colour. near ') + bar + (cm === 'height' ? ' high' : ' far');
   }
   function values() { return { k: Math.round(+whichIn.value), alpha: +alphaIn.value }; }
   function labels(v) {
@@ -205,7 +231,7 @@
     el('alpha-out').textContent = v.alpha.toFixed(2);
     palIn.disabled = colourIn.value === 'plain';
     legend();
-    where.textContent = name(r) + ': boundary length ' + r.L.toFixed(7) + ', area ' + (r.L / 2).toFixed(7) + ', symmetry order ' + r.order + (r.index === null || r.index === undefined ? '' : ', index ' + r.index) + '.';
+    where.textContent = name(r) + ': boundary length ' + r.L.toFixed(7) + ', area ' + (r.L / 2).toFixed(7) + ', symmetry order ' + r.order + (r.index === null || r.index === undefined ? '' : ', index ' + r.index) + '.' + (body ? (r.Y ? ' Showing its torque body; each red point is a corner, one for each boundary curve.' : ' No torque body stored for this surface.') : '');
     Array.prototype.forEach.call(document.querySelectorAll('#table tbody tr'), function (tr) {
       if (tr.getAttribute('data-id') === r.id) tr.setAttribute('aria-current', 'true'); else tr.removeAttribute('aria-current');
     });
@@ -218,7 +244,14 @@
     viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
   }
   function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
-  [whichIn, alphaIn, colourIn, palIn, smoothIn].forEach(function (i) { i.addEventListener('input', changed); });
+  [whichIn, alphaIn, colourIn, palIn, smoothIn, ballIn].forEach(function (i) { i.addEventListener('input', changed); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (b) {
+    b.addEventListener('click', function () {
+      body = +b.getAttribute('data-show');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      changed();
+    });
+  });
 
   function table() {
     var tb = document.querySelector('#table tbody');
@@ -253,9 +286,10 @@
       if (t[0] === 's') shown.forEach(function (r, k) { if (r.id === t[1]) whichIn.value = k; });
       if (t[0] === 'color' && ['plain', 'dist', 'height'].indexOf(t[1]) >= 0) colourIn.value = t[1];
       if (t[0] === 'pal' && PAL[t[1]]) palIn.value = t[1];
+      if (t[0] === 'show' && t[1] === 'body') { body = 1; Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-show') === '1' ? 'true' : 'false'); }); }
     });
     var v = values();
-    viewer = Walleye.mount('#viewer', scene(v.k, v.alpha), { caption: false });
+    viewer = Walleye.mount('#viewer', scene(v.k, v.alpha), { caption: false, mode: 'mono' });   // single view first; the stereo modes are in the toolbar
     labels(v);
     viewer.ready.then(function () { redraw(); });
   }).catch(function (err) {
