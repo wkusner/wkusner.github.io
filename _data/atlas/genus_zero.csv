@@ -12,10 +12,10 @@ k-09,11,configuration 09,17.4962636467,8.7481318234,order 4 (tested),4,"1 (conve
 k-10,11,configuration 10,17.4900067672,8.7450033836,order 4 (tested),3,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-10
 k-15,11,configuration 15,17.4870024578,8.7435012289,order 2 (tested),4,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-15
 k-16,11,configuration 16,17.4867996713,8.7433998356,order 2 (tested),5,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-16
-k-11,11,configuration 11,17.4491100406,8.7245550203,order 4 (tested),3,,no mesh yet,pending,0,computed here,
-k-12,11,configuration 12,17.4488322267,8.7244161133,order 4 (tested),4,,no mesh yet,pending,0,computed here,
-k-13,11,configuration 13,17.3997711425,8.6998855713,order 2 (tested),,,no mesh yet,pending,0,computed here,
-k-14,11,configuration 14,17.3997710606,8.6998855303,order 2 (tested),,,no mesh yet,pending,0,computed here,
+k-11,11,configuration 11,17.4491100406,8.7245550203,order 4 (tested),3,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-11
+k-12,11,configuration 12,17.4488322267,8.7244161133,order 4 (tested),4,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-12
+k-13,11,configuration 13,17.3997711425,8.6998855713,order 2 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-13
+k-14,11,configuration 14,17.3997710606,8.6998855303,order 2 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-14
 k-19,11,configuration 19,17.3915186763,8.6957593381,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-19
 k-18,11,configuration 18,17.3915171779,8.6957585889,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-18
 k-17,11,configuration 17,17.3915171779,8.6957585889,order 4 (tested),,"1 (convex torque body, computed)",3D here,pending,0,computed here,/atlas/genus-zero/b11/#s=k-17

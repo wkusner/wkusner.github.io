@@ -91,6 +91,11 @@
       <span>no mesh lines</span>
     </div>
     <div class="wy-field">
+      <label for="ball">Unit sphere</label>
+      <input type="checkbox" id="ball">
+      <span>the sphere the boundary curves lie on</span>
+    </div>
+    <div class="wy-field">
       <div class="wy-group" role="group" aria-label="What to show">
         <button type="button" class="wy-btn" data-show="0" aria-pressed="true">The surface</button>
         <button type="button" class="wy-btn" data-show="1" aria-pressed="false">Its torque body</button>
@@ -136,7 +141,7 @@
   'use strict';
   var SCALE = 32000, recs = null, shown = [], viewer = null, pending = false, body = 0;
   var el = function (id) { return document.getElementById(id); };
-  var whichIn = el('which'), alphaIn = el('alpha'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), where = el('where');
+  var whichIn = el('which'), alphaIn = el('alpha'), colourIn = el('colour'), palIn = el('pal'), smoothIn = el('smooth'), ballIn = el('ball'), where = el('where');
 
   function bytes(b64) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
   var PAL = {
@@ -205,7 +210,7 @@
       alt: isBody ? 'A convex body with one corner for each boundary curve of the surface; the corners are marked by red points. Drag to rotate.'
                   : 'A sphere with holes inside the unit ball, a minimal surface; its boundary curves are drawn in red. Drag to rotate.',
       view: { yaw: 20, pitch: 20, zoom: 1.15 },
-      atlas: { sphere: false },
+      atlas: { sphere: false }, guides: { sphere: ballIn.checked ? 1 : false },
       mesh: meshes(r, alpha)
     };
     if (isBody) sc.points = (r.corners || []).map(function (c) { return { at: c, color: 'up' }; });
@@ -239,7 +244,7 @@
     viewer.scene = sc; viewer.geo = Walleye._buildScene(sc); viewer._css = null; viewer.requestDraw();
   }
   function changed() { labels(values()); if (!pending) { pending = true; requestAnimationFrame(redraw); } }
-  [whichIn, alphaIn, colourIn, palIn, smoothIn].forEach(function (i) { i.addEventListener('input', changed); });
+  [whichIn, alphaIn, colourIn, palIn, smoothIn, ballIn].forEach(function (i) { i.addEventListener('input', changed); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-show]'), function (b) {
     b.addEventListener('click', function () {
       body = +b.getAttribute('data-show');
